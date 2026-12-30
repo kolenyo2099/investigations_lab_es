@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -92,76 +92,76 @@ dialog::backdrop{background:rgba(8,17,31,.55)}
 <body>
 <div class="app">
   <header class="bar">
-    <button class="brand" id="brand" type="button" title="Back to the start">
+    <button class="brand" id="brand" type="button" title="Volver al inicio">
       <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 1v5M10 14v5M1 10h5M14 10h5" stroke="currentColor" stroke-width="1.6"/><circle cx="10" cy="10" r="1.8" fill="currentColor"/></svg>
       <b>Investigations Lab</b><span>Videologue</span>
     </button>
     <div class="hdr-ds"><span class="ds-name" id="hdr-count"></span></div>
-    <div class="seg" id="views" role="group" aria-label="What to look at" hidden>
-      <button type="button" data-view="things">Found things</button>
-      <button type="button" data-view="subjects">Subjects</button>
-      <button type="button" data-view="collections">Collections</button>
+    <div class="seg" id="views" role="group" aria-label="Qué ver" hidden>
+      <button type="button" data-view="things">Cosas encontradas</button>
+      <button type="button" data-view="subjects">Sujetos</button>
+      <button type="button" data-view="collections">Colecciones</button>
     </div>
     <div class="sp"></div>
-    <button class="btn" type="button" id="hdr-add" hidden>Add videos</button>
+    <button class="btn" type="button" id="hdr-add" hidden>Añadir videos</button>
   </header>
 
   <!-- 1. Bring in -->
   <section class="screen wrap" id="scr-import">
     <div class="imp">
       <div>
-        <h1>Make a catalogue of what appears in your videos</h1>
-        <p class="lede">Add a video or a folder. Videologue finds the people, faces, vehicles, flags and other things in it, each with its file and moment, for you to check and gather into collections. Your videos stay in this browser.</p>
-        <p class="looks"><span id="look-sum"></span> <button class="lnk" type="button" id="look-go">Change what it looks for</button></p>
+        <h1>Haz un catálogo de lo que aparece en tus videos</h1>
+        <p class="lede">Añade un video o una carpeta. Videologue encuentra en él personas, rostros, vehículos, banderas y otras cosas, cada una con su archivo y momento, para que las revises y las reúnas en colecciones. Tus videos se quedan en este navegador.</p>
+        <p class="looks"><span id="look-sum"></span> <button class="lnk" type="button" id="look-go">Cambiar lo que busca</button></p>
         <div class="drop" id="drop">
           <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x="4" y="8" width="26" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M14 13v8l7-4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
-          <strong>Drop videos or a folder here</strong>
-          <span class="muted">or</span>
+          <strong>Suelta aquí videos o una carpeta</strong>
+          <span class="muted">o</span>
           <span style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center">
-            <button class="btn pri lg" type="button" id="pick">Choose videos</button>
-            <button class="btn lg" type="button" id="pick-dir">Choose a folder</button>
+            <button class="btn pri lg" type="button" id="pick">Elegir videos</button>
+            <button class="btn lg" type="button" id="pick-dir">Elegir carpeta</button>
           </span>
           <input type="file" id="file" accept="video/*,.mkv,.mov,.m4v" multiple hidden>
           <input type="file" id="dir" webkitdirectory multiple hidden>
         </div>
         <section class="again" id="again" aria-labelledby="again-h" hidden>
-          <h2 id="again-h">Search again</h2>
+          <h2 id="again-h">Buscar otra vez</h2>
           <p><b id="again-list"></b></p>
-          <p class="hint">Choose below what to look for this time. New finds are added. Your labels, marks, subjects and collections stay as they are. A thing that turns up again in the same place at the same moment is not listed a second time.</p>
-          <div class="side-acts"><button class="btn pri" type="button" id="again-go">Search with these choices</button><button class="btn" type="button" id="again-no">Cancel</button></div>
+          <p class="hint">Elige abajo qué buscar esta vez. Los nuevos resultados se añaden. Tus etiquetas, marcas, sujetos y colecciones se quedan como están. Algo que vuelva a aparecer en el mismo lugar y momento no se lista dos veces.</p>
+          <div class="side-acts"><button class="btn pri" type="button" id="again-go">Buscar con estas opciones</button><button class="btn" type="button" id="again-no">Cancelar</button></div>
         </section>
         <div class="prog" id="prog" hidden>
           <div class="track"><div class="fill" id="prog-fill"></div></div>
           <p id="prog-text"></p>
-          <button class="btn" type="button" id="stop">Stop and keep what was found so far</button>
+          <button class="btn" type="button" id="stop">Detener y conservar lo encontrado</button>
         </div>
         <p id="imp-msg" class="imp-msg" role="alert" hidden></p>
 
         <form id="look" autocomplete="off">
           <fieldset class="look">
-            <legend>What should it look for?</legend>
-            <p class="hint" style="margin-bottom:10px">Choose before you add videos. A shorter list leaves less to sort through, and you can search again for something else later. Choose nothing to add things by hand.</p>
+            <legend>¿Qué debe buscar?</legend>
+            <p class="hint" style="margin-bottom:10px">Elige antes de añadir videos. Una lista más corta deja menos que revisar, y más tarde puedes buscar otra cosa. No elijas nada para añadir las cosas a mano.</p>
             <div id="look-groups"></div>
-            <label class="pick"><input type="checkbox" name="faces" checked><strong>Faces</strong><span class="hint">Finds where faces are. It does not recognise anyone, and it cannot tell you whether two faces belong to the same person.</span></label>
-            <label class="pick"><input type="checkbox" name="described"><strong>Something you describe, such as buildings</strong><span class="hint" id="described-hint">Use this for anything that is not in the lists above. It downloads a further model the first time and makes the search slower for every description you add.</span></label>
-            <label class="fld" id="phrases-f" style="margin:0 0 10px 28px" hidden><span style="white-space:normal">Up to five short descriptions in English, separated by commas</span><input type="text" name="phrases" value="building" maxlength="200"></label>
+            <label class="pick"><input type="checkbox" name="faces" checked><strong>Rostros</strong><span class="hint">Encuentra dónde hay rostros. No reconoce a nadie ni puede decirte si dos rostros son de la misma persona.</span></label>
+            <label class="pick"><input type="checkbox" name="described"><strong>Algo que describas, como edificios</strong><span class="hint" id="described-hint">Úsalo para todo lo que no esté en las listas de arriba. La primera vez descarga un modelo más, y cada descripción que añadas hace más lenta la búsqueda.</span></label>
+            <label class="fld" id="phrases-f" style="margin:0 0 10px 28px" hidden><span style="white-space:normal">Hasta cinco descripciones cortas en inglés, separadas por comas</span><input type="text" name="phrases" value="building" maxlength="200"></label>
           </fieldset>
 
           <section class="leads" aria-labelledby="leads-h">
-            <h2 id="leads-h" class="mk-caveat"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.8 14.8 14H1.2Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M8 6.2v3.6M8 11.6v.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>Weapons and possible victims, as unvalidated leads</span></h2>
-            <p>Nobody has validated these detectors on footage from real investigations, and they are often wrong. They are switched off unless you ask for them. Whatever they suggest stays marked as an unvalidated lead until a person has looked at it, and a video where they find nothing may still show weapons or people who have been harmed.</p>
-            <label class="pick"><input type="checkbox" name="gun"><strong>Possible firearms</strong><span class="hint">In our check on 749 public photographs, it reported a firearm in about 67 of every 100 that show a weapon, and raised a false alarm in up to 5 of every 100 that are not labelled as showing any. Expect it to do worse on shaky, dark or low-quality video.</span></label>
-            <label class="pick"><input type="checkbox" name="war"><strong>The Lab's earlier weapon and victim model</strong><span class="hint">This is the only one that tries to find heavy weapons, soldiers and victims, and it is the weakest model here. In the same check it noticed a weapon in about 31 of every 100 pictures that show one, and it marked a "victim" in about 5 of every 100 ordinary photographs of people. We have no measure of how many real victims it misses.</span></label>
+            <h2 id="leads-h" class="mk-caveat"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.8 14.8 14H1.2Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M8 6.2v3.6M8 11.6v.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>Armas y posibles víctimas, como pistas sin validar</span></h2>
+            <p>Nadie ha validado estos detectores con material de investigaciones reales, y se equivocan a menudo. Están desactivados salvo que los pidas. Todo lo que sugieran queda marcado como pista sin validar hasta que una persona lo revise, y un video en el que no encuentren nada puede aun así mostrar armas o personas heridas.</p>
+            <label class="pick"><input type="checkbox" name="gun"><strong>Posibles armas de fuego</strong><span class="hint">En nuestra prueba con 749 fotografías públicas, señaló un arma de fuego en unas 67 de cada 100 que muestran un arma, y dio una falsa alarma en hasta 5 de cada 100 que no están etiquetadas como si mostraran alguna. Cabe esperar que rinda peor con video movido, oscuro o de baja calidad.</span></label>
+            <label class="pick"><input type="checkbox" name="war"><strong>El modelo anterior de armas y víctimas del laboratorio</strong><span class="hint">Es el único que intenta encontrar armas pesadas, soldados y víctimas, y es el modelo más débil de aquí. En la misma prueba detectó un arma en unas 31 de cada 100 imágenes que muestran una, y marcó una «víctima» en unas 5 de cada 100 fotografías corrientes de personas. No tenemos ninguna medida de cuántas víctimas reales se le escapan.</span></label>
           </section>
 
           <details class="fmt-d">
-            <summary>How the videos are read</summary>
+            <summary>Cómo se leen los videos</summary>
             <div class="opts">
-              <label class="fld"><span>Seconds between pictures</span><input type="number" name="every" min="0.1" max="60" step="0.1" value="0.5"></label>
-              <label class="fld"><span>Lowest score to keep, <output id="o-min">0.40</output></span><input type="range" name="min" aria-label="Lowest score to keep" min="0.2" max="0.9" step="0.05" value="0.4"></label>
-              <label class="fld"><span>Group repeats when they look alike, <output id="o-same">0.80</output></span><input type="range" name="same" aria-label="Group repeats when they look alike" min="0.6" max="1" step="0.05" value="0.8"></label>
+              <label class="fld"><span>Segundos entre imágenes</span><input type="number" name="every" min="0.1" max="60" step="0.1" value="0.5"></label>
+              <label class="fld"><span>Puntuación mínima, <output id="o-min">0.40</output></span><input type="range" name="min" aria-label="Puntuación mínima para conservar" min="0.2" max="0.9" step="0.05" value="0.4"></label>
+              <label class="fld"><span>Agrupar repeticiones parecidas, <output id="o-same">0.80</output></span><input type="range" name="same" aria-label="Agrupar repeticiones parecidas" min="0.6" max="1" step="0.05" value="0.8"></label>
             </div>
-            <p class="hint" style="margin-top:8px">The tool looks at one picture at each interval, so anything that appears and disappears between two pictures is missed. When something seems to return later in the same video, its appearances are grouped under one entry. A higher number groups fewer of them, and 1.00 never does, which is the safer choice when two people are dressed alike.</p>
+            <p class="hint" style="margin-top:8px">La herramienta mira una imagen en cada intervalo, así que se le escapa todo lo que aparece y desaparece entre dos imágenes. Cuando algo parece volver más tarde en el mismo video, sus apariciones se agrupan en una entrada. Un número más alto agrupa menos, y con 1.00 nunca agrupa, que es lo más seguro cuando dos personas visten parecido.</p>
           </details>
         </form>
 
@@ -169,20 +169,20 @@ dialog::backdrop{background:rgba(8,17,31,.55)}
       <aside class="imp-side">
         <div id="saved"></div>
         <a class="sample" href="../learn/?videologue" target="_top">
-          <span class="badge">3 videos · Example</span>
-          <strong>Which cars left?</strong>
-          <span class="muted">One camera films the same car park three times within five minutes. List the cars, correct the list, follow one car through all three films, and show what is gone.</span>
-          <span class="go">Learn it step by step</span>
+          <span class="badge">3 videos · Ejemplo</span>
+          <strong>¿Qué autos se fueron?</strong>
+          <span class="muted">Una cámara filma el mismo estacionamiento tres veces en cinco minutos. Lista los autos, corrige la lista, sigue un auto por los tres videos y muestra qué falta.</span>
+          <span class="go">Aprender paso a paso</span>
         </a>
-        <p class="hint" style="margin:-6px 0 0">Films: <a href="https://mevadata.org/" target="_blank" rel="noopener">MEVA</a>, Kitware and IARPA, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. They were cut and made smaller. The people in them took part in a recording for research.</p>
+        <p class="hint" style="margin:-6px 0 0">Videos: <a href="https://mevadata.org/" target="_blank" rel="noopener">MEVA</a>, Kitware and IARPA, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Se recortaron y redujeron. Las personas que aparecen participaron en una grabación para investigación.</p>
         <button class="sample" type="button" id="import-btn">
-          <span class="badge">Collection file</span>
-          <strong>Open a collection someone sent you</strong>
-          <span class="muted">Choose a <code>.videologue</code> file that was downloaded from this tool on this or another computer. Its pictures and notes are added to what is already here.</span>
-          <span class="go">Choose the file</span>
+          <span class="badge">Archivo de colección</span>
+          <strong>Abre una colección que te enviaron</strong>
+          <span class="muted">Elige un archivo <code>.videologue</code> descargado de esta herramienta en esta u otra computadora. Sus imágenes y notas se añaden a lo que ya hay aquí.</span>
+          <span class="go">Elegir archivo</span>
         </button>
         <input type="file" id="import-file" accept=".videologue,application/json" hidden>
-        <details class="fmt-d"><summary>What gets downloaded, and what is kept</summary><p><span id="dl-note">The first time you add a video, this tool downloads its models from Hugging Face and the code that runs them from jsDelivr. The browser keeps a copy.</span> Those two servers can see that this computer asked for the models. They never see your videos. What the tool finds is saved in this browser until you delete it.</p></details>
+        <details class="fmt-d"><summary>Qué se descarga y qué se conserva</summary><p><span id="dl-note">La primera vez que añades un video, esta herramienta descarga sus modelos de Hugging Face y el código que los ejecuta de jsDelivr. El navegador guarda una copia.</span> Esos dos servidores pueden ver que esta computadora pidió los modelos. Nunca ven tus videos. Lo que la herramienta encuentra se guarda en este navegador hasta que lo elimines.</p></details>
       </aside>
     </div>
   </section>
@@ -193,41 +193,41 @@ dialog::backdrop{background:rgba(8,17,31,.55)}
   <!-- 3. Work -->
   <section class="screen" id="scr-work" hidden>
     <div class="exp">
-      <aside id="side" data-phone="Filters and options" aria-label="Options">
+      <aside id="side" data-phone="Filtros y opciones" aria-label="Opciones">
         <div data-for="things">
           <div class="side-sec">
             <label class="fld"><span>Video</span><select id="f-video"></select></label>
-            <label class="fld"><span>Checked by a person</span><select id="f-status">
-              <option value="open" selected>Everything not marked as wrong</option><option value="unchecked">Not checked yet</option><option value="confirmed">Marked as right</option><option value="rejected">Marked as wrong</option><option value="hand">Added by hand</option><option value="all">Everything</option></select></label>
-            <label class="fld"><span>Order</span><select id="f-sort"><option value="time">By video, then by time</option><option value="score">Highest score first</option><option value="often">Seen most often first</option></select></label>
+            <label class="fld"><span>Revisado por una persona</span><select id="f-status">
+              <option value="open" selected>Todo lo no marcado como erróneo</option><option value="unchecked">Sin revisar</option><option value="confirmed">Marcadas como correctas</option><option value="rejected">Marcadas como erróneas</option><option value="hand">Añadidas a mano</option><option value="all">Todo</option></select></label>
+            <label class="fld"><span>Orden</span><select id="f-sort"><option value="time">Por video y momento</option><option value="score">Mayor puntuación primero</option><option value="often">Más veces vistas primero</option></select></label>
           </div>
           <div class="side-sec">
-            <h3>Kinds of things</h3>
-            <div class="cl-tools"><button class="lnk" type="button" id="f-all">Show all</button><button class="lnk" type="button" id="f-none">Hide all</button></div>
+            <h3>Tipos de cosas</h3>
+            <div class="cl-tools"><button class="lnk" type="button" id="f-all">Mostrar todo</button><button class="lnk" type="button" id="f-none">Ocultar todo</button></div>
             <div class="cl" id="f-labels" style="max-height:340px"></div>
           </div>
-          <details class="side-sec fsec"><summary class="fsec-h">Videos and storage</summary>
+          <details class="side-sec fsec"><summary class="fsec-h">Videos y almacenamiento</summary>
             <div id="vids"></div>
-            <div class="side-acts"><button class="btn sm" type="button" id="wipe">Delete everything</button></div>
-            <p class="hint">Deleting removes what this tool saved in this browser. Your own video files are not touched.</p>
+            <div class="side-acts"><button class="btn sm" type="button" id="wipe">Eliminar todo</button></div>
+            <p class="hint">Al eliminar se borra lo que esta herramienta guardó en este navegador. Tus archivos de video no se tocan.</p>
           </details>
         </div>
         <div data-for="subjects">
-          <div class="side-sec"><h3>Your subjects</h3><div id="slist" style="display:grid;gap:6px"></div>
-            <div class="side-acts"><button class="btn sm" type="button" id="s-new">Start a new subject</button></div></div>
+          <div class="side-sec"><h3>Tus sujetos</h3><div id="slist" style="display:grid;gap:6px"></div>
+            <div class="side-acts"><button class="btn sm" type="button" id="s-new">Crear sujeto</button></div></div>
         </div>
         <div data-for="collections">
-          <div class="side-sec"><h3>Your collections</h3><div id="clist" style="display:grid;gap:6px"></div>
-            <div class="side-acts"><button class="btn sm" type="button" id="c-new">Start a new collection</button></div></div>
+          <div class="side-sec"><h3>Tus colecciones</h3><div id="clist" style="display:grid;gap:6px"></div>
+            <div class="side-acts"><button class="btn sm" type="button" id="c-new">Crear colección</button></div></div>
         </div>
       </aside>
       <main id="main">
         <div data-for="things" style="display:grid;gap:14px">
           <p class="headline" id="t-head" role="status" aria-live="polite"></p>
-          <div class="side-acts"><button class="btn" type="button" id="t-mark">Add something the tool missed</button></div>
-          <div class="picked" id="picked" role="region" aria-label="Chosen items"></div>
+          <div class="side-acts"><button class="btn" type="button" id="t-mark">Añadir algo que se le escapó</button></div>
+          <div class="picked" id="picked" role="region" aria-label="Elementos elegidos"></div>
           <div class="grid" id="t-grid"></div>
-          <div class="tb-more" id="t-more" hidden><button class="btn" type="button">Show more</button></div>
+          <div class="tb-more" id="t-more" hidden><button class="btn" type="button">Mostrar más</button></div>
         </div>
         <div data-for="subjects" id="sview" style="display:grid;gap:14px"></div>
         <div data-for="collections" id="cview" style="display:grid;gap:14px"></div>
@@ -237,60 +237,60 @@ dialog::backdrop{background:rgba(8,17,31,.55)}
 </div>
 
 <dialog id="dlg" aria-labelledby="dlg-t">
-  <div class="dlg-h"><h2 id="dlg-t"></h2><button class="btn sm" type="button" id="dlg-prev">Previous</button><button class="btn sm" type="button" id="dlg-next">Next</button><button class="btn sm" type="button" data-close>Close</button></div>
+  <div class="dlg-h"><h2 id="dlg-t"></h2><button class="btn sm" type="button" id="dlg-prev">Anterior</button><button class="btn sm" type="button" id="dlg-next">Siguiente</button><button class="btn sm" type="button" data-close>Cerrar</button></div>
   <div class="dlg" id="dlg-b"></div>
 </dialog>
 
 <dialog id="mark" aria-labelledby="mark-h">
-  <div class="dlg-h"><h2 id="mark-h">Add something by hand</h2><button class="btn sm" type="button" data-close>Close</button></div>
+  <div class="dlg-h"><h2 id="mark-h">Añadir algo a mano</h2><button class="btn sm" type="button" data-close>Cerrar</button></div>
   <div class="dlg">
     <div>
       <div id="mark-play">
         <div class="view" id="mark-view"><span class="bx" id="mark-box" hidden></span><div id="mark-draw"></div></div>
         <div class="mctl">
-          <input type="range" id="mark-at" min="0" max="1" step="any" value="0" aria-label="Place in the video">
-          <button class="btn sm" type="button" id="mark-pp">Play</button>
-          <button class="btn sm" type="button" data-step="-1">1 s back</button><button class="btn sm" type="button" data-step="-0.04">Step back</button>
-          <button class="btn sm" type="button" data-step="0.04">Step forward</button><button class="btn sm" type="button" data-step="1">1 s forward</button>
+          <input type="range" id="mark-at" min="0" max="1" step="any" value="0" aria-label="Posición en el video">
+          <button class="btn sm" type="button" id="mark-pp">Reproducir</button>
+          <button class="btn sm" type="button" data-step="-1">−1 s</button><button class="btn sm" type="button" data-step="-0.04">Paso atrás</button>
+          <button class="btn sm" type="button" data-step="0.04">Paso adelante</button><button class="btn sm" type="button" data-step="1">+1 s</button>
           <span class="tl-time" id="mark-t"></span>
-          <button class="lnk" type="button" data-m="whole">Mark the whole picture</button>
+          <button class="lnk" type="button" data-m="whole">Marcar toda la imagen</button>
         </div>
       </div>
-      <div id="mark-need" hidden><p>The browser does not keep your files between visits. Choose <b id="mark-name"></b> again to add things from it. It will not be searched a second time.</p><button class="btn pri" type="button" data-m="file">Choose the file</button></div>
+      <div id="mark-need" hidden><p>El navegador no conserva tus archivos entre visitas. Elige otra vez <b id="mark-name"></b> para añadir cosas de él. No se volverá a buscar en él.</p><button class="btn pri" type="button" data-m="file">Elegir archivo</button></div>
     </div>
     <form id="mark-f" autocomplete="off">
       <label class="fld" style="margin-top:0"><span>Video</span><select name="video"></select></label>
       <p class="hint" id="mark-how" style="margin-top:12px"></p>
-      <label class="fld"><span>What is it?</span><input type="text" name="label" list="mark-labels" maxlength="80"></label><datalist id="mark-labels"></datalist>
+      <label class="fld"><span>¿Qué es?</span><input type="text" name="label" list="mark-labels" maxlength="80"></label><datalist id="mark-labels"></datalist>
       <div id="mark-span" hidden><p class="hint" id="mark-range" style="margin-top:12px"></p>
-        <p class="hint">To record how long it stays in view, move the video and set the start or the end.</p>
-        <div class="side-acts" style="margin-top:6px"><button class="btn sm" type="button" data-m="from">In view from here</button><button class="btn sm" type="button" data-m="to">In view until here</button></div></div>
-      <label class="fld"><span>Subject it shows</span><select name="sub"></select></label>
-      <label class="fld"><span>Collection</span><select name="coll"></select></label>
-      <div class="acts"><button class="btn pri" type="submit" id="mark-save" disabled>Add to the catalogue</button></div>
+        <p class="hint">Para registrar cuánto tiempo se ve, mueve el video y marca el inicio o el final.</p>
+        <div class="side-acts" style="margin-top:6px"><button class="btn sm" type="button" data-m="from">Visible desde aquí</button><button class="btn sm" type="button" data-m="to">Visible hasta aquí</button></div></div>
+      <label class="fld"><span>Sujeto que muestra</span><select name="sub"></select></label>
+      <label class="fld"><span>Colección</span><select name="coll"></select></label>
+      <div class="acts"><button class="btn pri" type="submit" id="mark-save" disabled>Añadir al catálogo</button></div>
       <p class="hint" id="mark-msg" role="status" style="margin-top:8px"></p>
     </form>
   </div>
 </dialog>
 
 <dialog id="sheet" aria-labelledby="sheet-t">
-  <div class="dlg-h"><h2 id="sheet-t">Make a contact sheet</h2><button class="btn sm" type="button" data-close>Close</button></div>
+  <div class="dlg-h"><h2 id="sheet-t">Crear hoja de contactos</h2><button class="btn sm" type="button" data-close>Cerrar</button></div>
   <div class="dlg">
-    <div><canvas id="sheet-prev" width="1240" height="1754" role="img" aria-label="Preview of the first page of the contact sheet"></canvas></div>
+    <div><canvas id="sheet-prev" width="1240" height="1754" role="img" aria-label="Vista previa de la primera página de la hoja de contactos"></canvas></div>
     <form id="sheet-f" autocomplete="off">
       <p class="hint" id="sheet-n"></p>
-      <label class="fld"><span>Title</span><input type="text" name="title" maxlength="140"></label>
-      <label class="fld"><span>Pictures</span><select name="pic"><option value="crop">The thing itself, cut out of the frame</option><option value="frame">The whole frame, with a box around the thing</option></select></label>
-      <label class="fld"><span>Pictures across the page</span><select name="cols"><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option></select></label>
-      <label class="chk" style="margin-top:12px"><input type="checkbox" name="notes" checked> Print my notes under the pictures</label>
-      <p class="hint" style="margin-top:12px">Every picture carries its source file and the time it was taken from. Leads that nobody has confirmed are labelled as such on the page.</p>
-      <div class="acts"><button class="btn pri" type="submit">Download as pictures</button><button class="btn" type="button" id="sheet-html">Download a page to print</button></div>
+      <label class="fld"><span>Título</span><input type="text" name="title" maxlength="140"></label>
+      <label class="fld"><span>Imágenes</span><select name="pic"><option value="crop">La cosa, recortada del fotograma</option><option value="frame">El fotograma entero, con la cosa recuadrada</option></select></label>
+      <label class="fld"><span>Imágenes por fila</span><select name="cols"><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option></select></label>
+      <label class="chk" style="margin-top:12px"><input type="checkbox" name="notes" checked> Imprimir mis notas bajo las imágenes</label>
+      <p class="hint" style="margin-top:12px">Cada imagen lleva su archivo de origen y el momento del que se tomó. Las pistas que nadie ha confirmado se señalan como tales en la página.</p>
+      <div class="acts"><button class="btn pri" type="submit">Descargar imágenes</button><button class="btn" type="button" id="sheet-html">Descargar página para imprimir</button></div>
       <p class="hint" id="sheet-msg" role="status" style="margin-top:8px"></p>
     </form>
   </div>
 </dialog>
 <input type="file" id="conn" accept="video/*,.mkv,.mov,.m4v" hidden>
-<div id="dropov"><div>Drop to add these videos</div></div>
+<div id="dropov"><div>Suelta para añadir estos videos</div></div>
 
 <script type="module" src="app.js"></script>
 </body>

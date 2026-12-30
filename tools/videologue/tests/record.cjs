@@ -26,13 +26,13 @@ const catalogue = () => new Promise((ok) => { const q = indexedDB.open('videolog
     if (await p.isVisible('#saved button')) { await p.click('#saved button'); await p.evaluate(() => document.querySelector('#wipe').click()); await p.waitForFunction(() => !document.querySelector('#saved button')); }
     await p.evaluate((v) => { const e = document.querySelector('#look').elements.min; e.value = v; e.dispatchEvent(new Event('input', { bubbles: true })); }, min);
     await p.setInputFiles('#file', FILMS);
-    for (let last = ''; await p.evaluate(() => document.querySelector('#scr-review').hidden); await p.waitForTimeout(500)) { const s = (await p.textContent('#prog-text')).replace(/\d+ things.*/, ''); if (s !== last && min === LIMITS[0]) log(last = s); }
+    for (let last = ''; await p.evaluate(() => document.querySelector('#scr-review').hidden); await p.waitForTimeout(500)) { const s = (await p.textContent('#prog-text')).replace(/\d+ cosas?.*/, ''); if (s !== last && min === LIMITS[0]) log(last = s); }
     log(`lowest score ${min}:`, await p.innerText('#rev h2')); const all = await p.evaluate(catalogue); await p.click('#rev-go'); return all;
   };
   const mark = async (p) => {
     await p.selectOption('#f-video', { label: HAND.film }); await p.click('#t-mark'); await p.waitForFunction(() => document.querySelector('#mark-view video')?.readyState >= 2);
     const r = await p.locator('#mark-draw').boundingBox(), [x0, y0, x1, y1] = HAND.box.map((v, i) => i % 2 ? r.y + v / 720 * r.height : r.x + v / 1280 * r.width); await p.mouse.move(x0, y0); await p.mouse.down(); await p.mouse.move(x1, y1, { steps: 5 }); await p.mouse.up();
-    await p.fill('#mark-f [name=label]', HAND.label); await p.click('#mark-save'); await p.waitForFunction(() => /is now in your catalogue/.test(document.querySelector('#mark-msg').textContent)); log(await p.textContent('#mark-msg')); await p.click('#mark [data-close]'); await p.click('#brand');
+    await p.fill('#mark-f [name=label]', HAND.label); await p.click('#mark-save'); await p.waitForFunction(() => /ya está en tu catálogo/.test(document.querySelector('#mark-msg').textContent)); log(await p.textContent('#mark-msg')); await p.click('#mark [data-close]'); await p.click('#brand');
   };
   const run = async (p) => { const l = []; for (const m of LIMITS) { l.push(await search(p, m)); if (m === LIMITS[0]) await mark(p); else await p.click('#brand'); } return l; };
 

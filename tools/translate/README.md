@@ -1,105 +1,107 @@
-# Translate
+# Traducir
 
-Translate pasted text, PDFs and Word documents in the browser. The text is never uploaded: a translation model runs inside the page, in a web worker. Part of the Investigations Lab toolkit.
+Traduce texto pegado, PDF y documentos de Word en el navegador. El texto nunca se envía a ningún sitio: un modelo de traducción funciona dentro de la página, en un web worker. Forma parte del Investigations Lab Kit.
 
-## How it works
+## Cómo funciona
 
-1. **Bring in.** Paste text, drop a PDF or `.docx` file, open the example, or test the tool in one of 160 languages. PDFs are read with pdf.js and Word files with mammoth, both in the browser. Scanned PDFs have no text layer and cannot be read; run them through the [Text Reader](../ocr/README.md) first.
-2. **Check.** The tool reports the length of the text and its script, and sets the source language from the script where it can (Arabic, Cyrillic, Devanagari and so on). Latin script is shared by many languages, so the source language has to be set by hand. The model starts loading on this screen. When either language has little training data, a note says that the translation needs checking with a speaker.
-3. **Translation.** Source and translation sit side by side. The source can be edited and translated again, the translation can be corrected. Above the translation stands the source of the sentence that the cursor is in, its numbers in digits that everyone can read, and what is odd about the sentence. **Next to check** leads from one odd sentence to the next.
+1. **Importar.** Pega un texto, suelta un PDF o un archivo `.docx`, abre el ejemplo o prueba la herramienta en uno de 160 idiomas. Los PDF se leen con pdf.js y los archivos de Word con mammoth, ambos en el navegador. Los PDF escaneados no tienen capa de texto y no se pueden leer; pásalos primero por el [Lector de texto](../ocr/README.md).
+2. **Revisar.** La herramienta indica la longitud del texto y su escritura, y fija el idioma de origen a partir de la escritura cuando puede (árabe, cirílica, devanagari, etc.). La escritura latina la comparten muchos idiomas, así que ese idioma de origen hay que elegirlo a mano. El modelo empieza a cargarse en esta pantalla. Cuando alguno de los dos idiomas tiene pocos datos de entrenamiento, una nota avisa de que la traducción debe revisarse con alguien que lo hable.
+3. **Traducción.** El original y la traducción aparecen uno al lado del otro. El original se puede editar y volver a traducir, y la traducción se puede corregir. Encima de la traducción aparece el original de la oración en la que está el cursor, sus números en cifras que cualquiera puede leer y lo que tiene de raro la oración. **Siguiente a revisar** lleva de una oración dudosa a la siguiente.
 
-### What counts as odd
+### Qué se considera raro
 
-- **The model was unsure.** For each sentence NLLB gives a number from 0 to 100, the mean chance that it gave to what it wrote. Sentences below 50 are on the list. The line was drawn after a trial, see below. TranslateGemma gives no such number.
-- **The numbers differ.** Every number of the source has to be in the translation and the other way round. Digits of all scripts count, and in English also numbers written as words.
-- **A term is missing** that the person has put under “Names and terms”. A click on a word above the translation, or on the first and the last word of a term, puts it there without typing.
-- **Nothing came out, or the model got stuck** and repeated itself.
+- **El modelo tuvo dudas.** Para cada oración, NLLB da un número de 0 a 100: la probabilidad media que asignó a lo que escribió. Las oraciones por debajo de 50 entran en la lista. El límite se fijó tras una prueba, ver más abajo. TranslateGemma no da ese número.
+- **Los números no coinciden.** Cada número del original tiene que estar en la traducción, y viceversa. Cuentan las cifras de todas las escrituras y, en inglés, también los números escritos con palabras.
+- **Falta un término** que la persona puso en «Nombres y términos». Un clic en una palabra encima de la traducción, o en la primera y la última palabra de un término, lo añade allí sin teclear.
+- **No salió nada, o el modelo se atascó** y se repitió.
 
-A sentence that a person has corrected is off the list for the first two reasons. The model can also be sure and wrong. In the example, a signature came out as “Millions of gold” with 59 of 100.
+Una oración que una persona ha corregido sale de la lista por los dos primeros motivos. El modelo también puede estar seguro y equivocarse. En el ejemplo, una firma salió como «Millions of gold» con 59 sobre 100.
 
-The trial: 104 articles of the Universal Declaration of Human Rights in Burmese, Amharic, Khmer, Somali, Southern Pashto, Haitian Creole, Swahili, Hausa, Uyghur, Arabic, Ukrainian and Spanish, each translated to English and compared with the official wording (chrF, 100 is the same text). An article counts as sure as its least sure sentence.
+La prueba: 104 artículos de la Declaración Universal de Derechos Humanos en birmano, amárico, jemer, somalí, pastún meridional, criollo haitiano, suajili, hausa, uigur, árabe, ucraniano y español, cada uno traducido al inglés y comparado con la redacción oficial (chrF; 100 es el mismo texto). La seguridad de un artículo es la de su oración menos segura.
 
-| How sure | below 40 | 40 to 49 | 50 to 59 | 60 to 69 | 70 and more |
+| Seguridad | menos de 40 | 40 a 49 | 50 a 59 | 60 a 69 | 70 o más |
 |---|---|---|---|---|---|
-| Articles | 9 | 12 | 17 | 29 | 37 |
-| Likeness to the official wording, mean | 40 | 38 | 51 | 60 | 82 |
+| Artículos | 9 | 12 | 17 | 29 | 37 |
+| Parecido con la redacción oficial, media | 40 | 38 | 51 | 60 | 82 |
 
-Of the 21 articles below 50, nearly every one had something wrong in it. Above, some still had: “No one can be arbitrarily deprived of his king” was 60.
+De los 21 artículos por debajo de 50, casi todos tenían algo mal. Por encima, algunos todavía: «No one can be arbitrarily deprived of his king» tenía 60.
 
-### How the text is given to NLLB
+### Cómo se le da el texto a NLLB
 
-One sentence at a time, because the model learned from single sentences and leaves things out of longer texts. The browser finds the end of a sentence; `text.js` puts back together what it cuts too often, such as after a Burmese comma, an initial or the number of a section.
+Una oración cada vez, porque el modelo aprendió de oraciones sueltas y omite cosas en textos más largos. El navegador encuentra el final de cada oración; `text.js` vuelve a unir lo que corta de más, como después de una coma birmana, una inicial o el número de una sección.
 
-- The number or letter of a section, such as “3.” or “(b)”, is kept and not translated. If the model is unsure of the sentence, it gets a second try with the number, and the surer result counts.
-- A heading, a date or a signature has no full stop, and the model often invents something for it. So it gets one, and a line in capitals is written in small letters first. The title of the Declaration was tried in 55 languages: it came out right or nearly right in 45 of them instead of 35, and in 13 instead of 4 of the 18 that write it in capitals.
-- Digits of other scripts are given as 0 to 9.
-- When the model repeats itself, it is stopped.
+- El número o la letra de una sección, como «3.» o «(b)», se conserva y no se traduce. Si el modelo duda de la oración, hace un segundo intento con el número, y cuenta el resultado más seguro.
+- Un título, una fecha o una firma no llevan punto final, y el modelo suele inventarse algo para ellos. Por eso se les añade uno, y una línea en mayúsculas se pasa antes a minúsculas. El título de la Declaración se probó en 55 idiomas: salió bien o casi bien en 45 en lugar de 35, y en 13 en lugar de 4 de los 18 que lo escriben en mayúsculas.
+- Las cifras de otras escrituras se dan como 0 a 9.
+- Cuando el modelo se repite, se detiene.
 
-TranslateGemma translates groups of sentences of up to about 600 tokens, as they are. A part that fails twice is left in the output, marked “untranslated”.
+TranslateGemma traduce grupos de oraciones de hasta unos 600 tokens, tal como están. Una parte que falla dos veces se deja en el resultado, marcada como «sin traducir».
 
-## Models
+## Modelos
 
-| Model | Languages | Download | Runs on | Licence |
+| Modelo | Idiomas | Descarga | Funciona en | Licencia |
 |---|---|---|---|---|
-| `Xenova/nllb-200-distilled-600M` (default) | about 200 | about 912 MB (8-bit) | WASM, any current browser | CC-BY-NC-4.0, non-commercial use only |
-| `onnx-community/translategemma-text-4b-it-ONNX` | 55 language variants | about 3.1 GB (4-bit) | WebGPU only | Gemma Terms of Use |
+| `Xenova/nllb-200-distilled-600M` (predeterminado) | unos 200 | unos 912 MB (8 bits) | WASM, cualquier navegador actual | CC-BY-NC-4.0, solo uso no comercial |
+| `onnx-community/translategemma-text-4b-it-ONNX` | 55 variantes de idioma | unos 3,1 GB (4 bits) | solo WebGPU | Gemma Terms of Use |
 
-The model is chosen under "More options" on the check screen. Both are downloaded once from Hugging Face and kept in the browser's cache. If the download fails, the check screen says so and offers to try again. If a kept file is broken, only the files of this model are cleared; the other tools keep their models in the same cache.
+El modelo se elige en «Más opciones», en la pantalla de revisión. Ambos se descargan una vez de Hugging Face y se guardan en la caché del navegador. Si la descarga falla, la pantalla de revisión lo dice y ofrece volver a intentarlo. Si un archivo guardado está dañado, solo se borran los archivos de este modelo; las demás herramientas conservan sus modelos en la misma caché.
 
-Machine translation drops clauses, reverses negation and gets names and numbers wrong, more often for languages with little training data. Do not rely on it for evidence without a human translator.
+La traducción automática omite frases, invierte negaciones y se equivoca en nombres y números, más a menudo en idiomas con pocos datos de entrenamiento. No te apoyes en ella como prueba sin un traductor humano.
 
-## The example
+El idioma de destino predeterminado es el español (en el ejemplo paso a paso es el inglés, porque sus traducciones grabadas son a ese idioma).
 
-`../learn/?translate` goes through a law step by step: the People’s Military Service Law of Myanmar, of 4 November 2010. The military began to call people up with it in February 2024 ([UN](https://news.un.org/en/story/2024/02/1146802), [PBS](https://www.pbs.org/newshour/world/myanmar-says-newly-activated-conscription-law-will-draft-5000-people-a-month-some-think-of-fleeing)). First the example tests the tool in Burmese with a text whose English wording is known.
+## El ejemplo
 
-| File in `samples/` | What it is |
+`../learn/?translate` recorre una ley paso a paso: la Ley del Servicio Militar Popular de Myanmar, del 4 de noviembre de 2010. Los militares empezaron a reclutar con ella en febrero de 2024 ([ONU](https://news.un.org/en/story/2024/02/1146802), [PBS](https://www.pbs.org/newshour/world/myanmar-says-newly-activated-conscription-law-will-draft-5000-people-a-month-some-think-of-fleeing)). Primero, el ejemplo prueba la herramienta en birmano con un texto cuya redacción en inglés se conoce.
+
+| Archivo en `samples/` | Qué es |
 |---|---|
-| `military-service-law-2010.docx` | The beginning, parts of sections 1 to 4 and 24, and the signature of the law in Burmese. “…” stands where something is left out. From the [Burmese Wikipedia](https://my.wikipedia.org/?curid=47710), version of 1 November 2023, CC BY-SA 4.0, shortened and saved as a Word document. |
-| `udhr.json` | Articles 5, 9, 13, 17 and 20 of the Universal Declaration of Human Rights in 160 languages. The texts are those of the [UN Human Rights Office](https://www.ohchr.org/en/human-rights/universal-declaration/universal-declaration-human-rights/about-universal-declaration-human-rights-translation-project), which does not vouch for every translation, from the [collection of the Unicode Consortium](https://github.com/unicode-org/udhr). |
-| `recorded.json` | What this tool and NLLB wrote for the two texts, unchanged, with how sure the model was. |
+| `military-service-law-2010.docx` | El comienzo, partes de las secciones 1 a 4 y 24, y la firma de la ley en birmano. «…» marca donde se ha omitido algo. De la [Wikipedia en birmano](https://my.wikipedia.org/?curid=47710), versión del 1 de noviembre de 2023, CC BY-SA 4.0, abreviado y guardado como documento de Word. |
+| `udhr.json` | Artículos 5, 9, 13, 17 y 20 de la Declaración Universal de Derechos Humanos en 160 idiomas. Los textos son los de la [Oficina de Derechos Humanos de la ONU](https://www.ohchr.org/en/human-rights/universal-declaration/universal-declaration-human-rights/about-universal-declaration-human-rights-translation-project), que no garantiza todas las traducciones, tomados de la [colección del Consorcio Unicode](https://github.com/unicode-org/udhr). |
+| `recorded.json` | Lo que esta herramienta y NLLB escribieron para los dos textos, sin cambios, con la seguridad del modelo. |
 
-The model is 900 MB, so the example does not download it. With `?learn`, `replay.js` takes the place of `worker.js` and sends the recorded sentences, faster than the model wrote them (it took one minute for the articles and three for the law). The example keeps its settings apart from those of the person and clears them each time.
+El modelo pesa 900 MB, así que el ejemplo no lo descarga. Con `?learn`, `replay.js` ocupa el lugar de `worker.js` y envía las oraciones grabadas, más rápido de lo que las escribió el modelo (tardó un minuto con los artículos y tres con la ley). El ejemplo guarda sus ajustes aparte de los de la persona y los borra cada vez.
 
-What comes out: of the 8 sentences of the Declaration, 3 are below 50, and 2 of these say something else than the original. Of the 20 sentences of the law, 8 are below 50. The number and the date of the law become a sentence about India and one about the Bible, and the heading of a chapter becomes a Bible verse. The ages and years in the sections are right. The model writes “civil service” for military service in the title and four more sentences. It is sure enough of most of them that nothing warns you, until the term is put under “Names and terms”. The first line, “Union of Myanmar”, becomes “The Federal Republic of Myanmar” with 51 of 100. Nothing marks that, so the example names it as something that only a speaker of the language would notice.
+Lo que sale: de las 8 oraciones de la Declaración, 3 están por debajo de 50, y 2 de ellas dicen algo distinto del original. De las 20 oraciones de la ley, 8 están por debajo de 50. El número y la fecha de la ley se convierten en una oración sobre la India y otra sobre la Biblia, y el título de un capítulo se vuelve un versículo bíblico. Las edades y los años de las secciones están bien. El modelo escribe «civil service» en lugar de servicio militar en el título y en otras cuatro oraciones. Está lo bastante seguro de la mayoría como para que nada te avise, hasta que se pone el término en «Nombres y términos». La primera línea, «Unión de Myanmar», se convierte en «The Federal Republic of Myanmar» con 51 sobre 100. Nada lo marca, así que el ejemplo lo señala como algo que solo notaría alguien que hable el idioma.
 
-What is not known: the translation of the sections was compared with English reports about the law ([overview](https://en.wikipedia.org/wiki/People%27s_Military_Service_Law)), not checked by someone who reads Burmese. The end of the chapter heading stays open, and so do the rank and the office under the signature.
+Lo que no se sabe: la traducción de las secciones se comparó con informaciones en inglés sobre la ley ([resumen](https://en.wikipedia.org/wiki/People%27s_Military_Service_Law)), pero no la ha revisado nadie que lea birmano. El final del título del capítulo queda abierto, igual que el rango y el cargo bajo la firma.
 
-## Privacy
+## Privacidad
 
-- Text and documents stay in the browser.
-- The page contacts jsDelivr (transformers.js 4.3.2, pdf.js 6.2.108, mammoth 1.12.1, all pinned exactly) and Hugging Face (model weights).
-- Translation history is **off** by default. When the user turns it on, translations are stored unencrypted in the browser's `localStorage` (key `hrc_translate_history`, last 50). Turning it off, or "Clear history", deletes them. The chosen model is also remembered.
+- El texto y los documentos se quedan en el navegador.
+- La página se conecta con jsDelivr (transformers.js 4.3.2, pdf.js 6.2.108, mammoth 1.12.1, todas con versión exacta) y Hugging Face (pesos de los modelos).
+- El historial de traducciones está **desactivado** de forma predeterminada. Cuando la persona lo activa, las traducciones se guardan sin cifrar en el `localStorage` del navegador (clave `hrc_translate_history`, las últimas 50). Al desactivarlo, o con «Borrar historial», se eliminan. El modelo elegido también se recuerda.
 
-## Files
+## Archivos
 
-- `index.html`: the three screens. Styles come from `../shared/toolkit.css` plus `styles.css`.
-- `app.js`: file reading, script detection, screens, what is odd about a sentence, and history.
-- `text.js`: sentences, numbers and headings, for the page and the worker.
-- `worker.js`: loads the model with transformers.js and translates in parts.
-- `replay.js`: stands in for `worker.js` in the step-by-step example.
-- `languages.json`, `gemma-languages.json`: language codes for each model.
-- `samples/`: see above.
+- `index.html`: las tres pantallas. Los estilos vienen de `../shared/toolkit.css` más `styles.css`.
+- `app.js`: lectura de archivos, detección de escritura, pantallas, lo que tiene de raro cada oración e historial.
+- `text.js`: oraciones, números y títulos, para la página y el worker.
+- `worker.js`: carga el modelo con transformers.js y traduce por partes.
+- `replay.js`: sustituye a `worker.js` en el ejemplo paso a paso.
+- `languages.json`, `gemma-languages.json`: códigos de idioma de cada modelo.
+- `samples/`: ver arriba.
 
-## Run locally
+## Ejecutar en local
 
-The worker is an ES module, so the page must be served over HTTP. From the repository root:
+El worker es un módulo ES, así que la página debe servirse por HTTP. Desde la raíz del repositorio:
 
 ```bash
 python3 -m http.server 8000
 ```
 
-Then open http://localhost:8000/translate/.
+Después abre http://localhost:8000/translate/.
 
-## Known limits
+## Limitaciones conocidas
 
-- The low-resource note uses a rough split: NLLB languages outside about 40 well-resourced ones, and about a dozen TranslateGemma languages, count as low-resource.
-- Multi-column PDFs come out in pdf.js reading order, which may mix the columns.
-- Language detection only looks at the script, not the language.
+- La nota de pocos recursos usa una división aproximada: los idiomas de NLLB fuera de unos 40 bien dotados de datos, y una docena de idiomas de TranslateGemma, se consideran de pocos recursos.
+- Los PDF de varias columnas salen en el orden de lectura de pdf.js, que puede mezclar las columnas.
+- La detección de idioma solo mira la escritura, no el idioma.
 
-## Licence
+## Licencia
 
-The code in this folder is MIT-licensed. The models keep their own licences, listed above.
+El código de esta carpeta tiene licencia MIT. Los modelos conservan sus propias licencias, indicadas arriba.
 
-## With the rest of the kit
+## Con el resto del kit
 
-A translation can be corrected directly and marked as checked by someone who speaks the language; the side-by-side download says both. Names and terms: the model cannot be told to follow a glossary, so the tool looks for each term afterwards and says which are missing. The match is on plain text, so an inflected form counts as missing. The list is kept in the open [case file](../case/README.md), or else until the tab closes.
+Una traducción se puede corregir directamente y marcar como revisada por alguien que habla el idioma; la descarga en paralelo dice ambas cosas. Nombres y términos: no se le puede pedir al modelo que siga un glosario, así que la herramienta busca cada término después y dice cuáles faltan. La coincidencia es de texto literal, así que una forma flexionada cuenta como ausente. La lista se guarda en el [expediente](../case/README.md) abierto o, si no, hasta que se cierra la pestaña.

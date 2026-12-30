@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="en">
+<html lang="es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; connect-src 'self' data: blob: https://tile.openstreetmap.org https://server.arcgisonline.com https://wayback.maptiles.arcgis.com https://metadata.maptiles.arcgis.com https://s3-us-west-2.amazonaws.com/config.maptiles.arcgis.com/ https://tiles.openfreemap.org https://nominatim.openstreetmap.org; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self'; object-src 'none'; base-uri 'self'">
 <title>Standpoint | Investigations Lab</title>
-<meta name="description" content="Mark the same spots in a photo and on a map or satellite picture, and find out where the camera stood and how large things in the picture are, each with a range. Files stay in the browser.">
+<meta name="description" content="Marca los mismos puntos en una foto y en un mapa o imagen satelital, y averigua dónde estaba la cámara y qué tamaño tienen las cosas de la imagen, cada dato con un rango. Los archivos se quedan en el navegador.">
 <script src="../shared/kit-context.js" data-tool="standpoint" defer></script>
 <link rel="stylesheet" href="../shared/toolkit.css">
 <link rel="stylesheet" href="./styles.css">
@@ -15,73 +15,73 @@
 <body>
 <div class="app">
   <header class="bar own-phone">
-    <button class="brand" id="brand" type="button" title="Back to the start">
+    <button class="brand" id="brand" type="button" title="Volver al inicio">
       <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 17 3 4h14Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="10" cy="16.4" r="2.4" fill="currentColor"/></svg>
       <b>Investigations Lab</b><span>Standpoint</span>
     </button>
-    <nav class="seg" id="nav" aria-label="Screens"><button type="button" data-go="files" class="on">Photo</button><button type="button" data-go="work" disabled>Match<span class="long"> with the map</span></button></nav>
+    <nav class="seg" id="nav" aria-label="Pantallas"><button type="button" data-go="files" class="on">Foto</button><button type="button" data-go="work" disabled>Cruzar<span class="long"> con el mapa</span></button></nav>
     <div class="sp"></div>
   </header>
 
   <section class="screen wrap" id="scr-files">
     <div class="imp">
       <div>
-        <h1>Where did the camera stand?</h1>
-        <p class="lede">Mark the same spots in a photo and on a map or satellite picture. Standpoint works out where the camera stood, which way it faced and how large things in the picture are, each with a range.</p>
+        <h1>¿Dónde estaba la cámara?</h1>
+        <p class="lede">Marca los mismos puntos en una foto y en un mapa o imagen satelital. Standpoint calcula dónde estaba la cámara, hacia dónde apuntaba y qué tamaño tienen las cosas de la imagen, cada dato con un rango.</p>
         <div class="drop" id="drop">
-          <strong>Drop a photo or video here</strong><span class="muted">or</span>
-          <button class="btn pri" type="button" id="pick">Choose a file</button>
+          <strong>Suelta aquí una foto o un video</strong><span class="muted">o</span>
+          <button class="btn pri" type="button" id="pick">Elegir archivo</button>
           <input type="file" id="file" accept="image/*,video/*,.mkv,.mov,.json" hidden>
-          <span class="hint">Your files stay on this device. A saved project opens here too.</span>
+          <span class="hint">Tus archivos se quedan en este dispositivo. Aquí también se abre un proyecto guardado.</span>
         </div>
         <p id="msg" class="imp-msg" role="status" hidden></p>
-        <details class="fmt-d"><summary>How it works, and where it goes wrong</summary>
-          <p><b>What it does.</b> From your marks it works out the one camera that would see those spots there. Then it does the same another 300 times, with every mark moved by its likely error and one left out in case it is wrong. The area on the map and every range hold 95% of those answers.</p>
-          <p><b>What it leaves open.</b> The zoom, the bend of the lens, whether the photo was cropped, the slope of the ground and the height of the pavement are all treated as unknown. Nothing is guessed by AI.</p>
-          <p><b>Where there is no Street View.</b> None is needed. Where the map shows the outlines of buildings, your marks snap to their corners. Where it shows none, or a building is missing, mark spots that you can see in the photo and on the satellite picture: the foot of a wall, the end of a road marking, the corner of a kerb or a path, the corner of a field. Paint, kerbs and paths change over the years. Press the date above the map to pick an older picture, taken closer to the day of the photo. Where there is only gravel and trees, there may be nothing to mark.</p>
-          <p><b>Eight marks or more.</b> Choose them near and far, left and right. With four or five the area is often large, and a wrong one can go unnoticed. From the fourth on, a frame shows in which part of the photo one more would usually shorten the area most. It never shows where a mark belongs: that is yours to see, and a spot outside the frame counts just as much. In a row of equal things, like windows or the bars of a crossing, count from one end: a mark on the wrong one can go unnoticed.</p>
-          <p><b>Mark the ground where you can.</b> On satellite pictures roofs are shifted to one side, high ones by several metres. If only the roof can be seen in both, mark the same corner of it and say that it is higher up: the shift is then worked out from your marks, but the area gets larger. If several corners are level with each other, like those of one flat roof, say that too: it makes the area smaller again. The whole picture can also lie some metres off, and then so does the place found. What Esri states about that stands beside the coordinates; terraces, bridges and the edges of cliffs can lie metres further off. If you also mark a few corners on the map, the shift between the two is worked out.</p>
-          <p><b>Check with your eyes.</b> Press “Check it by eye” to lay the photo on the map: kerbs, paths and road markings should line up. Walls and people are smeared outwards there. Where the map shows buildings, its yellow lines should sit on them over the whole photo.</p>
-          <p><b>Heights need a known size.</b> Marks on a map say little about how high the camera was. Give the height of one thing you are sure of, close to what you measure, and the ranges become much smaller.</p>
-          <p><b>The scene in 3D.</b> Once there is a result, “3D scene” lays the photo on the ground. Add the buildings one by one: click the corners of a roof from above, or the building on the map, then its top edge in the photo. That gives its height, with a range, and the photo covers its walls. If the yellow lines do not follow the building, drag their corners in the photo. Grey is what the photo does not show: nothing is made up. The 3D model opens in Blender.</p>
-          <p><b>A good fit is not proof.</b> Repeated or similar houses can fit too. A mirrored picture almost never fits. Ask a second person to repeat it without seeing your answer.</p>
-          <p><b>Low, medium, high.</b> High means that the camera is placed to within 5% of the distance to the marks, and that a second person got the same to within 5%. Medium means within 15%. Low means anything wider, fewer than six marks, marks that do not agree, or a photo that does not line up by eye. The limits are those that <a href="https://blendervisualinvestigation.com/knowledge-base/docs/techniques/foundation-preparation/scale-estimation/" target="_blank" rel="noopener">Blender Visual Investigation</a> uses for measurements.</p></details>
-        <details class="fmt-d"><summary>What this page contacts</summary>
-          <p>Your photo and your marks never leave this device. The map does fetch data, and each request tells the server which area you look at: <b>OpenStreetMap</b> for the street map and, through Nominatim, for the place search, <b>OpenFreeMap</b> for the outlines of buildings, and, once you ask to see the place from above, <b>Esri</b> for satellite pictures and the date they were taken. If you ask for older pictures, Esri’s archive is searched as well; its list of versions lies on a server of <b>Amazon</b>, which does not learn the place. The example comes with this page, but shows its place on the same maps.</p></details>
+        <details class="fmt-d"><summary>Cómo funciona y dónde falla</summary>
+          <p><b>Qué hace.</b> A partir de tus marcas calcula la cámara que vería esos puntos ahí. Después repite el cálculo otras 300 veces, moviendo cada marca según su error probable y dejando una fuera por si está mal. El área del mapa y cada rango contienen el 95% de esas respuestas.</p>
+          <p><b>Qué deja abierto.</b> El zoom, la distorsión de la lente, si la foto se recortó, la pendiente del terreno y la altura de la acera se tratan como desconocidos. La IA no adivina nada.</p>
+          <p><b>Donde no hay Street View.</b> No hace falta. Donde el mapa muestra los contornos de los edificios, tus marcas se ajustan a sus esquinas. Donde no muestra ninguno, o falta un edificio, marca puntos que se vean en la foto y en la imagen satelital: la base de una pared, el final de una marca vial, la esquina de un bordillo o camino, la esquina de un campo. La pintura, los bordillos y los caminos cambian con los años. Pulsa la fecha sobre el mapa para elegir una imagen más antigua, más cercana al día de la foto. Donde solo hay grava y árboles, quizá no haya nada que marcar.</p>
+          <p><b>Ocho marcas o más.</b> Elígelas cerca y lejos, a la izquierda y a la derecha. Con cuatro o cinco el área suele ser grande y una errónea puede pasar desapercibida. A partir de la cuarta, un recuadro muestra en qué parte de la foto una más suele reducir más el área. Nunca muestra dónde va una marca: eso lo tienes que ver tú, y un punto fuera del recuadro cuenta igual. En una fila de cosas iguales, como ventanas o las barras de un paso de peatones, cuenta desde un extremo: una marca en la que no es puede pasar desapercibida.</p>
+          <p><b>Marca el suelo siempre que puedas.</b> En las imágenes satelitales los techos aparecen desplazados hacia un lado, los altos varios metros. Si en las dos solo se ve el techo, marca la misma esquina e indica que está más arriba: entonces el desplazamiento se calcula a partir de tus marcas, pero el área se agranda. Si varias esquinas están a la misma altura, como las de un mismo techo plano, indícalo también: el área vuelve a reducirse. Toda la imagen puede además estar desplazada algunos metros, y entonces también lo está el lugar hallado. Lo que Esri declara al respecto aparece junto a las coordenadas; las terrazas, los puentes y los bordes de acantilados pueden estar metros más desplazados. Si además marcas algunas esquinas en el mapa, se calcula el desplazamiento entre ambos.</p>
+          <p><b>Compruébalo con tus ojos.</b> Pulsa «Comprobar a ojo» para poner la foto sobre el mapa: bordillos, caminos y marcas viales deberían coincidir. Allí las paredes y las personas se ven estiradas hacia fuera. Donde el mapa muestra edificios, sus líneas amarillas deberían quedar sobre ellos en toda la foto.</p>
+          <p><b>Las alturas necesitan un tamaño conocido.</b> Las marcas en un mapa dicen poco sobre a qué altura estaba la cámara. Indica la altura de algo de lo que estés seguro, cercano a lo que mides, y los rangos se reducen mucho.</p>
+          <p><b>La escena en 3D.</b> Cuando hay un resultado, «Escena 3D» extiende la foto sobre el suelo. Añade los edificios uno por uno: haz clic en las esquinas de un techo vistas desde arriba, o en el edificio del mapa, y después en su borde superior en la foto. Eso da su altura, con un rango, y la foto cubre sus paredes. Si las líneas amarillas no siguen el edificio, arrastra sus esquinas en la foto. En gris está lo que la foto no muestra: no se inventa nada. El modelo 3D se abre en Blender.</p>
+          <p><b>Un buen ajuste no es una prueba.</b> Las casas repetidas o parecidas también pueden encajar. Una imagen invertida casi nunca encaja. Pide a una segunda persona que lo repita sin ver tu respuesta.</p>
+          <p><b>Baja, media, alta.</b> Alta significa que la cámara se sitúa con un margen del 5% de la distancia a las marcas y que una segunda persona obtuvo lo mismo con un margen del 5%. Media, con un margen del 15%. Baja es cualquier margen mayor, menos de seis marcas, marcas que no concuerdan o una foto que no coincide a simple vista. Los límites son los que <a href="https://blendervisualinvestigation.com/knowledge-base/docs/techniques/foundation-preparation/scale-estimation/" target="_blank" rel="noopener">Blender Visual Investigation</a> usa para las mediciones.</p></details>
+        <details class="fmt-d"><summary>Qué contacta esta página</summary>
+          <p>Tu foto y tus marcas nunca salen de este dispositivo. El mapa sí descarga datos, y cada petición le indica al servidor qué zona miras: <b>OpenStreetMap</b> para el mapa de calles y, mediante Nominatim, para buscar lugares; <b>OpenFreeMap</b> para los contornos de los edificios; y, cuando pides ver el lugar desde arriba, <b>Esri</b> para las imágenes satelitales y la fecha en que se tomaron. Si pides imágenes más antiguas, también se consulta el archivo de Esri; su lista de versiones está en un servidor de <b>Amazon</b>, que no se entera del lugar. El ejemplo viene con esta página, pero muestra su lugar en los mismos mapas.</p></details>
       </div>
-      <aside class="imp-side"><h2 class="eyebrow">Or start with an example</h2>
-        <div class="sample own"><span class="badge">1 photo · Example</span><strong>A damaged hospital in Chernihiv</strong><span class="muted">The regional hospital in Chernihiv, Ukraine, was <a href="https://www.pbs.org/wgbh/frontline/interactive/ap-russia-war-crimes-ukraine/event/chernihiv-hospital-hit-by-artillery-fire-at-least-" target="_blank" rel="noopener">hit by artillery fire on 3 March 2022</a>. Where did the person stand who took this photo on 11 April 2022?</span>
-          <div class="row"><a class="btn pri" href="../learn/?standpoint" target="_top">Learn it step by step</a><button class="btn" type="button" id="try">Try it on your own</button><button class="btn" type="button" id="sample">See it finished</button></div>
-          <span class="hint">Photo: <a href="https://commons.wikimedia.org/wiki/File:Chernihiv_regional_hospital.jpg" target="_blank" rel="noopener">Star61, Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>, made smaller</span></div>
+      <aside class="imp-side"><h2 class="eyebrow">O empieza con un ejemplo</h2>
+        <div class="sample own"><span class="badge">1 foto · Ejemplo</span><strong>Un hospital dañado en Chernígov</strong><span class="muted">El hospital regional de Chernígov, Ucrania, fue <a href="https://www.pbs.org/wgbh/frontline/interactive/ap-russia-war-crimes-ukraine/event/chernihiv-hospital-hit-by-artillery-fire-at-least-" target="_blank" rel="noopener">alcanzado por fuego de artillería el 3 de marzo de 2022</a>. ¿Dónde estaba la persona que tomó esta foto el 11 de abril de 2022?</span>
+          <div class="row"><a class="btn pri" href="../learn/?standpoint" target="_top">Aprender paso a paso</a><button class="btn" type="button" id="try">Probar por tu cuenta</button><button class="btn" type="button" id="sample">Ver terminado</button></div>
+          <span class="hint">Foto: <a href="https://commons.wikimedia.org/wiki/File:Chernihiv_regional_hospital.jpg" target="_blank" rel="noopener">Star61, Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>, reducida</span></div>
       </aside>
     </div>
     <div id="film" hidden>
       <h2 id="film-n"></h2><video id="video" controls muted playsinline preload="auto"></video>
-      <div class="row"><button class="btn" type="button" data-step="-1">−1 frame</button><button class="btn" type="button" data-step="1">+1 frame</button><span class="mono" id="film-t"></span><button class="btn pri lg" type="button" id="use">Use this frame</button></div>
+      <div class="row"><button class="btn" type="button" data-step="-1">−1 cuadro</button><button class="btn" type="button" data-step="1">+1 cuadro</button><span class="mono" id="film-t"></span><button class="btn pri lg" type="button" id="use">Usar este fotograma</button></div>
     </div>
   </section>
 
   <section class="screen" id="scr-work" hidden>
     <div class="work">
-    <div class="say"><ol class="steps" id="steps" aria-label="Steps"></ol><div class="hist"><button class="btn sm" type="button" id="later" hidden>Save<span class="long"> for later</span></button><button class="btn sm" type="button" id="undo" hidden>Undo</button></div><div class="ask"><b class="num" id="num" aria-hidden="true" hidden></b><p id="say" role="status" tabindex="-1"></p><div class="does" id="does"></div></div></div>
+    <div class="say"><ol class="steps" id="steps" aria-label="Pasos"></ol><div class="hist"><button class="btn sm" type="button" id="later" hidden>Guardar<span class="long"> para después</span></button><button class="btn sm" type="button" id="undo" hidden>Deshacer</button></div><div class="ask"><b class="num" id="num" aria-hidden="true" hidden></b><p id="say" role="status" tabindex="-1"></p><div class="does" id="does"></div></div></div>
     <div class="panes">
-      <div class="pane" id="pp"><img alt="The photo being matched" draggable="false"><svg aria-label="Marks in the photo"><g class="back"></g></svg><canvas class="glass" hidden aria-hidden="true"></canvas>
-        <div class="bl"><label class="chk" id="lines-l" hidden><input type="checkbox" id="lines"> Map lines</label></div>
-        <div class="br"><button class="btn sm" type="button" data-zoom="1.5" aria-label="Zoom in on the photo">+</button><button class="btn sm" type="button" data-zoom=".667" aria-label="Zoom out of the photo">−</button><button class="btn sm" type="button" data-zoom="fit" hidden>Whole photo</button></div>
+      <div class="pane" id="pp"><img alt="La foto que se está cruzando" draggable="false"><svg aria-label="Marcas en la foto"><g class="back"></g></svg><canvas class="glass" hidden aria-hidden="true"></canvas>
+        <div class="bl"><label class="chk" id="lines-l" hidden><input type="checkbox" id="lines"> Líneas del mapa</label></div>
+        <div class="br"><button class="btn sm" type="button" data-zoom="1.5" aria-label="Acercar la foto">+</button><button class="btn sm" type="button" data-zoom=".667" aria-label="Alejar la foto">−</button><button class="btn sm" type="button" data-zoom="fit" hidden>Foto entera</button></div>
       </div>
-      <div class="pane" id="mp"><div class="gl"></div><canvas id="three" tabindex="0" aria-label="The scene in 3D. The arrow keys turn it, plus and minus zoom"></canvas><svg aria-label="Marks on the map"><g class="back"></g><g class="snap" style="display:none"><circle r="9" fill="none" stroke="#0f1720" stroke-width="4"/><circle r="9" fill="none" stroke="#ffe26a" stroke-width="2"/></g></svg>
-        <div class="tl"><form id="find"><input type="search" name="q" placeholder="Place, address or 49.01, 8.40" aria-label="Find a place on the map" enterkeyhint="search"><button class="btn pri" type="submit">Find</button></form><div class="seg" id="base" role="group" aria-label="Map background" hidden><button type="button" data-base="map">Map</button><button type="button" data-base="satellite">Satellite</button></div><button class="btn sm" type="button" id="when" hidden></button><label class="chk" id="true-l" hidden><input type="checkbox" id="true"> Show the true answers</label></div>
+      <div class="pane" id="mp"><div class="gl"></div><canvas id="three" tabindex="0" aria-label="La escena en 3D. Las flechas la giran; más y menos acercan o alejan"></canvas><svg aria-label="Marcas en el mapa"><g class="back"></g><g class="snap" style="display:none"><circle r="9" fill="none" stroke="#0f1720" stroke-width="4"/><circle r="9" fill="none" stroke="#ffe26a" stroke-width="2"/></g></svg>
+        <div class="tl"><form id="find"><input type="search" name="q" placeholder="Lugar, dirección o 49.01, 8.40" aria-label="Buscar un lugar en el mapa" enterkeyhint="search"><button class="btn pri" type="submit">Buscar</button></form><div class="seg" id="base" role="group" aria-label="Fondo del mapa" hidden><button type="button" data-base="map">Mapa</button><button type="button" data-base="satellite">Satélite</button></div><button class="btn sm" type="button" id="when" hidden></button><label class="chk" id="true-l" hidden><input type="checkbox" id="true"> Ver respuestas reales</label></div>
         <ul id="found" hidden></ul><p id="note" class="note2" role="status" hidden></p>
         <canvas class="glass" id="cut" hidden aria-hidden="true"></canvas>
-        <div class="bl"><button class="btn sm" type="button" id="like" hidden>Turn like the photo</button><button class="btn sm" type="button" id="eye" hidden>From the camera</button></div>
-        <div class="br"><button class="btn sm" type="button" id="north" aria-label="North up" hidden><svg width="12" height="16" viewBox="0 0 12 16" aria-hidden="true"><path d="M6 1 11 15 6 11.5 1 15Z" fill="#c8102e"/></svg><span class="long">North up</span></button><div class="seg" id="spin" role="group" aria-label="Turn the map"><button type="button" data-turn="45" aria-label="Turn to the left"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2.4 8A5.6 5.6 0 1 0 4.6 3.5"/><path d="M4.1.8v3.4h3.4" stroke-linejoin="round"/></svg></button><span>Turn</span><button type="button" data-turn="-45" aria-label="Turn to the right"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M13.6 8A5.6 5.6 0 1 1 11.4 3.5"/><path d="M11.9.8v3.4H8.5" stroke-linejoin="round"/></svg></button></div><button class="btn sm" type="button" data-mz="1" aria-label="Zoom in on the map">+</button><button class="btn sm" type="button" data-mz="-1" aria-label="Zoom out of the map">−</button><button class="btn sm" type="button" data-mz="all" hidden>All marks</button></div>
+        <div class="bl"><button class="btn sm" type="button" id="like" hidden>Girar como la foto</button><button class="btn sm" type="button" id="eye" hidden>Desde la cámara</button></div>
+        <div class="br"><button class="btn sm" type="button" id="north" aria-label="Norte arriba" hidden><svg width="12" height="16" viewBox="0 0 12 16" aria-hidden="true"><path d="M6 1 11 15 6 11.5 1 15Z" fill="#c8102e"/></svg><span class="long">Norte arriba</span></button><div class="seg" id="spin" role="group" aria-label="Girar el mapa"><button type="button" data-turn="45" aria-label="Girar a la izquierda"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2.4 8A5.6 5.6 0 1 0 4.6 3.5"/><path d="M4.1.8v3.4h3.4" stroke-linejoin="round"/></svg></button><span>Girar</span><button type="button" data-turn="-45" aria-label="Girar a la derecha"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M13.6 8A5.6 5.6 0 1 1 11.4 3.5"/><path d="M11.9.8v3.4H8.5" stroke-linejoin="round"/></svg></button></div><button class="btn sm" type="button" data-mz="1" aria-label="Acercar el mapa">+</button><button class="btn sm" type="button" data-mz="-1" aria-label="Alejar el mapa">−</button><button class="btn sm" type="button" data-mz="all" hidden>Ver marcas</button></div>
       </div>
     </div>
     </div>
     <div class="out" id="out"></div>
   </section>
 </div>
-<div id="dropov" aria-hidden="true"><div>Drop to open this file</div></div>
+<div id="dropov" aria-hidden="true"><div>Suelta para abrir este archivo</div></div>
 <script type="module" src="./app.js"></script>
 </body>
 </html>

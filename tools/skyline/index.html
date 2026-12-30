@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
@@ -65,157 +65,157 @@
 <body>
 <div class="app">
   <header class="bar">
-    <a class="brand" href="../" title="Back to the toolkit">
+    <a class="brand" href="../" title="Volver a la caja de herramientas">
       <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M1 16 6 8l3 4 4-7 6 11Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
       <b>Investigations Lab</b><span>Skyline Finder</span>
     </a>
     <div class="sp"></div>
-    <button class="btn sm ghost" type="button" id="restart" hidden>Start again</button>
+    <button class="btn sm ghost" type="button" id="restart" hidden>Empezar de nuevo</button>
   </header>
 
   <div class="work">
-    <aside class="side" aria-label="Steps">
+    <aside class="side" aria-label="Pasos">
 
       <section class="step" id="step1">
-        <p class="eyebrow">Step 1 of 3</p>
-        <h2>Trace the skyline in your photo</h2>
+        <p class="eyebrow">Paso 1 de 3</p>
+        <h2>Traza el horizonte de tu foto</h2>
         <div id="intro">
-          <p class="lede">Trace the line where the hills meet the sky. The tool compares it with the skyline seen from places around a point you choose on the map, and ranks where the photo could have been taken.</p>
-          <p class="hint mk-custody" style="margin-top:10px"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.2 2.5 3.2v4.2c0 3.4 2.3 6.1 5.5 7.4 3.2-1.3 5.5-4 5.5-7.4V3.2Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="m5.4 8.1 1.8 1.8 3.4-3.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Your photo stays in this browser. Esri, OpenStreetMap and Mapterhorn see the area you search, and Amazon if Mapterhorn does not answer.</span></p>
+          <p class="lede">Traza la línea donde los cerros se encuentran con el cielo. La herramienta la compara con el horizonte que se ve desde lugares alrededor de un punto que eliges en el mapa, y ordena dónde pudo haberse tomado la foto.</p>
+          <p class="hint mk-custody" style="margin-top:10px"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.2 2.5 3.2v4.2c0 3.4 2.3 6.1 5.5 7.4 3.2-1.3 5.5-4 5.5-7.4V3.2Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="m5.4 8.1 1.8 1.8 3.4-3.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Tu foto se queda en este navegador. Esri, OpenStreetMap y Mapterhorn ven la zona que buscas, y Amazon si Mapterhorn no responde.</span></p>
           <div class="row" style="margin-top:14px">
-            <button class="btn pri" type="button" id="pick">Choose a photo</button>
+            <button class="btn pri" type="button" id="pick">Elegir una foto</button>
             <input type="file" id="file" accept="image/*" hidden/>
           </div>
-          <a class="sample" href="../learn/?skyline" target="_top" style="margin-top:18px"><span class="badge">1 photo · Example</span><strong>The monument at Manzanar</strong><span class="muted">The United States held people of Japanese ancestry in a camp here, from 1942 to 1945. Do the mountains fit the place, and where did the photographer stand?</span><span class="go">Learn it step by step</span></a>
-          <p class="hint" style="margin-top:6px">Photo: <a href="https://commons.wikimedia.org/wiki/File:Manzanar_monument_-_panoramio.jpg" target="_blank" rel="noopener">Jason Hickey, Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a>, made smaller</p>
-          <button class="sample" type="button" id="sample" style="margin-top:14px"><span class="badge">1 photo · Sample</span><strong>Tancama, Querétaro, Mexico</strong><span class="muted">An archaeological site in the Sierra Gorda, with the skyline already traced. The camera's own compass says it faced 348°, almost due north, so you can run the search with and without that.</span><span class="go">Open the sample</span></button>
+          <a class="sample" href="../learn/?skyline" target="_top" style="margin-top:18px"><span class="badge">1 foto · Ejemplo</span><strong>El monumento de Manzanar</strong><span class="muted">Estados Unidos recluyó aquí, en un campo, a personas de ascendencia japonesa, de 1942 a 1945. ¿Encajan las montañas con el lugar, y dónde estaba quien tomó la foto?</span><span class="go">Aprender paso a paso</span></a>
+          <p class="hint" style="margin-top:6px">Foto: <a href="https://commons.wikimedia.org/wiki/File:Manzanar_monument_-_panoramio.jpg" target="_blank" rel="noopener">Jason Hickey, Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a>, reducida</p>
+          <button class="sample" type="button" id="sample" style="margin-top:14px"><span class="badge">1 foto · Muestra</span><strong>Tancama, Querétaro, México</strong><span class="muted">Un sitio arqueológico en la Sierra Gorda, con el horizonte ya trazado. La brújula de la propia cámara indica que apuntaba a 348°, casi al norte, así que puedes buscar con y sin ese dato.</span><span class="go">Abrir la muestra</span></button>
         </div>
         <div id="tracer" hidden>
           <div class="photo" id="photoBox">
-            <canvas id="photo" tabindex="0" aria-label="Your photo. Click along the skyline to add points; arrow keys move the selected point and Delete removes it." aria-describedby="howTrace"></canvas>
+            <canvas id="photo" tabindex="0" aria-label="Tu foto. Haz clic a lo largo del horizonte para añadir puntos; las flechas mueven el punto seleccionado y Supr lo elimina." aria-describedby="howTrace"></canvas>
             <div class="pz">
-              <button class="btn sm" type="button" id="zOut" title="Zoom out (−)" aria-label="Zoom out">−</button>
+              <button class="btn sm" type="button" id="zOut" title="Alejar (−)" aria-label="Alejar">−</button>
               <span class="zl" id="zLevel" aria-live="polite"></span>
-              <button class="btn sm" type="button" id="zIn" title="Zoom in (+)" aria-label="Zoom in">+</button>
-              <button class="btn sm" type="button" id="zFit" title="Show the whole photo (0)">Fit</button>
-              <button class="btn sm" type="button" id="bigBtn" title="Trace in the map area, where the photo is larger">Larger view</button>
+              <button class="btn sm" type="button" id="zIn" title="Acercar (+)" aria-label="Acercar">+</button>
+              <button class="btn sm" type="button" id="zFit" title="Ver la foto entera (0)">Ajustar</button>
+              <button class="btn sm" type="button" id="bigBtn" title="Trazar en la zona del mapa, donde la foto se ve más grande">Ampliar</button>
             </div>
             <p class="big-hint" id="bigHint" hidden></p>
           </div>
           <p class="hint" id="traceHint"></p>
-          <p class="hint" id="howTrace">Click to add a point, drag a point to move it, and double-click or right-click a point to remove it. Scroll to zoom in on the ridge and drag the photo to move around.</p>
+          <p class="hint" id="howTrace">Haz clic para añadir un punto, arrástralo para moverlo y haz doble clic o clic derecho en él para quitarlo. Usa la rueda para acercarte a la cresta y arrastra la foto para desplazarte.</p>
           <div class="row">
-            <button class="btn sm" type="button" id="undo" title="Undo (Ctrl or ⌘ + Z)">Undo</button>
-            <button class="btn sm" type="button" id="redo" title="Redo (Ctrl or ⌘ + Shift + Z)">Redo</button>
-            <button class="btn sm" type="button" id="clear">Clear</button>
+            <button class="btn sm" type="button" id="undo" title="Deshacer (Ctrl o ⌘ + Z)">Deshacer</button>
+            <button class="btn sm" type="button" id="redo" title="Rehacer (Ctrl o ⌘ + Shift + Z)">Rehacer</button>
+            <button class="btn sm" type="button" id="clear">Borrar</button>
             <span class="sp"></span>
-            <button class="lnk" type="button" id="other">Use another photo</button>
+            <button class="lnk" type="button" id="other">Usar otra foto</button>
           </div>
         </div>
       </section>
 
       <section class="step" id="step2" hidden>
-        <p class="eyebrow">Step 2 of 3</p>
-        <h2>Say where to look</h2>
+        <p class="eyebrow">Paso 2 de 3</p>
+        <h2>Indica dónde buscar</h2>
         <form class="row" id="goForm">
-          <label class="fld" style="flex:1"><span>Find the area</span><input type="search" id="goTo" autocomplete="off" placeholder="A place, or 36.73, -118.16"/></label>
-          <button class="btn" type="submit">Find</button>
+          <label class="fld" style="flex:1"><span>Buscar la zona</span><input type="search" id="goTo" autocomplete="off" placeholder="Un lugar, o 36.73, -118.16"/></label>
+          <button class="btn" type="submit">Buscar</button>
         </form>
         <div class="res" id="goList" hidden></div>
         <p class="hint" id="goNote" role="status" hidden></p>
-        <label class="fld"><span>How far around it to search</span>
+        <label class="fld"><span>Radio de búsqueda</span>
           <select id="radius"><option value="1">1 km</option><option value="2" selected>2 km</option><option value="3">3 km</option><option value="5">5 km</option><option value="10">10 km</option></select>
         </label>
-        <p class="hint" id="areaHint">Click the map to set the centre of the search.</p>
+        <p class="hint" id="areaHint">Haz clic en el mapa para fijar el centro de la búsqueda.</p>
         <div class="facing">
-          <label class="fld"><span>Which way was the camera facing?</span>
+          <label class="fld"><span>¿Hacia dónde miraba la cámara?</span>
             <select id="facing">
-              <option value="">I don't know</option>
-              <option value="0">North</option><option value="45">North-east</option>
-              <option value="90">East</option><option value="135">South-east</option>
-              <option value="180">South</option><option value="225">South-west</option>
-              <option value="270">West</option><option value="315">North-west</option>
-              <option value="custom">A bearing in degrees…</option>
+              <option value="">No lo sé</option>
+              <option value="0">Norte</option><option value="45">Noreste</option>
+              <option value="90">Este</option><option value="135">Sureste</option>
+              <option value="180">Sur</option><option value="225">Suroeste</option>
+              <option value="270">Oeste</option><option value="315">Noroeste</option>
+              <option value="custom">Un rumbo en grados…</option>
             </select>
           </label>
-          <label class="fld" id="tolWrap" hidden><span>Give or take</span>
+          <label class="fld" id="tolWrap" hidden><span>Margen ±</span>
             <select id="tol"><option value="15">15°</option><option value="30" selected>30°</option><option value="45">45°</option><option value="90">90°</option></select>
           </label>
-          <label class="fld" id="bearingWrap" hidden><span>Bearing (0–360°)</span><input type="number" id="bearing" min="0" max="360" step="1" placeholder="e.g. 348"/></label>
+          <label class="fld" id="bearingWrap" hidden><span>Rumbo (0–360°)</span><input type="number" id="bearing" min="0" max="360" step="1" placeholder="p. ej., 348"/></label>
         </div>
-        <p class="hint">A rough direction rules out places that look alike, and the search is faster. Leave it open if you cannot tell, because a wrong direction rules out the true place.</p>
+        <p class="hint">Una dirección aproximada descarta lugares parecidos y la búsqueda es más rápida. Déjala abierta si no lo sabes, porque una dirección errónea descarta el lugar verdadero.</p>
         <details class="how">
-          <summary>How to work out which way the camera faced</summary>
-          <p>You rarely need more than a rough direction, and any one of these is usually enough.</p>
+          <summary>Cómo averiguar hacia dónde miraba la cámara</summary>
+          <p>Rara vez hace falta más que una dirección aproximada, y cualquiera de estas pistas suele bastar.</p>
           <ul>
-            <li><b>The sun and shadows.</b> If you know the date and roughly the time, open the Sun tool in Geolocator at the search area to get the sun's bearing. Shadows that fall towards the camera mean it faced the sun; shadows that fall away from it mean the sun was behind the camera.</li>
-            <li><b>Something you can name.</b> A road, river, coast, town or summit that you can find both in the photo and on the map tells you which way the camera pointed.</li>
-            <li><b>The photo's own data.</b> Phones often save the compass direction with the photo as "GPSImgDirection", which exiftool or the Inspector in Preview on a Mac will show. If the file also has coordinates, check those first, as you may not need this search at all.</li>
-            <li><b>The source.</b> The person who took or shared the photo may remember what they were looking at.</li>
+            <li><b>El sol y las sombras.</b> Si sabes la fecha y la hora aproximada, abre la herramienta «Sol» de Geolocator en la zona de búsqueda para obtener el rumbo del sol. Si las sombras caen hacia la cámara, miraba hacia el sol; si caen alejándose de ella, el sol estaba detrás.</li>
+            <li><b>Algo que puedas nombrar.</b> Una carretera, río, costa, pueblo o cumbre que encuentres tanto en la foto como en el mapa te dice hacia dónde apuntaba la cámara.</li>
+            <li><b>Los datos de la propia foto.</b> Los teléfonos suelen guardar la dirección de la brújula con la foto como "GPSImgDirection", que puede verse con exiftool o con el Inspector de Vista Previa en una Mac. Si el archivo también tiene coordenadas, revísalas primero: quizá no necesites esta búsqueda.</li>
+            <li><b>La fuente.</b> Quien tomó o compartió la foto quizá recuerde qué estaba mirando.</li>
           </ul>
         </details>
-        <label class="fld"><span>Focal length, if you know it (35 mm equivalent)</span><input type="number" id="focal" min="10" max="600" step="1" placeholder="Leave blank if you are not sure"/></label>
-        <p class="hint">Photo details often list this as "35mm focal length"; a phone's main camera is usually 24–28 mm. Leave it blank if the photo may have been cropped or zoomed, since a wrong value does more harm than none.</p>
+        <label class="fld"><span>Distancia focal, si la conoces (equivalente a 35 mm)</span><input type="number" id="focal" min="10" max="600" step="1" placeholder="Déjalo vacío si no estás seguro"/></label>
+        <p class="hint">Los detalles de la foto suelen indicarla como "35mm focal length"; la cámara principal de un teléfono suele ser de 24–28 mm. Déjalo vacío si la foto pudo recortarse o hacerse con zoom: un valor erróneo perjudica más que ninguno.</p>
 
         <details class="fsec" id="more">
-          <summary class="fsec-h">More options</summary>
+          <summary class="fsec-h">Más opciones</summary>
           <div class="stack">
-            <label class="fld"><span>Places to try</span>
+            <label class="fld"><span>Lugares que probar</span>
               <select id="gridN"><option value="7">49</option><option value="11" selected>121</option><option value="15">225</option><option value="21">441</option></select>
             </label>
-            <label class="fld"><span>Terrain detail</span>
-              <select id="zoom"><option value="11" selected>About 35 m (faster)</option><option value="12">About 18 m (sharper, slower to download)</option></select>
+            <label class="fld"><span>Detalle del terreno</span>
+              <select id="zoom"><option value="11" selected>Unos 35 m (más rápido)</option><option value="12">Unos 18 m (más nítido, descarga más lenta)</option></select>
             </label>
-            <p class="hint">Finer terrain hardly changed the result in our tests, because the traced line itself is a pixel or two off.</p>
-            <label class="fld"><span>Places come from</span>
-              <select id="source"><option value="grid" selected>A grid around the centre</option><option value="osm">Places tagged in OpenStreetMap (map view)</option></select>
+            <p class="hint">Un terreno más fino apenas cambió el resultado en nuestras pruebas, porque la propia línea trazada se desvía un píxel o dos.</p>
+            <label class="fld"><span>Origen de los lugares</span>
+              <select id="source"><option value="grid" selected>Una cuadrícula alrededor del centro</option><option value="osm">Lugares etiquetados en OpenStreetMap (vista del mapa)</option></select>
             </label>
             <div id="osmOpts" class="stack" hidden>
-              <p class="hint">This asks the public Overpass service for places in the current map view, for example viewpoints or ruins where a photographer might have stood.</p>
+              <p class="hint">Esto consulta al servicio público Overpass los lugares de la vista actual del mapa, por ejemplo miradores o ruinas donde alguien pudo tomar la foto.</p>
               <div class="row">
-                <label class="fld" style="flex:1"><span>Kind of place</span>
+                <label class="fld" style="flex:1"><span>Tipo de lugar</span>
                   <select id="osmTag">
-                    <option value="tourism=viewpoint">Viewpoints</option>
-                    <option value="historic=archaeological_site">Archaeological sites</option>
-                    <option value="historic=ruins">Ruins</option>
-                    <option value="natural=peak">Peaks</option>
-                    <option value="amenity=parking">Car parks</option>
-                    <option value="tourism=camp_site">Camp sites</option>
-                    <option value="custom">Another tag (key=value)…</option>
+                    <option value="tourism=viewpoint">Miradores</option>
+                    <option value="historic=archaeological_site">Sitios arqueológicos</option>
+                    <option value="historic=ruins">Ruinas</option>
+                    <option value="natural=peak">Cumbres</option>
+                    <option value="amenity=parking">Estacionamientos</option>
+                    <option value="tourism=camp_site">Campamentos</option>
+                    <option value="custom">Otra etiqueta (clave=valor)…</option>
                   </select>
                 </label>
-                <button class="btn sm" type="button" id="fetchOsm">Find these places</button>
+                <button class="btn sm" type="button" id="fetchOsm">Buscar estos lugares</button>
               </div>
-              <input type="text" id="osmCustom" placeholder="key=value" hidden/>
+              <input type="text" id="osmCustom" placeholder="clave=valor" hidden/>
             </div>
           </div>
         </details>
 
-        <button class="btn pri lg" type="button" id="run">Find matching places</button>
+        <button class="btn pri lg" type="button" id="run">Buscar lugares que coincidan</button>
         <div class="prog" id="prog" hidden><i></i></div>
         <p class="hint" id="status" role="status" aria-live="polite"></p>
       </section>
 
       <section class="step" id="step3" hidden>
-        <p class="eyebrow">Step 3 of 3</p>
-        <h2>Check the best matches</h2>
+        <p class="eyebrow">Paso 3 de 3</p>
+        <h2>Revisa las mejores coincidencias</h2>
         <p class="headline" id="headline"></p>
         <p class="note mk-caveat" id="caveat" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.8 14.8 14H1.2Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M8 6.2v3.6M8 11.6v.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span id="caveatText"></span></p>
-        <p class="hint">Select a place to draw its skyline, in white, over your traced points, and its view on the map. Treat every match as a lead: open it in Geolocator and check it with Line of sight and the 3D view before relying on it.</p>
+        <p class="hint">Selecciona un lugar para dibujar su horizonte, en blanco, sobre tus puntos, y su vista en el mapa. Trata cada coincidencia como una pista: ábrela en Geolocator y compruébala con «Línea de visión» y la vista 3D antes de fiarte.</p>
         <div class="res" id="results"></div>
-        <p class="row" style="margin-top:10px"><a class="btn sm" id="toGeo" target="_blank" href="../geolocator/">Open the selected place in Geolocator</a> <button class="btn sm" type="button" id="csv">Download the places tried (.csv)</button></p>
+        <p class="row" style="margin-top:10px"><a class="btn sm" id="toGeo" target="_blank" href="../geolocator/">Abrir el lugar en Geolocator</a> <button class="btn sm" type="button" id="csv">Descargar los lugares probados (.csv)</button></p>
       </section>
     </aside>
 
-    <main class="mapbox" aria-label="Map">
+    <main class="mapbox" aria-label="Mapa">
       <div id="map"></div>
       <div class="legend" id="legend" hidden>
-        <span class="lg-t">How well each place fits</span>
+        <span class="lg-t">Qué tan bien encaja cada lugar</span>
         <div class="lg-items">
-          <span class="lg-i"><span class="dot" style="background:var(--h4)"></span><span class="t">About as well as the best</span><span></span></span>
-          <span class="lg-i"><span class="dot" style="background:var(--h3)"></span><span class="t">Up to 1.6 times its error</span><span></span></span>
-          <span class="lg-i"><span class="dot" style="background:var(--h2)"></span><span class="t">Up to 2.5 times</span><span></span></span>
-          <span class="lg-i"><span class="dot" style="background:var(--h1)"></span><span class="t">Worse</span><span></span></span>
+          <span class="lg-i"><span class="dot" style="background:var(--h4)"></span><span class="t">Casi tanto como el mejor</span><span></span></span>
+          <span class="lg-i"><span class="dot" style="background:var(--h3)"></span><span class="t">Hasta 1.6 veces su error</span><span></span></span>
+          <span class="lg-i"><span class="dot" style="background:var(--h2)"></span><span class="t">Hasta 2.5 veces</span><span></span></span>
+          <span class="lg-i"><span class="dot" style="background:var(--h1)"></span><span class="t">Peor</span><span></span></span>
         </div>
       </div>
     </main>
@@ -226,18 +226,19 @@
 const $ = (id) => document.getElementById(id);
 const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
 const esc = (s) => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const COMPASS = ["north", "north-east", "east", "south-east", "south", "south-west", "west", "north-west"];
+const COMPASS = ["norte", "noreste", "este", "sureste", "sur", "suroeste", "oeste", "noroeste"];
 const compass = (deg) => COMPASS[Math.round((((deg % 360) + 360) % 360) / 45) % 8];
 
 // ---------- Map ----------
-const map = L.map("map", { zoomControl: true, worldCopyJump: true }).setView([25, 10], 2);
+const map = L.map("map", { zoomControl: false, worldCopyJump: true }).setView([25, 10], 2);
+L.control.zoom({ zoomInTitle: "Acercar", zoomOutTitle: "Alejar" }).addTo(map);
 const sat = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", {
-  maxZoom: 19, attribution: "Imagery &copy; Esri · Elevation <a href=\"https://mapterhorn.com/attribution\" target=\"_blank\" rel=\"noopener\">Mapterhorn</a>"
+  maxZoom: 19, attribution: "Imágenes &copy; Esri · Elevación <a href=\"https://mapterhorn.com/attribution\" target=\"_blank\" rel=\"noopener\">Mapterhorn</a>"
 }).addTo(map);
 const osm = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-  maxZoom: 19, attribution: "&copy; OpenStreetMap contributors · Elevation <a href=\"https://mapterhorn.com/attribution\" target=\"_blank\" rel=\"noopener\">Mapterhorn</a>"
+  maxZoom: 19, attribution: "&copy; colaboradores de OpenStreetMap · Elevación <a href=\"https://mapterhorn.com/attribution\" target=\"_blank\" rel=\"noopener\">Mapterhorn</a>"
 });
-L.control.layers({ "Satellite": sat, "Map": osm }, null, { position: "topright" }).addTo(map);
+L.control.layers({ "Satélite": sat, "Mapa": osm }, null, { position: "topright" }).addTo(map);
 
 let center = null;  // the middle of the search, once somebody has said where that is
 const centerMk = L.circleMarker([0, 0], { radius: 6, color: "#0f1720", weight: 2, fillColor: "#ffffff", fillOpacity: 1 });
@@ -332,10 +333,10 @@ function draw() {
 function refresh() {
   const n = pts.length;
   $("traceHint").textContent = n === 0
-    ? "Trace the line where the hills meet the sky, from one side to the other. Skip any stretch hidden by trees or buildings, and trace only distant terrain. Zooming in helps you place each point on the ridge itself."
-    : n < LEAST ? `You have ${n} point${n > 1 ? "s" : ""}. Add at least ${LEAST - n} more along the skyline.`
-    : `You have traced ${n} points. More points along a longer, more uneven stretch of skyline make the match more selective.`;
-  $("bigHint").textContent = `${n} point${n === 1 ? "" : "s"} traced. ${TOUCH ? "Tap to add, drag to move, tap twice to remove, two fingers to zoom. Press" : "Click to add, drag to move, double-click to remove, scroll to zoom. Press Esc or"} “Back to the map” when you are done.`;
+    ? "Traza la línea donde los cerros se encuentran con el cielo, de un lado al otro. Salta los tramos ocultos por árboles o edificios y traza solo terreno lejano. Acercarte ayuda a colocar cada punto sobre la cresta."
+    : n < LEAST ? `Tienes ${n} punto${n > 1 ? "s" : ""}. Añade al menos ${LEAST - n} más a lo largo del horizonte.`
+    : `Has trazado ${n} puntos. Más puntos en un tramo de horizonte más largo e irregular hacen la comparación más selectiva.`;
+  $("bigHint").textContent = `${n} punto${n === 1 ? "" : "s"} trazado${n === 1 ? "" : "s"}. ${TOUCH ? "Toca para añadir, arrastra para mover, toca dos veces para quitar, usa dos dedos para acercar. Pulsa" : "Haz clic para añadir, arrastra para mover, doble clic para quitar, usa la rueda para acercar. Pulsa Esc o"} «Volver al mapa» cuando termines.`;
   $("step2").hidden = n < LEAST;
   $("undo").disabled = !undoStack.length; $("redo").disabled = !redoStack.length; $("clear").disabled = !n;
   $("restart").hidden = !img;
@@ -345,7 +346,7 @@ function setBig(on) {
   if (on === box.classList.contains("big")) return;
   (on ? document.querySelector(".mapbox") : $("tracer")).prepend(box);
   box.classList.toggle("big", on);
-  $("bigBtn").textContent = on ? "Back to the map" : "Larger view";
+  $("bigBtn").textContent = on ? "Volver al mapa" : "Ampliar";
   $("bigHint").hidden = !on;
   canvas.focus();
 }
@@ -378,7 +379,7 @@ new ResizeObserver(() => {
 }).observe(box);
 
 // Pointer: press on a point and drag to move it; press elsewhere and drag to pan; a click adds a point, and two on a point remove it. Two fingers zoom.
-if (TOUCH) $("howTrace").textContent = "Tap to add a point, drag a point to move it, and tap a point twice to remove it. Spread two fingers to zoom in on the ridge, and drag the photo to move around.";
+if (TOUCH) $("howTrace").textContent = "Toca para añadir un punto, arrástralo para moverlo y tócalo dos veces para quitarlo. Separa dos dedos para acercarte a la cresta y arrastra la foto para desplazarte.";
 let drag = null, last = { i: -1, t: 0 };  // last: the point that was pressed, and when
 const fingers = new Map(), pair = () => { const [[a, b], [c, d]] = [...fingers.values()]; return [(a + c) / 2, (b + d) / 2, Math.max(1, Math.hypot(a - c, b - d))]; };  // the middle between two fingers, and how far apart they are
 canvas.addEventListener("pointerdown", (e) => {
@@ -514,17 +515,17 @@ function drawArea() {
   const grid = $("source").value === "grid";
   const R = parseFloat($("radius").value);
   if (grid && !center) {
-    $("areaHint").textContent = "Find the area by its name, or zoom in on the map and click where the search should start.";
+    $("areaHint").textContent = "Busca la zona por su nombre, o acércate en el mapa y haz clic donde deba empezar la búsqueda.";
     return;
   }
   if (grid) {
     L.rectangle(square(), { color: "#ffffff", weight: 1.5, dashArray: "4 4", fill: false, interactive: false }).addTo(areaLayer);
     const n = +$("gridN").value;
-    $("areaHint").textContent = `Click the map to move the centre of the search. The tool will try ${n * n} places within ${R} km of it, facing every direction you allow, and then look closer around the best ones.`;
+    $("areaHint").textContent = `Haz clic en el mapa para mover el centro de la búsqueda. La herramienta probará ${n * n} lugares a menos de ${R} km, mirando en todas las direcciones que permitas, y luego mirará más de cerca alrededor de los mejores.`;
   } else {
     $("areaHint").textContent = osmCandidates.length
-      ? `The tool will try the ${osmCandidates.length} places found in OpenStreetMap.`
-      : "Choose a kind of place under More options and find them in the current map view.";
+      ? `La herramienta probará los ${osmCandidates.length} lugares encontrados en OpenStreetMap.`
+      : "Elige un tipo de lugar en «Más opciones» y búscalos en la vista actual del mapa.";
   }
   const d = direction();
   if (d && grid) {
@@ -543,20 +544,20 @@ $("goForm").onsubmit = async (e) => {
   list.hidden = true; say("");
   if (!q) return;
   if (at && Math.abs(at[1]) <= 85 && Math.abs(at[2]) <= 180) return go([+at[1], +at[2]]);
-  say("Asking OpenStreetMap…");
+  say("Consultando a OpenStreetMap…");
   let found = null;
   try {
     const r = await fetch(`https://nominatim.openstreetmap.org/search?format=jsonv2&limit=5&q=${encodeURIComponent(q)}`, { signal: AbortSignal.timeout(15000) });
     if (r.ok) found = await r.json();
   } catch { /* said below */ }
-  if (!found) return say("The place search did not answer. Try again in a minute, or move the map there yourself.");
-  if (!found.length) return say("OpenStreetMap knows no place with that name.");
-  say(found.length > 1 ? "Choose the place you mean." : `The map shows ${found[0].display_name}.`);
+  if (!found) return say("El buscador de lugares no respondió. Inténtalo en un minuto o mueve el mapa hasta allí.");
+  if (!found.length) return say("OpenStreetMap no conoce ningún lugar con ese nombre.");
+  say(found.length > 1 ? "Elige el lugar al que te refieres." : `El mapa muestra ${found[0].display_name}.`);
   if (found.length === 1) return go([+found[0].lat, +found[0].lon]);
   list.replaceChildren(...found.map((p, i) => {
     const [name, ...rest] = p.display_name.split(", "), b = document.createElement("button"); b.type = "button";
     b.innerHTML = `<span class="rk">${i + 1}</span><span>${esc(name)}<small>${esc(rest.join(", "))}</small></span>`;
-    b.onclick = () => { list.hidden = true; say(`The map shows ${p.display_name}.`); go([+p.lat, +p.lon]); };
+    b.onclick = () => { list.hidden = true; say(`El mapa muestra ${p.display_name}.`); go([+p.lat, +p.lon]); };
     return b;
   }));
   list.hidden = false;
@@ -565,23 +566,23 @@ $("goForm").onsubmit = async (e) => {
 // ---------- OpenStreetMap places ----------
 const OVERPASS = ["https://overpass-api.de/api/interpreter", "https://overpass.private.coffee/api/interpreter", "https://overpass.kumi.systems/api/interpreter"];
 $("fetchOsm").onclick = async () => {
-  if (map.getZoom() < 10) { status("Zoom the map in further first, so the search covers a smaller area."); return; }
+  if (map.getZoom() < 10) { status("Primero acerca más el mapa para que la búsqueda cubra una zona más pequeña."); return; }
   let tag = $("osmTag").value;
   if (tag === "custom") tag = $("osmCustom").value.trim();
   const m = tag.match(/^\s*([^=\s"]+)\s*=\s*([^"]+?)\s*$/);
-  if (!m) { status("Write the tag as key=value, for example tourism=viewpoint."); return; }
+  if (!m) { status("Escribe la etiqueta como clave=valor, por ejemplo tourism=viewpoint."); return; }
   const [, k, v] = m, b = map.getBounds();
   const bbox = `${b.getSouth()},${b.getWest()},${b.getNorth()},${b.getEast()}`;
   const q = `[out:json][timeout:25];(node["${k}"="${v}"](${bbox});way["${k}"="${v}"](${bbox});relation["${k}"="${v}"](${bbox}););out center 200;`;
   let data = null;
   for (const url of OVERPASS) {
-    status(`Asking ${new URL(url).hostname} for ${k}=${v} in the map view…`);
+    status(`Consultando ${k}=${v} en la vista del mapa a ${new URL(url).hostname}…`);
     try {
       const r = await fetch(url, { method: "POST", body: new URLSearchParams({ data: q }), signal: AbortSignal.timeout(30000) });
       if (r.ok) { data = await r.json(); break; }
     } catch (e) { /* try the next server */ }
   }
-  if (!data) { status("None of the Overpass servers answered. They are often busy; try again in a minute."); return; }
+  if (!data) { status("Ningún servidor de Overpass respondió. Suelen estar ocupados; inténtalo en un minuto."); return; }
   const seen = new Set();
   osmCandidates = [];
   resultLayer.clearLayers();
@@ -594,7 +595,7 @@ $("fetchOsm").onclick = async () => {
     L.circleMarker([lat, lon], { radius: 5, color: "#0f1720", weight: 1.5, fillColor: "#ffffff", fillOpacity: 0.9, bubblingMouseEvents: false })
       .bindTooltip(esc(name)).addTo(resultLayer);
   }
-  status(`Found ${osmCandidates.length} places tagged ${k}=${v}.`);
+  status(`Se encontraron ${osmCandidates.length} lugares con la etiqueta ${k}=${v}.`);
   drawArea();
 };
 
@@ -769,9 +770,9 @@ $("run").onclick = async () => {
   if (!img || pts.length < LEAST) return;
   const grid = $("source").value === "grid", z = +$("zoom").value;
   const fixed = parseFloat($("focal").value) || 0;
-  if (grid && !center) { status("Say where to look first: find the area above, or click the map."); return; }
+  if (grid && !center) { status("Primero indica dónde buscar: busca la zona arriba o haz clic en el mapa."); return; }
   const dir = direction();
-  if ($("facing").value === "custom" && !dir) { status("Enter the bearing in degrees, or choose a compass direction."); return; }
+  if ($("facing").value === "custom" && !dir) { status("Escribe el rumbo en grados o elige un punto cardinal."); return; }
 
   let cands = [];
   if (grid) {
@@ -781,7 +782,7 @@ $("run").onclick = async () => {
       cands.push({ lat: center.lat + kmToLat(fy * R), lon: center.lng + kmToLon(fx * R, center.lat) });
     }
   } else {
-    if (!osmCandidates.length) { status("Find some places in OpenStreetMap first, under More options."); return; }
+    if (!osmCandidates.length) { status("Primero busca lugares en OpenStreetMap, en «Más opciones»."); return; }
     cands = osmCandidates;
   }
 
@@ -795,22 +796,22 @@ $("run").onclick = async () => {
       for (let x = Math.floor(a.x); x <= Math.floor(b.x); x++) for (let y = Math.floor(a.y); y <= Math.floor(b.y); y++) need.add(`${x}/${y}`);
     }
     const keys = [...need]; let done = 0;
-    status(`Downloading elevation for the area (${keys.length} tiles)…`);
+    status(`Descargando la elevación de la zona (${keys.length} teselas)…`);
     await Promise.all(keys.map(async (k) => { const [x, y] = k.split("/").map(Number); await loadTile(z, x, y); bar.style.width = `${3 + 37 * (++done / keys.length)}%`; }));
     const failed = keys.filter(k => !tiles.has(`${z}/${k}`)).length, old = keys.filter(k => older.has(`${z}/${k}`)).length;
     if (failed === keys.length) {  // every place would look the same
       $("step3").hidden = true; resultLayer.clearLayers(); viewLayer.clearLayers(); $("legend").hidden = true; overlay = null; draw();
-      return status("The heights of the ground did not load, so there is nothing to compare. Check your connection, then search again.");
+      return status("No se cargaron las alturas del terreno, así que no hay nada que comparar. Comprueba tu conexión y vuelve a buscar.");
     }
     if (old) map.attributionControl.addAttribution('<a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md" target="_blank" rel="noopener">Terrain Tiles</a>');
 
-    status(`Comparing your skyline with the view from ${cands.length} places…`);
+    status(`Comparando tu horizonte con la vista desde ${cands.length} lugares…`);
     const res = [], show = (part) => { bar.style.width = `${40 + 60 * part}%`; return new Promise(r => setTimeout(r)); };
     const judge = (c, d = dir) => { const h = horizon360(c.lat, c.lon, z, d); return { ...c, ...fit(h, pts, img.naturalWidth, img.naturalHeight, fixed, d), horizon: h }; }, order = () => res.sort((a, b) => a.rms - b.rms);
     for (let i = 0; i < cands.length; i++) { res.push(judge(cands[i])); if (i % 6 === 5) await show((grid ? 0.4 : 1) * i / cands.length); }
     spread = 0;
     if (grid) {
-      status("Looking closer around the best places…");
+      status("Mirando más de cerca los mejores lugares…");
       const [[s, w], [n, e]] = square(), gap = 2 * $("radius").value / ($("gridN").value - 1);
       res.push(...await closer(order(), gap, (c, like) => judge(c, dir || { bearing: like.heading, tol: 20 }), ([lat, lon]) => lat >= s && lat <= n && lon >= w && lon <= e, (part) => show(0.4 + 0.6 * part)));
       spread = gap / 2;
@@ -828,19 +829,19 @@ function showResults(res, o) {
   const best = res[0], listed = leads(), near = listed.filter(r => r.rms <= best.rms * 1.25).length;
   const from = center || L.latLng(best.lat, best.lon), dN = (best.lat - from.lat) * 111.32, dE = (best.lon - from.lng) * 111.32 * Math.cos(from.lat * Math.PI / 180), dist = Math.hypot(dN, dE);
   const where = o.grid
-    ? (dist < 0.05 ? "at the centre of the search" : `${dist < 1 ? Math.round(dist * 1000) + " m" : dist.toFixed(1) + " km"} ${compass(Math.atan2(dE, dN) * 180 / Math.PI)} of the centre`)
-    : `at ${esc(best.name)}`;
-  $("headline").innerHTML = `The best match is <b>${where}</b>, looking ${best.heading.toFixed(0)}° (${compass(best.heading)}) with a ${best.focal.toFixed(0)} mm lens. Its skyline misses your traced points by ${best.rms.toFixed(1)} pixels on average.`;
+    ? (dist < 0.05 ? "en el centro de la búsqueda" : `${dist < 1 ? Math.round(dist * 1000) + " m" : dist.toFixed(1) + " km"} al ${compass(Math.atan2(dE, dN) * 180 / Math.PI)} del centro`)
+    : `en ${esc(best.name)}`;
+  $("headline").innerHTML = `La mejor coincidencia está <b>${where}</b>, mirando a ${best.heading.toFixed(0)}° (${compass(best.heading)}) con un objetivo de ${best.focal.toFixed(0)} mm. Su horizonte se desvía de tus puntos ${best.rms.toFixed(1)} píxeles de media.`;
 
   const warn = [];
-  if (o.old) warn.push(`${o.old === o.total ? "The" : `${o.old} of ${o.total}`} elevation tiles came from the older Terrain Tiles on Amazon's servers, because Mapterhorn did not answer.`);
-  if (o.grid && Math.max(Math.abs(dN), Math.abs(dE)) > +$("radius").value * 0.99) warn.push("The best place lies on the edge of the search, so the true spot may be outside it. Search again with a larger radius, or move the centre there.");
-  if (o.failed) warn.push(`${o.failed} of ${o.total} elevation tiles did not load, so part of the terrain was read as sea level and these results are unreliable. Run the search again to retry them.`);
+  if (o.old) warn.push(`${o.old === o.total ? "Las" : `${o.old} de ${o.total}`} teselas de elevación vinieron de las antiguas Terrain Tiles de los servidores de Amazon, porque Mapterhorn no respondió.`);
+  if (o.grid && Math.max(Math.abs(dN), Math.abs(dE)) > +$("radius").value * 0.99) warn.push("El mejor lugar está en el borde de la búsqueda, así que el punto real puede quedar fuera. Vuelve a buscar con un radio mayor o mueve el centro allí.");
+  if (o.failed) warn.push(`No se cargaron ${o.failed} de ${o.total} teselas de elevación, así que parte del terreno se leyó como nivel del mar y estos resultados no son fiables. Repite la búsqueda para reintentarlas.`);
   // Measured with 50 skylines computed at hidden spots in ten mountain areas and traced with small errors, each searched on a grid of 5 km around, with and without a direction.
-  if (!o.failed && near === 1) warn.push(`No other place fits nearly as well.${o.grid ? " In our test with made-up skylines, the true spot was then within 1\u00a0km of the best place in 29 of 32 searches." : ""} A close fit is still not proof, so check the place.`);
+  if (!o.failed && near === 1) warn.push(`Ningún otro lugar encaja ni de lejos igual de bien.${o.grid ? " En nuestra prueba con horizontes inventados, el punto real quedó entonces a menos de 1\u00a0km del mejor lugar en 29 de 32 búsquedas." : ""} Un buen ajuste sigue sin ser una prueba, así que comprueba el lugar.`);
   else if (!o.failed) {
-    const tips = [!o.dir && "give the direction the camera faced", !o.fixedFocal && "enter the focal length", "trace a longer, more uneven stretch of skyline"].filter(Boolean);
-    warn.push(`${near === 12 ? "At least 12" : near} places fit about equally well, so this skyline does not single out one of them.${o.grid ? " In our test with made-up skylines, the first one was then right in only 1 of 4 searches." : ""} Check each of them. To narrow it down, ${tips.length > 1 ? tips.slice(0, -1).join(", ") + " or " + tips.at(-1) : tips[0]}.`);
+    const tips = [!o.dir && "indica hacia dónde miraba la cámara", !o.fixedFocal && "escribe la distancia focal", "traza un tramo de horizonte más largo e irregular"].filter(Boolean);
+    warn.push(`${near === 12 ? "Al menos 12" : near} lugares encajan más o menos igual, así que este horizonte no señala uno solo.${o.grid ? " En nuestra prueba con horizontes inventados, el primero acertó entonces solo en 1 de cada 4 búsquedas." : ""} Comprueba cada uno. Para reducir la lista, ${tips.length > 1 ? tips.slice(0, -1).join(", ") + " o " + tips.at(-1) : tips[0]}.`);
   }
   $("caveatText").textContent = warn.join(" ");
   $("caveat").hidden = !warn.length;
@@ -852,11 +853,11 @@ function showResults(res, o) {
       place: r, radius: o.grid ? 7 : 8, color: i === 0 ? "#ffffff" : "#0f1720", weight: i === 0 ? 3 : 1,
       fillColor: col, fillOpacity: 0.9, bubblingMouseEvents: false
     }).addTo(resultLayer);
-    mk.bindTooltip(`${i < 0 ? "" : `#${i + 1} `}${r.name ? esc(r.name) + ": " : ""}${r.rms.toFixed(1)} px, looking ${r.heading.toFixed(0)}°`);
+    mk.bindTooltip(`${i < 0 ? "" : `#${i + 1} `}${r.name ? esc(r.name) + ": " : ""}${r.rms.toFixed(1)} px, mirando a ${r.heading.toFixed(0)}°`);
     let row = null;
     if (i >= 0) {
       row = document.createElement("button"); row.type = "button";
-      row.innerHTML = `<span class="rk">${i + 1}</span><span>${r.name ? esc(r.name) : `${r.lat.toFixed(5)}, ${r.lon.toFixed(5)}`}<small>Looking ${r.heading.toFixed(0)}° with a ${r.focal.toFixed(0)} mm lens</small></span><span class="px"><span class="dot" style="background:${col}"></span>${r.rms.toFixed(1)} px</span>`;
+      row.innerHTML = `<span class="rk">${i + 1}</span><span>${r.name ? esc(r.name) : `${r.lat.toFixed(5)}, ${r.lon.toFixed(5)}`}<small>Mirando a ${r.heading.toFixed(0)}° con objetivo de ${r.focal.toFixed(0)} mm</small></span><span class="px"><span class="dot" style="background:${col}"></span>${r.rms.toFixed(1)} px</span>`;
       list.prepend(row);
       row.onclick = () => select(r, row);
     }
@@ -870,13 +871,13 @@ function showResults(res, o) {
 let tried = [], chosenPlace = null, photoFile = null, spread = 0;
 const leads = () => apart(tried, spread, 12);  // what the list shows: places that lie closer together than spread (km) count as one
 $("csv").onclick = () => {
-  const text = "\ufeff" + [["Rank", "Latitude", "Longitude", "Name", "Average miss (pixels)", "Looking (degrees)", "Lens (mm)"], ...tried.map((r, i) => [i + 1, r.lat.toFixed(6), r.lon.toFixed(6), (r.name || "").replace(/^[=+\-@]/, "'$&"), r.rms.toFixed(2), r.heading.toFixed(1), r.focal.toFixed(0)])]
+  const text = "\ufeff" + [["Puesto", "Latitud", "Longitud", "Nombre", "Desviación media (píxeles)", "Dirección (grados)", "Objetivo (mm)"], ...tried.map((r, i) => [i + 1, r.lat.toFixed(6), r.lon.toFixed(6), (r.name || "").replace(/^[=+\-@]/, "'$&"), r.rms.toFixed(2), r.heading.toFixed(1), r.focal.toFixed(0)])]
     .map(row => row.map(v => /[",\n]/.test(v) ? `"${String(v).replace(/"/g, '""')}"` : v).join(",")).join("\r\n");
   const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([text], { type: "text/csv" })); a.download = "skyline-places.csv"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
 };
 // What the kit's "Save to case" button offers: the place that is selected, then the other best matches.
 window.kitCase = {
-  offer: () => $("step3").hidden ? [] : leads().map((r, i) => ({ title: `Skyline match ${i + 1} of ${tried.length}${r.name ? ": " + r.name : ""}`, text: `Looking ${r.heading.toFixed(0)}° (${compass(r.heading)}) with a ${r.focal.toFixed(0)} mm lens, the terrain misses the traced skyline by ${r.rms.toFixed(1)} pixels on average; the best of the places tried misses by ${tried[0].rms.toFixed(1)}. Different places can share a similar skyline.`, kind: "place", place: { lat: +r.lat.toFixed(6), lng: +r.lon.toFixed(6) }, source: photoFile ? { file: photoFile } : null, made: { by: "Skyline Finder" }, pick: r === chosenPlace })),
+  offer: () => $("step3").hidden ? [] : leads().map((r, i) => ({ title: `Coincidencia de horizonte ${i + 1} de ${tried.length}${r.name ? ": " + r.name : ""}`, text: `Mirando a ${r.heading.toFixed(0)}° (${compass(r.heading)}) con un objetivo de ${r.focal.toFixed(0)} mm, el terreno se desvía del horizonte trazado ${r.rms.toFixed(1)} píxeles de media; el mejor de los lugares probados se desvía ${tried[0].rms.toFixed(1)}. Lugares distintos pueden tener un horizonte parecido.`, kind: "place", place: { lat: +r.lat.toFixed(6), lng: +r.lon.toFixed(6) }, source: photoFile ? { file: photoFile } : null, made: { by: "Skyline Finder" }, pick: r === chosenPlace })),
   file: () => photoFile
 };
 

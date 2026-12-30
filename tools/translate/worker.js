@@ -145,11 +145,11 @@ self.addEventListener('message', async (event) => {
             if (model === activeModel && translator) { self.postMessage({ status: 'ready' }); return; }
 
             if (model === 'gemma' && !navigator.gpu) {
-                self.postMessage({ status: 'error', data: 'TranslateGemma needs WebGPU, which this browser does not offer. Use NLLB-200 instead.' });
+                self.postMessage({ status: 'error', data: 'TranslateGemma necesita WebGPU, que este navegador no ofrece. Usa NLLB-200.' });
                 return;
             }
 
-            self.postMessage({ status: 'loading', data: 'Loading the model' });
+            self.postMessage({ status: 'loading', data: 'Cargando el modelo' });
 
             if (translator?.dispose) { try { await translator.dispose(); } catch (_) { } }
             translator = null;
@@ -178,7 +178,7 @@ self.addEventListener('message', async (event) => {
 
     } else if (msg.type === 'translate') {
         const model = msg.data?.model === 'gemma' ? 'gemma' : 'nllb';
-        if (!translator || model !== activeModel) { self.postMessage({ status: 'error', data: 'Model not loaded' }); return; }
+        if (!translator || model !== activeModel) { self.postMessage({ status: 'error', data: 'El modelo no está cargado' }); return; }
 
         const abortId = msg.abortId || Date.now();
         currentAbortId = abortId;
@@ -206,7 +206,7 @@ self.addEventListener('message', async (event) => {
                     self.postMessage({ status: 'partial', data: res.text + ' ', said });
                 } else {
                     self.postMessage({ status: 'chunk_error', data: { chunk: done, total, error: res.error, original: res.original } });
-                    self.postMessage({ status: 'partial', data: `[untranslated: ${res.original}] `, said });
+                    self.postMessage({ status: 'partial', data: `[sin traducir: ${res.original}] `, said });
                 }
             }
             self.postMessage({ status: 'complete', data: '' });

@@ -35,7 +35,7 @@ body { overflow: auto; font-size: 16px; line-height: 1.5; }
 .tools th, .tools td { padding: 14px 12px; border-bottom: 1px solid var(--hair); vertical-align: top; text-align: left; }
 .tools tbody tr { cursor: default; }
 .tools tbody tr:hover td, .tools tbody tr:hover th { background: none; }
-.tools .tname { position: static; cursor: default; font-size: 16px; font-weight: 700; color: var(--ink); white-space: nowrap; }
+.tools .tname { position: static; cursor: default; font-size: 16px; font-weight: 700; color: var(--ink); white-space: normal; min-width: 9.5rem; }
 .tstage { white-space: nowrap; }
 .twhat { width: 38%; }
 .twhat p { margin: 0 0 6px; max-width: 62ch; }

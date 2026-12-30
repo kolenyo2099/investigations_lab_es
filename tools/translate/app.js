@@ -9,8 +9,8 @@ const [MODEL_KEY, HISTORY_KEY, HISTORY_ON_KEY] = ['hrc_model', 'hrc_translate_hi
 if (LEARN) for (const k of [MODEL_KEY, HISTORY_KEY, HISTORY_ON_KEY]) localStorage.removeItem(k);
 
 const MODELS = {
-  nllb: { label: 'NLLB-200', defaults: { src: 'fra_Latn', tgt: 'eng_Latn' } },
-  gemma: { label: 'TranslateGemma 4B', defaults: { src: 'fr_FR', tgt: 'en' } },
+  nllb: { label: 'NLLB-200', defaults: { src: 'fra_Latn', tgt: LEARN ? 'eng_Latn' : 'spa_Latn' } }, // the recorded example translates into English
+  gemma: { label: 'TranslateGemma 4B', defaults: { src: 'fr_FR', tgt: LEARN ? 'en' : 'es' } },
 };
 
 // ponytail: rough split. NLLB codes outside this set had well under a million
@@ -20,17 +20,18 @@ const NLLB_HIGH = new Set('arb_Arab bul_Cyrl cat_Latn ces_Latn dan_Latn deu_Latn
 const GEMMA_LOW = new Set('sw_KE sw_TZ zu_ZA kn_IN ml_IN mr_IN pa_IN gu_IN te_IN ta_IN ur_PK fil_PH is_IS'.split(' '));
 const isLow = (model, code) => model === 'nllb' ? !NLLB_HIGH.has(code) : GEMMA_LOW.has(code);
 
+const SCRIPT_ES = { Myanmar: 'birmana', Khmer: 'jemer', Lao: 'lao', Sinhala: 'cingalesa', Gujarati: 'guyaratí', Gurmukhi: 'gurmukhi', Kannada: 'canaresa', Malayalam: 'malayalam', Oriya: 'oriya', Tibetan: 'tibetana', Tifinagh: 'tifinagh', Ol_Chiki: 'ol chiki' };
 const SCRIPTS = [
-  ['Arabic', /[؀-ۿ]/g, 'arb_Arab', 'ar_SA'], ['Cyrillic', /[Ѐ-ӿ]/g, 'rus_Cyrl', 'ru_RU'],
-  ['Chinese', /[一-鿿]/g, 'zho_Hans', 'zh_TW'], ['Devanagari', /[ऀ-ॿ]/g, 'hin_Deva', 'hi_IN'],
-  ['Bengali', /[ঀ-৿]/g, 'ben_Beng', 'bn_IN'], ['Thai', /[฀-๿]/g, 'tha_Thai', 'th_TH'],
-  ['Korean', /[가-힯ᄀ-ᇿ]/g, 'kor_Hang', 'ko_KR'], ['Japanese', /[぀-ヿ]/g, 'jpn_Jpan', 'ja_JP'],
-  ['Greek', /[Ͱ-Ͽ]/g, 'ell_Grek', 'el_GR'], ['Hebrew', /[֐-׿]/g, 'heb_Hebr', 'he_IL'],
-  ['Tamil', /[஀-௿]/g, 'tam_Taml', 'ta_IN'], ['Telugu', /[ఀ-౿]/g, 'tel_Telu', 'te_IN'],
-  ['Georgian', /[Ⴀ-ჿ]/g, 'kat_Geor', null], ['Armenian', /[԰-֏]/g, 'hye_Armn', null],
-  ['Ethiopic', /[ሀ-፿]/g, 'amh_Ethi', null], ['Latin', /[a-zA-ZÀ-ɏ]/g, null, null],
+  ['árabe', /[؀-ۿ]/g, 'arb_Arab', 'ar_SA'], ['cirílica', /[Ѐ-ӿ]/g, 'rus_Cyrl', 'ru_RU'],
+  ['china', /[一-鿿]/g, 'zho_Hans', 'zh_TW'], ['devanagari', /[ऀ-ॿ]/g, 'hin_Deva', 'hi_IN'],
+  ['bengalí', /[ঀ-৿]/g, 'ben_Beng', 'bn_IN'], ['tailandesa', /[฀-๿]/g, 'tha_Thai', 'th_TH'],
+  ['coreana', /[가-힯ᄀ-ᇿ]/g, 'kor_Hang', 'ko_KR'], ['japonesa', /[぀-ヿ]/g, 'jpn_Jpan', 'ja_JP'],
+  ['griega', /[Ͱ-Ͽ]/g, 'ell_Grek', 'el_GR'], ['hebrea', /[֐-׿]/g, 'heb_Hebr', 'he_IL'],
+  ['tamil', /[஀-௿]/g, 'tam_Taml', 'ta_IN'], ['télugu', /[ఀ-౿]/g, 'tel_Telu', 'te_IN'],
+  ['georgiana', /[Ⴀ-ჿ]/g, 'kat_Geor', null], ['armenia', /[԰-֏]/g, 'hye_Armn', null],
+  ['etíope', /[ሀ-፿]/g, 'amh_Ethi', null], ['latina', /[a-zA-ZÀ-ɏ]/g, null, null],
   ...[['Myanmar', 'mya_Mymr'], ['Khmer', 'khm_Khmr'], ['Lao', 'lao_Laoo'], ['Sinhala', 'sin_Sinh'], ['Gujarati', 'guj_Gujr', 'gu_IN'], ['Gurmukhi', 'pan_Guru', 'pa_IN'], ['Kannada', 'kan_Knda', 'kn_IN'], ['Malayalam', 'mal_Mlym', 'ml_IN'], ['Oriya', 'ory_Orya'], ['Tibetan', 'bod_Tibt'], ['Tifinagh', 'tzm_Tfng'], ['Ol_Chiki', 'sat_Olck']]
-    .map(([s, nllb, gemma]) => [s.replace('_', ' '), new RegExp(`\\p{Script=${s}}`, 'gu'), nllb, gemma]),
+    .map(([s, nllb, gemma]) => [SCRIPT_ES[s], new RegExp(`\\p{Script=${s}}`, 'gu'), nllb, gemma]),
 ];
 function detectScript(text) {
   const s = text.slice(0, 1000);
@@ -49,11 +50,11 @@ let busy = false, abortId = null, translatedFrom = '';
 let said = [], para = 0;   // the translation sentence by sentence: { a: source, b: as the model wrote it, sure: 0 to 100, stuck, lost, para, from, to: its place in the text }
 
 const status = msg => { $('#status').textContent = msg; };
-const fmt = n => n.toLocaleString('en-US');
+const fmt = n => n.toLocaleString('es');
 const mb = b => `${fmt(Math.round(b / 1e6))} MB`;
 const langName = (m, c) => langSets[m]?.[c] || c;
 const byName = (m, name) => Object.entries(langSets[m]).find(([, n]) => n === name)?.[0]; // the code that this model has for a language
-const plural = (n, a) => `${fmt(n)} ${a}${n === 1 ? '' : 's'}`;
+const plural = (n, a, many = `${a}s`) => `${fmt(n)} ${n === 1 ? a : many}`;
 const segments = (t, granularity) => Intl.Segmenter ? Array.from(new Intl.Segmenter(undefined, { granularity }).segment(t), s => ({ t: s.segment, word: s.isWordLike })) : t.split(/(\s+)/).map(x => ({ t: x, word: !!x.trim() }));
 const NO_SPACES = /[\p{Script=Myanmar}\p{Script=Khmer}\p{Script=Thai}\p{Script=Lao}\p{Script=Tibetan}\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u;
 const words = t => NO_SPACES.test(t) ? segments(t, 'word').filter(s => s.word).length : (t.match(/\S+/g) || []).length;
@@ -75,12 +76,12 @@ $('#brand').addEventListener('click', () => show('in'));
 /* ─── 1. Bring in ─── */
 const pasteEl = $('#pasteText');
 pasteEl.addEventListener('input', () => { $('#goCheck').disabled = !pasteEl.value.trim(); });
-$('#goCheck').addEventListener('click', () => useText(pasteEl.value.trim(), 'Pasted text'));
+$('#goCheck').addEventListener('click', () => useText(pasteEl.value.trim(), 'Texto pegado'));
 $('#pick').addEventListener('click', () => $('#file').click());
 $('#file').addEventListener('change', e => { const f = e.target.files[0]; e.target.value = ''; if (f) readFile(f); });
 $('#sample').addEventListener('click', async () => {
   try { const n = 'military-service-law-2010.docx', r = await fetch(`samples/${n}`); if (!r.ok) throw new Error(r.status); readFile(new File([await r.blob()], n)); }
-  catch (e) { console.error(e); impError('The law could not be loaded. Check your connection.'); }
+  catch (e) { console.error(e); impError('No se pudo cargar la ley. Comprueba tu conexión.'); }
 });
 // A fair test of a language: articles of the Universal Declaration, whose official wording is known in many languages.
 let declaration = {};      // { language, as in languages.json: [paragraphs] }
@@ -88,7 +89,7 @@ $('#testLang').addEventListener('change', () => { $('#test').disabled = !$('#tes
 $('#test').addEventListener('click', () => {
   const code = $('#testLang').value, name = langName('nllb', code);
   if (model !== 'nllb' && !byName(model, name)) switchModel('nllb');
-  useText(declaration[code].join('\n\n'), `Universal Declaration of Human Rights, ${name}`, { src: byName(model, name), official: true });
+  useText(declaration[code].join('\n\n'), `Declaración Universal de Derechos Humanos, ${name}`, { src: byName(model, name), official: true });
 });
 const official = s => doc?.official && translatedFrom === doc.text ? declaration[byName('nllb', langName(model, tgtSel.value))]?.[s.para] : ''; // the official wording of what a sentence should say
 
@@ -113,7 +114,7 @@ function useText(text, name, extra = {}) {
   const sc = detectScript(text);
   const code = extra.src || sc && sc[model === 'nllb' ? 2 : 3];
   if (code) setLangs(code, $('#tgtLang').value === code ? MODELS[model].defaults.tgt : $('#tgtLang').value);
-  doc.script = sc?.[0] || 'unknown';
+  doc.script = sc?.[0] || 'desconocida';
   doc.scriptCode = extra.src ? null : code;
   startLoad();
   show('check');
@@ -123,18 +124,18 @@ async function readFile(file) {
   const n = file.name.toLowerCase();
   const isPdf = n.endsWith('.pdf') || file.type === 'application/pdf';
   const isDocx = n.endsWith('.docx') || file.type.includes('wordprocessingml');
-  if (!isPdf && !isDocx) return impError(`${file.name} is not a PDF or a .docx Word document, so it cannot be read here. Copy its text into the box below instead.`);
-  impError(''); status(`Reading ${file.name}`);
+  if (!isPdf && !isDocx) return impError(`${file.name} no es un PDF ni un documento de Word .docx, así que no se puede leer aquí. En su lugar, copia su texto en el cuadro de abajo.`);
+  impError(''); status(`Leyendo ${file.name}`);
   try {
     const r = isPdf ? await extractPdf(file) : { text: await extractDocx(file) };
     status('');
     if (!r.text) return impError(isPdf
-      ? `${file.name} has no text layer, which usually means it is a scan. This tool cannot read images of text; run it through the Text Reader first.`
-      : `${file.name} contains no text.`);
+      ? `${file.name} no tiene capa de texto, lo que suele significar que es un escaneo. Esta herramienta no puede leer imágenes de texto; pásalo primero por el Lector de texto.`
+      : `${file.name} no contiene texto.`);
     useText(r.text, file.name, { pages: r.pages, kind: isPdf ? 'PDF' : 'Word document', file });
   } catch (err) {
     console.error(err); status('');
-    impError(`${file.name} could not be read: ${err.message}`);
+    impError(`No se pudo leer ${file.name}: ${err.message}`);
   }
 }
 
@@ -177,7 +178,7 @@ let mammothP;
 async function extractDocx(file) {
   mammothP ||= new Promise((ok, fail) => {
     const s = document.createElement('script');
-    s.src = MAMMOTH; s.onload = () => ok(window.mammoth); s.onerror = () => fail(new Error('the Word reader did not download'));
+    s.src = MAMMOTH; s.onload = () => ok(window.mammoth); s.onerror = () => fail(new Error('no se descargó el lector de Word'));
     document.head.append(s);
   });
   const { value } = await (await mammothP).extractRawText({ arrayBuffer: await file.arrayBuffer() });
@@ -188,7 +189,7 @@ async function extractDocx(file) {
 const srcSel = $('#srcLang'), tgtSel = $('#tgtLang');
 
 function fillSelects() {
-  const opts = Object.entries(langSets[model]).sort(([, a], [, b]) => a.localeCompare(b))
+  const opts = Object.entries(langSets[model]).sort(([, a], [, b]) => a.localeCompare(b, 'es'))
     .map(([c, n]) => `<option value="${c}">${n}</option>`).join('');
   srcSel.innerHTML = tgtSel.innerHTML = opts;
 }
@@ -203,7 +204,7 @@ $('#swapBtn').addEventListener('click', () => setLangs(tgtSel.value, srcSel.valu
 
 function renderLowNote() {
   const low = [srcSel.value, tgtSel.value].filter(c => isLow(model, c)).map(c => langName(model, c));
-  const text = low.length ? `Machine translation for ${low.join(' and ')} is often unreliable; check important passages with a speaker.` : '';
+  const text = low.length ? `La traducción automática de ${low.join(' y ').toLowerCase()} suele ser poco fiable; revisa los pasajes importantes con alguien que hable el idioma.` : '';
   for (const id of ['#lowNote', '#lowNote2']) { $(id).textContent = text; $(id).hidden = !text; }
 }
 
@@ -211,7 +212,7 @@ for (const r of document.querySelectorAll('input[name=model]')) r.addEventListen
 if (!hasGPU) {
   const r = $('input[value=gemma]'); r.disabled = true;
   $('#mode-gemma').classList.add('off');
-  $('#mode-gemma').title = 'This browser does not offer WebGPU, which TranslateGemma needs.';
+  $('#mode-gemma').title = 'Este navegador no ofrece WebGPU, que TranslateGemma necesita.';
 }
 function syncModelRadios() {
   for (const r of document.querySelectorAll('input[name=model]')) { r.checked = r.value === model; r.closest('.mode').classList.toggle('on', r.checked); }
@@ -238,23 +239,23 @@ function renderCheck() {
   const count = words(t), paras = t.split(/\n[ \t]*\n+/).filter(p => p.trim()).length;
   $('#ckTitle').textContent = doc.name;
   const items = [];
-  items.push(ck('ok', `${doc.kind ? `The ${doc.kind}${doc.pages ? ` has ${fmt(doc.pages)} page${doc.pages > 1 ? 's' : ''} and` : ''} gave` : 'The text has'} ${fmt(t.length)} characters, about ${fmt(count)} words in ${fmt(paras)} paragraph${paras > 1 ? 's' : ''}.`));
-  if (doc.src) items.push(ck('ok', `The source is set to ${esc(langName(model, srcSel.value))}. The official wording is known, so you can compare it with what comes out.`));
+  items.push(ck('ok', `${doc.kind ? `El ${doc.kind === 'PDF' ? 'PDF' : 'documento de Word'}${doc.pages ? ` tiene ${plural(doc.pages, 'página')} y` : ''} dio` : 'El texto tiene'} ${fmt(t.length)} caracteres, unas ${fmt(count)} palabras en ${plural(paras, 'párrafo')}.`));
+  if (doc.src) items.push(ck('ok', `El idioma de origen es ${esc(langName(model, srcSel.value).toLowerCase())}. Se conoce la redacción oficial, así que puedes compararla con el resultado.`));
   else if (doc.scriptCode) items.push(ck(srcSel.value === doc.scriptCode ? 'ok' : 'warn',
-    `The text is mostly in ${doc.script} script, so the source was set to ${esc(langName(model, doc.scriptCode))}. Other languages use the same script, so change it below if that is wrong.`));
-  else items.push(ck('warn', `The text is mostly in ${doc.script} script, which many languages share, so the tool cannot tell which one it is. The source is set to ${esc(langName(model, srcSel.value))}; change it below if that is wrong.`));
-  if (count > 5000) items.push(ck('warn', `Long texts translate slowly in a browser; expect several minutes for ${fmt(count)} words.`));
+    `El texto está sobre todo en escritura ${doc.script}, así que el idioma de origen quedó en ${esc(langName(model, doc.scriptCode).toLowerCase())}. Otros idiomas usan la misma escritura; si no es correcto, cámbialo abajo.`));
+  else items.push(ck('warn', `El texto está sobre todo en escritura ${doc.script}, que comparten muchos idiomas, así que la herramienta no puede saber cuál es. El idioma de origen es ${esc(langName(model, srcSel.value).toLowerCase())}; si no es correcto, cámbialo abajo.`));
+  if (count > 5000) items.push(ck('warn', `Los textos largos se traducen despacio en el navegador; calcula varios minutos para ${fmt(count)} palabras.`));
   const name = MODELS[model].label;
-  if (loadState === 'ready') items.push(ck('ok', `${name} is loaded and ready.`));
-  else if (loadState === 'error') items.push(ck('bad', `${OFFLINE.test(loadErr) ? `${name} could not be downloaded. The first time, huggingface.co and cdn.jsdelivr.net must be reachable. Check the connection, or wait a few minutes.` : `${name} could not be loaded: ${esc(loadErr)}`} <button class="lnk" type="button" id="retry">Try again</button>`));
+  if (loadState === 'ready') items.push(ck('ok', `${name} está cargado y listo.`));
+  else if (loadState === 'error') items.push(ck('bad', `${OFFLINE.test(loadErr) ? `No se pudo descargar ${name}. La primera vez, huggingface.co y cdn.jsdelivr.net deben estar accesibles. Comprueba la conexión o espera unos minutos.` : `No se pudo cargar ${name}: ${esc(loadErr)}`} <button class="lnk" type="button" id="retry">Volver a intentar</button>`));
   else items.push(ck('warn', loadTotal
-    ? `${name} is downloading from Hugging Face, ${loadPct}% of ${mb(loadTotal)}. It is kept in this browser for next time.`
-    : `${name} is loading. The first time, it downloads from Hugging Face.`));
+    ? `${name} se está descargando de Hugging Face: ${loadPct} % de ${mb(loadTotal)}. Se guarda en este navegador para la próxima vez.`
+    : `${name} se está cargando. La primera vez se descarga de Hugging Face.`));
   $('#checks').innerHTML = items.join('');
   if ($('#retry')) $('#retry').onclick = () => { startLoad(); renderCheck(); };
   $('#preview').textContent = t;
   $('#translateBtn').disabled = loadState !== 'ready' || busy;
-  $('#translateBtn').title = loadState === 'ready' ? '' : 'The model is still loading.';
+  $('#translateBtn').title = loadState === 'ready' ? '' : 'El modelo aún se está cargando.';
 }
 
 /* ─── Worker ─── */
@@ -263,7 +264,7 @@ function startLoad() {
   if (!worker) { worker = new Worker(LEARN ? 'replay.js' : 'worker.js', { type: 'module' }); worker.onmessage = onWorker; worker.onerror = () => { if (loadState !== 'loading') return; worker = null; onWorker({ data: { status: 'error', data: 'Failed to fetch' } }); }; } // onerror: its library did not load
   loadState = 'loading'; loadPct = 0; loadTotal = 0;
   worker.postMessage({ type: 'load', data: { model } });
-  status(`Loading ${MODELS[model].label}`);
+  status(`Cargando ${MODELS[model].label}`);
 }
 
 let lastRender = 0;
@@ -271,16 +272,16 @@ function onWorker({ data: msg }) {
   switch (msg.status) {
     case 'progress': {
       loadTotal = msg.data.total; loadPct = Math.floor(msg.data.loaded / msg.data.total * 100);
-      status(`Downloading ${MODELS[model].label}, ${loadPct}%`);
+      status(`Descargando ${MODELS[model].label}, ${loadPct} %`);
       if (Date.now() - lastRender > 500) { lastRender = Date.now(); renderCheck(); }
       break;
     }
     case 'ready':
-      loadState = 'ready'; loadedModel = model; status(`${MODELS[model].label} is ready`); renderCheck(); break;
+      loadState = 'ready'; loadedModel = model; status(`${MODELS[model].label} está listo`); renderCheck(); break;
     case 'chunk_progress': {
       const { current, total } = msg.data;
       $('#progFill').style.width = `${(current - 1) / total * 100}%`;
-      $('#progText').textContent = `Translating part ${current} of ${total}.`;
+      $('#progText').textContent = `Traduciendo la parte ${current} de ${total}.`;
       break;
     }
     case 'partial': {
@@ -291,11 +292,11 @@ function onWorker({ data: msg }) {
     case 'chunk_error':
       console.warn('Part could not be translated', msg.data); break;
     case 'complete':
-      done('The translation is finished.'); saveHistory(); break;
+      done('La traducción ha terminado.'); saveHistory(); break;
     case 'aborted':
-      done('Stopped. The translation below is incomplete.'); break;
+      done('Detenida. La traducción de abajo está incompleta.'); break;
     case 'error':
-      if (busy) done(`The translation failed: ${msg.data}`);
+      if (busy) done(`La traducción falló: ${msg.data}`);
       else { loadState = 'error'; loadErr = msg.data; status(''); renderCheck(); }
       break;
   }
@@ -308,8 +309,8 @@ function translate() {
   busy = true; abortId = Date.now(); translatedFrom = text; said = []; para = 0;
   $('#outputText').value = '';
   $('#progFill').style.width = '0%';
-  $('#progText').textContent = 'Starting.';
-  status('Translating');
+  $('#progText').textContent = 'Comenzando.';
+  status('Traduciendo');
   show('work');
   worker.postMessage({ type: 'translate', abortId, data: { text, src_lang: srcSel.value, tgt_lang: tgtSel.value, model } });
 }
@@ -327,15 +328,15 @@ $('#againBtn').addEventListener('click', translate);
 $('#changeBtn').addEventListener('click', () => show('check'));
 $('#stopBtn').addEventListener('click', () => worker.postMessage({ type: 'abort' }));
 $('#copyBtn').addEventListener('click', async () => {
-  try { await navigator.clipboard.writeText($('#outputText').value); status('The translation was copied.'); }
-  catch { status('Copying was blocked by the browser; select the text and copy it by hand.'); }
+  try { await navigator.clipboard.writeText($('#outputText').value); status('Se copió la traducción.'); }
+  catch { status('El navegador bloqueó la copia; selecciona el texto y cópialo a mano.'); }
 });
 $('#inputText').addEventListener('input', renderWork);
 
 /* ─── What to check: above the translation stands the source of the sentence that the cursor is in, and what is odd about it ─── */
 let machine = '';          // the translation as the model wrote it
 let was = '', shown = null, picked = null; // the text before the last change, the sentence above it, and the words chosen in that: [first, last]
-const has = (t, x) => t.normalize().toLowerCase().includes(x.normalize().toLowerCase()), and = l => l.length > 1 ? `${l.slice(0, -1).join(', ')} and ${l.at(-1)}` : l[0], english = c => /^en/.test(c);
+const has = (t, x) => t.normalize().toLowerCase().includes(x.normalize().toLowerCase()), and = l => l.length > 1 ? `${l.slice(0, -1).join(', ')} y ${l.at(-1)}` : l[0], english = c => /^en/.test(c);
 const text = s => $('#outputText').value.slice(s.from, s.to).trim(), same = s => text(s) === s.b, weak = s => same(s) && (s.lost || s.stuck || s.sure < UNSURE);
 const terms = () => $('#gloss').value.split('\n').map(l => l.split('=').map(x => x.trim())).filter(([a, b]) => a && b);
 const cut = x => [...x.matchAll(/\S[^]*?(?=\s*\n\s*\n|\s*$)/g)].map(m => ({ t: m[0], from: m.index, to: m.index + m[0].length })); // its paragraphs
@@ -359,18 +360,18 @@ function moved() { // the sentences keep their places while a person corrects th
 }
 function doubts(s) { // what is odd about a sentence, in words
   const t = text(s), out = [], gone = lacks(s.a, t, english(tgtSel.value)), more = lacks(t, s.a, english(srcSel.value));
-  if (weak(s)) out.push(s.lost ? 'This part could not be translated.' : s.stuck ? 'The model got stuck here and repeated itself.' : `The model was unsure here: ${s.sure} of 100.`);
-  if (gone.length) out.push(`The source has ${and(gone)}, the translation does not.`);
-  if (more.length) out.push(`The translation has ${and(more)}, the source does not.`);
-  for (const [a, b] of terms()) if (has(s.a, a) && !has(t, b)) out.push(`“${a}” should be “${b}” here.`);
+  if (weak(s)) out.push(s.lost ? 'No se pudo traducir esta parte.' : s.stuck ? 'El modelo se atascó aquí y se repitió.' : `El modelo tuvo dudas aquí: ${s.sure} de 100.`);
+  if (gone.length) out.push(`El original tiene ${and(gone)}; la traducción, no.`);
+  if (more.length) out.push(`La traducción tiene ${and(more)}; el original, no.`);
+  for (const [a, b] of terms()) if (has(s.a, a) && !has(t, b)) out.push(`Aquí «${a}» debería ser «${b}».`);
   return out;
 }
 function strip() {
   const o = $('#outputText'), s = !busy && o.value ? said[Math.max(0, said.findLastIndex(q => q.from <= o.selectionStart))] : null, odd = said.filter(q => doubts(q).length), n = odd.indexOf(s);
   $('#strip').hidden = !s; if (!s) return; if (s !== shown) { shown = s; picked = null; }
-  $('#next').hidden = !odd.length; $('#where').textContent = n >= 0 ? `${n + 1} of ${odd.length} to check` : odd.length ? `${odd.length} to check` : 'Nothing stands out';
-  $('#why').textContent = n >= 0 ? doubts(s).join(' ') : !same(s) ? 'Corrected by a person.' : s.sure == null ? '' : `Nothing stands out here. The model was ${s.sure} of 100 sure.`;
-  const k = official(s), l = segments(s.a, 'word'); $('#known').hidden = !k; $('#known').textContent = k ? `Official wording: ${k}` : '';
+  $('#next').hidden = !odd.length; $('#where').textContent = n >= 0 ? `${n + 1} de ${odd.length} por revisar` : odd.length ? `${odd.length} por revisar` : 'Nada llama la atención';
+  $('#why').textContent = n >= 0 ? doubts(s).join(' ') : !same(s) ? 'Corregida por una persona.' : s.sure == null ? '' : `Aquí nada llama la atención. La seguridad del modelo fue de ${s.sure} sobre 100.`;
+  const k = official(s), l = segments(s.a, 'word'); $('#known').hidden = !k; $('#known').textContent = k ? `Redacción oficial: ${k}` : '';
   $('#words').replaceChildren(...l.map(({ t, word }, i) => { // numbers in other digits have the usual ones above them
     if (!word) return t; const num = /\p{Nd}/u.test(t), e = document.createElement(num ? 'ruby' : 'span'); e.textContent = t; e.dataset.i = i; e.classList.toggle('num', num); e.classList.toggle('on', !!picked && i >= picked[0] && i <= picked[1]);
     if (num && digits(t) !== t) e.append(Object.assign(document.createElement('rt'), { textContent: digits(t) })); return e;
@@ -394,11 +395,11 @@ $('#term').addEventListener('submit', e => {
 
 /* ─── A person's part: corrections, a speaker's check, names and terms ─── */
 const edited = () => !!machine && $('#outputText').value.trim() !== machine;
-const checkedBy = () => $('#spk').checked ? $('#spkNote').value.trim() || 'someone who speaks the language' : '';
+const checkedBy = () => $('#spk').checked ? $('#spkNote').value.trim() || 'alguien que habla el idioma' : '';
 function renderTerms() {
   const n = $('#glossNote'), miss = busy ? [] : terms().map(([a, b]) => [a, b, said.filter(s => has(s.a, a) && !has(text(s), b)).length]).filter(x => x[2]);
   n.hidden = !miss.length;
-  n.textContent = miss.length ? `The source has ${miss.map(([a, b, k]) => `“${a}”, but the translation does not have “${b}”${k > 1 ? ` in ${k} places` : ''}`).join('; ')}.` : '';
+  n.textContent = miss.length ? `${miss.map(([a, b, k]) => `El original tiene «${a}», pero la traducción no tiene «${b}»${k > 1 ? ` en ${k} lugares` : ''}`).join('; ')}.` : '';
 }
 $('#outputText').addEventListener('input', () => { moved(); $('#spk').checked = false; $('#spkWho').hidden = true; renderWork(); });
 $('#spk').addEventListener('change', e => { $('#spkWho').hidden = !e.target.checked; if (e.target.checked) $('#spkNote').focus(); });
@@ -408,20 +409,20 @@ $('#gloss').addEventListener('input', () => { renderWork(); clearTimeout(glossT)
 addEventListener('kit-case', () => {
   const id = KitCase.current?.id || null;
   if (id && id !== glossCase && !$('#gloss').value) $('#gloss').value = KitCase.meta().glossary || '';
-  glossCase = id; $('#glossKept').textContent = id ? 'Kept in the open case.' : 'Open a case to keep this list; without one it is gone when you close the tab.';
+  glossCase = id; $('#glossKept').textContent = id ? 'Guardada en el caso abierto.' : 'Abre un caso para conservar esta lista; sin él, desaparece al cerrar la pestaña.';
   renderTerms();
 });
-const verdict = () => { const n = edited() && said.filter(weak).length; return [edited() ? 'Corrected by a person.' : 'As the model wrote it.', n && `${plural(n, 'sentence')} that the model was unsure of ${n > 1 ? 'are' : 'is'} as it wrote ${n > 1 ? 'them' : 'it'}.`, checkedBy() ? `Checked by ${checkedBy()}.` : 'Not checked by a speaker of the language.'].filter(Boolean).join(' '); };
+const verdict = () => { const n = edited() && said.filter(weak).length; return [edited() ? 'Corregida por una persona.' : 'Tal como la escribió el modelo.', n && `${plural(n, 'oración', 'oraciones')} sobre las que el modelo tenía dudas ${n > 1 ? 'siguen' : 'sigue'} como las escribió.`, checkedBy() ? `Revisada por ${checkedBy()}.` : 'No la ha revisado nadie que hable el idioma.'].filter(Boolean).join(' '); };
 $('#pairBtn').addEventListener('click', () => {
   const o = $('#outputText').value, rows = said.map((s, i) => [s.a, o.slice(i ? said[i - 1].to : 0, i < said.length - 1 ? s.to : undefined).trim(), doubts(s).join(' ')]), odd = rows.some(r => r[2]), whole = said.length === 1 && /\n\s*\n/.test(said[0].a);
-  const html = `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Translation of ${esc(doc?.name || 'text')}</title><style>body{font:15px/1.55 system-ui,sans-serif;margin:24px;color:#0f1720}table{border-collapse:collapse;width:100%}td,th{width:${odd ? 40 : 50}%;text-align:start;vertical-align:top;padding:8px 12px;border-top:1px solid #cdd3db;white-space:pre-wrap;overflow-wrap:anywhere}td+td+td,th+th+th{width:20%;color:#9a5200;font-size:13.5px}</style></head><body><h1>${esc(doc?.name || 'Translation')}</h1><p>${esc(langName(model, srcSel.value))} to ${esc(langName(model, tgtSel.value))}, by ${esc(MODELS[model].label)}, ${new Date().toISOString().slice(0, 10)}. ${esc(verdict())}</p>${whole ? '<p>The two texts have a different number of paragraphs, so they are shown whole. A paragraph may be missing or split.</p>' : ''}${odd ? '<p>To check: what the tool noticed. The rest can be wrong too.</p>' : ''}<table><tr><th>Source</th><th>Translation</th>${odd ? '<th>To check</th>' : ''}</tr>${rows.map(r => `<tr>${r.slice(0, odd ? 3 : 2).map((x, i) => `<td${i < 2 ? ' dir="auto"' : ''}>${esc(x)}</td>`).join('')}</tr>`).join('')}</table></body></html>`;
+  const html = `<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>Traducción de ${esc(doc?.name || 'texto')}</title><style>body{font:15px/1.55 system-ui,sans-serif;margin:24px;color:#0f1720}table{border-collapse:collapse;width:100%}td,th{width:${odd ? 40 : 50}%;text-align:start;vertical-align:top;padding:8px 12px;border-top:1px solid #cdd3db;white-space:pre-wrap;overflow-wrap:anywhere}td+td+td,th+th+th{width:20%;color:#9a5200;font-size:13.5px}</style></head><body><h1>${esc(doc?.name || 'Traducción')}</h1><p>De ${esc(langName(model, srcSel.value).toLowerCase())} a ${esc(langName(model, tgtSel.value).toLowerCase())}, con ${esc(MODELS[model].label)}, ${new Date().toISOString().slice(0, 10)}. ${esc(verdict())}</p>${whole ? '<p>Los dos textos tienen distinto número de párrafos, así que se muestran enteros. Puede que falte un párrafo o esté dividido.</p>' : ''}${odd ? '<p>Por revisar: lo que la herramienta detectó. El resto también puede estar mal.</p>' : ''}<table><tr><th>Original</th><th>Traducción</th>${odd ? '<th>Por revisar</th>' : ''}</tr>${rows.map(r => `<tr>${r.slice(0, odd ? 3 : 2).map((x, i) => `<td${i < 2 ? ' dir="auto"' : ''}>${esc(x)}</td>`).join('')}</tr>`).join('')}</table></body></html>`;
   const l = document.createElement('a'); l.href = URL.createObjectURL(new Blob([html], { type: 'text/html' })); l.download = 'translation.html'; l.click(); setTimeout(() => URL.revokeObjectURL(l.href), 5000);
 });
 // What the kit's "Save to case" button offers, and how it takes a text or file from another tool.
 window.kitCase = {
   offer() {
     const out = $('#outputText').value.trim(), src = $('#inputText').value.trim(); if (!out || busy) return [];
-    return [{ title: `Translation: “${out.replace(/\s+/g, ' ').replace(/^(.{100,160}) .*$/, '$1 …')}”`, text: `${out}\n\nOriginal (${langName(model, srcSel.value)}):\n${src}\n\n${verdict()}`, kind: 'translation', source: doc?.file ? { file: doc.file } : null, made: { by: `Translator (${MODELS[model].label})` } }];
+    return [{ title: `Traducción: «${out.replace(/\s+/g, ' ').replace(/^(.{100,160}) .*$/, '$1 …')}»`, text: `${out}\n\nOriginal (${langName(model, srcSel.value).toLowerCase()}):\n${src}\n\n${verdict()}`, kind: 'translation', source: doc?.file ? { file: doc.file } : null, made: { by: `Traducir (${MODELS[model].label})` } }];
   },
   file: () => doc?.file || null,
   async receive(f) { if (/\.txt$/i.test(f.name)) return useText(await f.text(), f.name); const dt = new DataTransfer(); dt.items.add(f); $('#file').files = dt.files; $('#file').dispatchEvent(new Event('change', { bubbles: true })); }
@@ -432,15 +433,15 @@ document.addEventListener('keydown', e => {
 
 function renderWork() {
   const src = langName(model, srcSel.value), tgt = langName(model, tgtSel.value);
-  $('#pairText').textContent = `From ${src} to ${tgt}, with ${MODELS[model].label}.`;
+  $('#pairText').textContent = `De ${src.toLowerCase()} a ${tgt.toLowerCase()}, con ${MODELS[model].label}.`;
   const out = $('#outputText').value, inp = $('#inputText').value;
-  const odd = busy ? 0 : said.filter(s => doubts(s).length).length, unit = said.some(s => s.sure != null) ? 'sentence' : 'part';
-  $('#srcSub').textContent = `${src}, ${fmt(words(inp))} words. You can edit it and translate again.`;
-  $('#outSub').textContent = out ? `${tgt}, ${fmt(words(out))} words.${busy ? '' : ' Correct it here. Above it is the source of the sentence that you are in.'}` : tgt;
+  const odd = busy ? 0 : said.filter(s => doubts(s).length).length, unit = said.some(s => s.sure != null) ? ['oración', 'oraciones'] : ['parte', 'partes'];
+  $('#srcSub').textContent = `${src}, ${fmt(words(inp))} palabras. Puedes editarlo y volver a traducir.`;
+  $('#outSub').textContent = out ? `${tgt}, ${fmt(words(out))} palabras.${busy ? '' : ' Corrígela aquí. Encima está el original de la oración en la que estás.'}` : tgt;
   $('#headline').innerHTML = busy
-    ? `Translating <b>${fmt(words(translatedFrom))}</b> words from ${esc(src)} into ${esc(tgt)}.`
-    : out ? `<b>${fmt(words(translatedFrom))}</b> words of ${esc(src)} became <b>${fmt(words(out))}</b> words of ${esc(tgt)}. ${odd ? `Check <b>${odd}</b> of ${plural(said.filter(s => letters(s.a)).length, unit)} first: “Next to check” leads you through them. ` : ''}The model can also be sure and wrong, so look for sentences that are missing or shorter than the source.`
-    : 'Nothing has been translated yet.';
+    ? `Traduciendo <b>${fmt(words(translatedFrom))}</b> palabras de ${esc(src.toLowerCase())} a ${esc(tgt.toLowerCase())}.`
+    : out ? `<b>${fmt(words(translatedFrom))}</b> palabras en ${esc(src.toLowerCase())} dieron <b>${fmt(words(out))}</b> palabras en ${esc(tgt.toLowerCase())}. ${odd ? `Revisa primero <b>${odd}</b> de ${plural(said.filter(s => letters(s.a)).length, ...unit)}: «Siguiente a revisar» te lleva por ellas. ` : ''}El modelo también puede estar seguro y equivocarse, así que busca oraciones que falten o sean más cortas que en el original.`
+    : 'Aún no se ha traducido nada.';
   $('#stopBtn').hidden = !busy;
   $('#againBtn').hidden = busy;
   $('#againBtn').disabled = loadState !== 'ready' || inp.trim() === translatedFrom;
@@ -474,17 +475,17 @@ $('#histClear').addEventListener('click', clearHistory);
 function renderHistory() {
   const h = getHistory(), on = histOn();
   $('#histOn').checked = on;
-  $('#histCnt').textContent = on ? `${h.length} saved` : (h.length ? `off, ${h.length} saved earlier` : 'off');
+  $('#histCnt').textContent = on ? `${h.length} guardadas` : (h.length ? `desactivado, ${h.length} guardadas antes` : 'desactivado');
   $('#histClear').hidden = !h.length;
   $('#histList').innerHTML = h.map((it, i) => `<button type="button" data-i="${i}">
-    <span>${esc(langName(it.model || 'nllb', it.sl))} to ${esc(langName(it.model || 'nllb', it.tl))}, ${new Date(it.ts).toLocaleString()}</span>
+    <span>De ${esc(langName(it.model || 'nllb', it.sl).toLowerCase())} a ${esc(langName(it.model || 'nllb', it.tl).toLowerCase())}, ${new Date(it.ts).toLocaleString('es')}</span>
     <span class="t">${esc(it.src.slice(0, 120))}</span></button>`).join('');
 }
 $('#histList').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b || busy) return;
   const it = getHistory()[+b.dataset.i];
   if ((it.model || 'nllb') !== model && (it.model !== 'gemma' || hasGPU)) switchModel(it.model || 'nllb');
-  doc = { text: it.src, name: 'From history', script: detectScript(it.src)?.[0] || 'unknown' };
+  doc = { text: it.src, name: 'Del historial', script: detectScript(it.src)?.[0] || 'desconocida' };
   setLangs(it.sl, it.tl);
   translatedFrom = it.src; said = (it.said || []).map(s => ({ ...s, b: s.b ?? it.tgt.slice(s.from, s.to).trim() }));
   $('#inputText').value = it.src; finish(it.tgt); machine = it.machine ?? it.tgt; $('#spk').checked = false; $('#spkWho').hidden = true;
@@ -496,7 +497,7 @@ $('#histList').addEventListener('click', e => {
 (async () => {
   const [a, b, c] = await Promise.all([...['./languages.json', './gemma-languages.json'].map(u => fetch(u).then(r => r.json())), fetch('./samples/udhr.json').then(r => r.json()).catch(() => ({}))]);
   langSets = { nllb: a, gemma: b }; declaration = c;
-  $('#testLang').append(new Option('Choose a language', ''), ...Object.keys(c).sort((x, y) => a[x].localeCompare(a[y])).map(k => new Option(a[k], k)));
+  $('#testLang').append(new Option('Elige un idioma', ''), ...Object.keys(c).sort((x, y) => a[x].localeCompare(a[y], 'es')).map(k => new Option(a[k], k)));
   fillSelects();
   setLangs(MODELS[model].defaults.src, MODELS[model].defaults.tgt);
   syncModelRadios();

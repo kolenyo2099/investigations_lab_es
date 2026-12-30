@@ -48,4 +48,4 @@ function compare(pairs, single) {
       changed: hot.length >= Math.max(3, blocks.length * .015) ? { share: hot.length / blocks.length, blocks: hot.map(b => [r(b[0], W), r(b[1], H), r(S, W), r(S, H)]) } : null };
   } finally { keep.forEach(m => m.delete()); }
 }
-onmessage = async ({ data }) => { try { await ready; postMessage({ n: data.n, out: compare(data.pairs, data.single) }); } catch (e) { postMessage({ n: data.n, error: typeof e === 'number' ? 'OpenCV ran out of memory' : e.message || String(e) }); } };
+onmessage = async ({ data }) => { try { await ready; postMessage({ n: data.n, out: compare(data.pairs, data.single) }); } catch (e) { postMessage({ n: data.n, error: typeof e === 'number' ? 'OpenCV se quedó sin memoria' : e.message || String(e) }); } };

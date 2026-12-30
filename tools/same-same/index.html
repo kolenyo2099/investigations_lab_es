@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="en">
+<html lang="es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-eval' 'wasm-unsafe-eval' data: blob:; connect-src 'self' data: blob:; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self'">
 <title>Same Same | Investigations Lab</title>
-<meta name="description" content="Compare copies of a video or photo, and line up recordings of the same event by their sound. Files stay in the browser.">
+<meta name="description" content="Compara copias de un video o una foto y alinea por el sonido grabaciones de un mismo suceso. Los archivos se quedan en el navegador.">
 <script src="../shared/kit-context.js" data-tool="same-same" defer></script>
 <link rel="stylesheet" href="../shared/toolkit.css">
 <link rel="stylesheet" href="./styles.css">
@@ -14,52 +14,52 @@
 <body>
 <div class="app">
   <header class="bar">
-    <button class="brand" id="brand" type="button" title="Back to your files">
+    <button class="brand" id="brand" type="button" title="Volver a tus archivos">
       <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 5h11v5H2zM7 12h11v4H7z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
       <b>Investigations Lab</b><span>Same Same</span>
     </button>
-    <nav class="seg" id="nav" aria-label="Screens"><button type="button" data-go="files" class="on">Files</button><button type="button" data-go="work" disabled>What belongs together</button></nav>
+    <nav class="seg" id="nav" aria-label="Pantallas"><button type="button" data-go="files" class="on">Archivos</button><button type="button" data-go="work" disabled>Qué va junto</button></nav>
     <div class="sp"></div>
   </header>
 
   <section class="screen wrap" id="scr-files">
     <div class="imp">
       <div>
-        <h1>Which files show the same thing?</h1>
-        <p class="lede">Add videos, photos or sound recordings. Same Same finds copies of one recording and shows what was changed, and lines up different recordings of the same moment so you can watch them together.</p>
+        <h1>¿Qué archivos muestran lo mismo?</h1>
+        <p class="lede">Añade videos, fotos o grabaciones de sonido. Same Same encuentra copias de una grabación y muestra qué se cambió, y alinea distintas grabaciones del mismo momento para que puedas verlas juntas.</p>
         <div class="drop" id="drop">
-          <strong>Drop files here</strong><span class="muted">or</span>
-          <button class="btn pri" type="button" id="pick">Choose files</button>
+          <strong>Suelta archivos aquí</strong><span class="muted">o</span>
+          <button class="btn pri" type="button" id="pick">Elegir archivos</button>
           <input type="file" id="file" multiple accept="image/*,video/*,audio/*,.mkv,.mov,.m4a" hidden>
-          <span class="hint">Your files stay on this device.</span>
+          <span class="hint">Tus archivos se quedan en este dispositivo.</span>
         </div>
         <p id="msg" class="imp-msg" role="status" hidden></p>
-        <details class="fmt-d"><summary>How it decides, and where it goes wrong</summary>
-          <p><b>By sound.</b> It notes every sudden sound in each recording and slides one along the other until they agree. In our tests, clips sharing at least 10 seconds of clear sound nearly always matched. Loud music on top often hides the match.</p>
-          <p><b>The same song fools it.</b> Two unrelated clips with the same song or voice-over on top will match. Always listen to both before you accept a match.</p>
-          <p><b>By picture.</b> A copy is recognised when its picture fits inside the other one, also when it was cropped, mirrored, made smaller or sped up. A copy that zooms or moves within the picture can be missed.</p>
-          <p><b>Distance.</b> Sound needs about 0.3 seconds for 100 metres. Cameras that stood far apart need a final shift by eye.</p>
-          <p>It does not say whether something is real, or which copy came first.</p></details>
+        <details class="fmt-d"><summary>Cómo decide y dónde se equivoca</summary>
+          <p><b>Por sonido.</b> Anota cada sonido repentino de cada grabación y desliza una sobre otra hasta que concuerdan. En nuestras pruebas, los clips con al menos 10 segundos de sonido claro en común casi siempre coincidieron. La música alta encima suele ocultar la coincidencia.</p>
+          <p><b>La misma canción la engaña.</b> Dos clips sin relación con la misma canción o locución encima coincidirán. Escucha siempre ambos antes de aceptar una coincidencia.</p>
+          <p><b>Por imagen.</b> Se reconoce una copia cuando su imagen encaja dentro de la otra, también si se recortó, se puso en espejo, se redujo o se aceleró. Se puede pasar por alto una copia con zoom o movimiento dentro de la imagen.</p>
+          <p><b>Distancia.</b> El sonido tarda unos 0.3 segundos en recorrer 100 metros. Las cámaras que estaban muy separadas necesitan un último ajuste a ojo.</p>
+          <p>No dice si algo es real ni qué copia fue la primera.</p></details>
       </div>
-      <aside class="imp-side"><h2 class="eyebrow">Or try a sample</h2>
-        <a class="sample" href="../learn/?same-same" target="_top"><span class="badge">4 videos · Example</span><strong>An old newsreel, posted again</strong><span class="muted">A film from 1956 about the war in Algeria comes back cropped, mirrored and with other sound. Which files belong together, and what was changed?</span><span class="go">Learn it step by step</span></a>
-        <p class="hint credit">Newsreel: <a href="https://commons.wikimedia.org/wiki/File:1956-05-21_France_Digs_in_For_Total_War_in_Algeria.ogv" target="_blank" rel="noopener">Universal Newsreel, 1956</a>, public domain. Street: <a href="https://commons.wikimedia.org/wiki/File:Rue_de_Ch%C3%A2teaudun,_Paris_June_2012.ogv" target="_blank" rel="noopener">madlag, 2012</a>, <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a>. Both were cut and made smaller. The posts were made for this example.</p>
-        <button class="sample" type="button" id="sample"><span class="badge">5 videos · Sample</span><strong>A drawn town square</strong><span class="muted">Two cameras at one invented event, two altered copies, and a clip from elsewhere</span><span class="go">Open sample</span></button>
+      <aside class="imp-side"><h2 class="eyebrow">O prueba una muestra</h2>
+        <a class="sample" href="../learn/?same-same" target="_top"><span class="badge">4 videos · Ejemplo</span><strong>Un viejo noticiero, publicado de nuevo</strong><span class="muted">Una película de 1956 sobre la guerra de Argelia reaparece recortada, en espejo y con otro sonido. ¿Qué archivos van juntos y qué se cambió?</span><span class="go">Aprender paso a paso</span></a>
+        <p class="hint credit">Noticiero: <a href="https://commons.wikimedia.org/wiki/File:1956-05-21_France_Digs_in_For_Total_War_in_Algeria.ogv" target="_blank" rel="noopener">Universal Newsreel, 1956</a>, dominio público. Calle: <a href="https://commons.wikimedia.org/wiki/File:Rue_de_Ch%C3%A2teaudun,_Paris_June_2012.ogv" target="_blank" rel="noopener">madlag, 2012</a>, <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a>. Ambos se cortaron y redujeron. Las publicaciones se crearon para este ejemplo.</p>
+        <button class="sample" type="button" id="sample"><span class="badge">5 videos · Muestra</span><strong>Una plaza dibujada</strong><span class="muted">Dos cámaras en un suceso inventado, dos copias alteradas y un clip de otro lugar</span><span class="go">Abrir muestra</span></button>
       </aside>
     </div>
     <div id="have" hidden>
-      <div class="have-h"><h2 id="have-n"></h2><button class="btn pri lg" type="button" id="go">Compare these files</button><button class="btn" type="button" id="stop" hidden>Stop</button></div>
+      <div class="have-h"><h2 id="have-n"></h2><button class="btn pri lg" type="button" id="go">Comparar estos archivos</button><button class="btn" type="button" id="stop" hidden>Detener</button></div>
       <div id="prog" hidden><p class="hint" id="prog-t" role="status"></p><div class="prog"><div></div></div></div>
       <div class="tbl-wrap" id="facts"></div>
     </div>
   </section>
 
   <section class="screen exp" id="scr-work" hidden>
-    <aside class="side" id="side" data-phone="Groups"></aside>
+    <aside class="side" id="side" data-phone="Grupos"></aside>
     <main class="main" id="main"></main>
   </section>
 </div>
-<div id="dropov" aria-hidden="true"><div>Drop to add these files</div></div>
+<div id="dropov" aria-hidden="true"><div>Suelta para añadir estos archivos</div></div>
 <script type="module" src="./app.js"></script>
 </body>
 </html>

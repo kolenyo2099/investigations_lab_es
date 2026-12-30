@@ -1,26 +1,26 @@
 <!doctype html>
-<html lang="en">
+<html lang="es">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>HRC Translate | Investigations Lab</title>
+  <title>HRC Traducir | Investigations Lab</title>
 <script src="../shared/kit-context.js" data-tool="translate" defer></script>
-  <meta name="description" content="Translate text, PDFs and Word documents in the browser. The text never leaves the device.">
+  <meta name="description" content="Traduce texto, PDF y documentos de Word en el navegador. El texto nunca sale del dispositivo.">
   <link rel="stylesheet" href="../shared/toolkit.css">
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
 <div class="app">
   <header class="bar">
-    <button class="brand" id="brand" type="button" title="Start again with new text">
+    <button class="brand" id="brand" type="button" title="Empezar de nuevo con otro texto">
       <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 1v5M10 14v5M1 10h5M14 10h5" stroke="currentColor" stroke-width="1.6"/><circle cx="10" cy="10" r="1.8" fill="currentColor"/></svg>
-      <b>Investigations Lab</b><span>HRC Translate</span>
+      <b>Investigations Lab</b><span>HRC Traducir</span>
     </button>
     <div class="hdr-ds"><span class="ds-name" id="dsName"></span></div>
-    <nav class="seg" id="nav" aria-label="Screens" hidden>
-      <button type="button" data-go="in">Bring in</button>
-      <button type="button" data-go="check">Check</button>
-      <button type="button" data-go="work">Translation</button>
+    <nav class="seg" id="nav" aria-label="Pantallas" hidden>
+      <button type="button" data-go="in">Importar</button>
+      <button type="button" data-go="check">Revisar</button>
+      <button type="button" data-go="work">Traducción</button>
     </nav>
     <div class="sp"></div>
     <p class="hint" id="status" role="status" aria-live="polite"></p>
@@ -30,40 +30,40 @@
   <section class="screen wrap" id="scr-in">
     <div class="imp">
       <div>
-        <h1>Translate text and documents on this device</h1>
-        <p class="lede">Paste text or open a document. The model runs inside this browser, so the text is never uploaded. Have someone who reads the language check anything you rely on.</p>
+        <h1>Traduce textos y documentos en este dispositivo</h1>
+        <p class="lede">Pega un texto o abre un documento. El modelo funciona dentro de este navegador, así que el texto nunca se envía a ningún sitio. Pide a alguien que lea el idioma que revise todo aquello en lo que te apoyes.</p>
         <div class="drop" id="drop">
           <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><path d="M8 4h12l6 6v20H8z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M20 4v6h6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M17 26V15m-4.5 4.5L17 15l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
-          <strong>Drop a PDF or Word document here</strong>
-          <span class="muted">or</span>
-          <button class="btn" type="button" id="pick">Choose a file</button>
+          <strong>Suelta aquí un PDF o un documento de Word</strong>
+          <span class="muted">o</span>
+          <button class="btn" type="button" id="pick">Elegir archivo</button>
           <input type="file" id="file" accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" hidden>
         </div>
         <label class="fld paste">
-          <span>Or paste the text</span>
-          <textarea id="pasteText" rows="6" placeholder="Paste or type the text you want translated."></textarea>
+          <span>O pega el texto</span>
+          <textarea id="pasteText" rows="6" placeholder="Pega o escribe el texto que quieres traducir."></textarea>
         </label>
         <p class="imp-msg err" id="impMsg" hidden></p>
-        <p class="go-row"><button class="btn pri lg" type="button" id="goCheck" disabled>Continue</button></p>
-        <details class="fmt-d"><summary>What gets downloaded, and what is kept</summary><p>The first translation fetches the model from Hugging Face (about 900 MB, or 3.1 GB for the larger one) and the program code from jsDelivr. The browser keeps both.</p></details><details class="fmt-d"><summary>What machine translation gets wrong</summary><p>It can drop clauses, reverse a negation, or get names and numbers wrong, and the result still reads well.</p></details>
+        <p class="go-row"><button class="btn pri lg" type="button" id="goCheck" disabled>Continuar</button></p>
+        <details class="fmt-d"><summary>Qué se descarga y qué se conserva</summary><p>La primera traducción trae el modelo de Hugging Face (unos 900 MB, o 3,1 GB el más grande) y el código del programa de jsDelivr. El navegador conserva ambos.</p></details><details class="fmt-d"><summary>En qué se equivoca la traducción automática</summary><p>Puede omitir frases, invertir una negación o equivocarse en nombres y números, y aun así el resultado se lee bien.</p></details>
       </div>
       <aside class="imp-side">
-        <h2 class="eyebrow">Or start with an example</h2>
+        <h2 class="eyebrow">O empieza con un ejemplo</h2>
         <div class="sample own">
-          <span class="badge">1 law · Example</span>
-          <strong>Myanmar’s military service law</strong>
-          <span class="muted">In 2024 the military began to call people up with this law from 2010. Translate it from Burmese, and find what the model made up.</span>
-          <div class="row"><a class="btn pri" href="../learn/?translate" target="_top">Learn it step by step</a><button class="btn" type="button" id="sample">Try it on your own</button></div>
-          <span class="hint">People’s Military Service Law, 4 November 2010, an excerpt. Text from the <a href="https://my.wikipedia.org/?curid=47710" target="_blank" rel="noopener">Burmese Wikipedia</a>, CC BY-SA 4.0</span>
+          <span class="badge">1 ley · Ejemplo</span>
+          <strong>La ley de servicio militar de Myanmar</strong>
+          <span class="muted">En 2024 los militares empezaron a reclutar con esta ley de 2010. Tradúcela del birmano y descubre lo que se inventó el modelo.</span>
+          <div class="row"><a class="btn pri" href="../learn/?translate" target="_top">Aprender paso a paso</a><button class="btn" type="button" id="sample">Probar por tu cuenta</button></div>
+          <span class="hint">Ley del Servicio Militar Popular, 4 de noviembre de 2010, fragmento. Texto de la <a href="https://my.wikipedia.org/?curid=47710" target="_blank" rel="noopener">Wikipedia en birmano</a>, CC BY-SA 4.0</span>
         </div>
         <div class="sample own">
-          <span class="badge">160 languages · Test</span>
-          <strong>How good is it in your language?</strong>
-          <span class="muted">Translate five articles of the Universal Declaration of Human Rights and compare them with the official wording.</span>
-          <div class="row"><select id="testLang" aria-label="Language to test"></select><button class="btn" type="button" id="test" disabled>Test it</button></div>
-          <span class="hint">Texts: <a href="https://www.ohchr.org/en/human-rights/universal-declaration/universal-declaration-human-rights/about-universal-declaration-human-rights-translation-project" target="_blank" rel="noopener">UN Human Rights Office</a>, which does not vouch for every translation, from the collection of the <a href="https://github.com/unicode-org/udhr" target="_blank" rel="noopener">Unicode Consortium</a></span>
+          <span class="badge">160 idiomas · Prueba</span>
+          <strong>¿Qué tal funciona en tu idioma?</strong>
+          <span class="muted">Traduce cinco artículos de la Declaración Universal de Derechos Humanos y compáralos con la redacción oficial.</span>
+          <div class="row"><select id="testLang" aria-label="Idioma que probar"></select><button class="btn" type="button" id="test" disabled>Probar</button></div>
+          <span class="hint">Textos: <a href="https://www.ohchr.org/en/human-rights/universal-declaration/universal-declaration-human-rights/about-universal-declaration-human-rights-translation-project" target="_blank" rel="noopener">Oficina de Derechos Humanos de la ONU</a>, que no garantiza todas las traducciones, de la colección del <a href="https://github.com/unicode-org/udhr" target="_blank" rel="noopener">Consorcio Unicode</a></span>
         </div>
-        <p class="hint">PDFs need real text in them; a scanned page is only a picture. Turn it into text with the <a href="../ocr/">Text Reader</a> first.</p>
+        <p class="hint">Los PDF necesitan texto real; una página escaneada es solo una imagen. Conviértela antes en texto con el <a href="../ocr/">Lector de texto</a>.</p>
       </aside>
     </div>
   </section>
@@ -72,38 +72,38 @@
   <section class="screen wrap" id="scr-check" hidden>
     <div class="rev">
       <div>
-        <p class="eyebrow">Check what was read</p>
+        <p class="eyebrow">Revisa lo que se leyó</p>
         <h2 id="ckTitle"></h2>
         <ul class="checks" id="checks"></ul>
         <details class="mapping">
-          <summary>Text as it will be sent to the model</summary>
+          <summary>Texto tal como se enviará al modelo</summary>
           <pre class="preview" id="preview"></pre>
         </details>
       </div>
       <div class="rev-side">
-        <label class="fld"><span>From</span><select id="srcLang"></select></label>
-        <p><button class="lnk" type="button" id="swapBtn">Swap the two languages</button></p>
-        <label class="fld"><span>To</span><select id="tgtLang"></select></label>
+        <label class="fld"><span>De</span><select id="srcLang"></select></label>
+        <p><button class="lnk" type="button" id="swapBtn">Intercambiar los dos idiomas</button></p>
+        <label class="fld"><span>A</span><select id="tgtLang"></select></label>
         <p class="note" id="lowNote" hidden></p>
         <details class="fsec" id="moreOpts">
-          <summary class="fsec-h">More options: translation model</summary>
+          <summary class="fsec-h">Más opciones: modelo de traducción</summary>
           <div class="models">
             <label class="mode" id="mode-nllb">
               <input type="radio" name="model" value="nllb">
-              <strong>NLLB-200, 600M (default)</strong>
-              <span>Covers about 200 languages, including many with little written material online, and runs in any current browser. It downloads about 900 MB once.</span>
-              <span>Licence: CC-BY-NC-4.0, which allows non-commercial use only.</span>
+              <strong>NLLB-200, 600M (predeterminado)</strong>
+              <span>Abarca unos 200 idiomas, incluidos muchos con poco material escrito en internet, y funciona en cualquier navegador actual. Descarga unos 900 MB una sola vez.</span>
+              <span>Licencia: CC-BY-NC-4.0, que solo permite el uso no comercial.</span>
             </label>
             <label class="mode" id="mode-gemma">
               <input type="radio" name="model" value="gemma">
               <strong>TranslateGemma 4B</strong>
-              <span>Usually more accurate on the roughly 50 languages it covers, but slower, and it needs a browser with WebGPU and a 3.1 GB download.</span>
-              <span>Licence: the Gemma Terms of Use, which prohibit some uses.</span>
+              <span>Suele ser más preciso en los cerca de 50 idiomas que abarca, pero es más lento y necesita un navegador con WebGPU y una descarga de 3,1 GB.</span>
+              <span>Licencia: los Gemma Terms of Use, que prohíben algunos usos.</span>
             </label>
           </div>
         </details>
-        <button class="btn pri lg" type="button" id="translateBtn">Translate</button>
-        <p class="hint">You can also press Ctrl or Cmd and Enter.</p>
+        <button class="btn pri lg" type="button" id="translateBtn">Traducir</button>
+        <p class="hint">También puedes pulsar Ctrl o Cmd e Intro.</p>
       </div>
     </div>
   </section>
@@ -111,56 +111,56 @@
   <!-- 3. Work -->
   <section class="screen" id="scr-work" hidden>
     <div class="exp">
-      <aside class="side" data-phone="Languages, names and history" aria-label="Languages, names and history">
+      <aside class="side" data-phone="Idiomas, nombres e historial" aria-label="Idiomas, nombres e historial">
         <div class="fsec">
-          <h3 class="fsec-h">Languages</h3>
+          <h3 class="fsec-h">Idiomas</h3>
           <p class="hint" id="pairText"></p>
-          <button class="lnk" type="button" id="changeBtn">Change the languages or the model</button>
+          <button class="lnk" type="button" id="changeBtn">Cambiar los idiomas o el modelo</button>
         </div>
         <div class="fsec">
-          <h3 class="fsec-h">Checked by a person</h3>
-          <label class="chk"><input type="checkbox" id="spk"> Someone who speaks the language has checked it</label>
-          <label class="fld" id="spkWho" hidden><span>Who, and what they changed</span><input type="text" id="spkNote" maxlength="200"></label>
-          <p class="hint">You can correct the translation directly. The download says whether it was corrected and checked.</p>
+          <h3 class="fsec-h">Revisión humana</h3>
+          <label class="chk"><input type="checkbox" id="spk"> La ha revisado alguien que habla el idioma</label>
+          <label class="fld" id="spkWho" hidden><span>Quién y qué cambió</span><input type="text" id="spkNote" maxlength="200"></label>
+          <p class="hint">Puedes corregir la traducción directamente. La descarga indica si se corrigió y revisó.</p>
         </div>
         <details class="fsec" id="glossSec">
-          <summary class="fsec-h">Names and terms</summary>
-          <p class="hint">One per line, as they are written and as they should be translated: قناة = channel. Or click the words in the source above the translation. The model cannot be told to follow them, so the tool looks for each one afterwards and says where it is missing.</p>
-          <textarea id="gloss" aria-label="Names and terms" rows="5" dir="auto" style="width:100%;font:14px/1.5 var(--sans);border:1px solid var(--line-2);border-radius:3px;padding:6px 8px"></textarea>
+          <summary class="fsec-h">Nombres y términos</summary>
+          <p class="hint">Uno por línea, como se escribe y como debe traducirse: قناة = canal. O haz clic en las palabras del original, encima de la traducción. No se le puede pedir al modelo que los respete, así que la herramienta busca cada uno después e indica dónde falta.</p>
+          <textarea id="gloss" aria-label="Nombres y términos" rows="5" dir="auto" style="width:100%;font:14px/1.5 var(--sans);border:1px solid var(--line-2);border-radius:3px;padding:6px 8px"></textarea>
           <p class="hint" id="glossKept"></p>
         </details>
         <details class="fsec" id="histSec">
-          <summary class="fsec-h">History <span class="cnt" id="histCnt">off</span></summary>
-          <label class="chk"><input type="checkbox" id="histOn"> Keep a history of translations</label>
-          <p class="hint">History is stored unencrypted in this browser, where anyone who uses this computer can read it, and turning it off deletes it.</p>
+          <summary class="fsec-h">Historial <span class="cnt" id="histCnt">desactivado</span></summary>
+          <label class="chk"><input type="checkbox" id="histOn"> Conservar un historial de traducciones</label>
+          <p class="hint">El historial se guarda sin cifrar en este navegador, donde cualquiera que use esta computadora puede leerlo; al desactivarlo se borra.</p>
           <div class="hist" id="histList"></div>
-          <button class="lnk" type="button" id="histClear" hidden>Clear history</button>
+          <button class="lnk" type="button" id="histClear" hidden>Borrar historial</button>
         </details>
       </aside>
       <main class="main">
         <p class="headline" id="headline"></p>
         <div class="run">
-          <p class="hint" id="progText" role="status">Nothing translated yet.</p>
+          <p class="hint" id="progText" role="status">Aún no se ha traducido nada.</p>
           <div class="prog" aria-hidden="true"><div id="progFill"></div></div>
-          <button class="btn sm" type="button" id="stopBtn" hidden>Stop</button>
-          <button class="btn sm" type="button" id="againBtn">Translate again</button>
+          <button class="btn sm" type="button" id="stopBtn" hidden>Detener</button>
+          <button class="btn sm" type="button" id="againBtn">Volver a traducir</button>
         </div>
         <p class="note" id="lowNote2" hidden></p>
         <div class="pair">
           <section class="card">
-            <header class="card-h"><div><h3>Source</h3><p class="sub" id="srcSub"></p></div></header>
-            <textarea id="inputText" aria-label="Source text"></textarea>
+            <header class="card-h"><div><h3>Original</h3><p class="sub" id="srcSub"></p></div></header>
+            <textarea id="inputText" aria-label="Texto original"></textarea>
           </section>
           <section class="card">
-            <header class="card-h"><div><h3>Translation</h3><p class="sub" id="outSub"></p></div><div class="ctl"><button class="btn sm" type="button" id="copyBtn">Copy</button><button class="btn sm" type="button" id="pairBtn">Download both side by side</button></div></header>
+            <header class="card-h"><div><h3>Traducción</h3><p class="sub" id="outSub"></p></div><div class="ctl"><button class="btn sm" type="button" id="copyBtn">Copiar</button><button class="btn sm" type="button" id="pairBtn">Descargar ambos en paralelo</button></div></header>
             <div id="strip" hidden>
-              <div class="row"><button class="btn sm" type="button" id="next">Next to check</button><span class="hint" id="where"></span></div>
-              <p id="words" dir="auto" title="Click a word to add it to the names and terms"></p>
-              <form id="term" hidden><b id="termSrc" dir="auto"></b><span>=</span><input type="text" id="termTo" autocomplete="off" aria-label="How it should be translated" placeholder="How it should be translated"><button class="btn sm">Add to names and terms</button></form>
+              <div class="row"><button class="btn sm" type="button" id="next">Siguiente a revisar</button><span class="hint" id="where"></span></div>
+              <p id="words" dir="auto" title="Haz clic en una palabra para añadirla a los nombres y términos"></p>
+              <form id="term" hidden><b id="termSrc" dir="auto"></b><span>=</span><input type="text" id="termTo" autocomplete="off" aria-label="Cómo debe traducirse" placeholder="Cómo debe traducirse"><button class="btn sm">Añadir a nombres y términos</button></form>
               <p id="why" role="status"></p>
               <p id="known" hidden></p>
             </div>
-            <textarea id="outputText" aria-label="Translation" readonly></textarea>
+            <textarea id="outputText" aria-label="Traducción" readonly></textarea>
             <p class="hint" id="glossNote" role="status" style="padding:0 14px 10px" hidden></p>
           </section>
         </div>
@@ -168,7 +168,7 @@
     </div>
   </section>
 </div>
-<div id="dropov"><div>Drop the document to read it</div></div>
+<div id="dropov"><div>Suelta el documento para leerlo</div></div>
 <script type="module" src="./app.js"></script>
 </body>
 </html>

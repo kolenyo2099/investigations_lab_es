@@ -1,249 +1,249 @@
 # Standpoint
 
-Standpoint matches a photo, or one frame of a video, with a map or a satellite picture inside the browser. It needs no Street View. Mark the same spots in both, and it answers:
+Standpoint cruza una foto, o un fotograma de un video, con un mapa o una imagen satelital dentro del navegador. No necesita Street View. Marca los mismos puntos en los dos y responde:
 
-- **Where did the camera stand, and which way did it face?**
-- **How large are things in the picture?** People, signs, walls, and the distance between two spots on the ground.
-- **Does a second person get the same answer?** They can repeat it without seeing the first one.
-- **What does the scene look like in 3D?** An extra step after the answer, for those who want it: the photo on the ground and on the walls of the buildings, to be turned and looked at from all sides.
+- **¿Dónde estaba la cámara y hacia dónde apuntaba?**
+- **¿Qué tamaño tienen las cosas de la imagen?** Personas, carteles, paredes y la distancia entre dos puntos del suelo.
+- **¿Obtiene una segunda persona la misma respuesta?** Puede repetirlo sin ver la primera.
+- **¿Cómo se ve la escena en 3D?** Un paso adicional después de la respuesta, para quien lo quiera: la foto sobre el suelo y sobre las paredes de los edificios, para girarla y mirarla desde todos los lados.
 
-Every answer comes with a range. The camera is only ever worked out from the marks; nobody can push it into place by hand. A good fit is still a lead, not proof: similar places can fit too.
+Cada respuesta viene con un rango. La cámara solo se calcula a partir de las marcas; nadie puede colocarla a mano. Un buen ajuste sigue siendo una pista, no una prueba: lugares parecidos también pueden encajar.
 
-It is meant for people who have never done this. The page asks for one thing at a time, in plain words, and shows only the buttons that are of use at that moment.
+Está pensada para personas que nunca han hecho esto. La página pide una cosa a la vez, con palabras sencillas, y muestra solo los botones útiles en ese momento.
 
-## The example
+## El ejemplo
 
-The regional hospital in Chernihiv, Ukraine, was [hit by artillery fire on 3 March 2022](https://www.pbs.org/wgbh/frontline/interactive/ap-russia-war-crimes-ukraine/event/chernihiv-hospital-hit-by-artillery-fire-at-least-). The example asks where the person stood who took [this photo](https://commons.wikimedia.org/wiki/File:Chernihiv_regional_hospital.jpg) on 11 April 2022. “Learn it step by step” leads through everything that was done, in the tool itself: finding the place, all 14 marks, reading and checking the answer, the four buildings in 3D, measuring and saving. It lives in [`../learn/`](../learn/README.md) and uses the marks of the finished example, so it ends with the same numbers. “Try it on your own” opens the photo at the right place; “See it finished” opens it with 14 marks, and “3D scene” then shows the hospital as four buildings. The photo is by Star61, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), made smaller. It is also in the picture of this tool in `images/tools/`, under the same licence.
+El hospital regional de Chernígov, Ucrania, fue [alcanzado por fuego de artillería el 3 de marzo de 2022](https://www.pbs.org/wgbh/frontline/interactive/ap-russia-war-crimes-ukraine/event/chernihiv-hospital-hit-by-artillery-fire-at-least-). El ejemplo pregunta dónde estaba la persona que tomó [esta foto](https://commons.wikimedia.org/wiki/File:Chernihiv_regional_hospital.jpg) el 11 de abril de 2022. «Aprender paso a paso» recorre todo lo que se hizo, en la propia herramienta: encontrar el lugar, las 14 marcas, leer y comprobar la respuesta, los cuatro edificios en 3D, medir y guardar. Está en [`../learn/`](../learn/README.md) y usa las marcas del ejemplo terminado, así que acaba con las mismas cifras. «Probar por tu cuenta» abre la foto en el lugar correcto; «Ver terminado» la abre con 14 marcas, y «Escena 3D» muestra entonces el hospital como cuatro edificios. La foto es de Star61, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), reducida. También está en la imagen de esta herramienta en `images/tools/`, bajo la misma licencia.
 
-The marks lie on Esri's picture of 23 August 2018 (0.31 m a pixel), taken from a fixed version of its archive, so that the example stays as it is. Five are on the ground. Nine are on the building, whose foot is hidden by rubble, bushes and a wall; eight of these share a height with others. The camera stood within 7.9 × 3.3 m, which counts as medium: ± 9.5% of the 42 m to the marks. Where the photographer really stood is not known, so this is not a test of the tool. Three things can be checked. Each mark was left out in turn and looked for with the others: half of them were found to within 0.58 m, the farthest to within 2.01 m. The lens worked out from the stripes of the crossing alone, without any map, is 25.5 mm (24.8 to 26.4), at the lower end of the range of the finished example (25 to 32 mm). And the heights: the roof of the low wing, one storey on a raised basement, comes out at 6.5 m (5.9 to 7.4), the top corner of the main building, three storeys and an attic on such a basement, at 16.9 m (15.7 to 18.5). For the 3D scene the building was outlined again, on its own, and six corners of its roofs were put in place in the photo, which moved the outlines by 0.2 to 0.4 m: the main building comes out at 16.6 m (15.4 to 18.4), the three low wings at 6.5 to 6.6 m (5.8 to 7.6). The marks and outlines were set during development, not by an independent person.
+Las marcas están sobre la imagen de Esri del 23 de agosto de 2018 (0.31 m por píxel), tomada de una versión fija de su archivo, para que el ejemplo se mantenga igual. Cinco están en el suelo. Nueve están en el edificio, cuya base ocultan escombros, arbustos y un muro; ocho de ellas comparten altura con otras. La cámara estaba dentro de 7.9 × 3.3 m, lo que cuenta como media: ± 9.5% de los 42 m hasta las marcas. No se sabe dónde estaba realmente quien tomó la foto, así que esto no es una prueba de la herramienta. Se pueden comprobar tres cosas. Cada marca se dejó fuera por turnos y se buscó con las demás: la mitad se encontró con un margen de 0.58 m, la más alejada con 2.01 m. La lente calculada solo a partir de las franjas del paso de peatones, sin ningún mapa, es de 25.5 mm (de 24.8 a 26.4), en el extremo inferior del rango del ejemplo terminado (de 25 a 32 mm). Y las alturas: el techo del ala baja, una planta sobre un sótano elevado, sale a 6.5 m (de 5.9 a 7.4); la esquina superior del edificio principal, tres plantas y un ático sobre un sótano así, a 16.9 m (de 15.7 a 18.5). Para la escena 3D el edificio se volvió a contornear por separado, y seis esquinas de sus techos se colocaron en la foto, lo que movió los contornos de 0.2 a 0.4 m: el edificio principal sale a 16.6 m (de 15.4 a 18.4), las tres alas bajas a 6.5 a 6.6 m (de 5.8 a 7.6). Las marcas y los contornos se pusieron durante el desarrollo, no por una persona independiente.
 
-## How it works
+## Cómo funciona
 
-`solver.js` holds the calculations and needs neither a page nor a library.
+`solver.js` contiene los cálculos y no necesita ni página ni biblioteca.
 
-- **One question at a time.** The line above the pictures says what to do now: find the place, mark a spot in the photo, mark the same spot from above, say whether it is on the ground and, if not, whether it is level with another mark. A click while a question about a mark is open corrects that mark and does not start another one. From the fourth mark on a frame shows the part of the photo, one of nine, where one more should shorten the area most. Parts in which nothing was found, or that have three marks already, are left out, and where the difference is small, a part without marks comes first. The frame never shows where a mark belongs, since that is for a person to see, and a spot outside it counts just as much. When a mark does not fit the others, the page says which one and asks to look at it again. With eight marks and an answer that is at least medium, or when someone presses “Show the result”, the numbers appear, and it turns to checking, measuring and saving. As long as the answer counts as low, the page says what is missing for medium, mostly how short the area has to be. `guide()` in `app.js` holds all of this.
-- **Finding the way around.** Nobody has to zoom. Once a spot is marked in both pictures, roughly is enough, both glide to it, and a click on the right spot corrects the mark. The mark is drawn with an open middle, so that the spot stays in sight. After the answer both show everything again, or go back to where someone had moved and zoomed them. As soon as the direction of the camera is known to within 90°, the satellite picture is turned like the photo. If someone has already turned it by hand, it stays as it is, unless it is clearly turned the wrong way. On a phone the photo makes room for the satellite picture while a spot is looked for there; a small cut-out shows the spot. A mark can only be dragged once it has been picked, so nobody moves one while moving the picture. A click near the corner of a building on the map takes that corner; on a satellite picture only a click right on it does. While a spot is looked for on a map that is far out, the other marks are small dots, so that their numbers do not hide it.
-- **Looking again.** Before saving, the page suggests two checks: the photo laid on the map, and going through the marks one by one, the one that fits the others least first, with how far away they put it. A mark that someone is not sure of counts as three times less exact, and is listed as such. If the photo does not line up with the map, the answer counts as low until a mark is changed.
-- **One camera.** A camera is 13 numbers: its spot, its direction, the zoom, the centre and bend of the lens, the slope of the ground, and the height of the street against the feet of the buildings. Each satellite picture that was marked on adds two, for how far it lies from the map or from the other picture. When roofs are marked on it, it adds two more: how far roofs are shifted there, to the east and to the north, for each metre of height. Marks that are level with each other add one, their height. The solver tries spots all around the marks with ten lenses, then improves the best ones step by step (Levenberg-Marquardt).
-- **Unknown stays unknown.** Zoom, crop, lens, slope and pavement are never asked for or guessed by AI. Each may vary within limits that are written in `problem()`.
-- **300 calculations.** Every mark and everything assumed is moved by its likely error, one mark is left out in case it is wrong, and the camera is worked out again. The area on the map and every range hold 95% of those answers. Likely errors: 2 pixels for a click in a 1920 × 1080 picture and more in larger ones, 0.5 m for a corner of a map outline, 0.75 m for a spot set by hand and more when zoomed out or on a coarse picture, 3 cm for a known size.
-- **A poor map, or a wrong mark?** Neither is known beforehand. So every case is worked out: the errors of the map as above, twice and four times as large, and, with six marks or more, each mark in turn being on the wrong spot. The 300 calculations are shared out by how well the marks support each case. If more than 60% go to one mark being wrong, or to one of two, the page shows its number. With four marks nothing would show that one is wrong. From five on the tool allows for one wrong mark, and the area often gets longer at first, see “Where one more mark helps”. So the area appears on the map with the sixth mark, or when someone asks for the result.
-- **Satellite pictures.** Spots can be marked on the picture alone, or together with corners of the map; the shift between the two is then worked out as well. With the picture alone, the place found is as far off as the picture is. What Esri states about that stands beside the coordinates; it [explains the figure](https://github.com/Esri/wayback) as the distance from the true location that things in the picture stay within. That does not hold for everything: a terrace at the edge of a cliff lies up to 4 m apart on three pictures stated as 0.1 to 0.15 m. The date and the size of a pixel are shown too, as Esri gives them for the zoom on screen. Where the finest version is missing, the next coarser one is shown, and marks on it count as less exact. Of 44 built-up places in 19 countries with little or no Street View, 25 had 0.3 to 0.5 m a pixel, 14 had 0.5 to 0.6 m and 5 had 1.0 to 1.2 m; 37 of the pictures were taken in 2024 or later.
-- **Older pictures.** Press the date above the map. Esri keeps every version of its map since 2014 in an [archive](https://livingatlas.arcgis.com/wayback/). The day a version came out says little about the day its pictures were taken, so the list shows each picture of this place once, by the day it was taken, and names the one closest to the date in the file of the photo. Esri finds most of these days within seconds and a few only after a minute; what is known can be used at once. Each mark remembers the picture it was set on. Two pictures of the same place can lie metres apart. So marks may be spread over several of them, and the shifts between them are worked out together with the camera.
-- **Roofs.** A satellite hardly ever looks straight down, so on its pictures roofs lie beside their own walls: the higher the further, and all in the same direction. That shift is worked out together with the camera. A mark that is not on the ground can be at any height from a step to a tower block: it is expected 8 m up, give or take 16, and never below the ground. This is what makes it possible to use a photo in which rubble, cars or bushes hide the foot of every wall.
-- **Same height.** The corners of one flat roof are level with each other. The page asks about it as soon as a second mark is not on the ground, and shows the whole photo to compare them. Marks that are level share one height. This makes the answer much more exact, see the table.
-- **How sure.** Half the length of the area is compared with the distance to the marks: that of the middle one, or the average of the two in the middle. Up to 15% counts as medium. More than that counts as low, and so do fewer than six marks, marks that do not agree, and a photo that does not line up by eye. High needs 5% or less, and a second person whose answer lies within 5% too. The limits come from [Blender Visual Investigation](https://blendervisualinvestigation.com/knowledge-base/docs/techniques/foundation-preparation/scale-estimation/), which sets them for the size of a scene; here they are used for the place of the camera. As its [guide to camera matching](https://blendervisualinvestigation.com/knowledge-base/docs/techniques/foundation-preparation/camera-matching/) advises, the answer is also tested on what was not used for it: every mark is left out in turn and looked for with the others.
-- **Photo on the map.** At the press of a button, the photo is laid on the ground as seen from above. Where the map has no outlines to compare, kerbs, paths and road markings should line up.
-- **Measuring.** A line of sight is followed through the photo to the street, and up from there. Pull a mark up along the edge of a wall and the wall gets a height; a building on the map becomes a simple block.
-- **The scene in 3D.** Someone clicks the corners of a building from above, or the building itself where the map shows it, and then its top edge in the photo. The line of sight through that spot is followed to the wall, which gives the height. Yellow lines then show in the photo where the building would stand, and the question is whether they follow it. If not, their corners can be dragged in the photo. One corner takes the building along sideways, a second one also nearer or farther, and each stays where it was put. That matters most where no roof was marked on the satellite picture, since nothing tells then how far roofs are shifted there. The photo is laid on the ground and on every wall that the camera could see; what it does not show stays grey, and nothing is made up. Roofs and surroundings come from the satellite picture, with its date, since it can be older than what the photo shows. “From the camera” always looks like the photo, because the photo was laid on the scene from that spot, so the page says that it proves nothing. A thing that stands in front, like a tree, a car or a person, is painted flat on what lies behind it, and so is the sky where a wall is gone. Each building has a height, a distance and a range for both, and the table says how its outline was made. That follows the advice of Blender Visual Investigation to [give every dimension as a range, with what it rests on](https://blendervisualinvestigation.com/knowledge-base/docs/techniques/foundation-preparation/uncertainty-and-error-ranges/).
-- **Second look.** The first answer is hidden, also in the saved project, until the second person has finished. Then both are listed side by side.
+- **Una pregunta a la vez.** La línea sobre las imágenes dice qué hacer ahora: encontrar el lugar, marcar un punto en la foto, marcar el mismo punto desde arriba, decir si está en el suelo y, si no, si está a la altura de otra marca. Un clic mientras hay abierta una pregunta sobre una marca corrige esa marca y no empieza otra. A partir de la cuarta marca un recuadro muestra la parte de la foto, una de nueve, donde otra debería reducir más el área. Se omiten las partes en las que no se encontró nada o que ya tienen tres marcas, y donde la diferencia es pequeña, va primero una parte sin marcas. El recuadro nunca muestra dónde va una marca, porque eso lo tiene que ver una persona, y un punto fuera de él cuenta igual. Cuando una marca no encaja con las demás, la página dice cuál y pide volver a mirarla. Con ocho marcas y una respuesta al menos media, o cuando alguien pulsa «Ver el resultado», aparecen las cifras y pasa a comprobar, medir y guardar. Mientras la respuesta cuente como baja, la página dice qué falta para llegar a media, sobre todo cuán corta tiene que ser el área. `guide()` en `app.js` contiene todo esto.
+- **Orientarse.** Nadie tiene que acercar. Cuando un punto está marcado en las dos imágenes, aunque sea aproximadamente, las dos se deslizan hasta él, y un clic en el punto correcto corrige la marca. La marca se dibuja con el centro abierto, para que el punto siga a la vista. Después de la respuesta las dos vuelven a mostrarlo todo, o regresan a donde alguien las había movido y ampliado. En cuanto la dirección de la cámara se conoce con un margen de 90°, la imagen satelital se gira como la foto. Si alguien ya la giró a mano, se queda como está, salvo que esté claramente girada al revés. En un teléfono la foto deja sitio a la imagen satelital mientras se busca allí un punto; un pequeño recorte muestra el punto. Una marca solo se puede arrastrar una vez seleccionada, así que nadie mueve una mientras mueve la imagen. Un clic cerca de la esquina de un edificio en el mapa toma esa esquina; en una imagen satelital solo un clic justo encima lo hace. Mientras se busca un punto en un mapa muy alejado, las demás marcas son puntitos, para que sus números no lo tapen.
+- **Volver a mirar.** Antes de guardar, la página sugiere dos comprobaciones: la foto puesta sobre el mapa, y repasar las marcas una por una, primero la que peor encaja con las demás, indicando a qué distancia la sitúan. Una marca de la que alguien no está seguro cuenta como tres veces menos exacta y se señala como tal. Si la foto no coincide con el mapa, la respuesta cuenta como baja hasta que se cambie una marca.
+- **Una cámara.** Una cámara son 13 números: su posición, su dirección, el zoom, el centro y la distorsión de la lente, la pendiente del terreno y la altura de la calle respecto a la base de los edificios. Cada imagen satelital en la que se marcó añade dos, por la distancia a la que está del mapa o de la otra imagen. Cuando en ella se marcan techos, añade dos más: cuánto se desplazan los techos allí, hacia el este y hacia el norte, por cada metro de altura. Las marcas que están a la misma altura añaden uno, su altura. El algoritmo prueba posiciones alrededor de las marcas con diez lentes y después mejora las mejores paso a paso (Levenberg-Marquardt).
+- **Lo desconocido sigue desconocido.** El zoom, el recorte, la lente, la pendiente y la acera nunca se preguntan ni los adivina la IA. Cada uno puede variar dentro de los límites escritos en `problem()`.
+- **300 cálculos.** Cada marca y todo lo supuesto se mueve según su error probable, se deja fuera una marca por si está mal y se vuelve a calcular la cámara. El área del mapa y cada rango contienen el 95% de esas respuestas. Errores probables: 2 píxeles para un clic en una imagen de 1920 × 1080 y más en las más grandes, 0.5 m para una esquina de un contorno del mapa, 0.75 m para un punto puesto a mano y más si se está alejado o en una imagen poco nítida, 3 cm para un tamaño conocido.
+- **¿Un mapa deficiente o una marca errónea?** Ninguna de las dos cosas se sabe de antemano. Así que se calculan todos los casos: los errores del mapa como arriba, el doble y el cuádruple, y, con seis marcas o más, cada marca por turnos como si estuviera en el punto equivocado. Los 300 cálculos se reparten según lo bien que las marcas apoyan cada caso. Si más del 60% corresponde a que una marca está mal, o una de dos, la página muestra su número. Con cuatro marcas nada mostraría que una está mal. A partir de cinco la herramienta admite una marca errónea, y el área suele alargarse al principio; ver «Dónde ayuda una marca más». Por eso el área aparece en el mapa con la sexta marca, o cuando alguien pide el resultado.
+- **Imágenes satelitales.** Los puntos se pueden marcar solo en la imagen, o junto con esquinas del mapa; entonces también se calcula el desplazamiento entre ambos. Solo con la imagen, el lugar hallado está tan desplazado como lo esté la imagen. Lo que Esri declara al respecto aparece junto a las coordenadas; [explica la cifra](https://github.com/Esri/wayback) como la distancia a la ubicación real dentro de la que se mantienen las cosas de la imagen. Eso no vale para todo: una terraza al borde de un acantilado está hasta 4 m separada en tres imágenes declaradas con 0.1 a 0.15 m. También se muestran la fecha y el tamaño de un píxel, tal como Esri los da para el zoom en pantalla. Donde falta la versión más nítida, se muestra la siguiente menos nítida, y las marcas en ella cuentan como menos exactas. De 44 lugares urbanizados en 19 países con poco o ningún Street View, 25 tenían de 0.3 a 0.5 m por píxel, 14 de 0.5 a 0.6 m y 5 de 1.0 a 1.2 m; 37 de las imágenes se tomaron en 2024 o después.
+- **Imágenes antiguas.** Pulsa la fecha sobre el mapa. Esri conserva todas las versiones de su mapa desde 2014 en un [archivo](https://livingatlas.arcgis.com/wayback/). El día en que salió una versión dice poco sobre el día en que se tomaron sus imágenes, así que la lista muestra cada imagen de este lugar una vez, por el día en que se tomó, e indica la más cercana a la fecha del archivo de la foto. Esri encuentra la mayoría de estos días en segundos y unos pocos solo al cabo de un minuto; lo que ya se sabe se puede usar de inmediato. Cada marca recuerda la imagen en la que se puso. Dos imágenes del mismo lugar pueden estar a metros de distancia. Por eso las marcas pueden repartirse entre varias, y los desplazamientos entre ellas se calculan junto con la cámara.
+- **Techos.** Un satélite casi nunca mira en vertical, así que en sus imágenes los techos quedan al lado de sus propias paredes: cuanto más altos, más lejos, y todos en la misma dirección. Ese desplazamiento se calcula junto con la cámara. Una marca que no está en el suelo puede estar a cualquier altura, desde un escalón hasta una torre: se espera a 8 m, con un margen de 16, y nunca bajo el suelo. Esto permite usar una foto en la que escombros, autos o arbustos ocultan la base de todas las paredes.
+- **Misma altura.** Las esquinas de un mismo techo plano están al mismo nivel. La página lo pregunta en cuanto una segunda marca no está en el suelo, y muestra la foto entera para compararlas. Las marcas al mismo nivel comparten una altura. Esto hace la respuesta mucho más exacta, ver la tabla.
+- **Qué tan seguro.** La mitad del largo del área se compara con la distancia a las marcas: la de la del medio, o el promedio de las dos del medio. Hasta un 15% cuenta como media. Más cuenta como baja, igual que menos de seis marcas, marcas que no concuerdan y una foto que no coincide a simple vista. Alta requiere un 5% o menos y una segunda persona cuya respuesta esté también dentro del 5%. Los límites vienen de [Blender Visual Investigation](https://blendervisualinvestigation.com/knowledge-base/docs/techniques/foundation-preparation/scale-estimation/), que los fija para el tamaño de una escena; aquí se usan para la posición de la cámara. Como aconseja su [guía de ajuste de cámara](https://blendervisualinvestigation.com/knowledge-base/docs/techniques/foundation-preparation/camera-matching/), la respuesta también se prueba con lo que no se usó para ella: cada marca se deja fuera por turnos y se busca con las demás.
+- **Foto sobre el mapa.** Al pulsar un botón, la foto se extiende sobre el suelo vista desde arriba. Donde el mapa no tiene contornos con los que comparar, deberían coincidir bordillos, caminos y marcas viales.
+- **Medir.** Se sigue una línea de visión a través de la foto hasta la calle, y desde allí hacia arriba. Arrastra una marca hacia arriba por el borde de una pared y la pared obtiene una altura; un edificio del mapa se convierte en un bloque sencillo.
+- **La escena en 3D.** Alguien hace clic en las esquinas de un edificio vistas desde arriba, o en el propio edificio donde el mapa lo muestra, y después en su borde superior en la foto. Se sigue la línea de visión por ese punto hasta la pared, lo que da la altura. Entonces unas líneas amarillas muestran en la foto dónde estaría el edificio, y la pregunta es si lo siguen. Si no, sus esquinas se pueden arrastrar en la foto. Una esquina lleva el edificio hacia un lado, una segunda también más cerca o más lejos, y cada una se queda donde se puso. Eso importa sobre todo donde no se marcó ningún techo en la imagen satelital, pues entonces nada dice cuánto se desplazan allí los techos. La foto se extiende sobre el suelo y sobre todas las paredes que la cámara podía ver; lo que no muestra queda en gris, y no se inventa nada. Los techos y los alrededores vienen de la imagen satelital, con su fecha, ya que puede ser más antigua que lo que muestra la foto. «Desde la cámara» siempre se parece a la foto, porque la foto se proyectó sobre la escena desde ese punto, así que la página dice que no demuestra nada. Algo que está delante, como un árbol, un auto o una persona, aparece pintado plano sobre lo que hay detrás, y lo mismo el cielo donde una pared ya no está. Cada edificio tiene una altura, una distancia y un rango para ambas, y la tabla dice cómo se hizo su contorno. Eso sigue el consejo de Blender Visual Investigation de [dar cada dimensión como un rango, con aquello en lo que se basa](https://blendervisualinvestigation.com/knowledge-base/docs/techniques/foundation-preparation/uncertainty-and-error-ranges/).
+- **Segunda revisión.** La primera respuesta está oculta, también en el proyecto guardado, hasta que la segunda persona haya terminado. Entonces se muestran las dos una al lado de la otra.
 
-`model.js` draws the outlines of buildings over the photo, works out which piece of the photo belongs on which wall, and writes the 3D file for Blender and other programs: a `.glb` in metres, with the camera, the buildings and the photo laid on them. The satellite picture is only shown on the page and in pictures of it, with its credit; it is not in the file. `scene.js` shows the scene in 3D without any library. `photo.js`, `map.js` and `handles.js` are the two panes, `app.js` the rest of the page.
+`model.js` dibuja los contornos de los edificios sobre la foto, calcula qué parte de la foto corresponde a cada pared y escribe el archivo 3D para Blender y otros programas: un `.glb` en metros, con la cámara, los edificios y la foto puesta sobre ellos. La imagen satelital solo se muestra en la página y en las imágenes de ella, con sus créditos; no está en el archivo. `scene.js` muestra la escena en 3D sin ninguna biblioteca. `photo.js`, `map.js` y `handles.js` son los dos paneles, `app.js` el resto de la página.
 
-Files never leave the device. The map asks OpenStreetMap, Nominatim, OpenFreeMap and, for satellite pictures and their dates, Esri. They can see which area is looked at. Esri is asked once someone wants to see the place from above, its archive once someone presses the date or opens the example. The list of versions lies on a server of Amazon, which does not learn the place. MapLibre is shared with Geolocator.
+Los archivos nunca salen del dispositivo. El mapa consulta OpenStreetMap, Nominatim, OpenFreeMap y, para las imágenes satelitales y sus fechas, Esri. Ellos pueden ver qué zona se mira. A Esri se le consulta cuando alguien quiere ver el lugar desde arriba, y a su archivo cuando alguien pulsa la fecha o abre el ejemplo. La lista de versiones está en un servidor de Amazon, que no se entera del lugar. MapLibre se comparte con Geolocator.
 
-## How well it works
+## Qué tan bien funciona
 
-**Made-up streets**, 100 for each row, marked with the errors above unless the row says otherwise. "Off by" is the middle value.
+**Calles inventadas**, 100 por fila, marcadas con los errores de arriba salvo que la fila diga otra cosa. El «desfase» es el valor central.
 
-| Test | Camera off by | 9 in 10 under | Length of the area | True spot inside |
+| Prueba | Desfase de la cámara | 9 de 10 por debajo de | Largo del área | Punto real dentro |
 | --- | --- | --- | --- | --- |
-| 8 corners of the map, 6 to 70 m away | 1.5 m | 4.5 m | 18 m | 100% |
-| 12 corners | 1.1 m | 2.8 m | 9 m | 98% |
-| 6 corners | 1.7 m | 8.0 m | 47 m | 100% |
-| 8 spots on a satellite picture, each about 0.8 m off | 2.5 m | 6.9 m | 27 m | 100% |
-| 12 such spots | 1.8 m | 4.7 m | 15 m | 99% |
-| 8 spots on a satellite picture, each about 1.2 m off | 3.8 m | 10.6 m | 34 m | 99% |
-| 8 spots on a coarse picture (1.2 m a pixel), each about 1.6 m off | 5.2 m | 14.7 m | 41 m | 99% |
-| 12 such spots | 4.4 m | 10.9 m | 28 m | 99% |
-| 8 corners of roofs on a satellite picture, nothing on the ground | 7.0 m | 39.3 m | 88 m | 100% |
-| 12 such corners | 4.8 m | 12.4 m | 37 m | 100% |
-| 8 spots on a satellite picture, about half of them on roofs | 3.1 m | 13.3 m | 45 m | 100% |
-| 12 such spots | 2.4 m | 6.4 m | 18 m | 98% |
-| Half on the map, half on a picture that lies about 5 m off | 3.2 m | 10.6 m | 43 m | 100% |
-| 8 spots, half on each of two satellite pictures about 5 m apart | 2.6 m | 7.3 m | 30 m | 100% |
-| 12 such spots | 1.6 m | 3.8 m | 13 m | 100% |
-| 8 corners, but the outlines are 1 m off | 3.2 m | 8.2 m | 28 m | 97% |
-| Zoomed in, 60 to 700 m away | 4.2 m | 19.6 m | 87 m | 99% |
-| From 8 to 30 m up | 1.8 m | 4.2 m | 24 m | 100% |
-| Up to 60% of the width cropped off | 3.1 m | 12.6 m | 39 m | 100% |
-| Steep ground, slopes around 10% | 1.5 m | 5.5 m | 19 m | 100% |
-| 640 × 360 picture | 2.0 m | 5.6 m | 27 m | 98% |
+| 8 esquinas del mapa, a 6 a 70 m | 1.5 m | 4.5 m | 18 m | 100% |
+| 12 esquinas | 1.1 m | 2.8 m | 9 m | 98% |
+| 6 esquinas | 1.7 m | 8.0 m | 47 m | 100% |
+| 8 puntos en una imagen satelital, cada uno desviado unos 0.8 m | 2.5 m | 6.9 m | 27 m | 100% |
+| 12 puntos así | 1.8 m | 4.7 m | 15 m | 99% |
+| 8 puntos en una imagen satelital, cada uno desviado unos 1.2 m | 3.8 m | 10.6 m | 34 m | 99% |
+| 8 puntos en una imagen poco nítida (1.2 m por píxel), cada uno desviado unos 1.6 m | 5.2 m | 14.7 m | 41 m | 99% |
+| 12 puntos así | 4.4 m | 10.9 m | 28 m | 99% |
+| 8 esquinas de techos en una imagen satelital, nada en el suelo | 7.0 m | 39.3 m | 88 m | 100% |
+| 12 esquinas así | 4.8 m | 12.4 m | 37 m | 100% |
+| 8 puntos en una imagen satelital, cerca de la mitad en techos | 3.1 m | 13.3 m | 45 m | 100% |
+| 12 puntos así | 2.4 m | 6.4 m | 18 m | 98% |
+| La mitad en el mapa, la mitad en una imagen desplazada unos 5 m | 3.2 m | 10.6 m | 43 m | 100% |
+| 8 puntos, la mitad en cada una de dos imágenes satelitales separadas unos 5 m | 2.6 m | 7.3 m | 30 m | 100% |
+| 12 puntos así | 1.6 m | 3.8 m | 13 m | 100% |
+| 8 esquinas, pero los contornos están desviados 1 m | 3.2 m | 8.2 m | 28 m | 97% |
+| Con zoom, a 60 a 700 m | 4.2 m | 19.6 m | 87 m | 99% |
+| Desde 8 a 30 m de altura | 1.8 m | 4.2 m | 24 m | 100% |
+| Hasta un 60% del ancho recortado | 3.1 m | 12.6 m | 39 m | 100% |
+| Terreno empinado, pendientes de cerca del 10% | 1.5 m | 5.5 m | 19 m | 100% |
+| Imagen de 640 × 360 | 2.0 m | 5.6 m | 27 m | 98% |
 
-In the rows with roofs each spot was about 0.8 m off, the roofs were 3 to 8 m high, each at a height of its own, and the satellite looked 5 to 30° from the side.
+En las filas con techos cada punto estaba desviado unos 0.8 m, los techos tenían de 3 a 8 m de alto, cada uno a su altura, y el satélite miraba de 5 a 30° de lado.
 
-**Corners of the same roof.** Made-up places with one or two flat roofs, six marks on them and four on the ground (middle values), each about 0.6 m off on a satellite picture that looked up to 19° from the side.
+**Esquinas del mismo techo.** Lugares inventados con uno o dos techos planos, seis marcas en ellos y cuatro en el suelo (valores centrales), cada una desviada unos 0.6 m en una imagen satelital que miraba hasta 19° de lado.
 
-| Roofs | Heights | Places | Area | Camera off by | 9 in 10 under | True spot inside | True height and lens in their ranges |
+| Techos | Alturas | Lugares | Área | Desfase de la cámara | 9 de 10 por debajo de | Punto real dentro | Altura y lente reales dentro de sus rangos |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 3 to 12 m high | each mark its own | 120 | 37.9 × 7.8 m | 3.4 m | 25.0 m | 100% | 97% and 100% |
-| 3 to 12 m high | same height | 120 | 16.9 × 5.8 m | 1.8 m | 4.4 m | 100% | 99% and 99% |
-| 12 to 30 m high | each mark its own | 80 | 40.3 × 8.9 m | 3.3 m | 18.9 m | 100% | 92% and 94% |
-| 12 to 30 m high | same height | 80 | 17.3 × 6.3 m | 2.1 m | 5.6 m | 100% | 100% and 100% |
+| de 3 a 12 m de alto | cada marca la suya | 120 | 37.9 × 7.8 m | 3.4 m | 25.0 m | 100% | 97% y 100% |
+| de 3 a 12 m de alto | misma altura | 120 | 16.9 × 5.8 m | 1.8 m | 4.4 m | 100% | 99% y 99% |
+| de 12 a 30 m de alto | cada marca la suya | 80 | 40.3 × 8.9 m | 3.3 m | 18.9 m | 100% | 92% y 94% |
+| de 12 a 30 m de alto | misma altura | 80 | 17.3 × 6.3 m | 2.1 m | 5.6 m | 100% | 100% y 100% |
 
-**Where one more mark helps.** 32 made-up places for each row, almost half of the spots on roofs. In each part of the photo one more spot was marked, and the length of the area compared with what it was before (middle values):
+**Dónde ayuda una marca más.** 32 lugares inventados por fila, casi la mitad de los puntos en techos. En cada parte de la foto se marcó un punto más, y se comparó el largo del área con el de antes (valores centrales):
 
-| Marks so far | In the part that the page names | Anywhere | In the part it would name last |
+| Marcas hasta entonces | En la parte que indica la página | En cualquier parte | En la parte que indicaría en último lugar |
 | --- | --- | --- | --- |
 | 4 | 115% | 126% | 122% |
 | 5 | 66% | 72% | 96% |
 | 6 | 51% | 79% | 87% |
 | 7 | 42% | 73% | 90% |
 
-**What “medium” is worth.** 493 made-up streets with marks near the camera and far from it, each set about 0.8 m off on a satellite picture, after six, seven, eight, nine and ten marks: 2,465 answers.
+**Cuánto vale «media».** 493 calles inventadas con marcas cerca y lejos de la cámara, cada una desviada unos 0.8 m en una imagen satelital, tras seis, siete, ocho, nueve y diez marcas: 2465 respuestas.
 
-| Half the length of the area, of the distance to the marks | Answers | True spot outside the area | Camera off by, 95 in 100 under | Distance to the middle mark off by, 95 in 100 under |
+| Mitad del largo del área respecto a la distancia a las marcas | Respuestas | Punto real fuera del área | Desfase de la cámara, 95 de 100 por debajo de | Error en la distancia a la marca central, 95 de 100 por debajo de |
 | --- | --- | --- | --- | --- |
-| Up to 15%, medium | 193 | 2 | 3.5 m | 9% |
-| 15 to 30%, low | 604 | 6 | 4.5 m | 14% |
-| More than 30%, low | 1,619 | 13 | 21.6 m | 65% |
+| Hasta un 15%, media | 193 | 2 | 3.5 m | 9% |
+| De 15 a 30%, baja | 604 | 6 | 4.5 m | 14% |
+| Más del 30%, baja | 1619 | 13 | 21.6 m | 65% |
 
-In the other 49 the marks did not agree. None came to 5% or less.
+En las otras 49 las marcas no concordaban. Ninguna llegó al 5% o menos.
 
-| Known sizes given | Height of a person | Distance between two spots | Truth in the range |
+| Tamaños conocidos dados | Altura de una persona | Distancia entre dos puntos | Valor real dentro del rango |
 | --- | --- | --- | --- |
-| None | ± 90 cm | ± 53% | 99 to 100% |
-| One | ± 28 cm | ± 31% | 96 to 99% |
-| Two | ± 22 cm | ± 24% | 95 to 98% |
+| Ninguno | ± 90 cm | ± 53% | 99 a 100% |
+| Uno | ± 28 cm | ± 31% | 96 a 99% |
+| Dos | ± 22 cm | ± 24% | 95 a 98% |
 
-Walls pulled up: ± 13% with 8 corners of the map (truth in the range: 100%) and ± 17% with 8 spots 0.8 m off (98%). Where the map or the marks were 1.2 to 1.6 m off, the truth was in the range in 90 to 96%.
+Paredes levantadas: ± 13% con 8 esquinas del mapa (valor real dentro del rango: 100%) y ± 17% con 8 puntos desviados 0.8 m (98%). Donde el mapa o las marcas estaban desviados de 1.2 a 1.6 m, el valor real estaba en el rango en el 90 a 96%.
 
-**Buildings in the 3D scene.** Made-up places with buildings 14 to 60 m away, 3 to 12 m high, and up to 30 m in the rows with a satellite picture. Each corner of an outline was about 0.4 m off on the map and 0.6 m on a satellite picture that looked up to 19° from the side. There were ten marks on the ground, or eight and four on roofs.
+**Edificios en la escena 3D.** Lugares inventados con edificios a 14 a 60 m, de 3 a 12 m de alto, y hasta 30 m en las filas con imagen satelital. Cada esquina de un contorno estaba desviada unos 0.4 m en el mapa y 0.6 m en una imagen satelital que miraba hasta 19° de lado. Había diez marcas en el suelo, u ocho y cuatro en techos.
 
-| Outlined on | Corners put in place in the photo | Buildings | Height off by | 95 in 100 under | Range | True height in the range | Yellow lines beside the corner they miss most, of the width of the photo |
+| Contorneado en | Esquinas colocadas en la foto | Edificios | Error de altura | 95 de 100 por debajo de | Rango | Altura real dentro del rango | Líneas amarillas junto a la esquina que más fallan, respecto al ancho de la foto |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| The map | none | 309 | 2% | 8% | ± 9% | 99% | 1.0% |
-| The map | two | 309 | 1% | 5% | ± 8% | 100% | 0.2% |
-| A satellite picture, with marks on roofs | none | 485 | 3% | 13% | ± 18% | 99% | 1.8% |
-| A satellite picture, with marks on roofs | two | 487 | 3% | 12% | ± 17% | 99% | 0.2% |
-| A satellite picture, all marks on the ground | none | 485 | 5% | 16% | ± 23% | 99% | 3.0% |
-| A satellite picture, all marks on the ground | two | 486 | 4% | 13% | ± 21% | 99% | 0.2% |
+| El mapa | ninguna | 309 | 2% | 8% | ± 9% | 99% | 1.0% |
+| El mapa | dos | 309 | 1% | 5% | ± 8% | 100% | 0.2% |
+| Una imagen satelital, con marcas en techos | ninguna | 485 | 3% | 13% | ± 18% | 99% | 1.8% |
+| Una imagen satelital, con marcas en techos | dos | 487 | 3% | 12% | ± 17% | 99% | 0.2% |
+| Una imagen satelital, todas las marcas en el suelo | ninguna | 485 | 5% | 16% | ± 23% | 99% | 3.0% |
+| Una imagen satelital, todas las marcas en el suelo | dos | 486 | 4% | 13% | ± 21% | 99% | 0.2% |
 
-**One wrong mark**, 100 made-up streets for each row.
+**Una marca errónea**, 100 calles inventadas por fila.
 
-| Marked | Wrong by | Right one named | Another one named | General warning | No warning | **No warning, and the true spot outside the area** |
+| Marcado | Error de | Señaló la correcta | Señaló otra | Aviso general | Sin aviso | **Sin aviso y el punto real fuera del área** |
 | --- | --- | --- | --- | --- | --- | --- |
-| 8 corners | 3 m | 8 | 3 | 37 | 52 | **1** |
-| 8 corners | 6 m | 50 | 2 | 29 | 19 | **0** |
-| 8 corners | 12 m | 74 | 1 | 18 | 7 | **0** |
-| 12 corners | 6 m | 70 | 1 | 1 | 28 | **0** |
-| 6 corners | 12 m | 56 | 11 | 27 | 6 | **0** |
-| 8 spots, each 1.2 m off | 6 m | 13 | 3 | 64 | 20 | **1** |
-| 8 spots, each 1.2 m off | 12 m | 54 | 5 | 37 | 4 | **0** |
-| 12 spots, each 1.2 m off | 6 m | 20 | 5 | 28 | 47 | **2** |
+| 8 esquinas | 3 m | 8 | 3 | 37 | 52 | **1** |
+| 8 esquinas | 6 m | 50 | 2 | 29 | 19 | **0** |
+| 8 esquinas | 12 m | 74 | 1 | 18 | 7 | **0** |
+| 12 esquinas | 6 m | 70 | 1 | 1 | 28 | **0** |
+| 6 esquinas | 12 m | 56 | 11 | 27 | 6 | **0** |
+| 8 puntos, cada uno desviado 1.2 m | 6 m | 13 | 3 | 64 | 20 | **1** |
+| 8 puntos, cada uno desviado 1.2 m | 12 m | 54 | 5 | 37 | 4 | **0** |
+| 12 puntos, cada uno desviado 1.2 m | 6 m | 20 | 5 | 28 | 47 | **2** |
 
-**How sure, tested.** 600 made-up places with 8 or 12 spots on a satellite picture, each about 0.8 m off. In a third of them one spot lay 6 to 20 m off, in another third two spots, both by the same step, as when two corners are marked on the wrong house.
+**Qué tan seguro, a prueba.** 600 lugares inventados con 8 o 12 puntos en una imagen satelital, cada uno desviado unos 0.8 m. En un tercio de ellos un punto estaba desviado de 6 a 20 m, en otro tercio dos puntos, ambos con el mismo salto, como cuando se marcan dos esquinas en la casa equivocada.
 
-| Spots | Wrong ones | Places | One of them named | Counted as medium | True spot outside the area | **Medium, and the true spot outside** |
+| Puntos | Erróneos | Lugares | Señaló uno de ellos | Contó como media | Punto real fuera del área | **Media y el punto real fuera** |
 | --- | --- | --- | --- | --- | --- | --- |
-| 8 | none | 100 | | 11 | 0 | **0** |
+| 8 | ninguno | 100 | | 11 | 0 | **0** |
 | 8 | 1 | 100 | 76 | 4 | 1 | **0** |
 | 8 | 2 | 100 | 53 | 1 | 6 | **0** |
-| 12 | none | 100 | | 60 | 0 | **0** |
+| 12 | ninguno | 100 | | 60 | 0 | **0** |
 | 12 | 1 | 100 | 72 | 16 | 2 | **0** |
 | 12 | 2 | 100 | 60 | 0 | 4 | **0** |
 
-In the first table, with every mark right, one was still named in 0 to 5 of 100 streets, and in 6 to 10 where the map, or spots set by hand on it, were 1.5 m off. Mirrored photos got a warning in all of 237 streets.
+En la primera tabla, con todas las marcas correctas, aun así se señaló una en 0 a 5 de cada 100 calles, y en 6 a 10 donde el mapa, o los puntos puestos a mano sobre él, estaban desviados 1.5 m. Las fotos invertidas recibieron un aviso en las 237 calles.
 
-**Real places, marked on the satellite picture only.** Six photos taken by a car around Toronto in August and September 2025, from [Boreas](https://github.com/utiasASRL/pyboreas), which recorded its place within centimetres. They were matched in the tool itself with Esri's picture of 16 May 2025 (0.5 m a pixel, up to 8.5 m off as Esri states). The marks are ends of lane dashes, bars of crossings, stop lines, kerbs and cracks. They were set before the recorded places were looked at, but during development, not by an independent person.
+**Lugares reales, marcados solo en la imagen satelital.** Seis fotos tomadas desde un auto en los alrededores de Toronto en agosto y septiembre de 2025, de [Boreas](https://github.com/utiasASRL/pyboreas), que registró su posición con centímetros de precisión. Se cruzaron en la propia herramienta con la imagen de Esri del 16 de mayo de 2025 (0.5 m por píxel, desplazada hasta 8.5 m según Esri). Las marcas son extremos de líneas discontinuas de carril, barras de pasos de peatones, líneas de parada, bordillos y grietas. Se pusieron antes de mirar las posiciones registradas, pero durante el desarrollo, no por una persona independiente.
 
-| Marks | Their distance | Camera off by | Off within the picture | Area |
+| Marcas | Su distancia | Desfase de la cámara | Desfase dentro de la imagen | Área |
 | --- | --- | --- | --- | --- |
-| 11 | 11 to 54 m | 3.5 m | 0.3 m | 22.2 × 3.8 m |
-| 10 | 7 to 35 m | 4.7 m | 1.4 m | 9.1 × 3.1 m |
-| 10 | 6 to 19 m | 2.7 m | 2.0 m | 11.1 × 5.2 m |
-| 9 | 12 to 34 m | 4.3 m | 1.0 m | 16.9 × 5.2 m |
-| 7, none of them near | 25 to 31 m | 2.1 m | 2.5 m | 51 × 38 m, shown as "not enough to tell yet" |
-| 5, all far away | 47 to 62 m | 34 m | 33 m | 73 × 29 m, shown as "not enough to tell yet" |
+| 11 | de 11 a 54 m | 3.5 m | 0.3 m | 22.2 × 3.8 m |
+| 10 | de 7 a 35 m | 4.7 m | 1.4 m | 9.1 × 3.1 m |
+| 10 | de 6 a 19 m | 2.7 m | 2.0 m | 11.1 × 5.2 m |
+| 9 | de 12 a 34 m | 4.3 m | 1.0 m | 16.9 × 5.2 m |
+| 7, ninguna cerca | de 25 a 31 m | 2.1 m | 2.5 m | 51 × 38 m, mostrada como «aún no basta para saberlo» |
+| 5, todas lejos | de 47 a 62 m | 34 m | 33 m | 73 × 29 m, mostrada como «aún no basta para saberlo» |
 
-Most of the error came from the picture: it lay 3.8 m from the true positions, and the area on the map does not include that. "Off within the picture" leaves this shift out, as measured with the other photos. The true spot was then inside the area each time, and the true direction and lens were inside their ranges.
+La mayor parte del error venía de la imagen: estaba desplazada 3.8 m de las posiciones reales, y el área del mapa no incluye eso. El «desfase dentro de la imagen» descarta ese desplazamiento, medido con las otras fotos. El punto real quedó entonces dentro del área todas las veces, y la dirección y la lente reales dentro de sus rangos.
 
-**Away from roads, marked on the satellite picture only.** Five photos by a walking robot at four places in Switzerland in October and November 2024, from [GrandTour](https://huggingface.co/datasets/leggedrobotics/grand_tour_dataset), which recorded its place within centimetres. They were straightened to the view of a phone, 66° wide, and matched in the tool with Esri's pictures of April 2024 to March 2025 (0.2 m a pixel). All marks were set before the recorded places were looked at, but not by an independent person.
+**Lejos de carreteras, marcados solo en la imagen satelital.** Cinco fotos de un robot caminante en cuatro lugares de Suiza en octubre y noviembre de 2024, de [GrandTour](https://huggingface.co/datasets/leggedrobotics/grand_tour_dataset), que registró su posición con centímetros de precisión. Se enderezaron a la vista de un teléfono, de 66° de ancho, y se cruzaron en la herramienta con las imágenes de Esri de abril de 2024 a marzo de 2025 (0.2 m por píxel). Todas las marcas se pusieron antes de mirar las posiciones registradas, pero no por una persona independiente.
 
-| Place | Marks | Camera off by | Area | Recorded spot |
+| Lugar | Marcas | Desfase de la cámara | Área | Punto registrado |
 | --- | --- | --- | --- | --- |
-| Terrace of a large building | 10 | 3.1 m | 21.4 × 4.5 m | inside |
-| Gravel plot in a training village for rescuers | 12 | 3.7 m | 10.2 × 2.7 m | **just outside** |
-| Mountain path, above a house | 10 | 1.3 m | 45.9 × 9.7 m, shown as "not enough to tell yet" | inside |
-| The same path, 10 m further on | 11 | 4.7 m | 33.3 × 7.4 m, shown as "not enough to tell yet" | inside |
-| Steps below a mountain top | 9 | 6.9 m | 60.2 × 15.1 m, shown as "not enough to tell yet" | inside |
+| Terraza de un edificio grande | 10 | 3.1 m | 21.4 × 4.5 m | dentro |
+| Terreno de grava en un pueblo de entrenamiento para rescatistas | 12 | 3.7 m | 10.2 × 2.7 m | **justo fuera** |
+| Sendero de montaña, encima de una casa | 10 | 1.3 m | 45.9 × 9.7 m, mostrada como «aún no basta para saberlo» | dentro |
+| El mismo sendero, 10 m más adelante | 11 | 4.7 m | 33.3 × 7.4 m, mostrada como «aún no basta para saberlo» | dentro |
+| Escalones bajo una cumbre | 9 | 6.9 m | 60.2 × 15.1 m, mostrada como «aún no basta para saberlo» | dentro |
 
-The true lens was inside its range for the same four. On both photos of the path the tool first named a mark that was wrong: one sat on a terrace beside the corner it was meant for and was moved, the other was the foot of a wall that the roof hides from above and was removed. Before that the camera was 4.6 and 1.7 m off, inside the area as well. Photos from forests, a meadow and a railway yard were left out, since too little could be recognised in both pictures.
+La lente real estaba dentro de su rango en los mismos cuatro. En las dos fotos del sendero la herramienta señaló primero una marca que estaba mal: una estaba en una terraza junto a la esquina a la que correspondía y se movió; la otra era la base de una pared que el techo oculta desde arriba y se quitó. Antes de eso la cámara estaba desviada 4.6 y 1.7 m, también dentro del área. Se dejaron fuera fotos de bosques, un prado y una estación de maniobras, porque se reconocía demasiado poco en las dos imágenes.
 
-**The same with older pictures.** Two of these photos were marked again on older pictures from Esri's archive, this time with the recorded places known.
+**Lo mismo con imágenes antiguas.** Dos de estas fotos se volvieron a marcar en imágenes más antiguas del archivo de Esri, esta vez conociendo las posiciones registradas.
 
-| Place | Picture taken | Marks | Camera off by | Area | Recorded spot |
+| Lugar | Imagen tomada | Marcas | Desfase de la cámara | Área | Punto registrado |
 | --- | --- | --- | --- | --- | --- |
-| Terrace of a large building | 18 May 2022 | 12 | 4.8 m | 13.3 × 3.5 m | **just outside** |
-| Steps below a mountain top | 10 September 2021 | 12 | 5.5 m | 27.3 × 8.2 m | inside |
+| Terraza de un edificio grande | 18 de mayo de 2022 | 12 | 4.8 m | 13.3 × 3.5 m | **justo fuera** |
+| Escalones bajo una cumbre | 10 de septiembre de 2021 | 12 | 5.5 m | 27.3 × 8.2 m | dentro |
 
-Below the mountain top the marks, some of them on other spots, fitted to within 0.7 m, against 4.6 m on the picture of August 2024. The true lens was inside its range both times.
+Bajo la cumbre las marcas, algunas en otros puntos, encajaban con un margen de 0.7 m, frente a 4.6 m en la imagen de agosto de 2024. La lente real estaba en su rango las dos veces.
 
-**A village without Street View.** One photo taken from a car in Shan State, Myanmar, in December 2022, from [OpenStreetView-5M](https://huggingface.co/datasets/osv5m/osv5m), was matched with Esri's picture of February 2023 (0.55 m a pixel). Hardly anything on the ground could be seen in both, so the marks are nine corners of roofs and the feet of two walls, 28 to 125 m away. The area was 27.4 × 9.1 m. The place stored with such a photo is too rough to judge this: here it lies 23 m further back along the road, and for two other photos by the same driver it lies beside the road. So the edges of the road, which had not been marked, served as a check: with them added, the camera comes out 6 m from the best spot, inside the area. Marks and check were made during development too. To find such a photo, 155 from 24 countries were looked through; most show tracks, bare roads or trees, with too little to mark.
+**Un pueblo sin Street View.** Una foto tomada desde un auto en el estado Shan, Myanmar, en diciembre de 2022, de [OpenStreetView-5M](https://huggingface.co/datasets/osv5m/osv5m), se cruzó con la imagen de Esri de febrero de 2023 (0.55 m por píxel). Casi nada del suelo se veía en ambas, así que las marcas son nueve esquinas de techos y las bases de dos paredes, a 28 a 125 m. El área fue de 27.4 × 9.1 m. La posición guardada con una foto así es demasiado aproximada para juzgarlo: aquí está 23 m más atrás en la carretera, y en otras dos fotos del mismo conductor está al lado de la carretera. Así que los bordes de la carretera, que no se habían marcado, sirvieron de comprobación: al añadirlos, la cámara sale a 6 m del mejor punto, dentro del área. Las marcas y la comprobación también se hicieron durante el desarrollo. Para encontrar una foto así se revisaron 155 de 24 países; la mayoría muestran caminos de tierra, carreteras vacías o árboles, con demasiado poco que marcar.
 
-**Real streets, marked on corners of the map.** Five pictures from [KITTI](https://www.cvlibs.net/datasets/kitti/), where the car also recorded its place within centimetres, matched in the tool with the outlines it loads from OpenStreetMap. These corners were marked during development too. No pictures of either set are in this repository.
+**Calles reales, marcadas en esquinas del mapa.** Cinco imágenes de [KITTI](https://www.cvlibs.net/datasets/kitti/), donde el auto también registró su posición con centímetros de precisión, cruzadas en la herramienta con los contornos que carga de OpenStreetMap. Estas esquinas también se marcaron durante el desarrollo. Ninguna imagen de ninguno de los dos conjuntos está en este repositorio.
 
-| Corners marked | Camera off by | Area |
+| Esquinas marcadas | Desfase de la cámara | Área |
 | --- | --- | --- |
 | 10 | 0.7 m | 20.4 × 5.2 m |
 | 9 | 0.7 m | 24.5 × 7.9 m |
 | 8 | 0.6 m | 8.5 × 6.7 m |
 | 7 | 0.8 m | 24.3 × 8.8 m |
-| 4, all in one part of the picture | 8.3 m | 138 × 27 m, shown as "not enough to tell yet" |
+| 4, todas en una parte de la imagen | 8.3 m | 138 × 27 m, mostrada como «aún no basta para saberlo» |
 
-The recorded spot, direction, height and lens were inside the ranges each time. Then the tool got random choices of the corners in the first four:
+El punto, la dirección, la altura y la lente registrados estaban dentro de los rangos todas las veces. Después la herramienta recibió elecciones al azar de las esquinas en las cuatro primeras:
 
-| Corners chosen | Choices | True spot inside | Camera off by | 1 in 10 over |
+| Esquinas elegidas | Elecciones | Punto real dentro | Desfase de la cámara | 1 de 10 por encima de |
 | --- | --- | --- | --- | --- |
 | 4 | 138 | 90% | 4.8 m | 81 m |
 | 5 | 138 | 99% | 1.8 m | 42 m |
 | 6 | 136 | 99% | 1.1 m | 19 m |
-| 7 or 8 | 224 | 100% | 0.8 m | 2 m |
+| 7 u 8 | 224 | 100% | 0.8 m | 2 m |
 
-And in 348 tries, one corner was moved to a wrong building corner 3 to 19 m away. The tool named the right one in 59%, another one in 7%, and gave a general warning in 6%. There was no warning in 27%, and in one of these tries the true spot was outside the area.
+Y en 348 intentos, una esquina se movió a la esquina de un edificio equivocado a 3 a 19 m. La herramienta señaló la correcta en el 59%, otra en el 7% y dio un aviso general en el 6%. No hubo aviso en el 27%, y en uno de esos intentos el punto real quedó fuera del área.
 
-In one of these streets parked cars hid the feet of most walls. A person measured by laser at 1.72 m came out as 1.79 m (1.59 to 1.99) once the height of the person beside them was given, as 1.87 m (0.82 to 4.35) with the height of a car 4 m further off, and as 1.67 m (0.01 to 7.04) with nothing given.
+En una de estas calles los autos estacionados ocultaban la base de casi todas las paredes. Una persona medida con láser en 1.72 m salió como 1.79 m (de 1.59 a 1.99) una vez dada la altura de la persona a su lado, como 1.87 m (de 0.82 a 4.35) con la altura de un auto 4 m más allá, y como 1.67 m (de 0.01 a 7.04) sin ningún dato.
 
-**Tried by beginners.** Four times a test person who did not know the tool was asked to find out where the photographer of the example stood, with nothing but the page to go by. These test persons were AI models that played a student, saw only the screen and clicked on it, up to 90 times. So this shows where the page is unclear, not how well people do. The page was changed after each run, and the next one used the new version. A fifth test person rebuilt the hospital in 3D from the finished example without its buildings: three blocks in 73 steps, 16.4, 6.6 and 6.5 m high, where the example has 16.6, 6.6 and 6.5 m. The wording, a few faults with names and views, and the colour of walls that the photo does not show were changed after that.
+**Probado por principiantes.** Cuatro veces se pidió a un probador que no conocía la herramienta que averiguara dónde estaba quien tomó la foto del ejemplo, sin más guía que la página. Los probadores eran modelos de IA que hacían de estudiantes, veían solo la pantalla y hacían clic en ella, hasta 90 veces. Así que esto muestra dónde la página es poco clara, no lo bien que lo hacen las personas. La página se cambió después de cada ronda y la siguiente usó la versión nueva. Un quinto probador reconstruyó el hospital en 3D a partir del ejemplo terminado sin sus edificios: tres bloques en 73 pasos, de 16.4, 6.6 y 6.5 m de alto, donde el ejemplo tiene 16.6, 6.6 y 6.5 m. Después se cambiaron la redacción, algunos fallos con nombres y vistas, y el color de las paredes que la foto no muestra. Estas pruebas se hicieron con la versión en inglés.
 
-| Run | Actions | Of these to move, zoom and turn the pictures | Marks | Area | How sure | Best spot, away from that of the finished example |
+| Ronda | Acciones | De ellas para mover, ampliar y girar las imágenes | Marcas | Área | Confianza | Mejor punto, distancia al del ejemplo terminado |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | 90 | 41 | 9 | 20.7 × 5.5 m | low | 1.7 m |
-| 2 | 88 | 42 | 9 | 31.9 × 7.7 m | low | 2.1 m |
-| 3 | 90 | 31 | 9 | 12.6 × 3.7 m, and 34.4 × 6.9 m once two marks were called “not sure” | low | about 2 m |
-| 4 | 88 | 41 | 7 | 16.3 × 5.3 m, and 31.1 × 10.1 m once two marks were called “not sure” | low | less than 1 m |
+| 1 | 90 | 41 | 9 | 20.7 × 5.5 m | baja | 1.7 m |
+| 2 | 88 | 42 | 9 | 31.9 × 7.7 m | baja | 2.1 m |
+| 3 | 90 | 31 | 9 | 12.6 × 3.7 m, y 34.4 × 6.9 m una vez marcadas dos como «no lo sé» | baja | unos 2 m |
+| 4 | 88 | 41 | 7 | 16.3 × 5.3 m, y 31.1 × 10.1 m una vez marcadas dos como «no lo sé» | baja | menos de 1 m |
 
-All four got to an answer and saved the picture sheet, and all four answers counted as low. The finished example took 14 marks to get to medium.
+Las cuatro llegaron a una respuesta y guardaron la lámina resumen, y las cuatro respuestas contaron como bajas. El ejemplo terminado necesitó 14 marcas para llegar a media.
 
-Untested: phone and CCTV pictures, and people who have never seen the tool.
+Sin probar: imágenes de teléfono y de CCTV, y personas que nunca hayan visto la herramienta.
 
-## What it cannot do
+## Lo que no puede hacer
 
-- Give a useful height without a known size. Use something close to what you measure.
-- Notice every wrong mark. See the tables, and mark eight or more. When two marks are wrong in the same way, one of them is named only a little more than half of the time.
-- Tell apart places that look the same.
-- Find spots where there are none. On country roads with only gravel, trees and fields, nothing could be marked in both pictures, and the same goes for forests and meadows. Haze, deep shadow and trees over the road hide spots as well.
-- See what changed between the photo and the satellite picture. Paint, kerbs and paths are redone; pick a picture from close to the day of the photo.
-- Say how high the camera was above its own feet on a slope. The height counts from the level of the ground that was marked: on the mountain path it said 4 and 6 m for a robot about a metre tall.
-- Correct the map or the picture. Outlines can be out of date or shifted, and a satellite picture, or a part of it, can lie metres off.
-- Handle fisheye lenses, panoramas, and streets that bend up or down.
-- Show in 3D what the photo does not show. Everything there comes from one photo and a few clicks: the backs of buildings stay grey, each building is a block with a flat top, and what stands in front of a wall is painted on it.
-- Reach centimetres. That needs a 3D model of the place made from many photos or a scan. One study came [within 9 cm on average](https://pmc.ncbi.nlm.nih.gov/articles/PMC13139784/) that way.
+- Dar una altura útil sin un tamaño conocido. Usa algo cercano a lo que mides.
+- Detectar todas las marcas erróneas. Ve las tablas y marca ocho o más. Cuando dos marcas están mal de la misma forma, una de ellas se señala poco más de la mitad de las veces.
+- Distinguir lugares que se ven iguales.
+- Encontrar puntos donde no los hay. En caminos rurales con solo grava, árboles y campos no se pudo marcar nada en las dos imágenes, y lo mismo vale para bosques y prados. La bruma, las sombras profundas y los árboles sobre la carretera también ocultan puntos.
+- Ver qué cambió entre la foto y la imagen satelital. La pintura, los bordillos y los caminos se rehacen; elige una imagen cercana al día de la foto.
+- Decir a qué altura estaba la cámara sobre sus propios pies en una pendiente. La altura se cuenta desde el nivel del suelo que se marcó: en el sendero de montaña dio 4 y 6 m para un robot de cerca de un metro de alto.
+- Corregir el mapa o la imagen. Los contornos pueden estar desactualizados o desplazados, y una imagen satelital, o una parte de ella, puede estar metros desviada.
+- Manejar lentes de ojo de pez, panorámicas y calles que se curvan hacia arriba o hacia abajo.
+- Mostrar en 3D lo que la foto no muestra. Todo allí sale de una foto y unos clics: la parte trasera de los edificios queda en gris, cada edificio es un bloque de techo plano, y lo que está delante de una pared aparece pintado sobre ella.
+- Llegar a los centímetros. Eso requiere un modelo 3D del lugar hecho con muchas fotos o un escaneo. Un estudio se acercó [a 9 cm de media](https://pmc.ncbi.nlm.nih.gov/articles/PMC13139784/) así.
 
-## Why it is built this way
+## Por qué está hecha así
 
-- A calculated height, distance or speed [must come with a margin of error](https://pmc.ncbi.nlm.nih.gov/articles/PMC13285715/) (Interpol's review of the field, 2022 to 2025).
-- A model can [agree perfectly with itself and still be metres off](https://arxiv.org/abs/2607.24852). So the page shows the area, and does not call a good fit "accurate".
-- On cropped and stretched pictures, AI estimates of the zoom were [15 to 22% off](https://arxiv.org/abs/2611.36291) (middle values of two methods on three sets of pictures). So the zoom stays open.
-- Building outlines that machines traced from satellite pictures are not used. Where they were compared with the marked corners, the nearest traced corner was mostly 2 to 6 m away, and up to 24 m.
-- The second look hides the first answer, so that it cannot steer the second person.
-- Measuring from one picture follows [Single View Metrology](https://www.microsoft.com/en-us/research/publication/single-view-metrology-4/).
+- Una altura, distancia o velocidad calculada [debe venir con un margen de error](https://pmc.ncbi.nlm.nih.gov/articles/PMC13285715/) (revisión del campo de Interpol, 2022 a 2025).
+- Un modelo puede [concordar perfectamente consigo mismo y aun así estar metros desviado](https://arxiv.org/abs/2607.24852). Por eso la página muestra el área y no llama «preciso» a un buen ajuste.
+- En imágenes recortadas y estiradas, las estimaciones de zoom con IA estaban [desviadas del 15 al 22%](https://arxiv.org/abs/2611.36291) (valores centrales de dos métodos en tres conjuntos de imágenes). Por eso el zoom queda abierto.
+- No se usan contornos de edificios trazados por máquinas a partir de imágenes satelitales. Al compararlos con las esquinas marcadas, la esquina trazada más cercana estaba casi siempre a 2 a 6 m, y hasta 24 m.
+- La segunda revisión oculta la primera respuesta, para que no pueda influir en la segunda persona.
+- Medir a partir de una sola imagen sigue la [metrología de una sola vista](https://www.microsoft.com/en-us/research/publication/single-view-metrology-4/).
 
-## Tests
+## Pruebas
 
 ```
-node --test tests/*.test.mjs             # the calculations, and the list of older pictures
-node tests/e2e.cjs                       # the whole tool; needs Playwright and a local server
+node --test tests/*.test.mjs             # los cálculos y la lista de imágenes antiguas
+node tests/e2e.cjs                       # la herramienta entera; necesita Playwright y un servidor local
 ```
 
-The second test uses a stand-in for the map servers and for Esri's archive, also for a place without a single building on the map and with only a coarse satellite picture; the real places above were matched with the real ones. Name parts to run only those, such as `node tests/e2e.cjs satellite phone`. Both also use a street that does not exist, drawn by `tests/street/make.py`. Its true answers are known, so the tests check against them.
+La segunda prueba usa un sustituto de los servidores de mapas y del archivo de Esri, también para un lugar sin un solo edificio en el mapa y con solo una imagen satelital poco nítida; los lugares reales de arriba se cruzaron con los reales. Indica nombres de partes para ejecutar solo esas, como `node tests/e2e.cjs satellite phone`. Ambas usan además una calle que no existe, dibujada por `tests/street/make.py`. Sus respuestas reales se conocen, así que las pruebas comprueban contra ellas.

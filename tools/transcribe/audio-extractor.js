@@ -38,7 +38,7 @@ export function wholeFileBytes(file, durationSec) {
 /** Decode the whole file, then yield it in the same shape as streamAudioWindows. */
 export async function* wholeFileWindows(file, opts = {}) {
     const windowSeconds = opts.windowSeconds ?? WINDOW_SECONDS;
-    opts.onStage?.('Decoding the whole file');
+    opts.onStage?.('Decodificando el archivo completo');
     const ctx = new (window.AudioContext || window.webkitAudioContext)({ sampleRate: TARGET_RATE });
     let mono;
     try {
@@ -50,7 +50,7 @@ export async function* wholeFileWindows(file, opts = {}) {
             mono = m;
         }
     } catch (err) {
-        throw new Error(`The browser could not decode this file (${err.message || err.name}).`);
+        throw new Error(`El navegador no pudo decodificar este archivo (${err.message || err.name}).`);
     } finally {
         ctx.close();
     }
@@ -182,13 +182,13 @@ export async function* streamAudioWindows(file, opts = {}) {
     const windowSeconds = opts.windowSeconds ?? WINDOW_SECONDS;
     const onStage = opts.onStage;
 
-    onStage?.('Reading the container');
+    onStage?.('Leyendo el contenedor');
     const { samples, config, sourceRate, durationSec } = await demux(file);
 
     // Verify the browser can actually decode this codec before committing.
     const support = await AudioDecoder.isConfigSupported(config);
     if (!support.supported) {
-        throw new Error('WebCodecs cannot decode this audio codec: ' + config.codec);
+        throw new Error('WebCodecs no puede decodificar este códec de audio: ' + config.codec);
     }
 
     // Decoder output frames land here for the current batch, then get drained.
@@ -237,7 +237,7 @@ export async function* streamAudioWindows(file, opts = {}) {
         return { audio, offsetSec, windowIndex, totalWindows };
     };
 
-    onStage?.('Decoding audio in two-minute pieces');
+    onStage?.('Decodificando el audio en partes de dos minutos');
     for (const s of samples) {
         batch.push(s);
         batchDur += s.duration / s.timescale;
@@ -257,7 +257,7 @@ async function demux(file) {
     const mod = await import(/* @vite-ignore */ MP4BOX_URL);
     const MP4Box = mod.default ?? mod;
     if (!MP4Box || typeof MP4Box.createFile !== 'function') {
-        throw new Error('mp4box.js failed to load');
+        throw new Error('no se pudo cargar mp4box.js');
     }
     const mp4box = MP4Box.createFile();
 
@@ -265,11 +265,11 @@ async function demux(file) {
         const samples = [];
         let config = null, sourceRate = 0, durationSec = 0, ready = false;
 
-        mp4box.onError = (e) => reject(new Error('Demux error: ' + e));
+        mp4box.onError = (e) => reject(new Error('Error al separar las pistas: ' + e));
 
         mp4box.onReady = (info) => {
             const track = info.audioTracks && info.audioTracks[0];
-            if (!track) { reject(new Error('No audio track found in this file')); return; }
+            if (!track) { reject(new Error('No se encontró ninguna pista de audio en este archivo')); return; }
 
             sourceRate = track.audio.sample_rate;
             durationSec = (info.duration && info.timescale)
@@ -307,7 +307,7 @@ async function demux(file) {
         readFileSlices(file, mp4box)
             .then(() => {
                 mp4box.flush();
-                if (!ready) reject(new Error('Could not parse container (missing moov)'));
+                if (!ready) reject(new Error('No se pudo leer el contenedor (falta moov)'));
                 else resolve({ samples, config, sourceRate, durationSec });
             })
             .catch(reject);

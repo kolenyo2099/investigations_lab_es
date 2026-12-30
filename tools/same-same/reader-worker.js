@@ -13,11 +13,11 @@ const jobs = {
       const x = readExif(await file.slice(0, 1 << 20).arrayBuffer()); if (x) f.says = { when: x.taken, device: x.camera, place: x.place }; return f;
     }
     const input = new Input({ source: new BlobSource(file), formats: ALL_FORMATS }), v = await input.getPrimaryVideoTrack(), a = await input.getPrimaryAudioTrack();
-    if (!v && !a) throw new Error('It holds neither pictures nor sound.');
+    if (!v && !a) throw new Error('No contiene imágenes ni sonido.');
     const dur = await input.computeDuration(), rec = { file, input, v, a, dur }, f = { kind: v ? 'video' : 'sound', dur, kbps: Math.round(file.size * 8 / dur / 1000), says: {}, sound: !!a, problems: [] }; files.set(id, rec);
-    if (v) { f.w = v.displayWidth; f.h = v.displayHeight; f.codec = v.codec || 'unknown'; f.fps = (await v.computePacketStats(120)).averagePacketRate; if (!await v.canDecode()) { f.problems.push(`This browser cannot read its pictures (${f.codec}).`); rec.v = null; f.blind = true; } }
-    if (a) f.ears = a.codec || 'unknown';
-    if (a && !await a.canDecode()) { f.problems.push(`This browser cannot read its sound (${a.codec || 'unknown'}).`); rec.a = null; f.sound = false; }
+    if (v) { f.w = v.displayWidth; f.h = v.displayHeight; f.codec = v.codec || 'desconocido'; f.fps = (await v.computePacketStats(120)).averagePacketRate; if (!await v.canDecode()) { f.problems.push(`Este navegador no puede leer sus imágenes (${f.codec}).`); rec.v = null; f.blind = true; } }
+    if (a) f.ears = a.codec || 'desconocido';
+    if (a && !await a.canDecode()) { f.problems.push(`Este navegador no puede leer su sonido (${a.codec || 'desconocido'}).`); rec.a = null; f.sound = false; }
     const raw = (await input.getMetadataTags().catch(() => ({}))).raw || {}, get = (k) => typeof raw[k] === 'string' ? raw[k].trim() : '', moov = await readMoov(file).catch(() => null);
     f.says = { when: get('com.apple.quicktime.creationdate') || moov?.when || '', device: [get('com.apple.quicktime.make') || moov?.make, get('com.apple.quicktime.model') || moov?.model].filter(Boolean).join(' '), place: readPlace(get('com.apple.quicktime.location.ISO6709') || moov?.place || ''), program: get('com.apple.quicktime.software') || get('©too') || get('©swr') || get('ENCODER') || '' };
     return f;

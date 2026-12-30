@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="en">
+<html lang="es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>HRC Transcribe | Investigations Lab</title>
+<title>HRC Transcribir | Investigations Lab</title>
 <script src="../shared/kit-context.js" data-tool="transcriber" defer></script>
-<meta name="description" content="Transcribe interviews and video with Whisper in the browser. The file never leaves the device.">
+<meta name="description" content="Transcribe entrevistas y videos con Whisper en el navegador. El archivo nunca sale del dispositivo.">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../shared/toolkit.css">
 <style>
@@ -50,18 +50,18 @@
 </style>
 </head>
 <body>
-<div id="dropov" aria-hidden="true"><div>Drop the file to transcribe it</div></div>
+<div id="dropov" aria-hidden="true"><div>Suelta el archivo para transcribirlo</div></div>
 <div class="app">
   <header class="bar">
-    <button class="brand" id="brand" type="button" title="Back to the start">
+    <button class="brand" id="brand" type="button" title="Volver al inicio">
       <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><rect x="7" y="2" width="6" height="10" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M4 9a6 6 0 0 0 12 0M10 15v3M7 18h6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
-      <b>Investigations Lab</b><span>HRC Transcribe</span>
+      <b>Investigations Lab</b><span>HRC Transcribir</span>
     </button>
     <div class="hdr-ds"><span class="ds-name" id="hdr-file"></span></div>
-    <div class="seg" id="nav" role="group" aria-label="Steps">
-      <button type="button" data-s="scr-import" class="on">File</button>
-      <button type="button" data-s="scr-review" disabled>Check</button>
-      <button type="button" data-s="scr-work" disabled>Transcript</button>
+    <div class="seg" id="nav" role="group" aria-label="Pasos">
+      <button type="button" data-s="scr-import" class="on">Archivo</button>
+      <button type="button" data-s="scr-review" disabled>Revisar</button>
+      <button type="button" data-s="scr-work" disabled>Transcripción</button>
     </div>
     <div class="sp"></div>
   </header>
@@ -69,28 +69,28 @@
   <section class="screen wrap" id="scr-import">
     <div class="imp">
       <div>
-        <h1>Transcribe interviews and video</h1>
-        <p class="lede">Bring in a recording and get a transcript you can click to hear, correct line by line and mark with speakers. The file stays in this browser.</p>
+        <h1>Transcribe entrevistas y videos</h1>
+        <p class="lede">Carga una grabación y obtén una transcripción que puedes escuchar con un clic, corregir línea por línea y marcar con los hablantes. El archivo se queda en este navegador.</p>
         <div class="drop" id="drop">
           <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><path d="M8 4h12l6 6v20H8z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M20 4v6h6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M17 26V15m-4.5 4.5L17 15l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
-          <strong>Drop an audio or video file here</strong>
-          <span class="muted">or</span>
-          <button class="btn pri" type="button" id="pick">Choose a file</button>
+          <strong>Suelta aquí un archivo de audio o video</strong>
+          <span class="muted">o</span>
+          <button class="btn pri" type="button" id="pick">Elegir archivo</button>
           <input type="file" id="file" accept="audio/*,video/*,.mkv,.opus,.flac,.m4a,.mov" hidden>
         </div>
         <p id="imp-msg" class="imp-msg err" role="status" hidden></p>
-        <p class="note">Whisper mishears names, drops words when people talk over each other, and can write fluent sentences nobody said, most often over silence, music or crowd noise. The tool cuts long silences out before transcribing, which removes the most common cause, but every transcript is a draft. Check each quote against the audio before you use it.</p>
-        <details class="fmt-d"><summary>Formats and long recordings</summary><dl class="formats">
-          <div><dt>MP4, M4A, MOV</dt><dd>Read two minutes at a time, so a recording of several hours fits in memory.</dd></div>
-          <div><dt>WAV, MP3, FLAC, OGG, WebM</dt><dd>Decoded whole, which needs the file plus about 230 MB of memory per hour of audio. Convert a long recording to M4A first.</dd></div>
+        <p class="note">Whisper entiende mal los nombres, pierde palabras cuando varias personas hablan a la vez y puede escribir frases fluidas que nadie dijo, sobre todo en silencios, música o ruido de multitud. La herramienta recorta los silencios largos antes de transcribir, lo que elimina la causa más común, pero toda transcripción es un borrador. Coteja cada cita con el audio antes de usarla.</p>
+        <details class="fmt-d"><summary>Formatos y grabaciones largas</summary><dl class="formats">
+          <div><dt>MP4, M4A, MOV</dt><dd>Se leen de dos en dos minutos, así que una grabación de varias horas cabe en la memoria.</dd></div>
+          <div><dt>WAV, MP3, FLAC, OGG, WebM</dt><dd>Se decodifican enteros, lo que requiere el archivo más unos 230 MB de memoria por hora de audio. Convierte antes a M4A las grabaciones largas.</dd></div>
         </dl></details>
-        <details class="fmt-d"><summary>What gets downloaded, and what is kept</summary><p>The first time, the page fetches the transcription code from jsDelivr and the Whisper model you choose from Hugging Face. The next screen says how large it is. Both stay in the browser, so later transcriptions work offline.</p></details>
+        <details class="fmt-d"><summary>Qué se descarga y qué se conserva</summary><p>La primera vez, la página trae el código de transcripción de jsDelivr y el modelo Whisper que elijas de Hugging Face. La siguiente pantalla dice cuánto pesa. Ambos se quedan en el navegador, así que las transcripciones posteriores funcionan sin conexión.</p></details>
       </div>
       <aside class="imp-side">
-        <h2 class="eyebrow">Or start with an example</h2>
-        <div class="sample own"><span class="badge">1 recording · Example</span><strong>A speech on the protests in Iran, 2019</strong><span class="muted">A member of the European Parliament speaks for 84 seconds, with names and numbers. Find out what a small model makes up, take a better one, and correct the rest.</span>
-          <div class="row"><a class="btn pri" href="../learn/?transcribe" target="_top">Learn it step by step</a><button class="btn" type="button" id="sample">Try it on your own</button></div>
-          <span class="hint">© European Union, 2019. Source: European Parliament, 18 December 2019, from the <a href="https://huggingface.co/datasets/facebook/voxpopuli" target="_blank" rel="noopener">VoxPopuli</a> collection, CC0</span></div>
+        <h2 class="eyebrow">O empieza con un ejemplo</h2>
+        <div class="sample own"><span class="badge">1 grabación · Ejemplo</span><strong>Un discurso sobre las protestas en Irán, 2019</strong><span class="muted">Una persona del Parlamento Europeo habla durante 84 segundos, con nombres y cifras (en inglés). Descubre qué se inventa un modelo pequeño, usa uno mejor y corrige el resto.</span>
+          <div class="row"><a class="btn pri" href="../learn/?transcribe" target="_top">Aprender paso a paso</a><button class="btn" type="button" id="sample">Probar por tu cuenta</button></div>
+          <span class="hint">© Unión Europea, 2019. Fuente: Parlamento Europeo, 18 de diciembre de 2019, de la colección <a href="https://huggingface.co/datasets/facebook/voxpopuli" target="_blank" rel="noopener">VoxPopuli</a>, CC0</span></div>
       </aside>
     </div>
   </section>
@@ -98,116 +98,116 @@
   <section class="screen wrap" id="scr-review" hidden>
     <div class="rev">
       <div>
-        <button type="button" class="lnk" id="back">← Choose a different file</button>
+        <button type="button" class="lnk" id="back">← Elegir otro archivo</button>
         <h2 id="rv-name"></h2>
         <div id="rv-badges" style="display:flex;gap:6px;flex-wrap:wrap"></div>
         <ul class="checks" id="rv-checks"></ul>
         <div class="opts">
-          <label class="fld"><span>Language spoken</span>
+          <label class="fld"><span>Idioma hablado</span>
             <select id="lang">
-<optgroup label="Common languages">
-<option value="english" selected>English</option>
-<option value="spanish">Spanish</option>
-<option value="french">French</option>
-<option value="german">German</option>
-<option value="italian">Italian</option>
-<option value="portuguese">Portuguese</option>
-<option value="russian">Russian</option>
-<option value="chinese">Chinese</option>
-<option value="japanese">Japanese</option>
-<option value="korean">Korean</option>
-<option value="arabic">Arabic</option>
+<optgroup label="Idiomas frecuentes">
+<option value="spanish" selected>Español</option>
+<option value="english">Inglés</option>
+<option value="french">Francés</option>
+<option value="german">Alemán</option>
+<option value="italian">Italiano</option>
+<option value="portuguese">Portugués</option>
+<option value="russian">Ruso</option>
+<option value="chinese">Chino</option>
+<option value="japanese">Japonés</option>
+<option value="korean">Coreano</option>
+<option value="arabic">Árabe</option>
 <option value="hindi">Hindi</option>
 </optgroup>
-<optgroup label="All languages, A to Z">
-<option value="afrikaans">Afrikaans</option>
-<option value="amharic">Amharic</option>
-<option value="azerbaijani">Azerbaijani</option>
-<option value="belarusian">Belarusian</option>
-<option value="bulgarian">Bulgarian</option>
-<option value="bengali">Bengali</option>
-<option value="catalan">Catalan</option>
-<option value="czech">Czech</option>
-<option value="danish">Danish</option>
-<option value="greek">Greek</option>
-<option value="estonian">Estonian</option>
-<option value="basque">Basque</option>
-<option value="persian">Persian</option>
-<option value="finnish">Finnish</option>
-<option value="galician">Galician</option>
-<option value="gujarati">Gujarati</option>
-<option value="hebrew">Hebrew</option>
-<option value="croatian">Croatian</option>
-<option value="hungarian">Hungarian</option>
-<option value="armenian">Armenian</option>
-<option value="indonesian">Indonesian</option>
-<option value="icelandic">Icelandic</option>
-<option value="javanese">Javanese</option>
-<option value="georgian">Georgian</option>
-<option value="kazakh">Kazakh</option>
-<option value="khmer">Khmer</option>
-<option value="kannada">Kannada</option>
-<option value="latin">Latin</option>
-<option value="lingala">Lingala</option>
+<optgroup label="Todos los idiomas, de la A a la Z">
+<option value="afrikaans">Afrikáans</option>
+<option value="albanian">Albanés</option>
+<option value="amharic">Amárico</option>
+<option value="armenian">Armenio</option>
+<option value="azerbaijani">Azerí</option>
+<option value="bengali">Bengalí</option>
+<option value="belarusian">Bielorruso</option>
+<option value="bulgarian">Búlgaro</option>
+<option value="kannada">Canarés</option>
+<option value="cantonese">Cantonés</option>
+<option value="catalan">Catalán</option>
+<option value="czech">Checo</option>
+<option value="sinhala">Cingalés</option>
+<option value="croatian">Croata</option>
+<option value="danish">Danés</option>
+<option value="slovak">Eslovaco</option>
+<option value="slovenian">Esloveno</option>
+<option value="estonian">Estonio</option>
+<option value="basque">Euskera</option>
+<option value="finnish">Finés</option>
+<option value="galician">Gallego</option>
+<option value="georgian">Georgiano</option>
+<option value="greek">Griego</option>
+<option value="gujarati">Guyaratí</option>
+<option value="hebrew">Hebreo</option>
+<option value="hungarian">Húngaro</option>
+<option value="indonesian">Indonesio</option>
+<option value="icelandic">Islandés</option>
+<option value="javanese">Javanés</option>
+<option value="khmer">Jemer</option>
+<option value="kazakh">Kazajo</option>
 <option value="lao">Lao</option>
-<option value="lithuanian">Lithuanian</option>
-<option value="latvian">Latvian</option>
-<option value="macedonian">Macedonian</option>
+<option value="latin">Latín</option>
+<option value="latvian">Letón</option>
+<option value="lingala">Lingala</option>
+<option value="lithuanian">Lituano</option>
+<option value="macedonian">Macedonio</option>
 <option value="malayalam">Malayalam</option>
-<option value="mongolian">Mongolian</option>
-<option value="marathi">Marathi</option>
-<option value="malay">Malay</option>
-<option value="maltese">Maltese</option>
-<option value="nepali">Nepali</option>
-<option value="dutch">Dutch</option>
-<option value="norwegian">Norwegian</option>
-<option value="punjabi">Punjabi</option>
-<option value="polish">Polish</option>
-<option value="pashto">Pashto</option>
-<option value="romanian">Romanian</option>
+<option value="malay">Malayo</option>
+<option value="maltese">Maltés</option>
+<option value="marathi">Maratí</option>
+<option value="mongolian">Mongol</option>
+<option value="dutch">Neerlandés</option>
+<option value="nepali">Nepalí</option>
+<option value="norwegian">Noruego</option>
+<option value="punjabi">Panyabí</option>
+<option value="pashto">Pastún</option>
+<option value="persian">Persa</option>
+<option value="polish">Polaco</option>
+<option value="romanian">Rumano</option>
+<option value="serbian">Serbio</option>
 <option value="sindhi">Sindhi</option>
-<option value="sinhala">Sinhala</option>
-<option value="slovak">Slovak</option>
-<option value="slovenian">Slovenian</option>
-<option value="somali">Somali</option>
-<option value="albanian">Albanian</option>
-<option value="serbian">Serbian</option>
-<option value="swedish">Swedish</option>
-<option value="swahili">Swahili</option>
+<option value="somali">Somalí</option>
+<option value="swahili">Suajili</option>
+<option value="swedish">Sueco</option>
+<option value="thai">Tailandés</option>
 <option value="tamil">Tamil</option>
-<option value="telugu">Telugu</option>
-<option value="thai">Thai</option>
-<option value="turkish">Turkish</option>
-<option value="ukrainian">Ukrainian</option>
+<option value="telugu">Télugu</option>
+<option value="turkish">Turco</option>
+<option value="ukrainian">Ucraniano</option>
 <option value="urdu">Urdu</option>
-<option value="uzbek">Uzbek</option>
-<option value="vietnamese">Vietnamese</option>
-<option value="yiddish">Yiddish</option>
+<option value="uzbek">Uzbeko</option>
+<option value="vietnamese">Vietnamita</option>
+<option value="yiddish">Yidis</option>
 <option value="yoruba">Yoruba</option>
-<option value="cantonese">Cantonese</option>
 </optgroup>
             </select>
           </label>
-          <p class="hint">Whisper in the browser cannot detect the language, so choose the one spoken. Left on English, speech in another language comes out garbled or as a rough English translation.</p>
-          <label class="fld"><span>Timestamps</span>
+          <p class="hint">Whisper en el navegador no detecta el idioma, así que elige el que se habla. Si lo dejas en español, lo dicho en otro idioma sale ininteligible o como una traducción aproximada al español.</p>
+          <label class="fld"><span>Marcas de tiempo</span>
             <select id="ts">
-              <option value="chunk">One for each phrase</option>
-              <option value="word">One for each word, which is slower</option>
-              <option value="none">None, plain text only</option>
+              <option value="chunk">Una por cada frase</option>
+              <option value="word">Una por cada palabra, más lento</option>
+              <option value="none">Ninguna, solo texto</option>
             </select>
           </label>
         </div>
         <details class="mapping" id="more">
-          <summary>More options: model and silence cutting</summary>
-          <fieldset class="models" id="models"><legend class="hint">The default suits most work. A smaller model downloads faster and needs less memory, but makes more mistakes.</legend></fieldset>
+          <summary>Más opciones: modelo y recorte de silencios</summary>
+          <fieldset class="models" id="models"><legend class="hint">El predeterminado sirve para casi todo. Un modelo más pequeño se descarga antes y necesita menos memoria, pero comete más errores.</legend></fieldset>
           <div class="gate">
-            <label class="chk"><input type="checkbox" id="gate" checked> Cut long silences out before transcribing</label>
-            <p class="hint">Turn this off only if very quiet speech goes missing from the transcript.</p>
+            <label class="chk"><input type="checkbox" id="gate" checked> Recortar los silencios largos antes de transcribir</label>
+            <p class="hint">Desactívalo solo si en la transcripción faltan cosas dichas en voz muy baja.</p>
           </div>
         </details>
       </div>
       <div class="rev-side">
-        <button type="button" class="btn pri lg" id="go">Transcribe</button>
+        <button type="button" class="btn pri lg" id="go">Transcribir</button>
         <p class="hint" id="go-hint"></p>
       </div>
     </div>
@@ -215,40 +215,40 @@
 
   <section class="screen" id="scr-work" hidden>
     <div class="exp">
-      <aside class="side" data-phone="File and downloads" aria-label="Progress and export">
-        <div class="side-h"><h2 class="eyebrow">This transcript</h2></div>
+      <aside class="side" data-phone="Archivo y descargas" aria-label="Progreso y exportación">
+        <div class="side-h"><h2 class="eyebrow">Esta transcripción</h2></div>
         <div class="fsec">
           <dl id="facts"></dl>
         </div>
         <div class="fsec" id="prog-sec">
-          <h3 class="fsec-h">Progress</h3>
+          <h3 class="fsec-h">Progreso</h3>
           <div class="prog" aria-hidden="true"><div id="bar"></div></div>
           <p class="hint" id="stage" role="status" aria-live="polite"></p>
         </div>
         <div class="fsec" id="exports" hidden>
-          <h3 class="fsec-h">Export</h3>
+          <h3 class="fsec-h">Exportar</h3>
           <div class="ex">
-            <button type="button" class="btn" id="dl-txt">Download text (.txt)</button>
-            <button type="button" class="btn" id="dl-srt">Download subtitles (.srt)</button>
-            <button type="button" class="btn" id="dl-vtt">Download subtitles (.vtt)</button>
-            <button type="button" class="btn ghost" id="copy">Copy the text</button>
+            <button type="button" class="btn" id="dl-txt">Descargar texto (.txt)</button>
+            <button type="button" class="btn" id="dl-srt">Descargar subtítulos (.srt)</button>
+            <button type="button" class="btn" id="dl-vtt">Descargar subtítulos (.vtt)</button>
+            <button type="button" class="btn ghost" id="copy">Copiar el texto</button>
           </div>
-          <p class="hint" style="margin-top:8px">Every export starts with a line saying it is a machine transcript to be checked against the audio.</p>
+          <p class="hint" style="margin-top:8px">Toda exportación empieza con una línea que indica que es una transcripción automática que hay que cotejar con el audio.</p>
         </div>
-        <div class="fsec"><button type="button" class="lnk" id="again">Transcribe another file</button></div>
+        <div class="fsec"><button type="button" class="lnk" id="again">Transcribir otro archivo</button></div>
       </aside>
       <main class="main">
         <p class="headline" id="headline"></p>
         <section class="card media" id="media-card" hidden>
-          <header class="card-h"><div><h3>Recording</h3><p class="sub">Click a timestamp or word in the transcript to play from that point.</p></div></header>
+          <header class="card-h"><div><h3>Grabación</h3><p class="sub">Haz clic en una marca de tiempo o palabra de la transcripción para reproducir desde ahí.</p></div></header>
           <div id="media"></div>
         </section>
         <section class="card">
-          <header class="card-h"><div><h3>Transcript</h3><p class="sub" id="tx-sub">Machine transcript. Check quotes against the audio.</p></div></header>
+          <header class="card-h"><div><h3>Transcripción</h3><p class="sub" id="tx-sub">Transcripción automática. Coteja las citas con el audio.</p></div></header>
           <div class="tools" id="tools" hidden>
-            <button type="button" class="btn sm" id="next">Next to check</button><span class="hint" id="where"></span>
-            <button type="button" class="btn sm" id="play">Play this line</button><button type="button" class="btn sm" id="slow" aria-pressed="false">Slower</button>
-            <button type="button" class="btn sm" id="right" aria-pressed="false">This line is right</button>
+            <button type="button" class="btn sm" id="next">Siguiente a revisar</button><span class="hint" id="where"></span>
+            <button type="button" class="btn sm" id="play">Reproducir línea</button><button type="button" class="btn sm" id="slow" aria-pressed="false">Más lento</button>
+            <button type="button" class="btn sm" id="right" aria-pressed="false">La línea está bien</button>
           </div>
           <datalist id="spks"></datalist>
           <div class="tx" id="tx"></div>
@@ -268,13 +268,13 @@ const LEARN = new URLSearchParams(location.search).has('learn');
 // Sizes in MB are the ONNX files actually fetched for each dtype (Hugging Face, Nov 2026).
 const MODELS = {
     'onnx-community/whisper-large-v3-turbo_timestamped': { name: 'Whisper large-v3-turbo', gpu: 564, cpu: 865,
-        about: 'The default: the most accurate across Whisper’s 99 languages and the one to use for testimony, but slow without a GPU.' },
+        about: 'El predeterminado: el más preciso en los 99 idiomas de Whisper y el que conviene para testimonios, pero lento sin GPU.' },
     'onnx-community/whisper-small_timestamped': { name: 'Whisper small', gpu: 486, cpu: 223,
-        about: 'Faster than the default and lighter on memory, with clearly more mistakes outside English and other widely spoken languages.' },
+        about: 'Más rápido que el predeterminado y usa menos memoria, con claramente más errores fuera del inglés y otros idiomas muy hablados.' },
     'onnx-community/whisper-base_timestamped': { name: 'Whisper base', gpu: 146, cpu: 72,
-        about: 'For older laptops with little memory; it is quick, but often wrong outside English and a few major languages.' },
+        about: 'Para portátiles antiguas con poca memoria; es rápido, pero falla a menudo fuera del inglés y unos pocos idiomas mayoritarios.' },
     'onnx-community/whisper-tiny_timestamped': { name: 'Whisper tiny', gpu: 77, cpu: 40,
-        about: 'The fastest and smallest, good enough only for a rough English draft.' },
+        about: 'El más rápido y pequeño; solo sirve para un borrador aproximado en inglés.' },
 };
 // On the CPU, the part of a model that listens is the one in 4 bits. It is smaller than the one in 8 bits, and Whisper tiny
 // made half as many mistakes with it in a browser (see the README).
@@ -285,12 +285,12 @@ const UNSURE = 0.5; // a word below this is marked (see the README for what that
 const S = { file: null, info: null, model: DEFAULT_MODEL, busy: false, chunks: [], dropped: 0, ts: 'chunk', note: '', cur: 0 };
 
 // ── Formatting ───────────────────────────────────────────────────────────
-const fN = (n) => n.toLocaleString('en-US');
-const mb = (b) => b >= 1e9 ? (b / 1e9).toFixed(1) + ' GB' : b >= 1e6 ? Math.round(b / 1e6) + ' MB' : Math.max(1, Math.round(b / 1e3)) + ' KB';
+const fN = (n) => n.toLocaleString('es');
+const mb = (b) => b >= 1e9 ? (b / 1e9).toLocaleString('es', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + ' GB' : b >= 1e6 ? Math.round(b / 1e6) + ' MB' : Math.max(1, Math.round(b / 1e3)) + ' KB';
 const p2 = (n, w = 2) => String(Math.floor(n)).padStart(w, '0');
 const clock = (s) => s >= 3600 ? `${Math.floor(s / 3600)}:${p2(s % 3600 / 60)}:${p2(s % 60)}` : `${p2(s / 60)}:${p2(s % 60)}`;
 const stamp = (s, sep) => `${p2(s / 3600)}:${p2(s % 3600 / 60)}:${p2(s % 60)}${sep}${p2((s % 1) * 1000, 3)}`;
-const span = (s) => s < 60 ? `${Math.round(s)} seconds` : s < 3600 ? `${Math.floor(s / 60)} min ${Math.round(s % 60)} s` : `${Math.floor(s / 3600)} h ${Math.round(s % 3600 / 60)} min`;
+const span = (s) => s < 60 ? `${Math.round(s)} segundos` : s < 3600 ? `${Math.floor(s / 60)} min ${Math.round(s % 60)} s` : `${Math.floor(s / 3600)} h ${Math.round(s % 3600 / 60)} min`;
 const ext = (f) => (f.name.match(/\.([^.]+)$/)?.[1] || f.type.split('/')[1] || 'media').toUpperCase();
 
 // ── Screens ──────────────────────────────────────────────────────────────
@@ -319,12 +319,12 @@ worker.onmessage = ({ data }) => {
     const p = pending; pending = null;
     if (data.type === 'error') p?.rej(new Error(data.message)); else p?.res(data.result);
 };
-worker.onerror = (e) => { const p = pending; pending = null; p?.rej(new Error(e.message || 'The transcription worker could not start.')); };
+worker.onerror = (e) => { const p = pending; pending = null; p?.rej(new Error(e.message || 'No se pudo iniciar el proceso de transcripción.')); };
 
 function onLoad(p) {
     if (p.status === 'progress_total' && p.total > 0) {
         setBar(p.loaded / p.total);
-        stage(`Downloading the model: ${mb(p.loaded)} of ${mb(p.total)}. This happens once; later runs use the copy in this browser.`);
+        stage(`Descargando el modelo: ${mb(p.loaded)} de ${mb(p.total)}. Ocurre una sola vez; después se usa la copia de este navegador.`);
     }
 }
 
@@ -339,18 +339,22 @@ function impMsg(t) { $('imp-msg').textContent = t; $('imp-msg').hidden = !t; }
 function pickFile(f) {
     if (!f || S.busy) return;
     if (!/^(audio|video)\//.test(f.type) && !MEDIA_EXT.test(f.name)) {
-        return impMsg(`${f.name} does not look like an audio or video file. Choose a recording such as an MP3, M4A, WAV or MP4.`);
+        return impMsg(`${f.name} no parece un archivo de audio ni de video. Elige una grabación, por ejemplo MP3, M4A, WAV o MP4.`);
     }
     impMsg('');
+    // The example recording is in English. Any other file gets Spanish back, unless the person chose a language since.
+    const lang = $('lang');
+    if (f.name === SAMPLE.split('/').pop()) { lang.value = 'english'; lang.dataset.auto = '1'; } else if (lang.dataset.auto) { lang.value = 'spanish'; delete lang.dataset.auto; }
     S.file = f;
     review();
 }
 const SAMPLE = 'samples/speech-2019-12-18.m4a';
 $('pick').onclick = () => $('file').click();
+$('lang').addEventListener('change', (e) => { delete e.target.dataset.auto; });
 $('file').onchange = (e) => { pickFile(e.target.files[0]); e.target.value = ''; };
 $('sample').onclick = async () => {
     const r = await fetch(SAMPLE).catch(() => null);
-    if (!r?.ok) return impMsg('The example did not load. Check the connection and try again.');
+    if (!r?.ok) return impMsg('No se cargó el ejemplo. Comprueba la conexión y vuelve a intentarlo.');
     pickFile(new File([await r.blob()], SAMPLE.split('/').pop(), { type: 'audio/mp4' }));
 };
 let drags = 0;
@@ -393,36 +397,36 @@ async function review() {
 
 async function renderChecks() {
     const f = S.file, { dur, video, playable } = S.info, out = [];
-    if (dur) out.push(['ok', `${span(dur)} of ${video ? 'video with sound' : 'audio'}.`]);
-    else if (playable === false) out.push(['warn', 'This browser cannot play the file, so its length is unknown. Transcription may still work if the audio can be decoded.']);
-    else out.push(['warn', 'The file does not state its length, so progress will be approximate.']);
+    if (dur) out.push(['ok', `${span(dur)} de ${video ? 'video con sonido' : 'audio'}.`]);
+    else if (playable === false) out.push(['warn', 'Este navegador no puede reproducir el archivo, así que se desconoce su duración. La transcripción aún puede funcionar si el audio se puede decodificar.']);
+    else out.push(['warn', 'El archivo no indica su duración, así que el progreso será aproximado.']);
 
-    if (canStream(f)) out.push(['ok', `This ${ext(f)} file is read two minutes at a time, so its length does not limit memory.`]);
+    if (canStream(f)) out.push(['ok', `Este archivo ${ext(f)} se lee de dos en dos minutos, así que su duración no limita la memoria.`]);
     else {
         const need = wholeFileBytes(f, dur), why = /\.(mp4|m4a|m4v|mov)$/i.test(f.name)
-            ? 'This browser cannot read MP4 audio in pieces, so the file is decoded whole'
-            : `${ext(f)} files are decoded whole`;
-        if (!dur) out.push(['warn', `${why}. With the length unknown, the memory needed cannot be estimated; a long recording may crash the tab.`]);
-        else if (need > 1.5e9 || dur > 3600) out.push(['bad', `${why}, which needs about ${mb(need)} of memory and may crash the tab. Converting it to M4A first avoids that.`]);
-        else out.push(['ok', `${why}, which needs about ${mb(need)} of memory.`]);
+            ? 'Este navegador no puede leer audio MP4 por partes, así que el archivo se decodifica entero'
+            : `Los archivos ${ext(f)} se decodifican enteros`;
+        if (!dur) out.push(['warn', `${why}. Sin conocer la duración no se puede calcular la memoria necesaria; una grabación larga puede bloquear la pestaña.`]);
+        else if (need > 1.5e9 || dur > 3600) out.push(['bad', `${why}, lo que requiere unos ${mb(need)} de memoria y puede bloquear la pestaña. Convertirlo antes a M4A lo evita.`]);
+        else out.push(['ok', `${why}, lo que requiere unos ${mb(need)} de memoria.`]);
     }
 
     const m = MODELS[S.model], size = device === 'webgpu' ? m.gpu : m.cpu;
     out.push(device === 'webgpu'
-        ? ['ok', 'This computer’s graphics processor will run the model through WebGPU.']
-        : LEARN ? ['ok', 'In the example the model runs on the CPU, so that everyone gets the same text. Your own recordings go to the graphics processor if there is a suitable one, which is much faster.']
-        : ['warn', 'No suitable graphics processor was found, so the model runs on the CPU and will be much slower. A smaller model under More options is faster.']);
+        ? ['ok', 'El procesador gráfico de esta computadora ejecutará el modelo mediante WebGPU.']
+        : LEARN ? ['ok', 'En el ejemplo, el modelo funciona en la CPU para que todas las personas obtengan el mismo texto. Tus grabaciones van al procesador gráfico si hay uno adecuado, que es mucho más rápido.']
+        : ['warn', 'No se encontró un procesador gráfico adecuado, así que el modelo funciona en la CPU y será mucho más lento. En «Más opciones», un modelo más pequeño es más rápido.']);
     out.push((await isCached(S.model))
-        ? ['ok', `${m.name} is already stored in this browser, so nothing needs downloading.`]
-        : ['warn', `${m.name} has to be downloaded first: about ${fN(size)} MB from Hugging Face, once.`]);
+        ? ['ok', `${m.name} ya está guardado en este navegador, así que no hay que descargar nada.`]
+        : ['warn', `Primero hay que descargar ${m.name}: unos ${fN(size)} MB de Hugging Face, una sola vez.`]);
 
     $('rv-checks').replaceChildren(...out.map(([st, t]) => {
         const li = document.createElement('li'); li.className = 'ck ' + st;
-        li.innerHTML = `<span class="ic" aria-hidden="true">${st === 'ok' ? '✓' : st === 'warn' ? '!' : '✕'}</span><span><span class="sr">${st === 'ok' ? 'Done: ' : st === 'warn' ? 'Check: ' : 'Problem: '}</span></span>`;
+        li.innerHTML = `<span class="ic" aria-hidden="true">${st === 'ok' ? '✓' : st === 'warn' ? '!' : '✕'}</span><span><span class="sr">${st === 'ok' ? 'Listo: ' : st === 'warn' ? 'Atención: ' : 'Problema: '}</span></span>`;
         li.lastChild.append(t);
         return li;
     }));
-    $('go-hint').textContent = dur ? `Expect anything from a fraction of the recording’s length with a fast graphics processor to several times it on the CPU.` : '';
+    $('go-hint').textContent = dur ? `Puede tardar desde una fracción de la duración de la grabación con un procesador gráfico rápido hasta varias veces esa duración en la CPU.` : '';
 }
 
 function renderModels() {
@@ -453,13 +457,13 @@ let mediaEl = null, mediaURL = null, stopAt = null, jumped = false; // stopAt: t
 
 function setupWork() {
     const f = S.file, m = MODELS[S.model], lang = $('lang');
-    S.ts = $('ts').value; S.unsaved = false; S.sha = null; $('tx-sub').textContent = 'Machine transcript. Check quotes against the audio.'; $('tools').hidden = true; S.cur = 0; S.chunks = []; S.dropped = 0; S.note = '';
+    S.ts = $('ts').value; S.unsaved = false; S.sha = null; $('tx-sub').textContent = 'Transcripción automática. Coteja las citas con el audio.'; $('tools').hidden = true; S.cur = 0; S.chunks = []; S.dropped = 0; S.note = '';
     $('tx').replaceChildren(); $('tx').className = 'tx' + (S.ts === 'word' ? ' words' : S.ts === 'none' ? ' plain' : '');
     $('exports').hidden = true; $('prog-sec').hidden = false; setBar(0);
-    $('headline').textContent = `Transcribing ${f.name}. The text appears below piece by piece.`;
-    const facts = [['File', f.name], ['Model', `${m.name}, on the ${device === 'webgpu' ? 'graphics processor' : 'CPU'}`],
-        ['Language', lang.selectedOptions[0].textContent],
-        ['Silence', $('gate').checked ? 'Long silences cut before transcribing' : 'Not cut']];
+    $('headline').textContent = `Transcribiendo ${f.name}. El texto aparece abajo poco a poco.`;
+    const facts = [['Archivo', f.name], ['Modelo', `${m.name}, en ${device === 'webgpu' ? 'el procesador gráfico' : 'la CPU'}`],
+        ['Idioma', lang.selectedOptions[0].textContent],
+        ['Silencio', $('gate').checked ? 'Silencios largos recortados antes de transcribir' : 'Sin recortar']];
     $('facts').replaceChildren(...facts.flatMap(([k, v]) => [Object.assign(document.createElement('dt'), { textContent: k }), Object.assign(document.createElement('dd'), { textContent: v })]));
     if (mediaURL) URL.revokeObjectURL(mediaURL);
     mediaURL = URL.createObjectURL(f);
@@ -487,7 +491,7 @@ function follow() {
 }
 const playLine = (i) => { const [a, b] = S.chunks[i].timestamp; mark(i); seek(a, Math.max(b, a + .8) + .15); };
 const slower = (on) => { $('slow').setAttribute('aria-pressed', on); mediaEl.defaultPlaybackRate = mediaEl.playbackRate = on ? .7 : 1; };
-const label = () => { $('play').textContent = mediaEl && !mediaEl.paused ? 'Stop' : 'Play this line'; };
+const label = () => { $('play').textContent = mediaEl && !mediaEl.paused ? 'Detener' : 'Reproducir línea'; };
 $('play').onclick = () => { if (mediaEl && !mediaEl.paused) mediaEl.pause(); else playLine(S.cur); };
 $('slow').onclick = (e) => slower(e.currentTarget.getAttribute('aria-pressed') !== 'true');
 
@@ -501,14 +505,14 @@ const weak = ({ words = [], heard }) => { // where they stand: [from, to]. Neigh
     for (const [a, z, sure] of words) { const low = sure < UNSURE; if (low && near) l.at(-1)[1] = z; else if (low) l.push([a, z]); near = low; }
     return l.map(([a, z]) => { const [, x, w] = /^([\p{P}\s]*)(.*?)[\p{P}\s]*$/su.exec(heard.slice(a, z)); return [a + x.length, a + x.length + w.length]; }).filter(([a, z]) => z > a);
 };
-const plural = (n, one) => `${fN(n)} ${one}${n === 1 ? '' : 's'}`;
+const plural = (n, one) => `${fN(n)} ${one}${n === 1 ? '' : 's'}`; // regular Spanish plurals only
 function renderTools() {
     const odd = S.chunks.filter((c) => doubts(c).length), n = odd.indexOf(S.chunks[S.cur]);
     if (window.Highlight) CSS.highlights.set('unsure', new Highlight(...odd.flatMap((c) => doubts(c).map(({ r }) => r))));
-    $('next').hidden = !odd.length; $('where').textContent = n >= 0 ? `${n + 1} of ${odd.length} to check` : odd.length ? `${odd.length} to check` : S.chunks.some((c) => c.unsure?.length) ? 'Nothing marked is left' : 'No word is marked';
+    $('next').hidden = !odd.length; $('where').textContent = n >= 0 ? `${n + 1} de ${odd.length} por revisar` : odd.length ? `${odd.length} por revisar` : S.chunks.some((c) => c.unsure?.length) ? 'No queda nada marcado' : 'No hay palabras marcadas';
     $('right').setAttribute('aria-pressed', !!S.chunks[S.cur]?.right);
     const all = S.chunks.flatMap((c) => c.words || []), low = all.filter((w) => w[2] < UNSURE).length;
-    if ($('todo')) $('todo').textContent = !odd.length ? S.chunks.some((c) => c.unsure?.length) ? 'Every marked line has been checked. ' : '' : all.length > 20 && low > all.length / 3 ? `The model was unsure of ${Math.round(100 * low / all.length)} in 100 words, so much of this is probably wrong. Is the right language chosen? If it is, take a larger model. ` : `Check ${fN(odd.length)} of ${plural(S.chunks.length, 'line')} first: “Next to check” plays them. `;
+    if ($('todo')) $('todo').textContent = !odd.length ? S.chunks.some((c) => c.unsure?.length) ? 'Se han revisado todas las líneas marcadas. ' : '' : all.length > 20 && low > all.length / 3 ? `El modelo dudó de ${Math.round(100 * low / all.length)} de cada 100 palabras, así que probablemente gran parte esté mal. ¿Está elegido el idioma correcto? Si lo está, usa un modelo más grande. ` : `Revisa primero ${fN(odd.length)} de ${plural(S.chunks.length, 'línea')}: «Siguiente a revisar» las reproduce. `;
 }
 $('next').onclick = () => { const l = S.chunks.flatMap((c, i) => doubts(c).length ? [i] : []); if (l.length) playLine(l.find((i) => i > S.cur || i === S.cur && !S.begun) ?? l[0]); S.begun = true; };
 const right = (i, on = true) => { S.chunks[i].right = on; $('tx').children[i].classList.toggle('right', on); S.unsaved = true; renderTools(); };
@@ -521,14 +525,14 @@ function addChunk(c) {
     const [t] = c.timestamp, tx = $('tx');
     if (S.ts === 'word') {
         const w = document.createElement('button');
-        w.type = 'button'; w.className = 'w ln'; w.dataset.t = t; w.title = `Play from ${clock(t)}`; w.textContent = c.text.trim();
+        w.type = 'button'; w.className = 'w ln'; w.dataset.t = t; w.title = `Reproducir desde ${clock(t)}`; w.textContent = c.text.trim();
         if (/^\s/.test(c.text)) tx.append(' '); // the model says where a word begins: “7” and “,000” belong together, and Chinese has no spaces
         tx.append(w); return;
     }
     const p = document.createElement('p'); p.className = 'ln';
     if (S.ts === 'chunk') {
         const b = document.createElement('button');
-        b.type = 'button'; b.className = 't'; b.dataset.t = t; b.textContent = clock(t); b.setAttribute('aria-label', `Play from ${clock(t)}`);
+        b.type = 'button'; b.className = 't'; b.dataset.t = t; b.textContent = clock(t); b.setAttribute('aria-label', `Reproducir desde ${clock(t)}`);
         p.append(b);
     }
     p.append(document.createTextNode(c.text.trim()));
@@ -539,23 +543,23 @@ function addChunk(c) {
 // A line without a name belongs to the last person named above it.
 function makeEditable() {
     if (S.ts !== 'chunk') return;
-    $('tx-sub').textContent = 'Marked words are those the model was unsure of. Listen, then click a line to correct it. Enter says that the line is right and plays the next one. Name the speaker on the line where each turn begins; the lines below follow until the next name.';
+    $('tx-sub').textContent = 'Las palabras marcadas son aquellas de las que el modelo dudó. Escucha y haz clic en una línea para corregirla. Intro indica que la línea está bien y reproduce la siguiente. Pon el nombre de quien habla en la línea donde empieza cada intervención; las líneas siguientes lo heredan hasta el próximo nombre.';
     $('tools').hidden = S.begun = false; $('play').hidden = $('slow').hidden = S.info.playable === false;
     [...$('tx').children].forEach((p, i) => {
         const c = S.chunks[i], text = document.createElement('span'), spk = document.createElement('input');
         p.classList.add('ed'); p.lastChild.remove();
-        spk.type = 'text'; spk.className = 'spk'; spk.maxLength = 40; spk.setAttribute('list', 'spks'); spk.setAttribute('aria-label', `Speaker from ${clock(c.timestamp[0])}`);
-        const hint = () => { spk.placeholder = i ? '' : 'Speaker'; }; hint(); spk.onblur = hint;
+        spk.type = 'text'; spk.className = 'spk'; spk.maxLength = 40; spk.setAttribute('list', 'spks'); spk.setAttribute('aria-label', `Hablante desde ${clock(c.timestamp[0])}`);
+        const hint = () => { spk.placeholder = i ? '' : 'Hablante'; }; hint(); spk.onblur = hint;
         spk.onchange = () => {
             c.speaker = spk.value.trim() || null; S.unsaved = true;
             $('spks').replaceChildren(...[...new Set(S.chunks.map((x) => x.speaker).filter(Boolean))].map((v) => Object.assign(document.createElement('option'), { value: v })));
         };
-        text.textContent = c.heard = c.text.trim(); text.setAttribute('role', 'textbox'); text.setAttribute('aria-label', `Text at ${clock(c.timestamp[0])}`); text.spellcheck = false;
+        text.textContent = c.heard = c.text.trim(); text.setAttribute('role', 'textbox'); text.setAttribute('aria-label', `Texto en ${clock(c.timestamp[0])}`); text.spellcheck = false;
         try { text.contentEditable = 'plaintext-only'; } catch { text.contentEditable = 'true'; }
         c.unsure = (c.none || i && c.heard && c.heard === S.chunks[i - 1].heard ? [[0, c.heard.length]] : weak(c)).map(([a, z]) => { const r = document.createRange(); r.setStart(text.firstChild, a); r.setEnd(text.firstChild, z); return { r, w: c.heard.slice(a, z) }; });
         text.oninput = () => { c.text = text.textContent.replace(/\s+/g, ' ').trim(); S.unsaved = true; renderTools(); };
         text.onkeydown = (e) => { if (e.key !== 'Enter' || e.isComposing) return; e.preventDefault(); right(i); const n = $('tx').children[i + 1]; if (!n) return text.blur(); n.lastChild.focus({ preventScroll: true }); playLine(i + 1); };
-        spk.onfocus = () => { spk.placeholder = 'Speaker'; mark(i, false); }; text.onfocus = () => mark(i, false); text.onclick = () => pick(c);
+        spk.onfocus = () => { spk.placeholder = 'Hablante'; mark(i, false); }; text.onfocus = () => mark(i, false); text.onclick = () => pick(c);
         p.append(spk, text);
     });
     mark(0, false);
@@ -568,15 +572,15 @@ addEventListener('beforeunload', (e) => { if (unsaved()) e.preventDefault(); });
 window.kitCase = {
     offer() {
         if (!S.chunks.length || S.busy) return [];
-        const id = `transcriber:${S.file.name}:${S.file.size}`, by = `HRC Transcribe (${MODELS[S.model].name})`, source = { file: S.file }, sel = getSelection();
-        const note = (cs) => cs.every((c) => c.right) ? 'Checked against the audio by a person.' : cs.some(changed) ? 'Corrected by a person.' : 'Machine transcript; check it against the audio.';
-        const brief = (t) => `“${t.replace(/^(.{100,160}) .*$/, '$1 …')}”`;
-        const line = (c, i) => ({ key: `${id}:${c.timestamp[0].toFixed(2)}`, title: brief(c.text.trim()), text: [speakerAt(i) && `Speaker: ${speakerAt(i)}.`, note([c])].filter(Boolean).join(' '), kind: 'passage', at: { t0: c.timestamp[0], t1: c.timestamp[1] }, source, made: { by }, pick: false });
+        const id = `transcriber:${S.file.name}:${S.file.size}`, by = `HRC Transcribir (${MODELS[S.model].name})`, source = { file: S.file }, sel = getSelection();
+        const note = (cs) => cs.every((c) => c.right) ? 'Cotejado con el audio por una persona.' : cs.some(changed) ? 'Corregido por una persona.' : 'Transcripción automática; cotéjala con el audio.';
+        const brief = (t) => `«${t.replace(/^(.{100,160}) .*$/, '$1 …')}»`;
+        const line = (c, i) => ({ key: `${id}:${c.timestamp[0].toFixed(2)}`, title: brief(c.text.trim()), text: [speakerAt(i) && `Hablante: ${speakerAt(i)}.`, note([c])].filter(Boolean).join(' '), kind: 'passage', at: { t0: c.timestamp[0], t1: c.timestamp[1] }, source, made: { by }, pick: false });
         const picked = sel.rangeCount && !sel.isCollapsed ? [...$('tx').children].flatMap((n, i) => sel.containsNode(n, true) && S.chunks[S.ts === 'word' ? [...$('tx').children].indexOf(n) : i] ? [i] : []) : [];
         const quote = picked.length ? picked.map((i) => S.chunks[i]) : null, last = quote?.at(-1);
         S.unsaved = false;
-        return [quote && { title: brief(flow(quote)), text: `${quote.length > 1 ? flow(quote) + ' ' : ''}${speakerAt(picked[0]) ? `Speaker: ${speakerAt(picked[0])}. ` : ''}${note(quote)}`, kind: 'passage', at: { t0: quote[0].timestamp[0], t1: last.timestamp[1] }, source, made: { by } },
-            { key: `${id}:all`, title: `Transcript of ${S.file.name}`, text: toTXT(), kind: 'document', source, made: { by }, pick: !quote },
+        return [quote && { title: brief(flow(quote)), text: `${quote.length > 1 ? flow(quote) + ' ' : ''}${speakerAt(picked[0]) ? `Hablante: ${speakerAt(picked[0])}. ` : ''}${note(quote)}`, kind: 'passage', at: { t0: quote[0].timestamp[0], t1: last.timestamp[1] }, source, made: { by } },
+            { key: `${id}:all`, title: `Transcripción de ${S.file.name}`, text: toTXT(), kind: 'document', source, made: { by }, pick: !quote },
             ...(S.ts === 'chunk' ? S.chunks.map((c, i) => (!c.none || changed(c)) && line(c, i)).filter(Boolean).slice(0, 500) : [])].filter(Boolean);
     },
     file: () => S.file
@@ -589,7 +593,7 @@ async function replay(r, ms = 60) { for (const c of r.lines) { addChunk({ ...c }
 const OFFLINE = /fetch|network|Failed to load|trying to load/i;
 async function run() {
     if (S.busy || !S.file) return;
-    if (unsaved() && !confirm('Transcribing again replaces this transcript, with your corrections and the names of the speakers. Download it first if you want to keep it. Transcribe again?')) return;
+    if (unsaved() && !confirm('Al volver a transcribir se sustituye esta transcripción, con tus correcciones y los nombres de quienes hablan. Descárgala antes si quieres conservarla. ¿Transcribir de nuevo?')) return;
     S.busy = true; $('go').disabled = true;
     setupWork(); reach('scr-work'); show('scr-work');
     const f = S.file, t0 = performance.now();
@@ -598,7 +602,7 @@ async function run() {
     try {
         const rec = await recorded(f);
         if (rec) return await replay(rec);
-        stage('Loading the model.');
+        stage('Cargando el modelo.');
         const load = () => call({ type: 'load', modelId: S.model, device, dtype: dtypeFor(S.model) });
         await load().catch(async (e) => { if (!OFFLINE.test(e.message) || /429/.test(e.message)) throw e; await new Promise((ok) => setTimeout(ok, 1500)); await load(); }); // a connection often fails only once. 429: the server asks to wait
         let done = false;
@@ -606,7 +610,7 @@ async function run() {
             try { await consume(streamAudioWindows(f, { onStage: stage }), opts); done = true; }
             catch (err) {
                 console.warn('Streaming failed, decoding the whole file instead:', err);
-                S.note = `Reading the file in pieces failed (${err.message}), so it was decoded whole instead. `;
+                S.note = `No se pudo leer el archivo por partes (${err.message}), así que se decodificó entero. `;
                 S.chunks = []; S.dropped = 0; $('tx').replaceChildren(); setBar(0);
             }
         }
@@ -616,11 +620,11 @@ async function run() {
         console.error(err);
         const m = err.message || '';
         $('headline').textContent = /memory|allocat|OOM/i.test(m)
-            ? 'The browser ran out of memory. Try a smaller model under More options, or convert the file to M4A so it can be read in pieces.'
+            ? 'El navegador se quedó sin memoria. Prueba un modelo más pequeño en «Más opciones» o convierte el archivo a M4A para que se pueda leer por partes.'
             : OFFLINE.test(m)
-                ? 'The model could not be downloaded. The first time, huggingface.co and cdn.jsdelivr.net must be reachable. Check the connection, or wait a few minutes, and try again.'
-                : `Transcription stopped: ${m}`;
-        stage('Stopped with an error.');
+                ? 'No se pudo descargar el modelo. La primera vez, huggingface.co y cdn.jsdelivr.net deben estar accesibles. Comprueba la conexión o espera unos minutos y vuelve a intentarlo.'
+                : `La transcripción se detuvo: ${m}`;
+        stage('Detenida por un error.');
     } finally {
         S.busy = false; $('go').disabled = false;
     }
@@ -634,7 +638,7 @@ async function consume(windows, opts) {
         S.dropped += p.droppedSec;
         if (p.audio.length < 1600) continue; // less than a tenth of a second
         const from = p.time(0), left = from && dur ? (performance.now() - t0) / from * (dur - from) / 1000 : 0; if (dur) setBar(from / dur);
-        stage(`Transcribing from ${clock(from)}${dur ? ` of ${clock(dur)}` : ''}.${left > 20 ? ` About ${span(left)} left.` : ''}`);
+        stage(`Transcribiendo desde ${clock(from)}${dur ? ` de ${clock(dur)}` : ''}.${left > 20 ? ` Quedan unos ${span(left)}.` : ''}`);
         await hear(p, 0, p.audio.length / 16000, opts);
     }
 }
@@ -651,30 +655,30 @@ async function hear(p, from, to, opts, turn = 0) { // from, to: seconds in the p
     }
 }
 
-function blank(from, to) { const l = S.chunks.at(-1); if (l?.none && from - l.timestamp[1] < GAP) l.timestamp[1] = to; else addChunk({ text: ' [no words recognized]', none: true, timestamp: [from, to] }); }
+function blank(from, to) { const l = S.chunks.at(-1); if (l?.none && from - l.timestamp[1] < GAP) l.timestamp[1] = to; else addChunk({ text: ' [no se reconocieron palabras]', none: true, timestamp: [from, to] }); }
 
 function finish(secs) {
     setBar(1);
     const words = S.chunks.reduce((n, c) => n + (c.none ? 0 : c.text.trim().split(/\s+/).filter(Boolean).length), 0);
-    const len = S.info.dur ? `${span(S.info.dur)} of recording` : 'the recording';
-    const cut = S.dropped >= 1 ? ` ${span(S.dropped)} of silence was cut out before transcribing.` : '';
+    const len = S.info.dur ? `${span(S.info.dur)} de grabación` : 'la grabación';
+    const cut = S.dropped >= 1 ? ` Antes de transcribir se recortaron ${span(S.dropped)} de silencio.` : '';
     const h = $('headline');
     if (!words) {
-        h.textContent = `${S.note}No speech was found in ${len}.${cut} If you can hear speech, open More options, turn off silence cutting and try again.`;
+        h.textContent = `${S.note}No se encontró habla en ${len}.${cut} Si oyes que alguien habla, abre «Más opciones», desactiva el recorte de silencios y vuelve a intentarlo.`;
     } else {
         h.innerHTML = '<b></b> ';
-        h.firstChild.textContent = `${fN(words)} words`;
+        h.firstChild.textContent = `${plural(words, 'palabra')}`;
         $('exports').hidden = false;
         makeEditable();
-        h.append(`from ${len}, transcribed in ${span(secs)}.${cut} ${S.note}`, Object.assign(document.createElement('span'), { id: 'todo' }), 'The model can also be sure and wrong, so check every quote against the audio before using it.');
+        h.append(`de ${len}. Transcripción hecha en ${span(secs)}.${cut} ${S.note}`, Object.assign(document.createElement('span'), { id: 'todo' }), 'El modelo también puede estar seguro y equivocarse, así que coteja cada cita con el audio antes de usarla.');
         renderTools();
     }
     if (window.KitCase?.supported) { const f = S.file; KitCase.hash(f).then((h) => { if (S.file === f) S.sha = h; }).catch(() => {}); }
-    stage(`Finished in ${span(secs)}.`);
+    stage(`Terminada en ${span(secs)}.`);
     $('prog-sec').hidden = true;
     if (words && mediaEl?.tagName === 'VIDEO') {
         const tr = document.createElement('track');
-        tr.kind = 'subtitles'; tr.label = 'Machine transcript'; tr.default = true;
+        tr.kind = 'subtitles'; tr.label = 'Transcripción automática'; tr.default = true;
         tr.src = URL.createObjectURL(new Blob([toVTT()], { type: 'text/vtt' }));
         mediaEl.append(tr);
     }
@@ -684,11 +688,11 @@ function finish(secs) {
 function header() {
     const lang = $('lang');
     const fixed = corrected(), sure = confirmed(), named = S.chunks.some((c) => c.speaker), odd = S.chunks.filter((c) => doubts(c).length).length;
-    return [fixed || sure ? `Machine transcript with ${[fixed && `${fN(fixed)} of ${plural(S.chunks.length, 'line')} corrected`, sure && `${fN(sure)} of ${plural(S.chunks.length, 'line')} confirmed`].filter(Boolean).join(' and ')} by a person: check quotes against the audio.` : `Machine transcript: check quotes against the audio.`,
-        `${MODELS[S.model].name} transcribed ${S.file.name} on ${new Date().toISOString().slice(0, 10)}`
-        + `, language set to ${lang.selectedOptions[0].textContent}, in HRC Transcribe, Investigations Lab.`,
-        `It can mishear, drop or invent words. ${odd ? `${plural(odd, 'line')} of ${fN(S.chunks.length)} still ${odd === 1 ? 'has' : 'have'} words that the model was unsure of. ` : ''}${named ? 'Speaker names were added by a person.' : 'It does not mark who is speaking.'}`,
-        ...(S.sha ? [`SHA-256 of the recording: ${S.sha}`] : [])];
+    return [fixed || sure ? `Transcripción automática con ${[fixed && `líneas corregidas: ${fN(fixed)} de ${fN(S.chunks.length)}`, sure && `líneas confirmadas: ${fN(sure)} de ${fN(S.chunks.length)}`].filter(Boolean).join(' y ')}, por una persona: coteja las citas con el audio.` : `Transcripción automática: coteja las citas con el audio.`,
+        `${MODELS[S.model].name} transcribió ${S.file.name} el ${new Date().toISOString().slice(0, 10)}`
+        + `, con el idioma ${lang.selectedOptions[0].textContent.toLowerCase()}, en HRC Transcribir, Investigations Lab.`,
+        `Puede entender mal, omitir o inventar palabras. ${odd ? `Líneas que aún tienen palabras de las que el modelo dudó: ${fN(odd)} de ${fN(S.chunks.length)}. ` : ''}${named ? 'Una persona añadió los nombres de quienes hablan.' : 'No indica quién habla.'}`,
+        ...(S.sha ? [`SHA-256 de la grabación: ${S.sha}`] : [])];
 }
 const turn = (i) => S.chunks[i].speaker && speakerAt(i - 1) !== S.chunks[i].speaker ? `${S.chunks[i].speaker}: ` : '';
 const flow = (cs) => cs.map((c) => S.ts === 'word' ? c.text : c.text.trim() + ' ').join('').replace(/\s+/g, ' ').trim();
@@ -713,9 +717,9 @@ $('dl-srt').onclick = () => save(toSRT(), base() + '.srt', 'application/x-subrip
 $('dl-vtt').onclick = () => save(toVTT(), base() + '.vtt', 'text/vtt;charset=utf-8');
 $('copy').onclick = async (e) => {
     const b = e.currentTarget;
-    try { await navigator.clipboard.writeText(toTXT()); b.textContent = 'Copied, with the header'; }
-    catch { b.textContent = 'Copying was blocked; use Download text'; }
-    setTimeout(() => { b.textContent = 'Copy the text'; }, 2500);
+    try { await navigator.clipboard.writeText(toTXT()); b.textContent = 'Copiado, con encabezado'; }
+    catch { b.textContent = 'Copia bloqueada; usa Descargar'; }
+    setTimeout(() => { b.textContent = 'Copiar el texto'; }, 2500);
 };
 if (LEARN) window.kitLearn = { S, pickFile, setupWork, reach, show, replay, doubts, pick, mark, get media() { return mediaEl; } }; // for the step-by-step example (learn/steps/transcribe.js)
 </script>

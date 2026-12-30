@@ -163,17 +163,17 @@ export function zip(files, date = new Date()) {
     at += 30 + n.length + d.length;
   }
   const size = dir.reduce((a, b) => a + b.length, 0);
-  if (at + size > 0xFFFFFFFF || files.length > 65535) throw new Error('This collection is too large for one ZIP file. Split it into smaller collections.');
+  if (at + size > 0xFFFFFFFF || files.length > 65535) throw new Error('Esta colección es demasiado grande para un solo archivo ZIP. Divídela en colecciones más pequeñas.');
   return [...parts, ...dir, rec(0x06054b50, [[2, 0], [2, 0], [2, files.length], [2, files.length], [4, size], [4, at], [2, 0]])];
 }
 
 // Which detector labels (Objects365 names) go in which group of things to look for.
 export const GROUPS = {
-  people: ['People', 'Person'],
-  vehicles: ['Vehicles, boats and aircraft', 'Car|SUV|Van|Sports Car|Pickup Truck|Truck|Heavy Truck|Bus|Motorcycle|Bicycle|Scooter|Tricycle|Rickshaw|Fire Truck|Ambulance|Machinery Vehicle|Crane|Train|Carriage|Boat|Ship|Sailboat|Airplane|Helicopter|Hot-air balloon'],
-  street: ['Flags, signs and street furniture', 'Flag|Traffic Sign|Stop Sign|Speed Limit Sign|Crosswalk Sign|Traffic Light|Traffic cone|Street Lights|Surveillance Camera|Tent|Awning|Barrel/bucket|Fire Hydrant'],
-  carried: ['Things people carry or wear', 'Backpack|Handbag/Satchel|Luggage|Briefcase|Storage box|Helmet|Mask|Hat|Glasses|Boots|Gloves|Camera|Cell Phone|Tablet|Laptop|Megaphone|Microphone|Binoculars|Tripod|Knife|Hammer|Shovel|Baseball Bat|Chainsaw|Ladder|Fire Extinguisher|Wheelchair|Stroller|Umbrella|Medal|Lighter'],
-  animals: ['Animals', 'Dog|Cat|Horse|Cow|Sheep|Donkey|Camel|Pig|Chicken|Goose|Duck|Pigeon|Wild Bird|Parrot|Elephant|Bear|Zebra|Giraffe|Lion|Monkey|Deer|Yak|Rabbit|Antelope'],
+  people: ['Personas', 'Person'],
+  vehicles: ['Vehículos, embarcaciones y aeronaves', 'Car|SUV|Van|Sports Car|Pickup Truck|Truck|Heavy Truck|Bus|Motorcycle|Bicycle|Scooter|Tricycle|Rickshaw|Fire Truck|Ambulance|Machinery Vehicle|Crane|Train|Carriage|Boat|Ship|Sailboat|Airplane|Helicopter|Hot-air balloon'],
+  street: ['Banderas, señales y mobiliario urbano', 'Flag|Traffic Sign|Stop Sign|Speed Limit Sign|Crosswalk Sign|Traffic Light|Traffic cone|Street Lights|Surveillance Camera|Tent|Awning|Barrel/bucket|Fire Hydrant'],
+  carried: ['Cosas que la gente lleva o viste', 'Backpack|Handbag/Satchel|Luggage|Briefcase|Storage box|Helmet|Mask|Hat|Glasses|Boots|Gloves|Camera|Cell Phone|Tablet|Laptop|Megaphone|Microphone|Binoculars|Tripod|Knife|Hammer|Shovel|Baseball Bat|Chainsaw|Ladder|Fire Extinguisher|Wheelchair|Stroller|Umbrella|Medal|Lighter'],
+  animals: ['Animales', 'Dog|Cat|Horse|Cow|Sheep|Donkey|Camel|Pig|Chicken|Goose|Duck|Pigeon|Wild Bird|Parrot|Elephant|Bear|Zebra|Giraffe|Lion|Monkey|Deer|Yak|Rabbit|Antelope'],
 };
 const LABEL_GROUP = new Map(Object.entries(GROUPS).flatMap(([g, [, l]]) => l.split('|').map(x => [x, g])));
 // Guns are never an ordinary thing: they are reported only as leads, and only when asked for.

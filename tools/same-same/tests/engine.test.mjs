@@ -17,7 +17,7 @@ test('a muted stretch does not decide the match', () => { const s = street(60, 7
 test('silence and very short sound give no trace', () => { assert.equal(soundTrace(new Float32Array(RATE * 10)), null); assert.equal(soundTrace(new Float32Array(RATE)), null); });
 test('a cut is found where it is', () => {
   const s = mic(street(60, 7), 0, 60, .8, .01, 1), cut = new Float32Array(45 * RATE); cut.set(s.slice(0, 20 * RATE)); cut.set(s.slice(35 * RATE), 20 * RATE); const A = soundTrace(s), B = soundTrace(cut), g = follow(A, B, match(A, B));
-  assert.equal(g.length, 2); near(g[0].shift, 0, .05); near(g[1].shift, 15, .05); near(g[1].from, 20, .4); assert.match(missing(g, 60, 45)[0], /^15\.0 s cut out at 0:(19|20)/); assert.equal(follow(A, A, match(A, A)).length, 1);
+  assert.equal(g.length, 2); near(g[0].shift, 0, .05); near(g[1].shift, 15, .05); near(g[1].from, 20, .4); assert.match(missing(g, 60, 45)[0], /^15\.0 s recortados en 0:(19|20)/); assert.equal(follow(A, A, match(A, A)).length, 1);
 });
 test('a faster copy is recognised by its picture', () => {
   const r = rnd(11), raw = new Float32Array(700); for (let i = 0; i < 700; i++) raw[i] = 1 + r() * (i % 60 < 20 ? 3 : 1); const at = (t) => { const i = Math.floor(t), a = t - i; return raw[i] * (1 - a) + (raw[i + 1] ?? 0) * a; }, B = Float32Array.from({ length: 400 }, (_, i) => at(100 + i * 1.2)), m = matchPictures(raw, B);

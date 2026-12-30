@@ -154,8 +154,8 @@ export const writeWhen = (s) => new Date(Math.round(s * 10) * 100).toISOString()
 // what is missing between the parts of a copy
 export function missing(segs, durA, durB) {
   const out = [], f = segs[0], z = segs.at(-1);
-  if (f.from > 2) out.push(`its first ${secs(f.from, 1)} are not in the other file`); else if (f.shift + f.from > .3) out.push(`first ${secs(f.shift + f.from, 1)} missing`);
-  for (let i = 1; i < segs.length; i++) { const p = segs[i - 1], s = segs[i], gap = s.shift - p.shift; if (gap > 0) out.push(`${secs(gap, 1)} cut out at ${clock(s.from)}`); else out.push(`jumps back ${secs(-gap, 1)} at ${clock(s.from)}`); if (s.from - p.to > 2) out.push(`${secs(s.from - p.to, 1)} from elsewhere at ${clock(p.to)}`); }
-  if (durB - z.to > 2) out.push(`its last ${secs(durB - z.to, 1)} are not in the other file`); else if (durA - z.shift - z.to > .3) out.push(`last ${secs(durA - z.shift - z.to, 1)} missing`);
+  if (f.from > 2) out.push(`sus primeros ${secs(f.from, 1)} no están en el otro archivo`); else if (f.shift + f.from > .3) out.push(`faltan los primeros ${secs(f.shift + f.from, 1)}`);
+  for (let i = 1; i < segs.length; i++) { const p = segs[i - 1], s = segs[i], gap = s.shift - p.shift; if (gap > 0) out.push(`${secs(gap, 1)} recortados en ${clock(s.from)}`); else out.push(`retrocede ${secs(-gap, 1)} en ${clock(s.from)}`); if (s.from - p.to > 2) out.push(`${secs(s.from - p.to, 1)} de otro origen en ${clock(p.to)}`); }
+  if (durB - z.to > 2) out.push(`sus últimos ${secs(durB - z.to, 1)} no están en el otro archivo`); else if (durA - z.shift - z.to > .3) out.push(`faltan los últimos ${secs(durA - z.shift - z.to, 1)}`);
   return out;
 }

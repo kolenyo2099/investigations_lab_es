@@ -1,115 +1,117 @@
-# HRC Transcribe
+# HRC Transcribir
 
-Transcribes interviews, hearings and video evidence with OpenAI's Whisper, running in the browser. The recording is read on the device and never uploaded. The page contacts two servers: cdn.jsdelivr.net for the transcription library (transformers.js 4.3.2) and the MP4 reader (mp4box 0.5.2), and huggingface.co for the model weights. Both are cached by the browser after the first run, so later runs work offline.
+Transcribe entrevistas, audiencias y pruebas en video con Whisper de OpenAI, funcionando en el navegador. La grabación se lee en el dispositivo y nunca se envía a ningún sitio. La página se conecta con dos servidores: cdn.jsdelivr.net para la biblioteca de transcripción (transformers.js 4.3.2) y el lector de MP4 (mp4box 0.5.2), y huggingface.co para los pesos del modelo. El navegador guarda ambos en caché tras la primera ejecución, así que las siguientes funcionan sin conexión.
 
-This replaces the earlier `transcriber/` (Whisper tiny/base/small on the main thread) and `HRC transcribe v2/`. The model selector from the old tool lives under More options on the Check screen.
+Sustituye a las anteriores `transcriber/` (Whisper tiny/base/small en el hilo principal) y `HRC transcribe v2/`. El selector de modelo de la herramienta antigua está en «Más opciones», en la pantalla «Revisar».
 
-## Use
+## Uso
 
-Serve the `tools` folder over HTTP and open `/transcribe/`. A `file://` page cannot start the module worker.
+Sirve la carpeta `tools` por HTTP y abre `/transcribe/`. Una página `file://` no puede iniciar el worker de módulo.
 
 ```
 python3 -m http.server 8803 --bind 127.0.0.1
 ```
 
-The flow has three screens. On **File** you drop a recording or open the example. **Check** shows the length, how the file will be read, whether a GPU is used and whether the model still needs downloading, and lets you set the language and timestamps. **Transcript** shows the text as it arrives, with clickable timestamps that play the recording from that point.
+El flujo tiene tres pantallas. En **Archivo** sueltas una grabación o abres el ejemplo. **Revisar** muestra la duración, cómo se leerá el archivo, si se usa una GPU y si aún hay que descargar el modelo, y permite elegir el idioma y las marcas de tiempo. **Transcripción** muestra el texto a medida que llega, con marcas de tiempo en las que se puede hacer clic para reproducir la grabación desde ese punto.
 
-Once the transcript is finished, a person goes through it:
+El idioma hablado predeterminado es el español. El ejemplo está en inglés, así que al abrirlo la herramienta cambia sola a inglés.
 
-- Words that the model was unsure of are marked. **Next to check** goes from one line with a mark to the next and plays it. **Play this line** plays it again, **Slower** at 0.7 times the speed.
-- A click on a marked word selects it, so that the right one can be typed at once. Every line can be corrected. **This line is right** takes the marks off a line that needs no correction.
-- Enter says that a line is right, goes to the next one and plays it. That is the quickest way through a whole recording.
-- A speaker's name goes on the line where a turn begins.
+Cuando la transcripción termina, una persona la repasa:
 
-The text downloads as TXT, SRT and VTT. Each file begins with the model, the date, the language, the SHA-256 of the recording, how many lines a person has corrected or confirmed, and how many still have words that the model was unsure of.
+- Las palabras de las que el modelo dudó aparecen marcadas. **Siguiente a revisar** va de una línea con marca a la siguiente y la reproduce. **Reproducir línea** la vuelve a reproducir; **Más lento**, a 0,7 veces la velocidad.
+- Un clic en una palabra marcada la selecciona, para teclear directamente la correcta. Todas las líneas se pueden corregir. **La línea está bien** quita las marcas de una línea que no necesita corrección.
+- Intro indica que una línea está bien, pasa a la siguiente y la reproduce. Es la forma más rápida de repasar una grabación entera.
+- El nombre de quien habla se pone en la línea donde empieza su intervención.
 
-## Models
+El texto se descarga como TXT, SRT y VTT. Cada archivo empieza con el modelo, la fecha, el idioma, el SHA-256 de la grabación, cuántas líneas ha corregido o confirmado una persona y cuántas conservan palabras de las que el modelo dudó.
 
-| Model | Download with WebGPU (fp16, q4f16 for turbo) | Download on the CPU | Use |
+## Modelos
+
+| Modelo | Descarga con WebGPU (fp16, q4f16 en turbo) | Descarga en la CPU | Uso |
 |---|---|---|---|
-| `onnx-community/whisper-large-v3-turbo_timestamped` (default) | 564 MB | 865 MB | Most accurate across 99 languages; use for testimony |
-| `onnx-community/whisper-small_timestamped` | 486 MB | 223 MB | Faster, weaker outside major languages |
-| `onnx-community/whisper-base_timestamped` | 146 MB | 72 MB | Low-memory machines |
-| `onnx-community/whisper-tiny_timestamped` | 77 MB | 40 MB | Rough English drafts only |
+| `onnx-community/whisper-large-v3-turbo_timestamped` (predeterminado) | 564 MB | 865 MB | El más preciso en 99 idiomas; para testimonios |
+| `onnx-community/whisper-small_timestamped` | 486 MB | 223 MB | Más rápido, más flojo fuera de los idiomas mayoritarios |
+| `onnx-community/whisper-base_timestamped` | 146 MB | 72 MB | Equipos con poca memoria |
+| `onnx-community/whisper-tiny_timestamped` | 77 MB | 40 MB | Solo borradores aproximados en inglés |
 
-WebGPU is used only when the adapter supports `shader-f16`, because the fp16 and q4f16 weights need it. Otherwise everything runs on the CPU through WebAssembly, on one processor core. There the encoder, the part that listens, is the one in 4 bits, and the decoder, the part that writes, the one in 8 bits. Both were in 8 bits before.
+WebGPU se usa solo cuando el adaptador admite `shader-f16`, porque los pesos fp16 y q4f16 lo necesitan. Si no, todo funciona en la CPU mediante WebAssembly, en un solo núcleo. En ese caso el codificador, la parte que escucha, es el de 4 bits, y el decodificador, la parte que escribe, el de 8 bits. Antes ambos eran de 8 bits.
 
-## How the recording is cut
+## Cómo se corta la grabación
 
-Whisper hears 30 seconds at a time. `speechPieces()` in `audio-extractor.js` cuts the recording into pieces of 12 to 29 seconds, each time in the quietest 0.3 seconds, which is nearly always a pause. Before, the pieces were exactly 30 seconds long and overlapped, so words were cut in two, and the library had to guess how the pieces fit together.
+Whisper oye 30 segundos cada vez. `speechPieces()`, en `audio-extractor.js`, corta la grabación en partes de 12 a 29 segundos, cada vez en los 0,3 segundos más silenciosos, que casi siempre son una pausa. Antes, las partes medían exactamente 30 segundos y se solapaban, así que las palabras se partían en dos y la biblioteca tenía que adivinar cómo encajaban.
 
-Whisper sometimes stops early or leaves out a sentence, and nothing in its text shows that. So the page looks for stretches of 4 seconds and more that have sound but no words, and lets the model hear each of them again on its own. If nothing comes of it then either, the transcript says “[no words recognized]” at that time.
+A veces Whisper se detiene antes de tiempo u omite una oración, y nada en su texto lo muestra. Por eso la página busca tramos de 4 segundos o más con sonido pero sin palabras, y deja que el modelo vuelva a oír cada uno por separado. Si tampoco sale nada, la transcripción dice «[no se reconocieron palabras]» en ese momento.
 
-If the model falls into a loop and writes the same words again and again, `sure.js` stops it, and the rest of the piece is heard again.
+Si el modelo entra en un bucle y escribe las mismas palabras una y otra vez, `sure.js` lo detiene y el resto de la parte se vuelve a oír.
 
-## How sure the model was
+## Cuánta seguridad tenía el modelo
 
-For every piece of a word, Whisper chooses from about 50,000. `sure.js` listens in and notes the chance that the model gave to what it then wrote. A word is as sure as its least sure piece. Words below 50 of 100 are marked, and so is a line that repeats the one before, because a model in a loop is sure of itself.
+Para cada fragmento de una palabra, Whisper elige entre unos 50 000. `sure.js` escucha y anota la probabilidad que el modelo dio a lo que después escribió. La seguridad de una palabra es la de su fragmento menos seguro. Las palabras por debajo de 50 sobre 100 se marcan, y también una línea que repite la anterior, porque un modelo en bucle está seguro de sí mismo.
 
-The trial: five recordings of one to two minutes, compared with the right wording, in a browser on the CPU. The table has the wrong words for every 100 words. Words left out and words made up count too, so it can be more than 100.
+La prueba: cinco grabaciones de uno a dos minutos, comparadas con la redacción correcta, en un navegador en la CPU. La tabla da las palabras erróneas por cada 100. Cuentan también las omitidas y las inventadas, así que puede superar 100.
 
-| Recording | tiny | base | small | large-v3-turbo |
+| Grabación | tiny | base | small | large-v3-turbo |
 |---|---|---|---|---|
-| English, the speech of the example | 9 | 6 | 4 | 2 |
-| The same speech with three other voices behind it | 44 | 13 | 6 | 5 |
-| Ukrainian, sentences read aloud | 79 | 53 | 30 | 15 |
-| Arabic, sentences read aloud | 68 | 51 | 33 | 18 |
-| Swahili, sentences read aloud, some very quiet | 105 | 97 | 71 | 32 |
-| Marked words that were wrong, of 100 | 83 | 76 | 69 | 67 |
-| Lines with a wrong word that had a mark, of 100 | 95 | 97 | 85 | 63 |
+| Inglés, el discurso del ejemplo | 9 | 6 | 4 | 2 |
+| El mismo discurso con otras tres voces de fondo | 44 | 13 | 6 | 5 |
+| Ucraniano, frases leídas en voz alta | 79 | 53 | 30 | 15 |
+| Árabe, frases leídas en voz alta | 68 | 51 | 33 | 18 |
+| Suajili, frases leídas en voz alta, algunas muy bajas | 105 | 97 | 71 | 32 |
+| Palabras marcadas que estaban mal, de 100 | 83 | 76 | 69 | 67 |
+| Líneas con una palabra mal que tenían marca, de 100 | 95 | 97 | 85 | 63 |
 
-So the marks find most mistakes of the small models. The default model makes fewer, but more of them have no mark: 15 of its 41 lines with a wrong word. That is why the page says that the model can also be sure and wrong. Before the changes to the cutting and to the encoder, the smallest model got 122 of the 181 words of the speech wrong, now 16.
+Así, las marcas encuentran la mayoría de los errores de los modelos pequeños. El modelo predeterminado comete menos, pero más de ellos no llevan marca: 15 de sus 41 líneas con una palabra mal. Por eso la página dice que el modelo también puede estar seguro y equivocarse. Antes de los cambios en el corte y en el codificador, el modelo más pequeño fallaba 122 de las 181 palabras del discurso; ahora, 16.
 
-The sentences in Ukrainian, Arabic and Swahili are from [FLEURS](https://huggingface.co/datasets/google/fleurs), CC BY 4.0. They are not part of the kit.
+Las frases en ucraniano, árabe y suajili son de [FLEURS](https://huggingface.co/datasets/google/fleurs), CC BY 4.0. No forman parte del kit.
 
-## How it avoids invented text
+## Cómo evita el texto inventado
 
-Whisper writes fluent sentences over silence. Before a stretch of two minutes is cut into pieces, `gateSilence()` in `audio-extractor.js` measures energy in 30 ms frames, sets a threshold from the noise floor of that stretch (at least -50 dBFS, 10 dB over the quietest tenth, and no more than 20 dB below the loudest tenth), and keeps only the louder parts, padded by 0.3 s and merged across gaps shorter than 1 s. Timestamps are mapped back to the original recording. You can turn this off under More options.
+Whisper escribe frases fluidas sobre el silencio. Antes de cortar en partes un tramo de dos minutos, `gateSilence()`, en `audio-extractor.js`, mide la energía en ventanas de 30 ms, fija un umbral a partir del ruido de fondo de ese tramo (al menos -50 dBFS, 10 dB por encima de la décima parte más silenciosa y no más de 20 dB por debajo de la décima parte más fuerte) y conserva solo las partes más fuertes, con un margen de 0,3 s y unidas si las separa menos de 1 s. Las marcas de tiempo se trasladan a la grabación original. Puedes desactivarlo en «Más opciones».
 
-Quiet speech is not silence, for example when somebody sits far from the microphone. The level of speech goes up and down within nearly every second, that of steady noise does not. So the parts under -50 dBFS are looked at once more, second by second, and kept where most seconds do that, down to -66 dBFS. Before, they were cut as silence: 56 of 128 seconds of a test recording in Swahili with three very quiet passages, and 82 of 84 seconds of the speech in the example when it was made 35 dB quieter. Now it is 8 and 5 seconds, which are pauses.
+El habla en voz baja no es silencio, por ejemplo cuando alguien está lejos del micrófono. El nivel del habla sube y baja en casi cada segundo; el del ruido constante, no. Por eso las partes por debajo de -50 dBFS se examinan otra vez, segundo a segundo, y se conservan cuando la mayoría de los segundos hace eso, hasta -66 dBFS. Antes se cortaban como silencio: 56 de 128 segundos de una grabación de prueba en suajili con tres pasajes muy bajos, y 82 de 84 segundos del discurso del ejemplo cuando se bajó 35 dB. Ahora son 8 y 5 segundos, que son pausas.
 
-It is an energy gate, not a trained voice detector, so music, generators, crowd noise, or quiet sounds that come and go, such as steps, pass through and can still produce invented text. In a test with 50 seconds of quiet background sounds between two passages of speech, the smallest model wrote “Oh” and “Hmm” there, and Whisper small “Thank you for watching!”. All these lines were marked, because the model was unsure or repeated itself. Every export starts with "Machine transcript: check quotes against the audio."
+Es un filtro de energía, no un detector de voz entrenado, así que la música, los generadores, el ruido de multitud o los sonidos bajos intermitentes, como pasos, lo atraviesan y aún pueden producir texto inventado. En una prueba con 50 segundos de sonidos de fondo suaves entre dos pasajes hablados, el modelo más pequeño escribió allí «Oh» y «Hmm», y Whisper small «Thank you for watching!». Todas esas líneas quedaron marcadas, porque el modelo dudaba o se repetía. Toda exportación empieza con «Transcripción automática: coteja las citas con el audio.»
 
-## The example
+## El ejemplo
 
-`../learn/?transcribe` goes through a speech step by step. A member of the European Parliament speaks for 84 seconds in the debate on the crackdown on protests in Iran, on 18 December 2019. The smallest model writes a draft. The person listens where it was unsure, takes the default model, corrects what is left, names the speakers and saves the result.
+`../learn/?transcribe` recorre un discurso paso a paso. Una persona del Parlamento Europeo habla durante 84 segundos, en inglés, en el debate sobre la represión de las protestas en Irán, el 18 de diciembre de 2019. El modelo más pequeño escribe un borrador. La persona escucha donde el modelo dudó, usa el modelo predeterminado, corrige lo que queda, nombra a quienes hablan y guarda el resultado.
 
-| File in `samples/` | What it is |
+| Archivo en `samples/` | Qué es |
 |---|---|
-| `speech-2019-12-18.m4a` | The whole speech, and before it the chair who calls the speaker. © European Union, 2019, source: European Parliament. From the [VoxPopuli](https://huggingface.co/datasets/facebook/voxpopuli) collection, CC0, where it is cut into six pieces (`20191218-0900-PLENARY-en_20191218-20:59:25`, 0 to 5). They were joined and saved as M4A (AAC, 64 kbit/s). |
-| `recorded.json` | What this tool wrote for the speech with the smallest and with the default model, unchanged, with how sure the model was of each word. |
+| `speech-2019-12-18.m4a` | El discurso entero y, antes, la presidencia que da la palabra. © Unión Europea, 2019, fuente: Parlamento Europeo. De la colección [VoxPopuli](https://huggingface.co/datasets/facebook/voxpopuli), CC0, donde está cortado en seis partes (`20191218-0900-PLENARY-en_20191218-20:59:25`, 0 a 5). Se unieron y se guardaron como M4A (AAC, 64 kbit/s). |
+| `recorded.json` | Lo que esta herramienta escribió para el discurso con el modelo más pequeño y con el predeterminado, sin cambios, con la seguridad del modelo en cada palabra. |
 
-The smallest model, 40 MB, is downloaded and runs in the example. If it does not load, the recorded text takes its place, and the example says so. The default model would be 865 MB, so with `?learn` the tool takes the recorded text for this one recording. The model needed 8 minutes for it on one processor core. With `?learn` the tool always uses the CPU, so that everyone sees the same text.
+El modelo más pequeño, de 40 MB, se descarga y funciona en el ejemplo. Si no se carga, el texto grabado ocupa su lugar y el ejemplo lo dice. El predeterminado serían 865 MB, así que con `?learn` la herramienta usa el texto grabado para esa grabación. El modelo necesitó 8 minutos para ella en un núcleo. Con `?learn` la herramienta siempre usa la CPU, para que todas las personas vean el mismo texto.
 
-What comes out. The smallest model gets 16 of 181 words wrong: “Mr. International” for “Mr President, Amnesty International”, “to host him” for “to oust him”, “Nazanens Agari Rakhlif on Trump-Tapcharges” for “Nazanin Zaghari-Ratcliffe on trumped-up charges”. It marks these. It does not mark “dissent in opposition” for “dissent and opposition”, because it was sure of it. The default model gets 4 of 181 wrong. It leaves out “Mr President” and one “the”, and writes “Zagarai Ratcliffe”, the only words that it marks.
+Lo que sale. El modelo más pequeño falla 16 de 181 palabras: «Mr. International» en lugar de «Mr President, Amnesty International», «to host him» en lugar de «to oust him», «Nazanens Agari Rakhlif on Trump-Tapcharges» en lugar de «Nazanin Zaghari-Ratcliffe on trumped-up charges». Marca estas. No marca «dissent in opposition» en lugar de «dissent and opposition», porque estaba seguro. El modelo predeterminado falla 4 de 181. Omite «Mr President» y un «the», y escribe «Zagarai Ratcliffe», las únicas palabras que marca.
 
-The speaker says that over 300 people were killed and over 7,000 arrested. [Amnesty International](https://www.amnesty.org/en/latest/news/2019/12/iran-thousands-arbitrarily-detained-and-at-risk-of-torture-in-chilling-post-protest-crackdown/) counted at least 304 killed by 16 December 2019, the [UN Human Rights Office](https://news.un.org/en/story/2019/12/1052911) at least 7,000 arrested by 6 December.
+La persona que habla dice que murieron más de 300 personas y que hubo más de 7000 detenidas. [Amnistía Internacional](https://www.amnesty.org/en/latest/news/2019/12/iran-thousands-arbitrarily-detained-and-at-risk-of-torture-in-chilling-post-protest-crackdown/) contó al menos 304 muertes hasta el 16 de diciembre de 2019; la [Oficina de Derechos Humanos de la ONU](https://news.un.org/en/story/2019/12/1052911), al menos 7000 detenciones hasta el 6 de diciembre.
 
-What is not known: the full name of the speaker. The chair says “Mrs Ward”, and the collection has only a number for the speaker. The wording to compare with is the one in the collection, with two changes: the words of the chair were added, and “over 7 activists” became “over 7,000”, which is what all four models heard. The official record of the sitting was not compared.
+Lo que no se sabe: el nombre completo de quien habla. La presidencia dice «Mrs Ward», y la colección solo tiene un número para esa persona. La redacción con la que se compara es la de la colección, con dos cambios: se añadieron las palabras de la presidencia, y «over 7 activists» pasó a «over 7,000», que es lo que oyeron los cuatro modelos. No se comparó con el acta oficial de la sesión.
 
-## Memory and long files
+## Memoria y archivos largos
 
-- MP4, M4A and MOV files are demuxed with mp4box.js and decoded with WebCodecs two minutes at a time, so decoded audio is never held in full. The encoded audio track is still read into memory, which is tens of MB per hour.
-- Everything else, and MP4 in browsers without WebCodecs, is decoded whole with `decodeAudioData`. That holds the file plus about 230 MB per hour of audio. The Check screen estimates the memory needed and warns above an hour or 1.5 GB. To transcribe a long WAV or MP3, convert it first, for example `ffmpeg -i in.wav -c:a aac -b:a 64k out.m4a`.
-- If streaming fails, the tool falls back to whole-file decoding and says so in the result.
+- Los archivos MP4, M4A y MOV se separan con mp4box.js y se decodifican con WebCodecs de dos en dos minutos, así que el audio decodificado nunca está entero en memoria. La pista de audio codificada sí se lee entera, unas decenas de MB por hora.
+- Todo lo demás, y los MP4 en navegadores sin WebCodecs, se decodifica entero con `decodeAudioData`. Eso ocupa el archivo más unos 230 MB por hora de audio. La pantalla «Revisar» estima la memoria necesaria y avisa a partir de una hora o 1,5 GB. Para transcribir un WAV o MP3 largo, conviértelo antes, por ejemplo `ffmpeg -i in.wav -c:a aac -b:a 64k out.m4a`.
+- Si la lectura por partes falla, la herramienta pasa a decodificar el archivo entero y lo dice en el resultado.
 
-## Limits
+## Limitaciones
 
-- transformers.js does not detect the spoken language, so it must be chosen. It defaults to English, and other speech left on English comes out garbled or roughly translated.
-- Speakers are not identified. A person can name them.
-- Speed varies a lot. With a fast GPU the default model runs faster than real time; on the CPU it takes four to six times the recording's length.
-- How sure the model was is known for timestamps by phrase, the default, not for timestamps by word.
+- transformers.js no detecta el idioma hablado, así que hay que elegirlo. El predeterminado es el español, y lo dicho en otro idioma dejando el español sale ininteligible o traducido aproximadamente.
+- No identifica a quienes hablan. Una persona puede poner los nombres.
+- La velocidad varía mucho. Con una GPU rápida el modelo predeterminado va más rápido que el tiempo real; en la CPU tarda de cuatro a seis veces la duración de la grabación.
+- La seguridad del modelo se conoce con las marcas de tiempo por frase, las predeterminadas, no con las marcas por palabra.
 
-## Files
+## Archivos
 
-- `index.html`: the page. It uses `../shared/toolkit.css` for the look.
-- `transcriber-worker.js`: loads transformers.js and runs Whisper in a module worker.
-- `sure.js`: how sure the model was of each word, and where the words stand in the lines. It also stops loops.
-- `audio-extractor.js`: streaming and whole-file decoding, the silence gate, and the cutting in pauses.
-- `audio-extractor.test.mjs`, `sure.test.mjs`: checks of the silence gate, the cutting and the certainty. Run them with `node audio-extractor.test.mjs` and `node sure.test.mjs`.
-- `samples/`: the example, see above.
-- `sample.m4a`: the former example, an 18-second computer voice. The page does not use it any more.
+- `index.html`: la página. Usa `../shared/toolkit.css` para el aspecto.
+- `transcriber-worker.js`: carga transformers.js y ejecuta Whisper en un worker de módulo.
+- `sure.js`: cuánta seguridad tenía el modelo en cada palabra y dónde están las palabras en las líneas. También detiene los bucles.
+- `audio-extractor.js`: decodificación por partes y entera, el filtro de silencios y el corte en las pausas.
+- `audio-extractor.test.mjs`, `sure.test.mjs`: pruebas del filtro de silencios, el corte y la seguridad. Ejecútalas con `node audio-extractor.test.mjs` y `node sure.test.mjs`.
+- `samples/`: el ejemplo, ver arriba.
+- `sample.m4a`: el ejemplo anterior, una voz sintética de 18 segundos. La página ya no lo usa.
 
-## With the rest of the kit
+## Con el resto del kit
 
-The whole transcript, single lines or a selected quote can be saved to the kit's [case file](../case/README.md), with the time in the recording, the speaker's name, and whether a person has corrected or confirmed it. Corrections are not kept after the tab closes unless you download or save them.
+La transcripción entera, líneas sueltas o una cita seleccionada se pueden guardar en el [expediente](../case/README.md) del kit, con el momento de la grabación, el nombre de quien habla y si una persona la ha corregido o confirmado. Las correcciones no se conservan al cerrar la pestaña si no las descargas o guardas.
