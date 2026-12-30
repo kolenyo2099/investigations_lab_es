@@ -27,7 +27,7 @@ const sumOf = async (f) => LEARN ? [...new Uint8Array(await crypto.subtle.digest
 
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const nf = (n) => n.toLocaleString('en-US');
+const nf = (n) => n.toLocaleString('es');
 const plural = (n, one, many = one + 's') => `${nf(n)} ${n === 1 ? one : many}`;
 const fmtT = (s) => { s = Math.round(s); const h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60, x = String(s % 60).padStart(2, '0'); return h ? `${h}:${String(m).padStart(2, '0')}:${x}` : `${m}:${x}`; };
 const mb = (b) => b < 1e6 ? `${Math.max(1, Math.round(b / 1e3))} KB` : `${(b / 1e6).toFixed(b < 1e8 ? 1 : 0)} MB`;
@@ -82,7 +82,7 @@ function thumbUrl(it) {
   if (urlCache.size > 3000) { const [id, old] = urlCache.entries().next().value; URL.revokeObjectURL(old); urlCache.delete(id); }
   return u;
 }
-const toBytes = (canvas, q) => new Promise((res, rej) => canvas.toBlob(b => b ? b.arrayBuffer().then(a => res(new Uint8Array(a)), rej) : rej(new Error('Could not encode the picture')), 'image/jpeg', q));
+const toBytes = (canvas, q) => new Promise((res, rej) => canvas.toBlob(b => b ? b.arrayBuffer().then(a => res(new Uint8Array(a)), rej) : rej(new Error('No se pudo codificar la imagen')), 'image/jpeg', q));
 function scaled(src, w, h, max) {
   const s = Math.min(1, max / Math.max(w, h)), c = document.createElement('canvas');
   c.width = Math.max(1, Math.round(w * s)); c.height = Math.max(1, Math.round(h * s));
@@ -137,14 +137,14 @@ async function load() {
     let meta; try { meta = JSON.parse(new TextDecoder().decode(await readFile(dir, 'meta.json'))); } catch { return; }
     if (meta.model !== MODEL.id || meta.dim !== DIM) return;
     const [e, nr, th] = await Promise.all(FILES.map(f => readFile(dir, f)));
-    if (e.byteLength !== meta.n * DIM || nr.byteLength !== meta.n * 4) throw new Error('The saved collection is incomplete.');
+    if (e.byteLength !== meta.n * DIM || nr.byteLength !== meta.n * 4) throw new Error('La colección guardada está incompleta.');
     emb = new Int8Array(e); norms = new Float32Array(nr); thumbs = new Uint8Array(th); thumbsUsed = thumbs.length;
     items = meta.items; nextId = meta.nextId; k = meta.k || 0;
     groups = meta.groups && Int32Array.from(meta.groups); xy = meta.xy && Float32Array.from(meta.xy, v => v ?? NaN); mapSampled = !!meta.mapSampled;
     if (groups && groups.length !== items.length) groups = xy = null;
   } catch (err) {
     dir = null;
-    msg('This browser does not let the tool save a collection (' + err.message + '). You can still look at files, but they will be gone when you close the tab.');
+    msg('Este navegador no permite que la herramienta guarde una colección (' + err.message + '). Puedes ver archivos, pero desaparecerán al cerrar la pestaña.');
   }
 }
 
@@ -167,12 +167,12 @@ function progressCb(label, size) {
     if (p.status !== 'progress' || !p.total) return;
     files[p.file] = [p.loaded, p.total];
     let l = 0; for (const [a] of Object.values(files)) l += a;
-    setProg(l / (size * 1e6), `Downloading ${label}: ${mb(l)} of about ${size} MB. This happens once; the browser keeps a copy.`);
+    setProg(l / (size * 1e6), `Descargando ${label}: ${mb(l)} de unos ${size} MB. Solo ocurre una vez; el navegador guarda una copia.`);
   };
 }
 async function loadVision() {
   if (vis) return vis;
-  const dev = await pickDevice(), opt = { revision: MODEL.revision, progress_callback: progressCb('the image model', 95) };
+  const dev = await pickDevice(), opt = { revision: MODEL.revision, progress_callback: progressCb('el modelo de imágenes', 95) };
   const proc = await T.AutoProcessor.from_pretrained(MODEL.id, opt);
   let model;
   try { model = await T.SiglipVisionModel.from_pretrained(MODEL.id, { ...opt, device: dev, dtype: 'q8' }); }
@@ -181,14 +181,14 @@ async function loadVision() {
 }
 async function loadText() {
   if (txt) return txt;
-  const opt = { revision: MODEL.revision, progress_callback: progressCb('the text model', 318) };
+  const opt = { revision: MODEL.revision, progress_callback: progressCb('el modelo de texto', 318) };
   const tok = await T.AutoTokenizer.from_pretrained(MODEL.id, opt);
   const model = await T.SiglipTextModel.from_pretrained(MODEL.id, { ...opt, device: 'wasm', dtype: 'q8' });
   return (txt = { tok, model });
 }
 async function loadDetector() {
   if (det) return det;
-  const dev = await pickDevice(), opt = { revision: DETECTOR.revision, progress_callback: progressCb('the object detector', dev === 'webgpu' ? 361 : 205) };
+  const dev = await pickDevice(), opt = { revision: DETECTOR.revision, progress_callback: progressCb('el detector de objetos', dev === 'webgpu' ? 361 : 205) };
   try { det = await T.pipeline('zero-shot-object-detection', DETECTOR.id, { ...opt, device: dev, dtype: dev === 'webgpu' ? 'fp16' : 'q8' }); }
   catch (e) { if (dev !== 'webgpu') throw e; det = await T.pipeline('zero-shot-object-detection', DETECTOR.id, { ...opt, device: 'wasm', dtype: 'q8' }); }
   return det;
@@ -228,10 +228,10 @@ function videoFrames(file, every, max, onFrame) {
       v.onseeked = () => { clearTimeout(to); v.onseeked = null; ok(); };
       v.currentTime = t;
     });
-    v.onerror = () => done(new Error('this browser cannot play it'));
+    v.onerror = () => done(new Error('este navegador no puede reproducirlo'));
     v.onloadedmetadata = async () => {
       try {
-        if (!v.videoWidth || !isFinite(v.duration)) throw new Error('this browser cannot play it');
+        if (!v.videoWidth || !isFinite(v.duration)) throw new Error('este navegador no puede reproducirlo');
         const count = Math.min(max, Math.max(1, Math.floor(v.duration / every)));
         const step = v.duration / count;
         for (let i = 0; i < count; i++) {
@@ -263,7 +263,7 @@ async function ingest(fileList) {
   try {
     if (media.length) {
       if (navigator.storage?.persist) navigator.storage.persist().catch(() => { });
-      setProg(0, 'Loading the image model.');
+      setProg(0, 'Cargando el modelo de imágenes.');
       if (!LEARN) await loadVision();
       const every = Math.max(0.2, +$('#opt-every').value || 1), max = Math.max(1, +$('#opt-max').value || 600);
       const B = device === 'webgpu' ? 8 : 1; // pictures at a time. In the 8-bit model they change each other's numbers a little, and on the processor several at once are no faster
@@ -283,7 +283,7 @@ async function ingest(fileList) {
         batch = []; stale();
       };
       for (let fi = 0; fi < media.length; fi++) {
-        const f = media[fi], key = fileKey(f), sum = await sumOf(f), label = `file ${nf(fi + 1)} of ${nf(media.length)}`;
+        const f = media[fi], key = fileKey(f), sum = await sumOf(f), label = `el archivo ${nf(fi + 1)} de ${nf(media.length)}`;
         if (isVideo(f)) {
           let got = 0, last = null; // last: the frame before, small
           try {
@@ -291,24 +291,24 @@ async function ingest(fileList) {
               const now = small(canvas), cut = !!last && !sameScene(last, now); last = now;
               batch.push({ canvas, meta: { name: f.name, kind: 'frame', src: f.name, t, key: key + '#' + t.toFixed(2), vkey: key, sum: sum && `${sum} ${i + 1}/${count}`, cut, w: canvas.width, h: canvas.height } });
               got++;
-              setProg((fi + (i + 1) / count) / media.length, `Reading ${label}: ${f.name}, frame ${nf(i + 1)} of ${nf(count)} (${fmtT(t)} of ${fmtT(dur)}).`);
+              setProg((fi + (i + 1) / count) / media.length, `Leyendo ${label}: ${f.name}, fotograma ${nf(i + 1)} de ${nf(count)} (${fmtT(t)} de ${fmtT(dur)}).`);
               if (batch.length >= B) await flush();
             });
             await flush();
             rep.videos.push({ name: f.name, frames: got });
           } catch (e) { await flush(); got ? rep.videos.push({ name: f.name, frames: got }) : rep.failed.push(`${f.name} (${e.message})`); }
         } else {
-          setProg(fi / media.length, `Reading ${label}: ${f.name}.`);
+          setProg(fi / media.length, `Leyendo ${label}: ${f.name}.`);
           try {
             const bmp = await createImageBitmap(f);
             batch.push({ canvas: scaled(bmp, bmp.width, bmp.height, 512), view: f, meta: { name: f.webkitRelativePath || f.name, kind: 'image', src: null, t: null, key, sum, w: bmp.width, h: bmp.height } });
             bmp.close(); rep.images++;
             if (batch.length >= B) await flush();
-          } catch { rep.failed.push(`${f.name} (the browser cannot open this image)`); }
+          } catch { rep.failed.push(`${f.name} (el navegador no puede abrir esta imagen)`); }
         }
       }
       await flush();
-      setProg(1, 'Saving the collection in this browser.');
+      setProg(1, 'Guardando la colección en este navegador.');
       await save();
     }
   } catch (e) {
@@ -323,27 +323,27 @@ async function ingest(fileList) {
 // ---------------------------------------------------------------- 2. check
 async function renderReview(rep) {
   const added = items.length - rep.before, frames = rep.videos.reduce((a, v) => a + v.frames, 0);
-  const list = [], ck = (st, html) => list.push(`<li class="ck ${st}"><span class="ic" aria-hidden="true">${st === 'ok' ? '✓' : st === 'warn' ? '!' : '✕'}</span><span><span class="sr">${st === 'ok' ? 'Done: ' : st === 'warn' ? 'Warning: ' : 'Problem: '}</span>${html}</span></li>`);
-  if (rep.imported) ck(rep.imported.n ? 'ok' : 'warn', `${plural(rep.imported.n, 'picture')} added from ${esc(rep.imported.name)}. Only thumbnails come with a collection file, so these open at thumbnail size.`);
-  if (rep.images) ck('ok', `${plural(rep.images, 'image')} added.`);
-  for (const v of rep.videos) ck('ok', `${esc(v.name)} gave ${plural(v.frames, 'frame')}, ${(+$('#opt-every').value || 1) === 1 ? 'one a second' : `one every ${+$('#opt-every').value} seconds`}.`);
-  if (rep.failed.length) ck(added ? 'warn' : 'bad', `${plural(rep.failed.length, 'file')} could not be read: ${rep.failed.slice(0, 8).map(esc).join('; ')}${rep.failed.length > 8 ? '; and others' : ''}.`);
-  if (rep.dup) ck('warn', `${plural(rep.dup, rep.imported ? 'picture was' : 'file was', rep.imported ? 'pictures were' : 'files were')} already in the collection and ${rep.dup === 1 ? 'was' : 'were'} not added again.${rep.imported ? '' : ' Their moments can be watched again in this visit.'}`);
-  if (rep.other.length) ck('warn', `${plural(rep.other.length, 'file')} ${rep.other.length === 1 ? 'is' : 'are'} not an image or video and ${rep.other.length === 1 ? 'was' : 'were'} skipped: ${rep.other.slice(0, 5).map(esc).join(', ')}${rep.other.length > 5 ? ' and others' : ''}.`);
-  if (rep.error) ck('bad', `Reading stopped with an error: ${esc(rep.error)}. What was read before the error is kept.`);
-  if (added && !rep.imported && !ran) ck('ok', `What the ${MODEL.label} model made of these files came with the example, so it did not have to run.`);
-  else if (added && !rep.imported) ck(device === 'webgpu' ? 'ok' : 'warn', device === 'webgpu' ? `The ${MODEL.label} model ran on this computer's graphics card.` : `This browser has no WebGPU, so the ${MODEL.label} model ran on the processor. That is slower, and its numbers can differ a little from those of a graphics card.`);
-  let used = ''; try { const est = await navigator.storage.estimate(); used = `. With the cached models, this tool uses about ${mb(est.usage || 0)} of the browser's storage`; } catch { }
-  ck(dir ? 'ok' : 'warn', dir ? `The collection now holds ${plural(items.length, 'picture')}${used}. The collection stays in this browser until you delete it.` : `The collection holds ${plural(items.length, 'picture')} but cannot be saved in this browser, so it will be gone when you close the tab.`);
+  const list = [], ck = (st, html) => list.push(`<li class="ck ${st}"><span class="ic" aria-hidden="true">${st === 'ok' ? '✓' : st === 'warn' ? '!' : '✕'}</span><span><span class="sr">${st === 'ok' ? 'Hecho: ' : st === 'warn' ? 'Aviso: ' : 'Problema: '}</span>${html}</span></li>`);
+  if (rep.imported) ck(rep.imported.n ? 'ok' : 'warn', `${plural(rep.imported.n, 'imagen añadida', 'imágenes añadidas')} desde ${esc(rep.imported.name)}. Un archivo de colección solo trae miniaturas, así que se abren a ese tamaño.`);
+  if (rep.images) ck('ok', `${plural(rep.images, 'imagen añadida', 'imágenes añadidas')}.`);
+  for (const v of rep.videos) ck('ok', `${esc(v.name)} dio ${plural(v.frames, 'fotograma')}, ${(+$('#opt-every').value || 1) === 1 ? 'uno por segundo' : `uno cada ${+$('#opt-every').value} segundos`}.`);
+  if (rep.failed.length) ck(added ? 'warn' : 'bad', `No se ${rep.failed.length === 1 ? 'pudo leer' : 'pudieron leer'} ${plural(rep.failed.length, 'archivo')}: ${rep.failed.slice(0, 8).map(esc).join('; ')}${rep.failed.length > 8 ? '; y otros' : ''}.`);
+  if (rep.dup) ck('warn', `${rep.imported ? plural(rep.dup, 'imagen', 'imágenes') : plural(rep.dup, 'archivo')} ya ${rep.dup === 1 ? 'estaba' : 'estaban'} en la colección y no se ${rep.dup === 1 ? 'volvió' : 'volvieron'} a añadir.${rep.imported ? '' : ' Sus momentos se pueden volver a ver en esta visita.'}`);
+  if (rep.other.length) ck('warn', `${plural(rep.other.length, 'archivo')} ${rep.other.length === 1 ? 'no es una imagen ni un video y se omitió' : 'no son imágenes ni videos y se omitieron'}: ${rep.other.slice(0, 5).map(esc).join(', ')}${rep.other.length > 5 ? ' y otros' : ''}.`);
+  if (rep.error) ck('bad', `La lectura se detuvo con un error: ${esc(rep.error)}. Se conserva lo leído antes del error.`);
+  if (added && !rep.imported && !ran) ck('ok', `Lo que el modelo ${MODEL.label} obtuvo de estos archivos venía con el ejemplo, así que no tuvo que ejecutarse.`);
+  else if (added && !rep.imported) ck(device === 'webgpu' ? 'ok' : 'warn', device === 'webgpu' ? `El modelo ${MODEL.label} se ejecutó en la tarjeta gráfica de esta computadora.` : `Este navegador no tiene WebGPU, así que el modelo ${MODEL.label} se ejecutó en el procesador. Es más lento, y sus números pueden diferir un poco de los de una tarjeta gráfica.`);
+  let used = ''; try { const est = await navigator.storage.estimate(); used = `. Con los modelos en caché, esta herramienta usa unos ${mb(est.usage || 0)} del almacenamiento del navegador`; } catch { }
+  ck(dir ? 'ok' : 'warn', dir ? `La colección ahora tiene ${plural(items.length, 'imagen', 'imágenes')}${used}. La colección se queda en este navegador hasta que la borres.` : `La colección tiene ${plural(items.length, 'imagen', 'imágenes')}, pero no se puede guardar en este navegador, así que desaparecerá al cerrar la pestaña.`);
   $('#rev').innerHTML = `<div>
-      <p class="eyebrow">Check what was read</p>
-      <h2>${!added ? 'Nothing new was added' : added === frames ? `${plural(frames, 'video frame')} added` : `${plural(added, 'picture')} added${frames ? `, ${nf(frames)} of them video frames` : ''}`}</h2>
+      <p class="eyebrow">Revisa lo que se leyó</p>
+      <h2>${!added ? 'No se añadió nada nuevo' : added === frames ? `${plural(frames, 'fotograma de video añadido', 'fotogramas de video añadidos')}` : `${plural(added, 'imagen añadida', 'imágenes añadidas')}${frames ? `, ${nf(frames)} de ellas fotogramas de video` : ''}`}</h2>
       <ul class="checks">${list.join('')}</ul>
-      <p class="note">Each picture is now described by the model as a list of numbers, and pictures with similar numbers look alike to it. That is all the groups and searches use. The model has not looked for anything in particular, and it can be wrong in ways that look convincing.</p>
+      <p class="note">El modelo describe ahora cada imagen como una lista de números, y las imágenes con números similares le parecen similares. Los grupos y las búsquedas no usan nada más. El modelo no ha buscado nada en particular, y puede equivocarse de maneras que parecen convincentes.</p>
     </div>
     <div class="rev-side">
-      ${items.length ? '<button class="btn pri lg" type="button" id="rev-go">Open the collection</button>' : ''}
-      <button class="btn" type="button" id="rev-add">Add more files</button>
+      ${items.length ? '<button class="btn pri lg" type="button" id="rev-go">Abrir la colección</button>' : ''}
+      <button class="btn" type="button" id="rev-add">Añadir más archivos</button>
     </div>`;
   $('#rev-go')?.addEventListener('click', () => openWork('clusters'));
   $('#rev-add').addEventListener('click', () => $('#file').click());
@@ -353,11 +353,13 @@ async function renderReview(rep) {
 
 // ---------------------------------------------------------------- screens
 let view = 'clusters', filter = '', stacked = true;
-const LIMITS = 'The number under a picture says how close it is, and only means something within this one search: it is not a confidence or a probability. If what you are looking for is not here, it may still be in the collection. The model can miss things that are small, cropped, mirrored, re-filmed, covered by text or seen from another angle, or that fall between sampled video frames. Look through the material before you conclude that something is absent.';
+const LIMITS = 'El número bajo una imagen indica qué tan cerca está, y solo significa algo dentro de esta búsqueda: no es un nivel de confianza ni una probabilidad. Si lo que buscas no está aquí, puede que aun así esté en la colección. Al modelo se le pueden escapar cosas pequeñas, recortadas, invertidas, regrabadas, tapadas con texto o vistas desde otro ángulo, o que caigan entre los fotogramas muestreados. Revisa el material antes de concluir que algo no está.';
+// The object detector reads English only, unlike the search model.
+const EN_ONLY = 'El detector de objetos solo entiende inglés: para revisar con él, busca en inglés.';
 function show(name) {
   for (const s of ['import', 'review', 'work']) $('#scr-' + s).hidden = s !== name;
   $('#hdr-add').hidden = name !== 'work';
-  $('#hdr-count').textContent = items.length ? plural(items.length, 'picture') + ' in the collection' : '';
+  $('#hdr-count').textContent = items.length ? plural(items.length, 'imagen', 'imágenes') + ' en la colección' : '';
   if (name === 'import') renderSaved();
 }
 function openWork(v) { show('work'); renderFilter(); setView(v || view); }
@@ -377,7 +379,7 @@ function draw() {
   ({ clusters: renderClusters, all: renderAll, map: renderMap, list: renderList, search: renderSearch })[view]();
 }
 function renderSaved() {
-  $('#saved').innerHTML = items.length ? `<button class="sample" type="button" id="open-saved"><span class="peek">${items.filter((_, i) => i % Math.ceil(items.length / 5) === 0).slice(0, 5).map(it => `<img src="${thumbUrl(it)}" alt="">`).join('')}</span><strong>Open your collection</strong><span class="muted">${plural(items.length, 'picture')}, saved in this browser</span><span class="go">Open</span></button>` : '';
+  $('#saved').innerHTML = items.length ? `<button class="sample" type="button" id="open-saved"><span class="peek">${items.filter((_, i) => i % Math.ceil(items.length / 5) === 0).slice(0, 5).map(it => `<img src="${thumbUrl(it)}" alt="">`).join('')}</span><strong>Abrir tu colección</strong><span class="muted">${plural(items.length, 'imagen', 'imágenes')} en este navegador</span><span class="go">Abrir</span></button>` : '';
   $('#open-saved')?.addEventListener('click', () => openWork());
 }
 function msg(t) { const m = $('#imp-msg'); m.hidden = !t; m.textContent = t; m.classList.toggle('err', !!t); }
@@ -385,7 +387,7 @@ function setProg(f, text) {
   if (!$('#scr-work').hidden) { $('#work-status').hidden = !text; $('#ws-fill').style.width = Math.round(Math.min(1, f) * 100) + '%'; $('#ws-text').textContent = text; return; }
   $('#prog').hidden = false; $('#prog-fill').style.width = Math.round(Math.min(1, f) * 100) + '%'; $('#prog-text').textContent = text;
 }
-const label = (it) => it.src ? `${it.src} at ${fmtT(it.t)}` : it.name;
+const label = (it) => it.src ? `${it.src} en ${fmtT(it.t)}` : it.name;
 const base = (s) => s.split('/').pop();
 
 // ---------------------------------------------------------------- what is shown: a filter, and repeats stacked
@@ -394,7 +396,7 @@ function renderFilter() {
   const vids = new Map(); for (const it of items) if (it.src) vids.set(videoOf(it), it.src);
   const imgs = items.some(it => !it.src);
   if (filter && filter !== 'img' && filter !== 'vid' && !vids.has(filter)) filter = '';
-  $('#src').innerHTML = `<option value="">Everything</option>${imgs && vids.size ? '<option value="img">Images only</option><option value="vid">Video frames only</option>' : ''}${[...vids].map(([id, name]) => `<option value="${esc(id)}">${esc(name)}</option>`).join('')}`;
+  $('#src').innerHTML = `<option value="">Todo</option>${imgs && vids.size ? '<option value="img">Solo imágenes</option><option value="vid">Solo fotogramas de video</option>' : ''}${[...vids].map(([id, name]) => `<option value="${esc(id)}">${esc(name)}</option>`).join('')}`;
   $('#src').value = filter; $('#src-f').hidden = !vids.size;
 }
 const passes = (i) => { const it = items[i]; return !filter || (filter === 'img' ? !it.src : filter === 'vid' ? !!it.src : videoOf(it) === filter); };
@@ -423,10 +425,10 @@ let seq = []; // what the viewer steps through: every picture of the view, in th
 const setSeq = (tiles) => { seq = tiles.flatMap(t => [t.i, ...t.all.filter(i => i !== t.i).sort((a, b) => a - b)]); };
 
 function tile(r) {
-  const it = items[r.i], d = r.det, many = r.all?.length > 1, ts = many ? r.all.map(i => items[i].t) : [], time = !it.src ? '' : many ? `${fmtT(Math.min(...ts))} to ${fmtT(Math.max(...ts))}` : fmtT(it.t);
-  return `<div class="tile${it.pick ? ' kept' : ''}${many ? ' stack' : ''}"><button class="im" type="button" data-i="${r.i}" aria-label="Open ${esc(label(it))}${many ? `, one of ${r.all.length} nearly identical frames` : ''}"><img src="${thumbUrl(it)}" alt="" loading="lazy">${time ? `<span class="tm">${time}</span>` : ''}${many ? `<span class="ct">${r.all.length} alike</span>` : ''}</button>
-    <button class="star" type="button" data-star="${r.i}" aria-pressed="${!!it.pick}" aria-label="Keep ${esc(label(it))}" title="${it.pick ? 'On your shortlist' : 'Keep on your shortlist'}">${STAR}</button>
-    <div class="cap"><span class="nm" title="${esc(it.src || it.name)}">${esc(base(it.src || it.name))}</span>${r.s != null ? `<span class="sc">${r.s.toFixed(search?.kind === 'text' ? 3 : 2)}</span>` : ''}${d ? `<span class="det ${d.boxes.length ? 'yes' : 'no'}">${d.boxes.length ? `Box: ${esc(boxWords(d))}` : 'Detector: no box'}</span>` : ''}${it.note ? `<span class="nt">${esc(it.note)}</span>` : ''}</div></div>`;
+  const it = items[r.i], d = r.det, many = r.all?.length > 1, ts = many ? r.all.map(i => items[i].t) : [], time = !it.src ? '' : many ? `${fmtT(Math.min(...ts))} a ${fmtT(Math.max(...ts))}` : fmtT(it.t);
+  return `<div class="tile${it.pick ? ' kept' : ''}${many ? ' stack' : ''}"><button class="im" type="button" data-i="${r.i}" aria-label="Abrir ${esc(label(it))}${many ? `, uno de ${r.all.length} fotogramas casi idénticos` : ''}"><img src="${thumbUrl(it)}" alt="" loading="lazy">${time ? `<span class="tm">${time}</span>` : ''}${many ? `<span class="ct">${r.all.length} iguales</span>` : ''}</button>
+    <button class="star" type="button" data-star="${r.i}" aria-pressed="${!!it.pick}" aria-label="Seleccionar ${esc(label(it))}" title="${it.pick ? 'En tu selección' : 'Añadir a tu selección'}">${STAR}</button>
+    <div class="cap"><span class="nm" title="${esc(it.src || it.name)}">${esc(base(it.src || it.name))}</span>${r.s != null ? `<span class="sc">${r.s.toFixed(search?.kind === 'text' ? 3 : 2)}</span>` : ''}${d ? `<span class="det ${d.boxes.length ? 'yes' : 'no'}">${d.boxes.length ? `Recuadro: ${esc(boxWords(d))}` : 'Detector: sin recuadro'}</span>` : ''}${it.note ? `<span class="nt">${esc(it.note)}</span>` : ''}</div></div>`;
 }
 // The detector looks for each word on its own: a box for “person” says nothing about the vest. So the words are named, best score first.
 const boxWords = (d, score) => [...new Map(d.boxes.map(b => [b.word, b.score]).reverse())].sort((a, b) => b[1] - a[1]).map(([w, s]) => score ? `${w} ${s.toFixed(2)}` : w).join(', ');
@@ -434,7 +436,7 @@ const STAR = '<svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"
 // A tile again after the viewer closed: a note or a star may have changed.
 const refreshed = (btn) => { const i = +btn.dataset.i, st = stacks(), hit = view === 'search' ? search.list.find(r => r.i === i) : null; return tile({ i, s: hit?.s, det: hit?.det, all: stacked ? seq.filter(j => st[j] === st[i]) : [i] }); };
 const grid = (tiles) => `<div class="grid">${tiles.map(tile).join('')}</div>`;
-const more = (left, step) => left > 0 ? `<p class="more-p"><button class="btn" type="button" data-more-tiles>Show ${nf(Math.min(step, left))} more</button> <span class="hint">${nf(left)} not shown</span></p>` : '';
+const more = (left, step) => left > 0 ? `<p class="more-p"><button class="btn" type="button" data-more-tiles>Mostrar ${nf(Math.min(step, left))} más</button> <span class="hint">${nf(left)} sin mostrar</span></p>` : '';
 
 // ---------------------------------------------------------------- groups
 let worker = null, grouping = null;
@@ -446,7 +448,7 @@ function computeGroups() {
   worker ||= new Worker('worker.js');
   grouping = new Promise((res, rej) => {
     worker.onmessage = (e) => e.data.error ? rej(new Error(e.data.error)) : res(e.data);
-    worker.onerror = (e) => rej(new Error(e.message || 'The grouping worker failed.'));
+    worker.onerror = (e) => rej(new Error(e.message || 'Falló el proceso de agrupación.'));
     worker.postMessage({ vecs, n, dim: DIM, k: Math.min(k || autoK(n), n) }, [vecs.buffer]);
   }).then(async (r) => { if (g0 !== gen) return; groups = r.groups; xy = r.xy; mapSampled = r.sampled; await saveMeta(); })
     .finally(() => { grouping = null; });
@@ -454,10 +456,10 @@ function computeGroups() {
 }
 // True once the groups are there; until then the given line says what is happening.
 async function needGroups(line, v) {
-  if (items.length < 2) { line.textContent = 'Add at least two pictures to see groups.'; return false; }
+  if (items.length < 2) { line.textContent = 'Añade al menos dos imágenes para ver grupos.'; return false; }
   while (!groups) {
-    line.textContent = `Comparing ${plural(items.length, 'picture')}.`;
-    try { await computeGroups(); } catch (e) { line.textContent = 'Grouping failed: ' + e.message; return false; }
+    line.textContent = `Comparando ${plural(items.length, 'imagen', 'imágenes')}.`;
+    try { await computeGroups(); } catch (e) { line.textContent = 'Falló la agrupación: ' + e.message; return false; }
     if (view !== v) return false;
   }
   return true;
@@ -478,11 +480,11 @@ async function renderClusters() {
   if (!await needGroups(head, 'clusters')) return;
   const col = COLORS(), cols = columns(), all = [];
   const list = grouped().map(x => ({ ...x, tiles: fold(x.idx.filter(passes).map(i => ({ i }))) })).filter(x => x.tiles.length);
-  head.textContent = `${plural(list.length, 'group')} of pictures that look alike to the model, largest first. A group is a way to skim, not a finding.`;
+  head.textContent = `${plural(list.length, 'grupo')} de imágenes que al modelo le parecen similares, de mayor a menor. Un grupo sirve para ojear, no es un hallazgo.`;
   $('#groups').innerHTML = list.map(({ g, idx, n, tiles }) => {
     const open = openGroups.has(g), size = idx.filter(passes).length; all.push(...tiles);
-    return `<section class="grp"><header><span class="dot" style="background:${col[g % 8]}"></span><h3>Group ${n}</h3><span class="muted">${plural(size, 'picture')}</span>${tiles.length > cols ? `<button class="lnk" type="button" data-more="${g}" aria-expanded="${open}">${open ? 'Show one row' : `Show all`}</button>` : ''}</header>${grid(open ? tiles : tiles.slice(0, cols))}</section>`;
-  }).join('') || '<p class="empty">Nothing in this selection.</p>';
+    return `<section class="grp"><header><span class="dot" style="background:${col[g % 8]}"></span><h3>Grupo ${n}</h3><span class="muted">${plural(size, 'imagen', 'imágenes')}</span>${tiles.length > cols ? `<button class="lnk" type="button" data-more="${g}" aria-expanded="${open}">${open ? 'Ver una fila' : `Ver todas`}</button>` : ''}</header>${grid(open ? tiles : tiles.slice(0, cols))}</section>`;
+  }).join('') || '<p class="empty">No hay nada en esta selección.</p>';
   setSeq(all);
 }
 
@@ -490,7 +492,7 @@ async function renderClusters() {
 const STEP = 120; let allShown = STEP;
 function renderAll() {
   const tiles = fold(items.map((_, i) => ({ i })).filter(({ i }) => passes(i))); setSeq(tiles);
-  $('#res-all').innerHTML = tiles.length ? grid(tiles.slice(0, allShown)) + more(tiles.length - allShown, STEP) : '<p class="empty">Nothing in this selection.</p>';
+  $('#res-all').innerHTML = tiles.length ? grid(tiles.slice(0, allShown)) + more(tiles.length - allShown, STEP) : '<p class="empty">No hay nada en esta selección.</p>';
 }
 
 // ---------------------------------------------------------------- map: pictures at their UMAP position, pushed apart
@@ -498,7 +500,7 @@ const map = { x: 0, y: 0, s: 1, size: 40, bmps: new Map(), pts: [] };
 async function renderMap() {
   $('#map-note').hidden = false;
   if (!await needGroups($('#map-note'), 'map')) return;
-  $('#map-note').textContent = 'Pictures close together look alike to the model. Distances are rough, and the frame color is the group.' + (mapSampled ? ' The map holds 4,000 evenly spaced pictures; the other views hold them all.' : '');
+  $('#map-note').textContent = 'Las imágenes cercanas le parecen similares al modelo. Las distancias son aproximadas, y el color del marco indica el grupo.' + (mapSampled ? ' El mapa contiene 4000 imágenes repartidas uniformemente; las demás vistas las contienen todas.' : '');
   layoutMap(); paintMap();
 }
 function layoutMap() {
@@ -583,7 +585,7 @@ function setupMap() {
     }
     if (drag) { map.x = drag.mx + e.clientX - drag.x; map.y = drag.my + e.clientY - drag.y; drag.moved = Math.max(drag.moved, Math.abs(e.clientX - drag.x) + Math.abs(e.clientY - drag.y)); tip.hidden = true; paintMap(); return; }
     const p = mapHit(e); cv.style.cursor = p ? 'pointer' : 'grab'; tip.hidden = !p;
-    if (p !== map.hot) { map.hot = p; paintMap(); if (p) tip.innerHTML = `<img src="${thumbUrl(items[p.i])}" alt=""><span>${esc(label(items[p.i]))}${p.n > 1 ? `, ${p.n} alike` : ''}</span>`; }
+    if (p !== map.hot) { map.hot = p; paintMap(); if (p) tip.innerHTML = `<img src="${thumbUrl(items[p.i])}" alt=""><span>${esc(label(items[p.i]))}${p.n > 1 ? `, ${p.n} iguales` : ''}</span>`; }
     if (p) { const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top; tip.style.left = (x > r.width - 240 ? x - 236 : x + 16) + 'px'; tip.style.top = Math.max(8, Math.min(y + 16, r.height - 210)) + 'px'; }
   });
   const up = (e) => { hands.delete(e.pointerId); const d = drag; drag = null; pinch = 0; if (e.type === 'pointerup' && d && d.moved < 5) { const p = mapHit(e); if (p) openItem(p.i); } };
@@ -605,11 +607,11 @@ async function searchImage(src) {
   if (typeof src === 'number') { vec = unit(src); exclude = src; thumb = thumbUrl(items[src]); q = label(items[src]); }
   else {
     try {
-      searching('Reading the picture.');
+      searching('Leyendo la imagen.');
       const bmp = await createImageBitmap(src), c = scaled(bmp, bmp.width, bmp.height, 512); bmp.close();
-      thumb = c.toDataURL('image/jpeg', 0.8); q = src.name || 'the pasted picture';
+      thumb = c.toDataURL('image/jpeg', 0.8); q = src.name || 'la imagen pegada';
       [vec] = await embedImages([c], [await sumOf(src)]);
-    } catch (e) { if (id === asking) { searching(''); notice(`That picture could not be read: ${e.message}`); } return; }
+    } catch (e) { if (id === asking) { searching(''); notice(`No se pudo leer esa imagen: ${e.message}`); } return; }
     if (id !== asking) return;
     searching('');
   }
@@ -619,12 +621,12 @@ async function searchImage(src) {
 async function searchText(q) {
   q = q.trim(); if (!q) return $('#tq').focus();
   const id = ++asking;
-  searching(txt ? 'Searching.' : 'Loading the text model.');
+  searching(txt ? 'Buscando.' : 'Cargando el modelo de texto.');
   try {
     const vec = await embedText(q); if (id !== asking) return;
     $('#first-text').hidden = true;
     search = { kind: 'text', q, list: rank(vec), shown: PAGE }; notice(''); searching(''); setView('search'); toTop();
-  } catch (e) { if (id === asking) { searching(''); notice(`The search failed: ${e.message}`); } }
+  } catch (e) { if (id === asking) { searching(''); notice(`Falló la búsqueda: ${e.message}`); } }
 }
 function notice(t) { $('#notice').hidden = !t; $('#notice').textContent = t; }
 function clearSearch() { search = null; asking++; searching(''); $('#tq').value = ''; setView('clusters'); $('#tq').focus(); }
@@ -635,7 +637,7 @@ function byVideoSections(list) {
   for (const x of list) { const it = items[x.i], key = it.src ? videoOf(it) : ''; if (!by.has(key)) by.set(key, []); by.get(key).push(x); }
   return [...by.entries()].sort((a, b) => (!a[0] - !b[0]) || b[1].length - a[1].length).map(([key, xs]) => {
     xs = [...xs].sort((a, b) => (items[a.i].t ?? 0) - (items[b.i].t ?? 0));
-    return { title: key ? items[xs[0].i].src : 'Images', sub: key ? `${plural(xs.length, 'frame')}, between ${fmtT(items[xs[0].i].t)} and ${fmtT(items[xs.at(-1).i].t)}` : plural(xs.length, 'image'), rows: xs };
+    return { title: key ? items[xs[0].i].src : 'Imágenes', sub: key ? `${plural(xs.length, 'fotograma')}, entre ${fmtT(items[xs[0].i].t)} y ${fmtT(items[xs.at(-1).i].t)}` : plural(xs.length, 'imagen', 'imágenes'), rows: xs };
   });
 }
 function hits() { // what the results show now: { tiles, rows, left }
@@ -650,28 +652,29 @@ function renderSearch() {
   else body = grid(tiles);
   setSeq(order);
   const check = Math.min(24, tiles.length);
-  box.innerHTML = `<header class="sh">${r.thumb ? `<img src="${r.thumb}" alt="The picture you searched with">` : ''}<div class="sh-t"><h2>${text ? `“${esc(r.q)}”` : `Pictures like ${esc(r.q)}`}</h2><p class="hint">All ${plural(total, 'picture')} ranked, closest first. The ranking never comes back empty, so the later ones may have nothing to do with it. <button class="lnk" type="button" data-limits aria-expanded="${!!r.limits}">What this can miss</button></p></div>
-    <div class="ctl"><label class="fld"><span>Order</span><select data-order><option value="">Closest first</option><option value="v"${r.byVideo ? ' selected' : ''}>By video, in time order</option></select></label>${text ? `<button class="btn" type="button" data-detect${check ? '' : ' disabled'} title="Downloads an object detector the first time">Check the top ${check} with an object detector</button>` : ''}<button class="btn" type="button" data-export>Download as a page</button><button class="btn" type="button" data-clear>Clear</button></div></header>
+  box.innerHTML = `<header class="sh">${r.thumb ? `<img src="${r.thumb}" alt="La imagen con la que buscaste">` : ''}<div class="sh-t"><h2>${text ? `“${esc(r.q)}”` : `Imágenes parecidas a ${esc(r.q)}`}</h2><p class="hint">${plural(total, 'imagen ordenada', 'imágenes ordenadas')} por cercanía, primero las más próximas. La clasificación nunca sale vacía, así que las últimas pueden no tener nada que ver. <button class="lnk" type="button" data-limits aria-expanded="${!!r.limits}">Qué se puede escapar</button></p></div>
+    <div class="ctl"><label class="fld"><span>Orden</span><select data-order><option value="">Más cercanas primero</option><option value="v"${r.byVideo ? ' selected' : ''}>Por video, en orden temporal</option></select></label>${text ? `<button class="btn" type="button" data-detect${check ? '' : ' disabled'} title="La primera vez descarga un detector de objetos. ${EN_ONLY}">Revisar las ${check} primeras con un detector de objetos</button>` : ''}<button class="btn" type="button" data-export>Descargar como página</button><button class="btn" type="button" data-clear>Borrar</button></div></header>
+    ${text ? `<p class="hint">${EN_ONLY}</p>` : ''}
     ${r.limits ? `<p class="note">${LIMITS}</p>` : ''}
-    ${r.detected ? `<p class="note">The object detector (Grounding DINO) looked for “${esc(r.q)}” in ${plural(r.detected.length, 'picture')} and drew a box in ${nf(r.list.filter(x => x.det?.boxes.length).length)}. It looks for each word on its own: see under a picture which words it found, and open the picture to see where. A box can be wrong. The detector also misses things that are small, blurred or partly hidden, so no box does not mean the thing is absent.</p>` : ''}
-    ${tiles.length ? body + more(left, PAGE) : '<p class="empty">Nothing in this selection.</p>'}`;
+    ${r.detected ? `<p class="note">El detector de objetos (Grounding DINO) buscó “${esc(r.q)}” en ${plural(r.detected.length, 'imagen', 'imágenes')} y dibujó un recuadro en ${nf(r.list.filter(x => x.det?.boxes.length).length)}. Busca cada palabra por separado: mira debajo de cada imagen qué palabras encontró y ábrela para ver dónde. Un recuadro puede estar equivocado. Al detector también se le escapan cosas pequeñas, borrosas o parcialmente ocultas, así que la falta de recuadro no significa que la cosa no esté.</p>` : ''}
+    ${tiles.length ? body + more(left, PAGE) : '<p class="empty">No hay nada en esta selección.</p>'}`;
 }
 async function detect() {
   const r = search, top = hits().tiles.slice(0, 24).map(t => r.list.find(x => x.i === t.i)); if (!top.length) return;
-  searching('Loading the object detector.');
+  searching('Cargando el detector de objetos.');
   try {
     const query = r.q.toLowerCase().replace(/\s*,\s*/g, '. ').replace(/[.\s]+$/, '') + '.', have = LEARN && (await known()).boxes, by = (x) => `${items[x.i].sum} ${query}`;
     const d = have && top.every(x => have.has(by(x))) ? null : await loadDetector();
     for (let j = 0; j < top.length; j++) {
       if (search !== r) break;
-      setProg(j / top.length, `Looking for “${r.q}” in picture ${j + 1} of ${top.length}.`);
+      setProg(j / top.length, `Buscando “${r.q}” en la imagen ${j + 1} de ${top.length}.`);
       const out = d ? await d(await T.RawImage.fromBlob(await viewBlob(items[top[j].i])), [query], { threshold: DETECTOR.threshold, percentage: true }) : have.get(by(top[j]));
       if (d && have) have.set(by(top[j]), out);
       top[j].det = { q: r.q, boxes: out.sort((a, b) => b.score - a.score).slice(0, 10).map(o => ({ score: o.score, word: o.label.trim(), ...o.box })) };
       await tick();
     }
     r.detected = top;
-  } catch (e) { notice('The object detector failed: ' + (e.message || e)); }
+  } catch (e) { notice('Falló el detector de objetos: ' + (e.message || e)); }
   searching(''); if (search === r && view === 'search') renderSearch();
 }
 
@@ -679,19 +682,19 @@ async function detect() {
 const listed = () => items.map((it, i) => ({ i, it })).filter(({ it }) => it.pick || it.note).map(({ i }) => ({ i }));
 function renderList() {
   const l = listed().map(r => ({ ...r, all: [r.i] })); setSeq(l);
-  $('#res-list').innerHTML = l.length ? `<header class="sh"><div class="sh-t"><h2>${plural(l.length, 'picture')} kept</h2><p class="hint">With your notes. This is what <b>Save to case</b> offers.</p></div><div class="ctl"><button class="btn" type="button" data-export>Download as a page</button></div></header>${grid(l)}` : `<div class="empty"><p>Nothing kept yet.</p><p>Use the star on a picture to keep it here, or open one and write a note on it.</p></div>`;
+  $('#res-list').innerHTML = l.length ? `<header class="sh"><div class="sh-t"><h2>${plural(l.length, 'imagen seleccionada', 'imágenes seleccionadas')}</h2><p class="hint">Con tus notas. Esto es lo que ofrece <b>Guardar en el caso</b>.</p></div><div class="ctl"><button class="btn" type="button" data-export>Descargar como página</button></div></header>${grid(l)}` : `<div class="empty"><p>Aún no has seleccionado nada.</p><p>Usa la estrella de una imagen para guardarla aquí, o abre una y escríbele una nota.</p></div>`;
 }
 let noteTimer = 0;
 function changed() { clearTimeout(noteTimer); noteTimer = setTimeout(saveMeta, 500); const n = listed().length; $('#list-n').textContent = n ? ` ${nf(n)}` : ''; }
 function keep(i, on = !items[i].pick) {
   items[i].pick = on; changed();
-  for (const b of document.querySelectorAll(`[data-star="${i}"]`)) { b.setAttribute('aria-pressed', on); b.title = on ? 'On your shortlist' : 'Keep on your shortlist'; b.closest('.tile')?.classList.toggle('kept', on); }
+  for (const b of document.querySelectorAll(`[data-star="${i}"]`)) { b.setAttribute('aria-pressed', on); b.title = on ? 'En tu selección' : 'Añadir a tu selección'; b.closest('.tile')?.classList.toggle('kept', on); }
 }
 // What the kit's "Save to case" button offers: the open picture, or else the shortlist, or else the search results in view.
 window.kitCase = {
   async offer() {
     const open = $('#dlg').open ? [{ i: current }] : [], res = !open.length && view === 'search' && search ? hits().tiles.slice(0, 60) : [], l = open.length ? open : listed().length ? listed() : res;
-    return Promise.all(l.map(async ({ i, s }) => { const it = items[i], f = files.get(it.vkey || it.key); return { key: `jepajepa:${it.key}:${it.t ?? ''}`, title: it.note || label(it), text: [it.note && label(it), s != null && search.kind === 'text' && `Among the closest pictures to the words "${search.q}", similarity ${s.toFixed(3)}.`].filter(Boolean).join('. '), kind: it.src ? 'moment' : 'image', at: it.src ? { t0: it.t, t1: it.t } : null, thumb: await dataUrl(it), source: f ? { file: f } : { name: it.src || it.name }, made: s != null ? { by: `Jepa! Jepa! (${MODEL.label})` } : null, pick: open.length > 0 || !!it.pick || !!it.note }; }));
+    return Promise.all(l.map(async ({ i, s }) => { const it = items[i], f = files.get(it.vkey || it.key); return { key: `jepajepa:${it.key}:${it.t ?? ''}`, title: it.note || label(it), text: [it.note && label(it), s != null && search.kind === 'text' && `Entre las imágenes más cercanas a las palabras "${search.q}", similitud ${s.toFixed(3)}.`].filter(Boolean).join('. '), kind: it.src ? 'moment' : 'image', at: it.src ? { t0: it.t, t1: it.t } : null, thumb: await dataUrl(it), source: f ? { file: f } : { name: it.src || it.name }, made: s != null ? { by: `Jepa! Jepa! (${MODEL.label})` } : null, pick: open.length > 0 || !!it.pick || !!it.note }; }));
   },
   file: () => $('#dlg').open && items[current] ? files.get(items[current].vkey || items[current].key) || null : null
 };
@@ -703,11 +706,11 @@ async function openItem(i) {
   const it = items[i], dlg = $('#dlg'); if (!it) return;
   current = i; stopVideo();
   const at = seq.indexOf(i), det = search?.kind === 'text' && view === 'search' ? search.list.find(r => r.i === i)?.det : null, hit = view === 'search' ? search?.list.find(r => r.i === i) : null;
-  $('#dlg-pos').textContent = at < 0 ? '' : `${nf(at + 1)} of ${nf(seq.length)}`;
+  $('#dlg-pos').textContent = at < 0 ? '' : `${nf(at + 1)} de ${nf(seq.length)}`;
   $('#dlg-prev').disabled = at <= 0; $('#dlg-next').disabled = at < 0 || at >= seq.length - 1;
   $('#dlg-t').textContent = base(it.src || it.name);
-  $('#dlg-note').value = it.note || ''; const st = $('#dlg-keep'); st.dataset.star = i; st.setAttribute('aria-pressed', !!it.pick); st.title = 'Keep on your shortlist (K)';
-  const rows = [it.src && ['Time', fmtT(it.t)], !it.src && it.name !== base(it.name) && ['Path', it.name], it.w && ['Size', `${it.w} × ${it.h}`], groups && ['Group', `${grouped().find(x => x.g === groups[i]).n}`], hit && ['Similarity', hit.s.toFixed(3)], det && ['Detector', det.boxes.length ? `drew ${plural(det.boxes.length, 'box', 'boxes')}: ${boxWords(det, true)}` : `drew no box for “${det.q}”`], !it.vm && ['Note', 'Only the thumbnail is kept.']].filter(Boolean);
+  $('#dlg-note').value = it.note || ''; const st = $('#dlg-keep'); st.dataset.star = i; st.setAttribute('aria-pressed', !!it.pick); st.title = 'Añadir a tu selección (K)';
+  const rows = [it.src && ['Momento', fmtT(it.t)], !it.src && it.name !== base(it.name) && ['Ruta', it.name], it.w && ['Tamaño', `${it.w} × ${it.h}`], groups && ['Grupo', `${grouped().find(x => x.g === groups[i]).n}`], hit && ['Similitud', hit.s.toFixed(3)], det && ['Detector', det.boxes.length ? `dibujó ${plural(det.boxes.length, 'recuadro')}: ${boxWords(det, true)}` : `no dibujó ningún recuadro para “${det.q}”`], !it.vm && ['Nota', 'Solo se conserva la miniatura.']].filter(Boolean);
   $('#dlg-dl').innerHTML = rows.map(([a, b]) => `<dt>${a}</dt><dd>${esc(b)}</dd>`).join('');
   const asked = view === 'search' && search?.kind === 'image' ? search.thumb : ''; $('#dlg-q').hidden = !asked; if (asked) $('#dlg-qi').src = asked; // beside the result, to compare the details
   const watch = it.src && files.has(videoOf(it));
@@ -731,15 +734,15 @@ async function openItem(i) {
   }
 }
 const step = (d) => { const j = seq.indexOf(current) + d; if (seq.includes(current) && j >= 0 && j < seq.length) openItem(seq[j]); };
-function stopVideo() { const v = $('#dlg-vid'); if (!v.hidden) v.pause(); v.hidden = true; $('#dlg-view').hidden = false; if (vidUrl) { v.removeAttribute('src'); v.load(); URL.revokeObjectURL(vidUrl); vidUrl = null; } $('#dlg-watch').textContent = 'Watch from here'; }
+function stopVideo() { const v = $('#dlg-vid'); if (!v.hidden) v.pause(); v.hidden = true; $('#dlg-view').hidden = false; if (vidUrl) { v.removeAttribute('src'); v.load(); URL.revokeObjectURL(vidUrl); vidUrl = null; } $('#dlg-watch').textContent = 'Ver desde aquí'; }
 function watch() {
   if (vidUrl) return stopVideo();
   const it = items[current], v = $('#dlg-vid'); vidUrl = URL.createObjectURL(files.get(videoOf(it)));
-  v.src = vidUrl; v.currentTime = Math.max(0, it.t - 1); v.hidden = false; $('#dlg-view').hidden = true; v.play().catch(() => { }); $('#dlg-watch').textContent = 'Back to the frame';
+  v.src = vidUrl; v.currentTime = Math.max(0, it.t - 1); v.hidden = false; $('#dlg-view').hidden = true; v.play().catch(() => { }); $('#dlg-watch').textContent = 'Volver al fotograma';
 }
 async function removeItem(i) {
   const it = items[i];
-  if (!confirm(`Remove ${label(it)} from the collection? This cannot be undone.`)) return;
+  if (!confirm(`¿Quitar ${label(it)} de la colección? No se puede deshacer.`)) return;
   const at = seq.indexOf(i), next = seq[at + 1] ?? seq[at - 1];
   items.splice(i, 1);
   emb.copyWithin(i * DIM, (i + 1) * DIM, (items.length + 1) * DIM);
@@ -768,9 +771,9 @@ function exportCollection() {
 async function importCollection(file) {
   try {
     const buf = await file.arrayBuffer(), u8 = new Uint8Array(buf);
-    if (new TextDecoder().decode(u8.subarray(0, 4)) !== 'JJC1') throw new Error('This is not a collection file from this tool.');
+    if (new TextDecoder().decode(u8.subarray(0, 4)) !== 'JJC1') throw new Error('Este no es un archivo de colección de esta herramienta.');
     const hl = new DataView(buf).getUint32(4, true), head = JSON.parse(new TextDecoder().decode(u8.subarray(8, 8 + hl)));
-    if (head.model !== MODEL.id || head.dim !== DIM) throw new Error('This collection was made with a different model and cannot be mixed with this one.');
+    if (head.model !== MODEL.id || head.dim !== DIM) throw new Error('Esta colección se hizo con otro modelo y no se puede mezclar con esta.');
     let off = 8 + hl; const e = u8.subarray(off, off += head.n * DIM); off += (4 - (off % 4)) % 4;
     const nr = new Float32Array(buf.slice(off, off += head.n * 4)), th = u8.subarray(off);
     const have = new Set(items.map(it => it.key)); let added = 0, dup = 0;
@@ -792,31 +795,31 @@ async function exportPage(title, intro, sections) {
   const parts = [];
   for (const s of sections) {
     const cells = [];
-    for (const x of s.rows) cells.push(`<figure><img src="${await dataUrl(items[x.i])}" alt=""><figcaption>${esc(label(items[x.i]))}${items[x.i].note ? `<br><b>${esc(items[x.i].note)}</b>` : ''}${x.s != null ? `<br>similarity ${x.s.toFixed(3)}` : ''}${x.det ? `<br>detector: ${x.det.boxes.length ? esc(boxWords(x.det, true)) : 'no box'}` : ''}</figcaption></figure>`);
+    for (const x of s.rows) cells.push(`<figure><img src="${await dataUrl(items[x.i])}" alt=""><figcaption>${esc(label(items[x.i]))}${items[x.i].note ? `<br><b>${esc(items[x.i].note)}</b>` : ''}${x.s != null ? `<br>similitud ${x.s.toFixed(3)}` : ''}${x.det ? `<br>detector: ${x.det.boxes.length ? esc(boxWords(x.det, true)) : 'sin recuadro'}` : ''}</figcaption></figure>`);
     parts.push(`<h2>${esc(s.title)}</h2><div class="g">${cells.join('')}</div>`);
   }
-  const html = `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title><style>body{font:14px/1.45 system-ui,sans-serif;margin:24px;color:#0b1f3a;max-width:1200px}h1{font-size:24px}h2{font-size:16px;margin-top:28px;border-top:1px solid #e0e6ee;padding-top:12px}.note{border-left:3px solid #8490a3;padding:8px 12px;background:#f3f6fa;max-width:70ch}.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}figure{margin:0}img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:6px;border:1px solid #e0e6ee}figcaption{font-size:12px;color:#33445d;overflow-wrap:anywhere}</style></head><body><h1>${esc(title)}</h1><p class="note">${esc(intro)}</p><p>Made on ${stamp()} with the Investigations Lab image and video search tool, using the ${MODEL.label} model.</p>${parts.join('')}</body></html>`;
-  download(new Blob([html], { type: 'text/html' }), title.replace(/[^\w-]+/g, '-').toLowerCase().slice(0, 60) + '.html');
+  const html = `<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title><style>body{font:14px/1.45 system-ui,sans-serif;margin:24px;color:#0b1f3a;max-width:1200px}h1{font-size:24px}h2{font-size:16px;margin-top:28px;border-top:1px solid #e0e6ee;padding-top:12px}.note{border-left:3px solid #8490a3;padding:8px 12px;background:#f3f6fa;max-width:70ch}.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}figure{margin:0}img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:6px;border:1px solid #e0e6ee}figcaption{font-size:12px;color:#33445d;overflow-wrap:anywhere}</style></head><body><h1>${esc(title)}</h1><p class="note">${esc(intro)}</p><p>Creada el ${stamp()} con la herramienta de búsqueda de imágenes y videos de Investigations Lab, con el modelo ${MODEL.label}.</p>${parts.join('')}</body></html>`;
+  download(new Blob([html], { type: 'text/html' }), title.normalize('NFD').replace(/\p{M}/gu, '').replace(/[^\w-]+/g, '-').toLowerCase().slice(0, 60) + '.html');
 }
 async function exportGroups() {
   if (!groups) await computeGroups();
   const by = new Map(); groups.forEach((g, i) => { if (!by.has(g)) by.set(g, []); by.get(g).push({ i }); });
   const order = [...by.values()].sort((a, b) => b.length - a.length);
-  await exportPage(`Groups of look-alike pictures, ${stamp()}`, 'Each group holds pictures the model sees as visually alike. A group is not a finding: pictures of the same thing can fall into different groups, and unrelated pictures can share one.', order.map((rows, r) => ({ title: `Group ${r + 1}: ${plural(rows.length, 'picture')}`, rows })));
+  await exportPage(`Grupos de imágenes parecidas, ${stamp()}`, 'Cada grupo reúne imágenes que el modelo ve visualmente similares. Un grupo no es un hallazgo: imágenes de lo mismo pueden caer en grupos distintos, e imágenes sin relación pueden compartir uno.', order.map((rows, r) => ({ title: `Grupo ${r + 1}: ${plural(rows.length, 'imagen', 'imágenes')}`, rows })));
 }
 async function exportResults() {
-  const { rows } = hits(), title = search.kind === 'text' ? `Pictures matching "${search.q}"` : `Pictures like ${search.q}`;
-  await exportPage(title, 'These are the closest pictures in the collection, ranked by similarity. The number only compares pictures within this search. Pictures that are not listed may still show what was searched for.', search.byVideo ? byVideoSections(rows).map(x => ({ ...x, title: `${x.title}: ${x.sub}` })) : [{ title: `${plural(rows.length, 'result')}, best first`, rows }]);
+  const { rows } = hits(), title = search.kind === 'text' ? `Imágenes que coinciden con "${search.q}"` : `Imágenes parecidas a ${search.q}`;
+  await exportPage(title, 'Estas son las imágenes más cercanas de la colección, ordenadas por similitud. El número solo compara imágenes dentro de esta búsqueda. Las imágenes que no aparecen pueden mostrar igualmente lo que se buscó.', search.byVideo ? byVideoSections(rows).map(x => ({ ...x, title: `${x.title}: ${x.sub}` })) : [{ title: `${plural(rows.length, 'resultado')}, de mejor a peor`, rows }]);
 }
 async function clearAll() {
-  if (!confirm(`Delete the whole collection of ${plural(items.length, 'picture')} from this browser? This cannot be undone. Download the collection first if you want to keep it.`)) return;
+  if (!confirm(`¿Borrar de este navegador toda la colección (${plural(items.length, 'imagen', 'imágenes')})? No se puede deshacer. Si quieres conservarla, descárgala antes.`)) return;
   try { const root = await navigator.storage.getDirectory(); await root.removeEntry(STORE, { recursive: true }); } catch { }
   items = []; emb = new Int8Array(0); norms = new Float32Array(0); thumbs = new Uint8Array(0); thumbsUsed = 0; nextId = 0; k = 0; stale(); map.bmps.clear();
   search = null; filter = ''; view = 'clusters';
   await load(); show('import');
 }
 async function removeOld() {
-  if (!confirm('Remove the collections saved by the older version of this tool? This cannot be undone.')) return;
+  if (!confirm('¿Eliminar las colecciones guardadas por la versión anterior de esta herramienta? No se puede deshacer.')) return;
   const root = await navigator.storage.getDirectory();
   for (const f of ['embeddings.bin', 'norms.bin', 'centroids.bin', 'metadata.json', 'thumbnails.bin', 'version.json', 'originals', 'collections']) try { await root.removeEntry(f, { recursive: true }); } catch { }
   $('#old-note').hidden = true;
@@ -866,7 +869,7 @@ function wire() {
     if (on('[data-clear]')) return clearSearch();
     if (on('[data-limits]')) { search.limits = !search.limits; renderSearch(); $('[data-limits]').focus(); return; }
     if (on('[data-detect]')) return detect();
-    if (on('[data-export]')) return view === 'list' ? exportPage(`Shortlist, ${stamp()}`, 'Pictures a person chose from the collection, with their notes.', [{ title: 'Shortlist', rows: listed() }]) : exportResults();
+    if (on('[data-export]')) return view === 'list' ? exportPage(`Selección, ${stamp()}`, 'Imágenes que una persona eligió de la colección, con sus notas.', [{ title: 'Selección', rows: listed() }]) : exportResults();
   });
   $('#main').addEventListener('change', (e) => { if (e.target.matches('[data-order]')) { search.byVideo = !!e.target.value; renderSearch(); $('[data-order]').focus(); } });
 

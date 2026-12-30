@@ -21,7 +21,7 @@ async function get(p) {
   const url = there(p), shelf = await self.caches?.open("censorama-2").catch(() => {}), kept = await shelf?.match(url);
   if (kept) return kept;
   const r = await fetch(url);
-  if (!r.ok) throw new Error(`${p.split("/").pop()} could not be fetched (${r.status})`);
+  if (!r.ok) throw new Error(`no se pudo descargar ${p.split("/").pop()} (${r.status})`);
   shelf?.put(url, r.clone()).catch(() => {}); // without room to keep it, the next visit downloads it again
   return r;
 }
@@ -63,7 +63,7 @@ export async function load(who, onMB) {
   if (who !== "hurt") posture ??= await session("posture/posture.onnx");
   samProc ??= await AutoProcessor.from_pretrained("sam2.1-tiny");
   sam ??= await Sam2Model.from_pretrained("sam2.1-tiny", { device, dtype: "q4f16", progress_callback });
-  if (!proven[who] && !matches(await look(who), (who === "hurt" ? HU : PO).check)) throw new Error("this graphics card gave wrong answers on a test picture, so it cannot be relied on to cover people");
+  if (!proven[who] && !matches(await look(who), (who === "hurt" ? HU : PO).check)) throw new Error("esta tarjeta gráfica dio respuestas erróneas con una imagen de prueba, así que no se puede confiar en ella para cubrir a las personas");
   if (who === "hurt") proven.outlines ??= Math.abs((await lookOutline()) - PO.check.at(-1)) < 0.1; // wrong outlines are not used: the covers are then boxes
   proven[who] = true;
 }
@@ -107,7 +107,7 @@ async function detect(canvas, th, overlap) {
     for (let k = 0; k < 256; k++) m = Math.max(m, lg[q * 256 + k]);
     const s = 1 / (1 + Math.exp(-m));
     // A NaN would otherwise read as "nobody here", so stop instead of showing the picture.
-    if (Number.isNaN(s)) throw new Error("the people detector returned an unusable result");
+    if (Number.isNaN(s)) throw new Error("el detector de personas devolvió un resultado inservible");
     if (s < th) continue;
     const [cx, cy, bw, bh] = bx.slice(q * 4, q * 4 + 4); // fractions of the picture
     boxes.push({ s, b: [(cx - bw / 2) * w, (cy - bh / 2) * h, (cx + bw / 2) * w, (cy + bh / 2) * h] });
@@ -123,7 +123,7 @@ async function seeHurt(canvas, th = HU.faint) {
   const o = (await yolo.run({ images: new ort.Tensor("float32", px, [1, 3, SIDE, SIDE]) })).output0.data;
   for (let q = 0, n = o.length / 5; q < n; q++) { // n guesses: all their centres x, then y, widths, heights and scores
     const [cx, cy, bw, bh, s] = [0, 1, 2, 3, 4].map((k) => o[k * n + q]);
-    if (Number.isNaN(s)) throw new Error("the detector for hurt people returned an unusable result");
+    if (Number.isNaN(s)) throw new Error("el detector de personas heridas devolvió un resultado inservible");
     if (s >= th) seen.push({ s, b: [Math.max(0, cx - bw / 2), Math.max(0, cy - bh / 2), Math.min(w, cx + bw / 2), Math.min(h, cy + bh / 2)] });
   }
   return nms(seen, 0.7);

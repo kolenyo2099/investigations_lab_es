@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="en">
+<html lang="es">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Censorama | Investigations Lab</title>
 <script src="../shared/kit-context.js" data-tool="censorama" defer></script>
-  <meta name="description" content="Watch distressing video with the people who are hurt covered. The video never leaves the device.">
+  <meta name="description" content="Mira videos angustiantes con las personas heridas cubiertas. El video nunca sale de tu dispositivo.">
   <link rel="stylesheet" href="../shared/toolkit.css">
   <link rel="stylesheet" href="./styles.css">
   <script type="importmap">{"imports": {
@@ -19,15 +19,15 @@
 <body>
 <div class="app">
   <header class="bar">
-    <button class="brand" id="brand" type="button" title="Start again with another video">
+    <button class="brand" id="brand" type="button" title="Empezar de nuevo con otro video">
       <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><rect x="1.5" y="3.5" width="17" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="10" cy="8" r="2.2" fill="currentColor"/><path d="M5.5 16.5c.6-3 2.4-4.5 4.5-4.5s3.9 1.5 4.5 4.5z" fill="currentColor"/></svg>
       <b>Investigations Lab</b><span>Censorama</span>
     </button>
     <div class="hdr-ds"><span class="ds-name" id="dsName"></span></div>
-    <nav class="seg" id="nav" aria-label="Screens" hidden>
-      <button type="button" data-go="in">Bring in</button>
-      <button type="button" data-go="check">Check</button>
-      <button type="button" data-go="work">Watch</button>
+    <nav class="seg" id="nav" aria-label="Pantallas" hidden>
+      <button type="button" data-go="in">Cargar</button>
+      <button type="button" data-go="check">Revisar</button>
+      <button type="button" data-go="work">Mirar</button>
     </nav>
     <div class="sp"></div>
     <p class="hint" id="status" role="status" aria-live="polite"></p>
@@ -37,27 +37,27 @@
   <section class="screen wrap" id="scr-in">
     <div class="imp">
       <div>
-        <h1>Watch distressing video with hurt people covered</h1>
-        <p class="lede">Open a video and this page will look for anyone who seems to be hurt or dead and cover them, while the rest of the picture stays visible. You can still see the place, the vehicles and the people around, and follow what happens, with less exposure to the parts that are hardest to look at.</p>
-        <p class="hint mk-custody stays"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.2 2.5 3.2v4.2c0 3.4 2.3 6.1 5.5 7.4 3.2-1.3 5.5-4 5.5-7.4V3.2Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="m5.4 8.1 1.8 1.8 3.4-3.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Your video stays on this device and is never uploaded. The first visit downloads about 260 MB of models from Hugging Face, and a small code library from jsDelivr, and this browser then keeps them for the next time. Those two services can see that your computer asked for these files, but they never see your video.</span></p>
+        <h1>Mira videos angustiantes con las personas heridas cubiertas</h1>
+        <p class="lede">Abre un video y esta página buscará a quienes parezcan estar heridos o muertos y los cubrirá, mientras el resto de la imagen sigue visible. Puedes seguir viendo el lugar, los vehículos y la gente alrededor, y entender lo que pasa, con menos exposición a las partes más difíciles de mirar.</p>
+        <p class="hint mk-custody stays"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.2 2.5 3.2v4.2c0 3.4 2.3 6.1 5.5 7.4 3.2-1.3 5.5-4 5.5-7.4V3.2Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="m5.4 8.1 1.8 1.8 3.4-3.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Tu video se queda en este dispositivo y nunca se sube a ningún sitio. En la primera visita se descargan unos 260 MB de modelos desde Hugging Face y una pequeña biblioteca de código desde jsDelivr, y este navegador los guarda para la próxima vez. Esos dos servicios pueden ver que tu computadora pidió esos archivos, pero nunca ven tu video.</span></p>
         <div class="drop" id="drop">
           <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x="4" y="7" width="26" height="20" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M14 13v8l7-4z" fill="currentColor"/></svg>
-          <strong>Drop a video here</strong>
-          <span class="muted">or</span>
-          <button class="btn pri" type="button" id="pick">Choose a video</button>
+          <strong>Suelta un video aquí</strong>
+          <span class="muted">o</span>
+          <button class="btn pri" type="button" id="pick">Elegir un video</button>
           <input type="file" id="file" accept="video/*" hidden>
         </div>
         <p class="imp-msg err" id="impMsg" role="alert" hidden></p>
       </div>
       <aside class="imp-side">
-        <p class="eyebrow">Before you start</p>
-        <p class="note">This lowers what you are exposed to, but it cannot promise that you will see nothing. In our tests it covered 127 of 135 hurt people, most of whom had fallen to the ground, so you should expect it to miss someone now and then, especially people who are partly hidden, very small in the picture or in poor light. It does not look for blood, injuries or remains on their own. The whole picture therefore starts out blurred, and you can turn the blur off once you feel comfortable doing so.</p>
-        <p class="note">You will also see covers on some people who are perfectly fine, because the page would rather cover someone by mistake than show you someone who is hurt. On the next screen you can ask it to be more careful still and cover almost everyone, or to cover only the people who clearly look hurt.</p>
-        <p class="note">Censorama is here to help you watch. It is not a way to anonymise footage, since most faces stay visible, and it cannot save a covered copy.</p>
-        <a class="sample" href="../learn/?censorama" target="_top"><span class="badge">1 video · Example</span><strong>A war newsreel, step by step</strong><span class="muted">Soldiers, smoke and debris in Algeria, 1956. Nobody is hurt in this film. See what the page covers, what it leaves visible and where it is wrong, and write notes for a colleague.</span><span class="go">Learn it step by step</span></a>
-        <p class="hint credit">Film: <a href="https://commons.wikimedia.org/wiki/File:1956-05-21_France_Digs_in_For_Total_War_in_Algeria.ogv" target="_blank" rel="noopener">Universal Newsreel, 1956</a>, public domain. It was cut and made smaller.</p>
-        <p class="hint">For habits that protect you when you review this kind of material, read <a href="https://www.bellingcat.com/resources/2022/11/23/how-to-maintain-mental-hygiene-as-an-open-source-researcher/" target="_blank" rel="noopener">Bellingcat's guide to mental hygiene for open-source researchers</a>.</p>
-        <p class="hint">Censorama is free software under the AGPL 3.0 licence. You are welcome to read <a href="https://github.com/kolenyo2099/investigations_lab/tree/main/tools/censorama" target="_blank" rel="noopener">its source code</a>, and to see <a href="https://huggingface.co/kolenyo/censorama-2" target="_blank" rel="noopener">how its models were made and how well they work</a>.</p>
+        <p class="eyebrow">Antes de empezar</p>
+        <p class="note">Esto reduce aquello a lo que te expones, pero no puede prometer que no verás nada. En nuestras pruebas cubrió a 127 de 135 personas heridas, la mayoría caídas en el suelo, así que cuenta con que de vez en cuando se le escape alguien, sobre todo personas parcialmente ocultas, muy pequeñas en la imagen o con poca luz. No busca sangre, lesiones ni restos humanos por sí solos. Por eso toda la imagen empieza difuminada, y puedes quitar el difuminado cuando te sientas en condiciones de hacerlo.</p>
+        <p class="note">También verás cubiertas algunas personas que están perfectamente bien, porque la página prefiere cubrir a alguien por error antes que mostrarte a una persona herida. En la siguiente pantalla puedes pedirle que sea aún más precavida y cubra a casi todo el mundo, o que cubra solo a quienes claramente parezcan heridos.</p>
+        <p class="note">Censorama está para ayudarte a mirar. No sirve para anonimizar material, porque la mayoría de los rostros siguen visibles, y no puede guardar una copia cubierta.</p>
+        <a class="sample" href="../learn/?censorama" target="_top"><span class="badge">1 video · Ejemplo</span><strong>Un noticiero de guerra, paso a paso</strong><span class="muted">Soldados, humo y escombros en Argelia, 1956. En esta película no hay nadie herido. Mira qué cubre la página, qué deja visible y dónde se equivoca, y escribe notas para un colega.</span><span class="go">Apréndelo paso a paso</span></a>
+        <p class="hint credit">Película: <a href="https://commons.wikimedia.org/wiki/File:1956-05-21_France_Digs_in_For_Total_War_in_Algeria.ogv" target="_blank" rel="noopener">Universal Newsreel, 1956</a>, dominio público. Se recortó y se redujo su tamaño.</p>
+        <p class="hint">Para conocer hábitos que te protegen al revisar este tipo de material, lee <a href="https://www.bellingcat.com/resources/2022/11/23/how-to-maintain-mental-hygiene-as-an-open-source-researcher/" target="_blank" rel="noopener">la guía de Bellingcat sobre higiene mental para quienes investigan fuentes abiertas</a> (en inglés).</p>
+        <p class="hint">Censorama es software libre con licencia AGPL 3.0. Puedes leer <a href="https://github.com/kolenyo2099/investigations_lab_es/tree/main/tools/censorama" target="_blank" rel="noopener">su código fuente</a> y ver <a href="https://huggingface.co/kolenyo/censorama-2" target="_blank" rel="noopener">cómo se hicieron sus modelos y qué tan bien funcionan</a>.</p>
       </aside>
     </div>
   </section>
@@ -66,50 +66,50 @@
   <section class="screen wrap" id="scr-check" hidden>
     <div class="rev">
       <div>
-        <p class="eyebrow">Check the video and choose who to cover</p>
+        <p class="eyebrow">Revisa el video y elige a quién cubrir</p>
         <h2 id="ckTitle"></h2>
         <ul class="checks" id="checks"></ul>
-        <p class="note">The page works through the video ahead of you and only ever shows a picture once the people in it have been covered. If you catch up with it, the video waits for a moment and then carries on by itself.</p>
+        <p class="note">La página va procesando el video por delante de ti y solo muestra una imagen cuando las personas que aparecen en ella ya están cubiertas. Si la alcanzas, el video espera un momento y luego continúa solo.</p>
       </div>
       <div class="rev-side">
         <fieldset class="who" id="who">
-          <legend class="fsec-h">Who should be covered?</legend>
-          <label class="mode"><input type="radio" name="who" value="hurt" checked><strong>Only people who look hurt or dead</strong><span>Everyone else stays visible, which makes it easier to follow what is happening.</span></label>
-          <label class="mode"><input type="radio" name="who" value="most"><strong>Everyone, apart from some postures</strong><span>This is the more careful choice. People stay covered unless the page is very sure that they are, for example, simply standing.</span></label>
+          <legend class="fsec-h">¿A quién hay que cubrir?</legend>
+          <label class="mode"><input type="radio" name="who" value="hurt" checked><strong>Solo a quienes parezcan heridos o muertos</strong><span>Los demás siguen visibles, así es más fácil entender lo que está pasando.</span></label>
+          <label class="mode"><input type="radio" name="who" value="most"><strong>A todos, salvo en algunas posturas</strong><span>Es la opción más precavida. Las personas siguen cubiertas a menos que la página esté muy segura de que, por ejemplo, simplemente están de pie.</span></label>
         </fieldset>
         <div class="live-slot">
           <fieldset class="fsec poses" id="care">
-            <legend class="fsec-h">How careful should the covering be?</legend>
-            <label class="chk"><input type="radio" name="care" value="careful" checked> Cover anyone who might be hurt</label>
-            <label class="chk"><input type="radio" name="care" value="lighter"> Cover only the people who clearly look hurt</label>
-            <p class="hint">The first choice is the safer one. In our tests it covered 127 of the 135 people who were hurt, and it also covered something in about two of every five pictures where nobody was hurt. The second leaves more of the picture visible: it covered 122 of those 135 people, and something in about one of every seven harmless pictures. You can switch between them at any time while you watch.</p>
+            <legend class="fsec-h">¿Qué tan precavida debe ser la cobertura?</legend>
+            <label class="chk"><input type="radio" name="care" value="careful" checked> Cubrir a cualquiera que pueda estar herido</label>
+            <label class="chk"><input type="radio" name="care" value="lighter"> Cubrir solo a quienes claramente parezcan heridos</label>
+            <p class="hint">La primera opción es la más segura. En nuestras pruebas cubrió a 127 de las 135 personas heridas, y también cubrió algo en unas dos de cada cinco imágenes en las que no había nadie herido. La segunda deja visible una parte mayor de la imagen: cubrió a 122 de esas 135 personas, y algo en una de cada siete imágenes inofensivas, aproximadamente. Puedes cambiar de una a otra en cualquier momento mientras miras.</p>
           </fieldset>
           <fieldset class="fsec poses" id="poses">
-            <legend class="fsec-h">Which postures should stay covered?</legend>
-            <label class="chk"><input type="checkbox" value="lying" checked> Lying on the ground</label>
-            <label class="chk"><input type="checkbox" value="kneeling" checked> Kneeling or crouching</label>
-            <label class="chk"><input type="checkbox" value="fighting" checked> Fighting, being restrained or beaten</label>
-            <label class="chk"><input type="checkbox" value="sitting" checked> Sitting</label>
-            <label class="chk"><input type="checkbox" value="standing"> Standing or walking</label>
-            <p class="hint">Someone is only left visible when the model is very sure that their posture is one you have unticked, so you will still see many standing people covered. You can change this at any time while you watch.</p>
+            <legend class="fsec-h">¿Qué posturas deben seguir cubiertas?</legend>
+            <label class="chk"><input type="checkbox" value="lying" checked> Tendidas en el suelo</label>
+            <label class="chk"><input type="checkbox" value="kneeling" checked> De rodillas o en cuclillas</label>
+            <label class="chk"><input type="checkbox" value="fighting" checked> Peleando, sujetadas o golpeadas</label>
+            <label class="chk"><input type="checkbox" value="sitting" checked> Sentadas</label>
+            <label class="chk"><input type="checkbox" value="standing"> De pie o caminando</label>
+            <p class="hint">Alguien solo queda visible cuando el modelo está muy seguro de que su postura es una de las que desmarcaste, así que seguirás viendo cubiertas a muchas personas que están de pie. Puedes cambiarlo en cualquier momento mientras miras.</p>
           </fieldset>
         </div>
         <details class="fsec" id="moreOpts">
-          <summary class="fsec-h">More options</summary>
-          <label class="fld"><span>Pictures checked each second</span>
+          <summary class="fsec-h">Más opciones</summary>
+          <label class="fld"><span>Imágenes analizadas por segundo</span>
             <select id="fps"><option>2</option><option selected>4</option><option>8</option></select></label>
-          <p class="hint">The video always plays at its own speed. Checking more pictures keeps the covers closer to people who move fast, and takes proportionally longer to prepare.</p>
-          <label class="fld"><span>Shape of the covers</span>
-            <select id="trace"><option value="1" selected>Follow each person’s outline</option><option value="">Plain boxes, which cover more than needed</option></select></label>
+          <p class="hint">El video siempre se reproduce a su velocidad normal. Analizar más imágenes hace que las coberturas sigan mejor a las personas que se mueven rápido, y la preparación tarda proporcionalmente más.</p>
+          <label class="fld"><span>Forma de las coberturas</span>
+            <select id="trace"><option value="1" selected>Seguir la silueta de cada persona</option><option value="">Rectángulos, que cubren de más</option></select></label>
           <div id="mostOpts">
-          <label class="fld"><span>How sure the detector must be <span class="val" id="thV">0.15</span></span>
+          <label class="fld"><span>Seguridad que se exige al detector <span class="val" id="thV">0.15</span></span>
             <input type="range" id="th" min="0.05" max="0.6" step="0.05" value="0.15"></label>
-          <p class="hint">Lower values cover more people, along with more things that are not people.</p>
+          <p class="hint">Los valores bajos cubren a más personas, y también más cosas que no son personas.</p>
           </div>
-          <p class="hint">Changing any of these options starts the preparation again.</p>
+          <p class="hint">Si cambias cualquiera de estas opciones, la preparación vuelve a empezar.</p>
         </details>
-        <button class="btn pri lg" type="button" id="watchBtn" disabled>Start watching</button>
-        <p class="hint" id="watchHint">The models are getting ready.</p>
+        <button class="btn pri lg" type="button" id="watchBtn" disabled>Empezar a mirar</button>
+        <p class="hint" id="watchHint">Los modelos se están preparando.</p>
       </div>
     </div>
   </section>
@@ -117,18 +117,18 @@
   <!-- 3. Watch -->
   <section class="screen" id="scr-work" hidden>
     <div class="exp">
-      <aside class="side" data-phone="Viewing settings" aria-label="Viewing settings">
+      <aside class="side" data-phone="Ajustes de visualización" aria-label="Ajustes de visualización">
         <div class="fsec">
-          <h3 class="fsec-h">Viewing</h3>
-          <label class="chk"><input type="checkbox" id="blurAll" checked> Blur the whole picture</label>
-          <p class="hint">This softens everything, including anyone the models have missed. You can press B at any moment to turn it on or off.</p>
-          <label class="chk"><input type="checkbox" id="gray"> Show in greyscale</label>
-          <label class="chk"><input type="checkbox" id="mute"> Mute the sound</label>
+          <h3 class="fsec-h">Visualización</h3>
+          <label class="chk"><input type="checkbox" id="blurAll" checked> Difuminar toda la imagen</label>
+          <p class="hint">Suaviza todo, incluso a quien los modelos hayan pasado por alto. Puedes pulsar B en cualquier momento para activarlo o desactivarlo.</p>
+          <label class="chk"><input type="checkbox" id="gray"> Ver en escala de grises</label>
+          <label class="chk"><input type="checkbox" id="mute"> Silenciar el sonido</label>
         </div>
         <div class="fsec">
-          <h3 class="fsec-h">Who is covered</h3>
+          <h3 class="fsec-h">A quién se cubre</h3>
           <p class="hint" id="whoText"></p>
-          <button class="lnk" type="button" id="changeWho">Change who is covered</button>
+          <button class="lnk" type="button" id="changeWho">Cambiar a quién se cubre</button>
         </div>
         <div class="live-slot"></div>
       </aside>
@@ -136,23 +136,23 @@
         <p class="headline" id="headline"></p>
         <section class="card">
           <div class="stage">
-            <canvas id="out" aria-label="Covered video"></canvas>
-            <p class="veil" id="veil">Covering this part of the video</p>
+            <canvas id="out" aria-label="Video cubierto"></canvas>
+            <p class="veil" id="veil">Cubriendo esta parte del video</p>
           </div>
           <div class="ctl2 transport">
-            <button class="btn" type="button" id="play" title="Play or pause (space bar)">Play</button>
-            <input type="range" id="seek" min="0" max="0" step="0.04" value="0" aria-label="Position in the video">
+            <button class="btn" type="button" id="play" title="Reproducir o pausar (barra espaciadora)">Reproducir</button>
+            <input type="range" id="seek" min="0" max="0" step="0.04" value="0" aria-label="Posición en el video">
             <span class="time" id="time">0:00 / 0:00</span>
           </div>
-          <progress id="prog" max="1" value="0" aria-label="How much of the video has been prepared"></progress>
+          <progress id="prog" max="1" value="0" aria-label="Parte del video ya preparada"></progress>
         </section>
         <p class="hint" id="progText"></p>
         <form id="noteForm" style="display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end">
-          <label class="fld" style="flex:1 1 240px"><span>Note on this moment, so nobody has to watch it again</span><input type="text" id="noteText" maxlength="300" autocomplete="off" style="width:100%;max-width:none"></label>
-          <button class="btn" type="submit">Add the note</button>
+          <label class="fld" style="flex:1 1 240px"><span>Nota sobre este momento, para que nadie tenga que volver a verlo</span><input type="text" id="noteText" maxlength="300" autocomplete="off" style="width:100%;max-width:none"></label>
+          <button class="btn" type="submit">Añadir la nota</button>
         </form>
         <section class="card" id="notesCard" hidden>
-          <header class="card-h"><div><h3>Your notes</h3><p class="sub">Kept until you close this tab. Save them to a case or download them. No picture is saved with them.</p></div><div class="ctl"><button class="btn sm" type="button" id="notesCsv">Download the notes (.csv)</button></div></header>
+          <header class="card-h"><div><h3>Tus notas</h3><p class="sub">Se conservan hasta que cierres esta pestaña. Guárdalas en un caso o descárgalas. No se guarda ninguna imagen con ellas.</p></div><div class="ctl"><button class="btn sm" type="button" id="notesCsv">Descargar las notas (.csv)</button></div></header>
           <ol id="notes" style="list-style:none;margin:0;padding:0"></ol>
         </section>
       </main>

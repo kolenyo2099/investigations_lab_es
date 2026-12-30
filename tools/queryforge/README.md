@@ -1,59 +1,59 @@
 # QueryForge
 
-QueryForge builds precise Google searches for investigators. You describe what you are looking for in plain questions (terms that must all appear, interchangeable terms, an exact phrase, a period), and it assembles the Google query, explains it in plain words, and can limit it to a list of sites: your own list, or the news outlets, universities or government sites of one country.
+QueryForge construye búsquedas precisas en Google para investigaciones. Describes lo que buscas respondiendo preguntas sencillas (términos que deben aparecer todos, términos intercambiables, una frase exacta, un periodo), y arma la consulta de Google, la explica en palabras sencillas y puede limitarla a una lista de sitios: tu propia lista, o los medios, universidades o sitios gubernamentales de un país.
 
-Two features make a search defensible in a methodology note:
+Dos funciones permiten defender una búsqueda en una nota de metodología:
 
-- **Date sweep.** A long period is split into windows of days, weeks or months, and the query runs once per window. A long site list is also split into passes, because Google reads only the first 32 words of a query. Progress is tracked per pass and per window, and the sweep reports complete only when every pass has run in every window. It begins with the period of the query. Dates changed in the sweep stay until those of the query change.
-- **Search ledger.** Every query you save or run is recorded, by project, in a hash-chained ledger in this browser. It can be verified and exported as JSONL or CSV.
+- **Barrido de fechas.** Un periodo largo se divide en ventanas de días, semanas o meses, y la consulta se ejecuta una vez por ventana. Una lista larga de sitios también se divide en pasadas, porque Google solo lee las primeras 32 palabras de una consulta. El progreso se sigue por pasada y por ventana, y el barrido solo se da por completo cuando todas las pasadas se han ejecutado en todas las ventanas. Empieza con el periodo de la consulta. Las fechas cambiadas en el barrido se mantienen hasta que cambien las de la consulta.
+- **Registro de búsquedas.** Cada consulta que guardas o ejecutas queda anotada, por proyecto, en un registro encadenado con hashes en este navegador. Se puede verificar y exportar como JSONL o CSV.
 
-## Running it
+## Cómo ejecutarlo
 
-It is one static file, `index.html`, plus `data/`. Serve the folder over HTTP (opening the file directly blocks the local data fetches), for example from the folder `tools`:
+Es un solo archivo estático, `index.html`, más `data/`. Sirve la carpeta por HTTP (abrir el archivo directamente bloquea la carga de los datos locales), por ejemplo desde la carpeta `tools`:
 
     python3 -m http.server 8000
 
-and open `http://localhost:8000/queryforge/`. It links `../shared/toolkit.css` for the toolkit look.
+y abre `http://localhost:8000/queryforge/`. Enlaza `../shared/toolkit.css` para el aspecto del kit.
 
-## The example
+## El ejemplo
 
-“Learn it step by step” on the start page opens [the guide](../learn/README.md) with a question about a documented event: who warned about the two dams above Derna, Libya, before they broke in the night of 10 to 11 September 2023? The steps are in `../learn/steps/queryforge.js`. They build the search from nothing, in about 60 steps.
+«Apréndelo paso a paso», en la pantalla de inicio, abre [la guía](../learn/README.md) con una pregunta sobre un hecho documentado: ¿quién advirtió sobre las dos presas situadas sobre Derna, en Libia, antes de que se rompieran en la noche del 10 al 11 de septiembre de 2023? Los pasos están en `../learn/steps/queryforge.js`. Construyen la búsqueda desde cero, en unos 60 pasos.
 
-What comes out:
+Lo que sale:
 
-- Six terms, three in English and three in Arabic. They use 12 of the 32 words that Google reads.
-- One search for PDF files on the whole web, before 11 September 2023.
-- 28 sites: 16 of the 17 that Media Cloud has for Libya, 11 of the 64 that GDELT adds, and one typed by hand. They need 2 passes.
-- A sweep of the 12 months before the flood, which makes 24 searches. Two of them are run in the example, without opening Google, and stand in the ledger with a note.
+- Seis términos, tres en inglés y tres en árabe. Usan 12 de las 32 palabras que lee Google.
+- Una búsqueda de archivos PDF en toda la web, anteriores al 11 de septiembre de 2023.
+- 28 sitios: 16 de los 17 que Media Cloud tiene para Libia, 11 de los 64 que añade GDELT y uno escrito a mano. Requieren 2 pasadas.
+- Un barrido de los 12 meses anteriores a la inundación, que da 24 búsquedas. En el ejemplo se ejecutan dos, sin abrir Google, y quedan en el registro con una nota.
 
-What is known: the study in the note is real. A. Ashoor, “Estimation of the surface runoff depth of Wadi Derna Basin”, Sebha University Journal of Pure & Applied Sciences 21(2), 2022, [doi.org/10.51984/JOPAS.V21I2.2137](https://doi.org/10.51984/JOPAS.V21I2.2137). It calls for regular maintenance of the dams, and reporters named it after the flood.
+Lo que se sabe: el estudio de la nota es real. A. Ashoor, «Estimation of the surface runoff depth of Wadi Derna Basin», Sebha University Journal of Pure & Applied Sciences 21(2), 2022, [doi.org/10.51984/JOPAS.V21I2.2137](https://doi.org/10.51984/JOPAS.V21I2.2137). Pide un mantenimiento periódico de las presas, y periodistas lo citaron después de la inundación.
 
-What is not known: what Google shows for these searches, because that changes from day to day and from place to place. Whether an outlet in Libya warned before the flood is open. None was found while the example was made, which does not mean that there is none. That hizbaltahriralmasry.org belongs to a party in Egypt is read from its address alone.
+Lo que no se sabe: qué muestra Google para estas búsquedas, porque cambia de un día a otro y de un lugar a otro. Queda abierto si algún medio de Libia advirtió antes de la inundación. No se encontró ninguno mientras se preparaba el ejemplo, lo que no significa que no exista. Que hizbaltahriralmasry.org pertenece a un partido de Egipto se deduce solo de su dirección.
 
-## What leaves the browser
+## Qué sale del navegador
 
-Terms, projects, the ledger and work in progress (kept in `localStorage` and IndexedDB) never leave the browser. QueryForge contacts other servers only on request:
+Los términos, proyectos, el registro y el trabajo en curso (guardados en `localStorage` e IndexedDB) nunca salen del navegador. QueryForge solo se comunica con otros servidores cuando se le pide:
 
-- **query.wikidata.org**, when you choose the Wikidata database: the kind of source and the country, never your search terms.
-- **raw.githubusercontent.com**, when you choose the official registries: the Hipo world universities list and the CISA US .gov domain list.
-- **The link you paste**, when you load your own published sheet.
-- **google.com**, when you open a query, because that is where the search runs.
+- **query.wikidata.org**, cuando eliges la base de datos Wikidata: el tipo de fuente y el país, nunca tus términos de búsqueda.
+- **raw.githubusercontent.com**, cuando eliges los registros oficiales: la lista mundial de universidades de Hipo y la lista de dominios .gov de EE. UU. de CISA.
+- **El enlace que pegues**, cuando cargas tu propia hoja publicada.
+- **google.com**, cuando abres una consulta, porque allí se ejecuta la búsqueda.
 
-## Data and its limits
+## Datos y sus límites
 
-- `data/mediacloud-*`: Media Cloud outlets by country, the default database. Rebuild with `build-mediacloud.sh`, which copies the output of a separate pipeline (`../mediacloud_explorer`, not in this repository). Media Cloud publishes [its collections by country](https://doi.org/10.5281/zenodo.18189311) under CC0 1.0. The list here is an older export of the same collections.
-- Every list has mistakes. In the Media Cloud list three Libyan sites (libyaherald.com, libyaobserver.ly, libyatimes.net) were filed under Liberia. They are put right here and in `build-mediacloud.sh`. Of the 9,811 sites whose address ends in the letters of a country, 119 are filed under another one. Some of these are right, such as a paper in exile. Others are not: 1tv.ru, the first channel of Russian television, stands under Albania.
-- `data/gdelt-*`: GDELT's 2015 to 2021 outlet list. Countries are inferred from coverage, so sites from elsewhere that write about a country stand under it, and some domains are dead (`check-gdelt-sources.py` lists them). Rebuild with `build-gdelt.sh`. GDELT data may be used and passed on freely if the [GDELT Project](https://www.gdeltproject.org/about.html) is named with a link.
-- The country table inside `index.html` is generated from Wikidata by `build-countries.sh`.
+- `data/mediacloud-*`: medios de Media Cloud por país, la base predeterminada. Se regenera con `build-mediacloud.sh`, que copia la salida de un proceso aparte (`../mediacloud_explorer`, fuera de este repositorio). Media Cloud publica [sus colecciones por país](https://doi.org/10.5281/zenodo.18189311) con licencia CC0 1.0. La lista de aquí es una exportación anterior de las mismas colecciones.
+- Todas las listas tienen errores. En la de Media Cloud, tres sitios libios (libyaherald.com, libyaobserver.ly, libyatimes.net) estaban archivados en Liberia. Se corrigen aquí y en `build-mediacloud.sh`. De los 9811 sitios cuya dirección termina en las letras de un país, 119 están archivados en otro. Algunos casos son correctos, como un periódico en el exilio. Otros no: 1tv.ru, el primer canal de la televisión rusa, figura en Albania.
+- `data/gdelt-*`: la lista de medios de GDELT de 2015 a 2021. Los países se infieren de la cobertura, así que aparecen sitios de otros lugares que escriben sobre un país, y algunos dominios ya no existen (`check-gdelt-sources.py` los enumera). Se regenera con `build-gdelt.sh`. Los datos de GDELT se pueden usar y distribuir libremente si se menciona al [GDELT Project](https://www.gdeltproject.org/about.html) con un enlace.
+- La tabla de países dentro de `index.html` la genera `build-countries.sh` a partir de Wikidata. La página muestra los nombres en español mediante `Intl.DisplayNames` y permite buscar también por el nombre en inglés.
 
-Google dates pages from its own index, so window edges are approximate; check the date on the page before relying on it. A source list is only as complete as its database, and the coverage note under the list says which kind of evidence each source rests on.
+Google fecha las páginas según su propio índice, así que los límites de las ventanas son aproximados; comprueba la fecha en la página antes de fiarte. Una lista de fuentes es tan completa como su base de datos, y la nota de cobertura bajo la lista dice en qué tipo de evidencia se basa cada fuente.
 
-## Storage compatibility
+## Compatibilidad del almacenamiento
 
-Projects and the ledger live in the IndexedDB database `query-forge-search-ledger`, the same one the old `query-forge-v4.html` used, so existing projects and entries load unchanged. Work in progress is saved under `qf-session`; a session left by the old v5 page (`qf-session-v5`) is picked up once.
+Los proyectos y el registro viven en la base de datos IndexedDB `query-forge-search-ledger`, la misma que usaba el antiguo `query-forge-v4.html`, así que los proyectos y entradas existentes se cargan sin cambios. El trabajo en curso se guarda como `qf-session`; una sesión dejada por la antigua página v5 (`qf-session-v5`) se recupera una vez.
 
-With `?learn` in the address, which the example uses, none of this is read or written. The ledger is then a database of its own, `query-forge-search-ledger-learn`, and starts empty every time.
+Con `?learn` en la dirección, que es lo que usa el ejemplo, no se lee ni se escribe nada de esto. El registro es entonces una base de datos propia, `query-forge-search-ledger-learn`, y empieza vacío cada vez.
 
-## With the rest of the kit
+## Con el resto del kit
 
-Each search in the ledger can be saved to the kit's [case file](../case/README.md) with its notes. *Found nothing* seals a note that a search was read through without result, which is part of the record too.
+Cada búsqueda del registro se puede guardar, con sus notas, en el [expediente](../case/README.md) del kit. *Sin resultados* sella una nota de que una búsqueda se revisó hasta el final sin resultado, lo que también forma parte de la constancia.

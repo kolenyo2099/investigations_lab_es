@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 
 <head>
   <meta charset="UTF-8">
@@ -209,7 +209,7 @@
     .ledger-entry{padding:10px 12px;border-bottom:1px solid var(--line);display:grid;gap:4px}
     .ledger-entry:last-child{border-bottom:0}
     .ledger-entry-head{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:13px;color:var(--muted)}
-    .ledger-event{font-weight:700;color:var(--ink-2);text-transform:capitalize}
+    .ledger-event{font-weight:700;color:var(--ink-2)}
     .ledger-event.performed{color:var(--pri)}
     .ledger-seal{font:12px var(--mono);margin-left:auto}
     .ledger-query{font:13px var(--mono);overflow-wrap:anywhere}
@@ -241,81 +241,81 @@
 <div class="app">
 
   <header class="bar">
-    <button class="brand" id="brand" type="button" title="Back to the start">
+    <button class="brand" id="brand" type="button" title="Volver al inicio">
       <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 1v5M10 14v5M1 10h5M14 10h5" stroke="currentColor" stroke-width="1.6"/><circle cx="10" cy="10" r="1.8" fill="currentColor"/></svg>
       <b>Investigations Lab</b><span>QueryForge</span>
     </button>
-    <div class="seg" id="modeSeg" role="group" aria-label="How to search">
-      <button type="button" id="segBuilder" aria-pressed="true" class="on">Query builder</button>
-      <button type="button" id="segSimple" aria-pressed="false">Simple search</button>
+    <div class="seg" id="modeSeg" role="group" aria-label="Cómo buscar">
+      <button type="button" id="segBuilder" aria-pressed="true" class="on">Constructor</button>
+      <button type="button" id="segSimple" aria-pressed="false">Búsqueda simple</button>
     </div>
     <div class="sp"></div>
-    <label class="bar-fld" for="activeProject"><span>Project</span><select id="activeProject" disabled><option value="general">General</option></select></label>
-    <button class="btn" id="ledgerOpen" type="button" aria-haspopup="dialog">Search ledger <span class="badge" id="ledgerCount">0</span></button>
-    <button class="btn ghost" id="tutorialOpen" type="button">Guide</button>
+    <label class="bar-fld" for="activeProject"><span>Proyecto</span><select id="activeProject" disabled><option value="general">General</option></select></label>
+    <button class="btn" id="ledgerOpen" type="button" aria-haspopup="dialog">Registro de búsquedas <span class="badge" id="ledgerCount">0</span></button>
+    <button class="btn ghost" id="tutorialOpen" type="button">Guía</button>
   </header>
 
   <!-- ═══ START ═══ -->
   <main class="screen" id="startScreen">
     <div class="wrap"><div class="imp">
       <div>
-        <h1>Build systematic news searches</h1>
-        <p class="lede">Turn a topic into precise Google searches, limited to the newspapers, universities or government sites of one country, and go through a long period one date window at a time.</p>
+        <h1>Crea búsquedas sistemáticas de noticias</h1>
+        <p class="lede">Convierte un tema en búsquedas precisas de Google, limitadas a los periódicos, universidades o sitios gubernamentales de un país, y recorre un periodo largo ventana de fechas por ventana.</p>
         <div class="start-choices">
           <form class="start-form" id="simpleStartForm" aria-labelledby="simpleStartH">
-            <h2 id="simpleStartH">Simple search</h2>
-            <p class="hint">Write or paste a Google search and run it. You can sweep it across a date range, and every search goes into your search ledger.</p>
-            <label class="fld" for="simpleStart"><span>Your search</span></label>
-            <input type="search" id="simpleStart" placeholder="&quot;forced returns&quot; Libya" autocomplete="off" spellcheck="false">
+            <h2 id="simpleStartH">Búsqueda simple</h2>
+            <p class="hint">Escribe o pega una búsqueda de Google y ejecútala. Puedes hacer un barrido por un rango de fechas, y cada búsqueda queda en tu registro.</p>
+            <label class="fld" for="simpleStart"><span>Tu búsqueda</span></label>
+            <input type="search" id="simpleStart" placeholder="&quot;devoluciones forzadas&quot; Libia" autocomplete="off" spellcheck="false">
             <div class="start-actions">
-              <button class="btn pri lg" type="submit" id="chooseSimple">Search Google</button>
+              <button class="btn pri lg" type="submit" id="chooseSimple">Buscar en Google</button>
             </div>
           </form>
           <form class="start-form" id="startForm" aria-labelledby="builderStartH">
-            <h2 id="builderStartH">Query builder</h2>
-            <p class="hint">Build a search from terms, then limit it to a country's newspapers, universities or government sites and split it into date windows.</p>
-            <label class="fld" for="startTerms"><span>What are you looking for?</span></label>
-            <input type="text" id="startTerms" placeholder="forced returns, Libya" autocomplete="off" spellcheck="false">
-            <p class="hint">Separate terms with commas. You can loosen, add sites and narrow the search on the next screen.</p>
+            <h2 id="builderStartH">Constructor de consultas</h2>
+            <p class="hint">Arma una búsqueda a partir de términos, limítala a los periódicos, universidades o sitios gubernamentales de un país y divídela en ventanas de fechas.</p>
+            <label class="fld" for="startTerms"><span>¿Qué buscas?</span></label>
+            <input type="text" id="startTerms" placeholder="devoluciones forzadas, Libia" autocomplete="off" spellcheck="false">
+            <p class="hint">Separa los términos con comas. En la siguiente pantalla puedes ampliar la búsqueda, añadir sitios y acotarla.</p>
             <div class="start-actions">
-              <button class="btn lg" type="submit">Build the query</button>
+              <button class="btn lg" type="submit">Crear la consulta</button>
             </div>
           </form>
         </div>
         <div class="fld start-project">
-          <label for="startProject"><span>Project</span></label>
+          <label for="startProject"><span>Proyecto</span></label>
           <select id="startProject" disabled><option value="general">General</option></select>
-          <p class="hint">Queries you save or run are filed under this project in your search ledger.</p>
+          <p class="hint">Las consultas que guardes o ejecutes se archivan en este proyecto dentro de tu registro de búsquedas.</p>
         </div>
-        <details class="fmt-d"><summary>What is kept, and which servers are contacted</summary><p id="serversNote">Your terms, projects and search ledger stay in this browser and are never uploaded. QueryForge contacts other servers only when you ask it to. Browsing the source databases sends the country and kind of source you picked, never your search terms, to Wikidata's public query service (query.wikidata.org), and downloads the world university list and the US .gov domain list from raw.githubusercontent.com. Loading your own list fetches the link you paste. Opening a query sends it to Google Search in a new tab, because that is where the search runs. The GDELT and Media Cloud outlet lists are part of the tool and load from this site.</p></details>
+        <details class="fmt-d"><summary>Qué se conserva y con qué servidores se comunica</summary><p id="serversNote">Tus términos, proyectos y registro de búsquedas se quedan en este navegador y nunca se suben. QueryForge solo se comunica con otros servidores cuando tú se lo pides. Explorar las bases de datos de fuentes envía el país y el tipo de fuente que elegiste, nunca tus términos de búsqueda, al servicio público de consultas de Wikidata (query.wikidata.org), y descarga la lista mundial de universidades y la de dominios .gov de Estados Unidos desde raw.githubusercontent.com. Cargar tu propia lista descarga el enlace que pegues. Abrir una consulta la envía al buscador de Google en una pestaña nueva, porque allí se ejecuta la búsqueda. Las listas de medios de GDELT y Media Cloud forman parte de la herramienta y se cargan desde este sitio.</p></details>
       </div>
       <div class="imp-side">
-        <p class="eyebrow">Or start from an example</p>
+        <p class="eyebrow">O empieza con un ejemplo</p>
         <a class="sample" href="../learn/?queryforge" target="_top">
-          <span class="badge">Libya, 2022 to 2023 · Example</span>
-          <strong>Who warned about the dams of Derna?</strong>
-          <span class="hint">In September 2023 two dams above the Libyan city of Derna broke. Build a search for what was written about them before.</span>
-          <span class="go">Learn it step by step</span>
+          <span class="badge">Libia, 2022 a 2023 · Ejemplo</span>
+          <strong>¿Quién advirtió sobre las presas de Derna?</strong>
+          <span class="hint">En septiembre de 2023 se rompieron dos presas situadas sobre la ciudad libia de Derna. Arma una búsqueda de lo que se escribió sobre ellas antes.</span>
+          <span class="go">Apréndelo paso a paso</span>
         </a>
         <button class="sample example-btn" type="button" data-example="recent">
-          <span class="badge">Any of several words</span>
-          <strong>Recent deportation coverage</strong>
-          <span class="hint">Pages that mention deportation, expulsion or removal, published since 1 January 2026.</span>
-          <span class="go">Open this example</span>
+          <span class="badge">Cualquiera de varias palabras</span>
+          <strong>Cobertura reciente de deportaciones</strong>
+          <span class="hint">Páginas que mencionan deportación, expulsión o devolución, publicadas desde el 1 de enero de 2026.</span>
+          <span class="go">Abrir este ejemplo</span>
         </button>
         <button class="sample example-btn" type="button" data-example="pdf">
-          <span class="badge">File type and headline</span>
-          <strong>Official PDF reports</strong>
-          <span class="hint">PDF files about climate and migration with the word report in their title.</span>
-          <span class="go">Open this example</span>
+          <span class="badge">Tipo de archivo y titular</span>
+          <strong>Informes oficiales en PDF</strong>
+          <span class="hint">Archivos PDF sobre clima y migración con la palabra informe en el título.</span>
+          <span class="go">Abrir este ejemplo</span>
         </button>
         <button class="sample example-btn" type="button" data-example="headline">
-          <span class="badge">Exact phrase</span>
-          <strong>A phrase in headlines</strong>
-          <span class="hint">Pages that use the exact phrase forced returns and have returns in their headline.</span>
-          <span class="go">Open this example</span>
+          <span class="badge">Frase exacta</span>
+          <strong>Una frase en los titulares</strong>
+          <span class="hint">Páginas que usan la frase exacta devoluciones forzadas y tienen devoluciones en el titular.</span>
+          <span class="go">Abrir este ejemplo</span>
         </button>
-        <p class="hint credit">The outlets of each country come from <a href="https://www.mediacloud.org/" target="_blank" rel="noopener">Media Cloud</a> (its <a href="https://doi.org/10.5281/zenodo.18189311" target="_blank" rel="noopener">collections by country</a> are free to use, CC0) and from the <a href="https://www.gdeltproject.org/" target="_blank" rel="noopener">GDELT Project</a> (free to use if it is named).</p>
+        <p class="hint credit">Los medios de cada país provienen de <a href="https://www.mediacloud.org/" target="_blank" rel="noopener">Media Cloud</a> (sus <a href="https://doi.org/10.5281/zenodo.18189311" target="_blank" rel="noopener">colecciones por país</a> son de libre uso, CC0) y del <a href="https://www.gdeltproject.org/" target="_blank" rel="noopener">GDELT Project</a> (de libre uso si se le menciona).</p>
       </div>
     </div></div>
   </main>
@@ -323,15 +323,15 @@
   <!-- ═══ SINGLE QUERY ═══ -->
   <main class="screen" id="simpleMode" hidden>
     <div class="wrap"><section class="simple-shell" aria-labelledby="simpleHeading">
-      <h2 class="b-title" id="simpleHeading">Simple search</h2>
-      <p class="hint">Type or paste a Google query. It is sent exactly as written, opens in Google's Web results in a new tab, and is recorded in your search ledger.</p>
+      <h2 class="b-title" id="simpleHeading">Búsqueda simple</h2>
+      <p class="hint">Escribe o pega una consulta de Google. Se envía tal como está escrita, se abre en los resultados Web de Google en una pestaña nueva y queda en tu registro de búsquedas.</p>
       <form class="simple-form" id="simpleForm">
-        <label class="sr" for="simpleQuery">Search query</label>
-        <input class="simple-input" id="simpleQuery" type="search" placeholder="&quot;forced returns&quot; site:example.org" autocomplete="off" spellcheck="false">
-        <button class="btn pri lg" type="submit">Search Google</button>
+        <label class="sr" for="simpleQuery">Consulta de búsqueda</label>
+        <input class="simple-input" id="simpleQuery" type="search" placeholder="&quot;devoluciones forzadas&quot; site:example.org" autocomplete="off" spellcheck="false">
+        <button class="btn pri lg" type="submit">Buscar en Google</button>
       </form>
-      <div><button class="btn" id="simpleSweep" type="button">Sweep a date range</button></div>
-      <p class="hint">A date sweep runs the same query once per week or month, so that recent, popular pages do not crowd out older ones.</p>
+      <div><button class="btn" id="simpleSweep" type="button">Barrer un rango de fechas</button></div>
+      <p class="hint">Un barrido de fechas ejecuta la misma consulta una vez por semana o por mes, para que las páginas recientes y populares no tapen a las más antiguas.</p>
     </section></div>
   </main>
 
@@ -340,13 +340,13 @@
     <div class="wrap"><section id="builder" class="b-col" aria-labelledby="builderHeading">
 
       <div>
-        <h2 class="b-title" id="builderHeading">Build the query</h2>
-        <p class="hint">Each answer becomes part of a Google search, which “Your query” puts together as you type. One word is enough.</p>
+        <h2 class="b-title" id="builderHeading">Crea la consulta</h2>
+        <p class="hint">Cada respuesta pasa a formar parte de una búsqueda de Google, que «Tu consulta» va armando mientras escribes. Con una palabra basta.</p>
         <div class="examples-row">
-          <span class="hint">Examples:</span>
-          <button class="lnk example-btn" type="button" data-example="recent">recent deportation coverage</button>
-          <button class="lnk example-btn" type="button" data-example="pdf">official PDF reports</button>
-          <button class="lnk example-btn" type="button" data-example="headline">a phrase in headlines</button>
+          <span class="hint">Ejemplos:</span>
+          <button class="lnk example-btn" type="button" data-example="recent">cobertura reciente de deportaciones</button>
+          <button class="lnk example-btn" type="button" data-example="pdf">informes oficiales en PDF</button>
+          <button class="lnk example-btn" type="button" data-example="headline">una frase en titulares</button>
         </div>
       </div>
 
@@ -354,48 +354,48 @@
       <!-- What -->
       <section class="card step-section" id="step1" aria-labelledby="whatHeading">
         <div class="card-h"><div>
-          <h3 id="whatHeading">What are you looking for?</h3>
+          <h3 id="whatHeading">¿Qué buscas?</h3>
           <p class="sub step-status" hidden></p>
         </div></div>
         <div class="card-b q-fields">
           <div class="fld">
-            <label for="termsAnd"><span>Terms that must all appear</span></label>
-            <input type="text" id="termsAnd" placeholder="climate, migration" autocomplete="off" spellcheck="false">
-            <p class="hint">Separate them with commas. Each one has to be on the page.<span class="q-op">AND</span></p>
+            <label for="termsAnd"><span>Términos que deben aparecer todos</span></label>
+            <input type="text" id="termsAnd" placeholder="clima, migración" autocomplete="off" spellcheck="false">
+            <p class="hint">Sepáralos con comas. Cada uno tiene que estar en la página.<span class="q-op">AND</span></p>
           </div>
           <div class="fld">
-            <label for="termsOr"><span>Terms where any one is enough</span></label>
-            <input type="text" id="termsOr" placeholder="deportation, expulsion, removal" autocomplete="off" spellcheck="false">
-            <p class="hint">Separate them with commas. At least one has to be on the page.<span class="q-op">OR</span></p>
+            <label for="termsOr"><span>Términos de los que basta uno</span></label>
+            <input type="text" id="termsOr" placeholder="deportación, expulsión, devolución" autocomplete="off" spellcheck="false">
+            <p class="hint">Sepáralos con comas. Al menos uno tiene que estar en la página.<span class="q-op">OR</span></p>
           </div>
           <div class="fld">
-            <label for="phrase"><span>An exact phrase</span></label>
-            <input type="text" id="phrase" placeholder="forced returns" autocomplete="off" spellcheck="false">
-            <p class="hint">The words have to appear in this order.<span class="q-op">"…"</span></p>
+            <label for="phrase"><span>Una frase exacta</span></label>
+            <input type="text" id="phrase" placeholder="devoluciones forzadas" autocomplete="off" spellcheck="false">
+            <p class="hint">Las palabras tienen que aparecer en este orden.<span class="q-op">"…"</span></p>
           </div>
           <div class="fld">
-            <label for="dateFrom"><span>Published between</span></label>
+            <label for="dateFrom"><span>Publicado entre</span></label>
             <div class="q-dates">
-              <input type="date" id="dateFrom" aria-label="Published after">
-              <span class="hint">and</span>
-              <input type="date" id="dateUntil" aria-label="Published before">
+              <input type="date" id="dateFrom" aria-label="Publicado después de">
+              <span class="hint">y</span>
+              <input type="date" id="dateUntil" aria-label="Publicado antes de">
             </div>
-            <p class="hint">Leave either date empty for an open range.<span class="q-op">after:</span><span class="q-op">before:</span></p>
+            <p class="hint">Deja una fecha vacía para un rango abierto.<span class="q-op">after:</span><span class="q-op">before:</span></p>
           </div>
         </div>
         <details class="fsec" id="opDetails">
-          <summary class="fsec-h">Narrow it down further: headline, web address, body text, file type, excluded words</summary>
-          <p class="hint" style="margin-bottom:8px">Pick a filter, give it a value, and it is added to the query.</p>
+          <summary class="fsec-h">Acótala más: titular, dirección web, cuerpo del texto, tipo de archivo, palabras excluidas</summary>
+          <p class="hint" style="margin-bottom:8px">Elige un filtro, dale un valor y se añade a la consulta.</p>
           <div class="op-buttons" id="opButtons"></div>
           <div id="opPanel">
             <span class="op-panel-label" id="opPanelLabel"></span>
             <input type="text" id="opPanelInput" autocomplete="off" spellcheck="false" aria-labelledby="opPanelLabel">
             <select id="opPanelSelect" aria-labelledby="opPanelLabel"></select>
-            <button class="btn sm pri" id="opAddBtn" type="button">Add filter</button>
-            <button class="btn sm ghost" id="opCancelBtn" type="button">Cancel</button>
+            <button class="btn sm pri" id="opAddBtn" type="button">Añadir filtro</button>
+            <button class="btn sm ghost" id="opCancelBtn" type="button">Cancelar</button>
           </div>
         </details>
-        <div id="opChips" aria-label="Filters in use"></div>
+        <div id="opChips" aria-label="Filtros en uso"></div>
         <div class="notice warn" id="opWarn" hidden></div>
       </section>
 
@@ -403,49 +403,49 @@
       <section class="card" id="whereCard" aria-labelledby="whereHeading">
         <div class="card-h">
           <div>
-            <h3 id="whereHeading">Where to search</h3>
-            <p class="sub">The whole web is searched unless you add sites here. Long site lists are split into several passes, because Google reads only the first 32 words of a query.</p>
+            <h3 id="whereHeading">Dónde buscar</h3>
+            <p class="sub">Se busca en toda la web a menos que añadas sitios aquí. Las listas largas se dividen en varias pasadas, porque Google solo lee las primeras 32 palabras de una consulta.</p>
           </div>
           <span class="site-count-note" id="siteCountNote"></span>
         </div>
 
         <details class="fsec step-section" id="step0">
-          <summary class="fsec-h">Search inside a list of sites <span class="step-status" hidden></span></summary>
+          <summary class="fsec-h">Buscar dentro de una lista de sitios <span class="step-status" hidden></span></summary>
           <div class="doors">
             <button class="door" id="doorDb" type="button" aria-expanded="false" aria-controls="panelDb">
-              <span class="door-t">Browse source databases</span>
-              <span class="door-s">Newspapers, broadcasters, universities or agencies by country</span>
+              <span class="door-t">Explorar bases de fuentes</span>
+              <span class="door-s">Periódicos, emisoras, universidades u organismos por país</span>
             </button>
             <button class="door" id="doorUrl" type="button" aria-expanded="false" aria-controls="panelUrl">
-              <span class="door-t">Load a published sheet</span>
-              <span class="door-s">Your own list, published as CSV</span>
+              <span class="door-t">Cargar una hoja publicada</span>
+              <span class="door-s">Tu propia lista, publicada como CSV</span>
             </button>
             <button class="door" id="doorPaste" type="button" aria-expanded="false" aria-controls="panelPaste">
-              <span class="door-t">Paste a list</span>
-              <span class="door-s">The text of a CSV file</span>
+              <span class="door-t">Pegar una lista</span>
+              <span class="door-s">El texto de un archivo CSV</span>
             </button>
           </div>
 
           <div class="panel" id="panelUrl" hidden>
             <div class="fld">
-              <label for="csvUrl"><span>Link to a Google Sheet published as CSV</span></label>
+              <label for="csvUrl"><span>Enlace a una hoja de Google publicada como CSV</span></label>
               <div class="row">
                 <input class="grow" type="url" id="csvUrl" placeholder="https://docs.google.com/…/pub?output=csv" autocomplete="off" spellcheck="false">
-                <button class="btn" id="csvLoad" type="button">Load list</button>
+                <button class="btn" id="csvLoad" type="button">Cargar lista</button>
               </div>
             </div>
-            <p class="hint">The sheet needs a column called <code>domain</code>, <code>url</code> or <code>site</code>. A <code>name</code> column is used as the label if there is one. The file is fetched from the link you give.</p>
+            <p class="hint">La hoja necesita una columna llamada <code>domain</code>, <code>url</code> o <code>site</code>. Si hay una columna <code>name</code>, se usa como etiqueta. El archivo se descarga del enlace que indiques.</p>
             <div class="notice error" id="csvErr" hidden></div>
           </div>
 
           <div class="panel" id="panelPaste" hidden>
             <div class="fld">
-              <label for="csvPaste"><span>The text of your CSV</span></label>
+              <label for="csvPaste"><span>El texto de tu CSV</span></label>
               <textarea id="csvPaste" spellcheck="false" placeholder="domain,name&#10;milenio.com,Milenio&#10;eluniversal.com.mx,El Universal"></textarea>
-              <p class="hint">One column called <code>domain</code>, <code>url</code> or <code>site</code> is required. A <code>name</code> column is used as the label, and any other columns are ignored.</p>
+              <p class="hint">Se requiere una columna llamada <code>domain</code>, <code>url</code> o <code>site</code>. La columna <code>name</code> se usa como etiqueta y las demás se ignoran.</p>
             </div>
             <div class="row">
-              <button class="btn" id="pasteImport" type="button">Import list</button>
+              <button class="btn" id="pasteImport" type="button">Importar lista</button>
               <span class="vault-count" id="pasteStatus"></span>
             </div>
             <div class="notice error" id="pasteErr" hidden></div>
@@ -454,56 +454,56 @@
           <div class="panel" id="panelDb" hidden>
             <div class="trio">
               <div class="fld">
-                <label for="dbPick"><span>Database</span></label>
+                <label for="dbPick"><span>Base de datos</span></label>
                 <select id="dbPick"></select>
               </div>
               <div class="fld">
-                <label for="typePick"><span>Kind of source</span></label>
+                <label for="typePick"><span>Tipo de fuente</span></label>
                 <select id="typePick"></select>
               </div>
               <div class="fld">
-                <label for="countryPick"><span>Country</span></label>
+                <label for="countryPick"><span>País</span></label>
                 <div class="combo" id="countryCombo">
                   <input type="text" id="countryPick" autocomplete="off" spellcheck="false"
                          role="combobox" aria-expanded="false" aria-autocomplete="list"
-                         aria-controls="countryList" placeholder="Type to search">
-                  <button type="button" id="countryClear" class="combo-clear" aria-label="Clear country" hidden>&times;</button>
-                  <ul class="combo-list" id="countryList" role="listbox" aria-label="Countries" hidden></ul>
+                         aria-controls="countryList" placeholder="Escribe para buscar">
+                  <button type="button" id="countryClear" class="combo-clear" aria-label="Quitar país" hidden>&times;</button>
+                  <ul class="combo-list" id="countryList" role="listbox" aria-label="Países" hidden></ul>
                 </div>
                 <p class="fieldhint" id="countryHint" aria-live="polite"></p>
               </div>
             </div>
             <div class="fld" id="regionField">
-              <label for="regionPick"><span>Region, state or province</span></label>
+              <label for="regionPick"><span>Región, estado o provincia</span></label>
               <select id="regionPick"></select>
             </div>
             <div class="notice" id="dbNote"></div>
             <div class="row">
-              <button class="btn" id="dbFetch" type="button">Fetch sources</button>
+              <button class="btn" id="dbFetch" type="button">Obtener fuentes</button>
               <span class="vault-count" id="dbStatus"></span>
             </div>
-            <p class="hint">A fetch takes a few seconds, and longer for the official registries.</p>
+            <p class="hint">La descarga tarda unos segundos, y más en los registros oficiales.</p>
             <div class="progress-track" id="dbProgressTrack" hidden><div class="progress-fill" id="dbProgressFill"></div></div>
             <div class="notice error" id="dbErr" hidden></div>
           </div>
 
           <div class="vault-bar">
-            <button class="btn sm" id="btnVault" type="button" aria-expanded="false" aria-controls="vault">Review sources</button>
-            <span class="vault-count" id="vaultCount">0 sources, 0 selected</span>
-            <button class="lnk" id="vaultClear" type="button" style="margin-left:auto">Remove all sources</button>
+            <button class="btn sm" id="btnVault" type="button" aria-expanded="false" aria-controls="vault">Revisar fuentes</button>
+            <span class="vault-count" id="vaultCount">0 fuentes, 0 seleccionadas</span>
+            <button class="lnk" id="vaultClear" type="button" style="margin-left:auto">Quitar todas las fuentes</button>
           </div>
           <div class="notice" id="coverage" hidden></div>
         </details>
 
         <details class="fsec step-section" id="step3">
-          <summary class="fsec-h">Add single sites by hand <span class="step-status" hidden></span></summary>
+          <summary class="fsec-h">Añadir sitios sueltos a mano <span class="step-status" hidden></span></summary>
           <div class="site-chips-row" id="sitesZone"></div>
           <div class="domain-row">
-            <label class="sr" for="domainInput">Site to add</label>
+            <label class="sr" for="domainInput">Sitio para añadir</label>
             <input type="text" id="domainInput" placeholder="latimes.com" autocomplete="off" spellcheck="false">
-            <button class="btn" id="domainAddBtn" type="button">Add site</button>
+            <button class="btn" id="domainAddBtn" type="button">Añadir sitio</button>
           </div>
-          <p class="hint" style="margin-top:6px">These sites are searched together with any sources selected above.</p>
+          <p class="hint" style="margin-top:6px">Estos sitios se buscan junto con las fuentes seleccionadas arriba.</p>
         </details>
       </section>
 
@@ -511,29 +511,29 @@
       <!-- Query -->
       <section class="card" id="queryCard" aria-labelledby="queryHeading">
         <div class="card-h">
-          <div><h3 id="queryHeading">Your query</h3></div>
-          <button class="btn sm" id="copyBtn" type="button">Copy query</button>
+          <div><h3 id="queryHeading">Tu consulta</h3></div>
+          <button class="btn sm" id="copyBtn" type="button">Copiar consulta</button>
         </div>
-        <p id="translation" class="headline empty">The query will be described here in plain words.</p>
-        <div id="preview"><span class="preview-empty">Type a term above and the query appears here.</span></div>
+        <p id="translation" class="headline empty">Aquí se describirá la consulta en palabras sencillas.</p>
+        <div id="preview"><span class="preview-empty">Escribe un término arriba y la consulta aparecerá aquí.</span></div>
         <div class="notice warn" id="lenWarn" hidden></div>
         <div class="budget-row">
           <div class="budget-track"><div class="budget-fill" id="budgetFill"></div></div>
-          <div class="budget-label" id="budgetLabel">0 of 32 words, 0 sites</div>
+          <div class="budget-label" id="budgetLabel">0 de 32 palabras, 0 sitios</div>
         </div>
         <div class="action-row">
-          <button class="lnk" id="btnClear" type="button">Clear all</button>
+          <button class="lnk" id="btnClear" type="button">Borrar todo</button>
           <span class="batchnav" id="batchNav" hidden>
-            <button class="btn sm" id="bPrev" type="button">Previous pass</button>
-            <span id="bLabel">pass 1 of 1</span>
-            <button class="btn sm" id="bNext" type="button">Next pass</button>
+            <button class="btn sm" id="bPrev" type="button">Pasada anterior</button>
+            <span id="bLabel">pasada 1 de 1</span>
+            <button class="btn sm" id="bNext" type="button">Pasada siguiente</button>
           </span>
           <span class="sp"></span>
-          <button class="btn" id="btnSaveLedger" type="button">Save query</button>
-          <button class="btn" id="btnSweep" type="button">Sweep a date range</button>
-          <button class="btn pri" id="btnSearch" type="button">Search Google</button>
+          <button class="btn" id="btnSaveLedger" type="button">Guardar consulta</button>
+          <button class="btn" id="btnSweep" type="button">Barrer fechas</button>
+          <button class="btn pri" id="btnSearch" type="button">Buscar en Google</button>
         </div>
-        <p class="hint" id="searchNote">Opens Google's Web results in Verbatim mode in a new tab.</p>
+        <p class="hint" id="searchNote">Abre los resultados Web de Google en modo Verbatim (literal) en una pestaña nueva.</p>
       </section>
     </section></div>
   </div>
@@ -542,22 +542,22 @@
 
   <!-- ═══ SOURCES, beside the page and not inside it, because it covers the header too ═══ -->
   <div class="vault-overlay" id="vaultOverlay"></div>
-  <aside id="vault" aria-label="Sources">
+  <aside id="vault" aria-label="Fuentes">
     <div class="vault-header">
       <div class="vault-title-row">
-        <span class="vault-title">Sources</span>
-        <button class="btn sm ghost" id="vaultCloseBtn" type="button">Close</button>
+        <span class="vault-title">Fuentes</span>
+        <button class="btn sm ghost" id="vaultCloseBtn" type="button">Cerrar</button>
       </div>
       <div class="vault-tools">
-        <button class="lnk" id="vaultAll" type="button">Select all</button>
-        <button class="lnk" id="vaultNone" type="button">Select none</button>
+        <button class="lnk" id="vaultAll" type="button">Seleccionar todas</button>
+        <button class="lnk" id="vaultNone" type="button">Ninguna</button>
         <span class="vault-tool-count" id="vaultToolCount"></span>
       </div>
-      <label class="sr" for="vaultFilter">Filter sources</label>
-      <input type="search" id="vaultFilter" placeholder="Filter sources" autocomplete="off">
+      <label class="sr" for="vaultFilter">Filtrar fuentes</label>
+      <input type="search" id="vaultFilter" placeholder="Filtrar fuentes" autocomplete="off">
     </div>
     <div class="vault-body" id="vaultBody">
-      <div class="vault-status">No sources yet. Browse a database or load your own list to add some.</div>
+      <div class="vault-status">Aún no hay fuentes. Explora una base de datos o carga tu propia lista para añadirlas.</div>
     </div>
   </aside>
 
@@ -565,14 +565,14 @@
   <div id="tutorialBackdrop">
     <div id="tutorialCard" class="dlg" role="dialog" aria-modal="true" aria-labelledby="tutHeading">
       <div class="tut-header">
-        <span class="tut-header-title">How QueryForge works</span>
-        <button class="btn sm ghost" id="tutSkip" type="button">Close</button>
+        <span class="tut-header-title">Cómo funciona QueryForge</span>
+        <button class="btn sm ghost" id="tutSkip" type="button">Cerrar</button>
       </div>
       <div class="tut-body" id="tutBody"></div>
       <div class="tut-footer">
         <div class="tut-dots" id="tutDots"></div>
-        <button class="btn" id="tutPrev" type="button">Back</button>
-        <button class="btn pri" id="tutNext" type="button">Next</button>
+        <button class="btn" id="tutPrev" type="button">Atrás</button>
+        <button class="btn pri" id="tutNext" type="button">Siguiente</button>
       </div>
     </div>
   </div>
@@ -581,23 +581,23 @@
   <div id="sweepBackdrop">
     <div id="sweepCard" class="dlg" role="dialog" aria-modal="true" aria-labelledby="sweepHeading">
       <div class="tut-header">
-        <span class="tut-header-title" id="sweepHeading">Sweep a date range</span>
-        <button class="btn sm ghost" id="sweepClose" type="button">Close</button>
+        <span class="tut-header-title" id="sweepHeading">Barrer un rango de fechas</span>
+        <button class="btn sm ghost" id="sweepClose" type="button">Cerrar</button>
       </div>
       <div class="tut-body">
-        <p class="tut-text">A single search over several years returns one ranked list in which recent, popular pages crowd out the rest. A sweep splits the period into windows small enough to read to the end. When every search in the list is done you can say which period and which sites you went through. A sweep that finds nothing means that Google shows no such page. It does not mean that nothing was published.</p>
+        <p class="tut-text">Una sola búsqueda sobre varios años devuelve una lista ordenada en la que las páginas recientes y populares desplazan al resto. Un barrido divide el periodo en ventanas lo bastante pequeñas para leerlas hasta el final. Cuando hayas hecho todas las búsquedas de la lista, podrás decir qué periodo y qué sitios revisaste. Un barrido que no encuentra nada significa que Google no muestra ninguna página así. No significa que no se haya publicado nada.</p>
         <div class="sweep-inputs">
-          <div class="fld"><label for="sweepStart"><span>From</span></label><input type="date" id="sweepStart"></div>
-          <div class="fld"><label for="sweepEnd"><span>Until</span></label><input type="date" id="sweepEnd"></div>
+          <div class="fld"><label for="sweepStart"><span>Desde</span></label><input type="date" id="sweepStart"></div>
+          <div class="fld"><label for="sweepEnd"><span>Hasta</span></label><input type="date" id="sweepEnd"></div>
           <div class="fld">
-            <label for="sweepSize"><span>Window size</span></label>
+            <label for="sweepSize"><span>Tamaño de ventana</span></label>
             <span class="sweep-size-row">
               <input type="number" id="sweepSize" min="1" max="99" value="1">
-              <label class="sr" for="sweepUnit">Window unit</label>
+              <label class="sr" for="sweepUnit">Unidad de la ventana</label>
               <select id="sweepUnit">
-                <option value="days">days</option>
-                <option value="weeks" selected>weeks</option>
-                <option value="months">months</option>
+                <option value="days">días</option>
+                <option value="weeks" selected>semanas</option>
+                <option value="months">meses</option>
               </select>
             </span>
           </div>
@@ -607,18 +607,18 @@
         <p class="tut-tip" id="sweepNote"></p>
       </div>
       <div class="tut-footer">
-        <button class="btn" id="sweepReset" type="button">Reset progress</button>
-        <button class="btn pri" id="sweepNext" type="button">Open the next search</button>
+        <button class="btn" id="sweepReset" type="button">Reiniciar progreso</button>
+        <button class="btn pri" id="sweepNext" type="button">Abrir la siguiente búsqueda</button>
       </div>
     </div>
   </div>
 
   <dialog id="projectDialog" aria-labelledby="projectHeading">
-    <div class="tut-header"><span class="tut-header-title" id="projectHeading">Projects</span><button class="btn sm ghost" id="projectClose" type="button">Close</button></div>
+    <div class="tut-header"><span class="tut-header-title" id="projectHeading">Proyectos</span><button class="btn sm ghost" id="projectClose" type="button">Cerrar</button></div>
     <div class="project-content">
       <form id="projectForm">
-        <label class="project-name-field" for="projectName">New project name<input class="project-input" id="projectName" maxlength="80" required autocomplete="off"></label>
-        <button class="btn" type="submit">Create project</button>
+        <label class="project-name-field" for="projectName">Nombre del proyecto nuevo<input class="project-input" id="projectName" maxlength="80" required autocomplete="off"></label>
+        <button class="btn" type="submit">Crear proyecto</button>
       </form>
       <p id="projectMessage" class="project-hint" role="status"></p>
       <div id="projectList"></div>
@@ -629,40 +629,40 @@
   <div id="ledgerBackdrop">
     <div id="ledgerCard" class="dlg" role="dialog" aria-modal="true" aria-labelledby="ledgerHeading">
       <div class="tut-header">
-        <span class="tut-header-title" id="ledgerHeading">Search ledger</span>
-        <button class="btn sm ghost" id="ledgerClose" type="button">Close</button>
+        <span class="tut-header-title" id="ledgerHeading">Registro de búsquedas</span>
+        <button class="btn sm ghost" id="ledgerClose" type="button">Cerrar</button>
       </div>
       <div class="ledger-body">
-        <p class="ledger-intro">The ledger is a private record, kept in this browser, of the queries you save or run. It stores no result pages and is sent nowhere. Each entry is sealed with a hash of the one before it, so edits, gaps and reordering can be detected.</p>
+        <p class="ledger-intro">El registro es un historial privado, guardado en este navegador, de las consultas que guardas o ejecutas. No almacena páginas de resultados y no se envía a ningún sitio. Cada entrada se sella con el hash de la anterior, de modo que se pueden detectar cambios, huecos y reordenamientos.</p>
         <div class="ledger-toolbar">
-          <div class="ledger-field"><label for="ledgerProject">Show project</label><select id="ledgerProject"><option value="general">General</option></select></div>
-          <button class="btn sm" id="ledgerManageProjects" type="button">Manage projects</button>
+          <div class="ledger-field"><label for="ledgerProject">Ver proyecto</label><select id="ledgerProject"><option value="general">General</option></select></div>
+          <button class="btn sm" id="ledgerManageProjects" type="button">Gestionar proyectos</button>
         </div>
-        <p class="project-export-note" id="ledgerScope">Exports contain this project only. Verifying checks the complete ledger.</p>
+        <p class="project-export-note" id="ledgerScope">Las exportaciones contienen solo este proyecto. La verificación revisa el registro completo.</p>
         <details class="fsec">
-          <summary class="fsec-h">Export, verify and retention</summary>
+          <summary class="fsec-h">Exportación, verificación y conservación</summary>
           <div class="ledger-toolbar">
             <div class="ledger-field">
-              <label for="ledgerRetention">Keep entries (all projects)</label>
+              <label for="ledgerRetention">Conservar entradas (todos los proyectos)</label>
               <select id="ledgerRetention">
-                <option value="forever">Until I clear them</option>
-                <option value="365">For one year</option>
-                <option value="90">For 90 days</option>
-                <option value="30">For 30 days</option>
+                <option value="forever">Hasta que las borre</option>
+                <option value="365">Un año</option>
+                <option value="90">90 días</option>
+                <option value="30">30 días</option>
               </select>
             </div>
-            <button class="btn sm" id="ledgerVerify" type="button">Verify the chain</button>
-            <button class="btn sm" id="ledgerExportJsonl" type="button">Export JSONL</button>
-            <button class="btn sm" id="ledgerExportCsv" type="button">Export CSV</button>
+            <button class="btn sm" id="ledgerVerify" type="button">Verificar la cadena</button>
+            <button class="btn sm" id="ledgerExportJsonl" type="button">Exportar JSONL</button>
+            <button class="btn sm" id="ledgerExportCsv" type="button">Exportar CSV</button>
           </div>
         </details>
-        <div class="ledger-status" id="ledgerStatus" role="status">Opening the ledger.</div>
+        <div class="ledger-status" id="ledgerStatus" role="status">Abriendo el registro.</div>
         <div class="ledger-list" id="ledgerList"></div>
       </div>
       <div class="tut-footer">
-        <span class="ledger-footer-note">Clearing this site's data in the browser also clears the ledger, so export it when you need a lasting copy.</span>
-        <button class="btn danger" id="ledgerClear" type="button">Clear ledger</button>
-        <button class="btn pri" id="ledgerDone" type="button">Done</button>
+        <span class="ledger-footer-note">Borrar los datos de este sitio en el navegador también borra el registro, así que expórtalo cuando necesites una copia duradera.</span>
+        <button class="btn danger" id="ledgerClear" type="button">Borrar registro</button>
+        <button class="btn pri" id="ledgerDone" type="button">Listo</button>
       </div>
     </div>
   </div>
@@ -671,20 +671,20 @@
   <div id="mapBackdrop">
     <div id="mapCard" class="dlg" role="dialog" aria-modal="true" aria-labelledby="mapHeading">
       <div class="tut-header">
-        <span class="tut-header-title" id="mapHeading">Which column is which?</span>
-        <button class="btn sm ghost" id="mapCancel" type="button">Cancel</button>
+        <span class="tut-header-title" id="mapHeading">¿Qué columna es cuál?</span>
+        <button class="btn sm ghost" id="mapCancel" type="button">Cancelar</button>
       </div>
       <div class="ledger-body">
         <p class="ledger-intro" id="mapIntro"></p>
         <div class="ledger-toolbar">
-          <div class="ledger-field"><label for="mapDomain">Domain or URL column</label><select id="mapDomain"></select></div>
-          <div class="ledger-field"><label for="mapName">Name column (optional)</label><select id="mapName"></select></div>
+          <div class="ledger-field"><label for="mapDomain">Columna de dominio o URL</label><select id="mapDomain"></select></div>
+          <div class="ledger-field"><label for="mapName">Columna de nombre (opcional)</label><select id="mapName"></select></div>
         </div>
         <div class="notice error" id="mapErr" hidden></div>
       </div>
       <div class="tut-footer">
-        <span class="ledger-footer-note">Every other column in the file is ignored.</span>
-        <button class="btn pri" id="mapConfirm" type="button">Use these columns</button>
+        <span class="ledger-footer-note">Las demás columnas del archivo se ignoran.</span>
+        <button class="btn pri" id="mapConfirm" type="button">Usar estas columnas</button>
       </div>
     </div>
   </div>
@@ -722,7 +722,7 @@ const domLink = domain => {
   a.href = 'https://' + domain;
   a.target = '_blank';
   a.rel = 'noopener noreferrer';
-  a.title = 'Open ' + domain + ' (opens in a new tab)';
+  a.title = 'Abrir ' + domain + ' (en una pestaña nueva)';
   return a;
 };
 const googleSearchUrl = query =>
@@ -1035,12 +1035,17 @@ const COUNTRY_ROWS = [
 ];
 /* ── /COUNTRIES:GENERATED ── */
 
-const COUNTRIES = COUNTRY_ROWS.map(([iso2, name, iso3, fips, wd, alias]) => ({
-  iso2, name, iso3: iso3 || '', fips: fips || '', wd: wd || '',
-  // One pre-lowered haystack so filtering 250 rows on every keystroke
-  // stays a substring test and never builds a string.
-  hay: [name, iso2, iso3, fips, alias].filter(Boolean).join(' ').toLowerCase()
-}));
+const fold = s => String(s).normalize('NFD').replace(/\p{M}/gu, '').toLowerCase(); // search ignores accents
+const REGION_NAMES = new Intl.DisplayNames('es', { type: 'region', fallback: 'none' });
+const COUNTRIES = COUNTRY_ROWS.map(([iso2, en, iso3, fips, wd, alias]) => {
+  const name = REGION_NAMES.of(iso2) || en; // shown in Spanish; the English name still finds it
+  return {
+    iso2, name, en, iso3: iso3 || '', fips: fips || '', wd: wd || '',
+    // One pre-folded haystack so filtering 250 rows on every keystroke
+    // stays a substring test and never builds a string.
+    hay: fold([name, en, iso2, iso3, fips, alias].filter(Boolean).join(' '))
+  };
+}).sort((a, b) => a.name.localeCompare(b.name, 'es'));
 
 const COUNTRY_BY_ISO  = new Map(COUNTRIES.map(c => [c.iso2, c]));
 const COUNTRY_BY_WD   = new Map(COUNTRIES.filter(c => c.wd).map(c => [c.wd, c]));
@@ -1072,21 +1077,21 @@ const countryName = iso2 => (COUNTRY_BY_ISO.get(iso2) || {}).name || iso2 || '';
 const WD_ENDPOINT = 'https://query.wikidata.org/sparql';
 
 const WD_TYPES = {
-  newspaper:      { label: 'Newspapers',           q: 'Q11032'   },
-  magazine:       { label: 'Magazines',            q: 'Q41298'   },
-  tv_station:     { label: 'Television stations',  q: 'Q1616075' },
-  radio_station:  { label: 'Radio stations',       q: 'Q14350'   },
-  news_agency:    { label: 'News agencies',        q: 'Q192283'  },
-  publisher:      { label: 'Publishers',           q: 'Q2085381' },
-  university:     { label: 'Universities',         q: 'Q3918'    },
-  ngo:            { label: 'NGOs',                 q: 'Q79913'   },
-  think_tank:     { label: 'Think tanks',          q: 'Q1046563' },
-  gov_agency:     { label: 'Government agencies',  q: 'Q327333'  },
-  court:          { label: 'Courts',               q: 'Q41487'   },
-  political_party:{ label: 'Political parties',    q: 'Q7278'    },
-  trade_union:    { label: 'Trade unions',         q: 'Q178790'  },
-  hospital:       { label: 'Hospitals',            q: 'Q16917'   },
-  police:         { label: 'Police forces',        q: 'Q101695'  }
+  newspaper:      { label: 'Periódicos',           q: 'Q11032'   },
+  magazine:       { label: 'Revistas',            q: 'Q41298'   },
+  tv_station:     { label: 'Canales de televisión',  q: 'Q1616075' },
+  radio_station:  { label: 'Emisoras de radio',       q: 'Q14350'   },
+  news_agency:    { label: 'Agencias de noticias',        q: 'Q192283'  },
+  publisher:      { label: 'Editoriales',           q: 'Q2085381' },
+  university:     { label: 'Universidades',         q: 'Q3918'    },
+  ngo:            { label: 'ONG',                 q: 'Q79913'   },
+  think_tank:     { label: 'Centros de pensamiento',          q: 'Q1046563' },
+  gov_agency:     { label: 'Organismos públicos',  q: 'Q327333'  },
+  court:          { label: 'Tribunales',               q: 'Q41487'   },
+  political_party:{ label: 'Partidos políticos',    q: 'Q7278'    },
+  trade_union:    { label: 'Sindicatos',         q: 'Q178790'  },
+  hospital:       { label: 'Hospitales',            q: 'Q16917'   },
+  police:         { label: 'Cuerpos policiales',        q: 'Q101695'  }
 };
 
 
@@ -1111,14 +1116,14 @@ async function wdSparql(query, timeoutMs = 45000) {
     });
     if (!res.ok) {
       if (res.status === 500 || res.status === 502 || res.status === 504)
-        throw new Error('Wikidata timed out on that query (' + res.status + '). Try a narrower category, or "Whole country".');
-      throw new Error('Wikidata returned ' + res.status);
+        throw new Error('Wikidata agotó el tiempo con esa consulta (' + res.status + '). Prueba una categoría más específica o «Todo el país».');
+      throw new Error('Wikidata respondió ' + res.status);
     }
     const json = await res.json();
     return json.results.bindings;
   } catch (e) {
     if (e.name === 'AbortError')
-      throw new Error('Wikidata took too long and was stopped. Try a narrower category or a smaller country.');
+      throw new Error('Wikidata tardó demasiado y se detuvo. Prueba una categoría más específica o un país más pequeño.');
     throw e;
   } finally {
     clearTimeout(timer);
@@ -1144,7 +1149,7 @@ async function wdLabels(qids) {
     return wdSparql(`
 SELECT ?x ?xLabel WHERE {
   VALUES ?x { ${values} }
-  SERVICE wikibase:label { bd:serviceParam wikibase:language "en,mul". }
+  SERVICE wikibase:label { bd:serviceParam wikibase:language "es,en,mul". }
 }`);
   }));
   for (const rows of results) for (const r of rows) {
@@ -1193,7 +1198,7 @@ async function wdRegions(iso2) {
 SELECT DISTINCT ?r ?rLabel WHERE {
   ?r wdt:P31/wdt:P279* wd:Q10864048 ;
      wdt:P17 wd:${c.wd} .
-  SERVICE wikibase:label { bd:serviceParam wikibase:language "en". }
+  SERVICE wikibase:label { bd:serviceParam wikibase:language "es,en". }
 }
 ORDER BY ?rLabel
 LIMIT 200`;
@@ -1240,11 +1245,11 @@ GROUP BY ?c`, 30000);
 async function wdFetch({ type, country, region, regionLabel }, onProgress) {
   const cls = WD_TYPES[type].q;
   const c = COUNTRY_BY_ISO.get(country);
-  if (!c || !c.wd) throw new Error('Wikidata has no entity for that country.');
+  if (!c || !c.wd) throw new Error('Wikidata no tiene una entidad para ese país.');
 
   // Query 1 — every outlet of this type in the country. No label SERVICE:
   // running it over the subclass tree is what makes WDQS time out (502).
-  onProgress?.(0.1, 'Querying outlets…');
+  onProgress?.(0.1, 'Consultando medios…');
   const rows = await wdSparql(`
 SELECT DISTINCT ?item ?site ?place WHERE {
   ?item wdt:P31/wdt:P279* wd:${cls} ;
@@ -1260,7 +1265,7 @@ LIMIT 1500`);
   // so they're honestly dropped from a region-specific result.
   let keep = rows;
   if (region) {
-    onProgress?.(0.45, 'Resolving region…');
+    onProgress?.(0.45, 'Resolviendo la región…');
     const places = rows.filter(r => r.place).map(r => qid(r.place.value));
     const ancestors = await wdPlaceAncestors(places);
     keep = rows.filter(r => {
@@ -1271,7 +1276,7 @@ LIMIT 1500`);
   }
 
   // Query 3 — labels for the survivors and their towns (bounded → cheap).
-  onProgress?.(0.8, 'Fetching labels…');
+  onProgress?.(0.8, 'Obteniendo nombres…');
   const ids = [];
   keep.forEach(r => { ids.push(qid(r.item.value)); if (r.place) ids.push(qid(r.place.value)); });
   const labels = await wdLabels(ids);
@@ -1299,17 +1304,17 @@ const US_STATES = ['AL','AK','AZ','AR','CA','CO','CT','DE','FL','GA','HI','ID',
   'IL','IN','IA','KS','KY','LA','ME','MD','MA','MI','MN','MS','MO','MT','NE',
   'NV','NH','NJ','NM','NY','NC','ND','OH','OK','OR','PA','RI','SC','SD','TN',
   'TX','UT','VT','VA','WA','WV','WI','WY','DC'];
-const US_STATE_NAMES = {CA:'California',NY:'New York',TX:'Texas',FL:'Florida',
-  IL:'Illinois',PA:'Pennsylvania',OH:'Ohio',GA:'Georgia',NC:'North Carolina',
-  MI:'Michigan',NJ:'New Jersey',VA:'Virginia',WA:'Washington',AZ:'Arizona',
+const US_STATE_NAMES = {CA:'California',NY:'Nueva York',TX:'Texas',FL:'Florida',
+  IL:'Illinois',PA:'Pensilvania',OH:'Ohio',GA:'Georgia',NC:'Carolina del Norte',
+  MI:'Michigan',NJ:'Nueva Jersey',VA:'Virginia',WA:'Washington',AZ:'Arizona',
   MA:'Massachusetts',TN:'Tennessee',IN:'Indiana',MO:'Missouri',MD:'Maryland',
-  WI:'Wisconsin',CO:'Colorado',MN:'Minnesota',SC:'South Carolina',AL:'Alabama',
-  LA:'Louisiana',KY:'Kentucky',OR:'Oregon',OK:'Oklahoma',CT:'Connecticut',
-  UT:'Utah',IA:'Iowa',NV:'Nevada',AR:'Arkansas',MS:'Mississippi',KS:'Kansas',
-  NM:'New Mexico',NE:'Nebraska',WV:'West Virginia',ID:'Idaho',HI:'Hawaii',
-  NH:'New Hampshire',ME:'Maine',MT:'Montana',RI:'Rhode Island',DE:'Delaware',
-  SD:'South Dakota',ND:'North Dakota',AK:'Alaska',VT:'Vermont',WY:'Wyoming',
-  DC:'District of Columbia'};
+  WI:'Wisconsin',CO:'Colorado',MN:'Minnesota',SC:'Carolina del Sur',AL:'Alabama',
+  LA:'Luisiana',KY:'Kentucky',OR:'Oregón',OK:'Oklahoma',CT:'Connecticut',
+  UT:'Utah',IA:'Iowa',NV:'Nevada',AR:'Arkansas',MS:'Misisipi',KS:'Kansas',
+  NM:'Nuevo México',NE:'Nebraska',WV:'Virginia Occidental',ID:'Idaho',HI:'Hawái',
+  NH:'Nuevo Hampshire',ME:'Maine',MT:'Montana',RI:'Rhode Island',DE:'Delaware',
+  SD:'Dakota del Sur',ND:'Dakota del Norte',AK:'Alaska',VT:'Vermont',WY:'Wyoming',
+  DC:'Distrito de Columbia'};
 
 /* ══════════════════════════════════════════════════════════════
    ADAPTER 2 · GDELT  (bundled lookup, no key)
@@ -1335,7 +1340,7 @@ async function gdeltLoad() {
   // nothing changed) instead of trusting the cache blindly.
   const res = await fetch(GDELT_URL, { cache: 'no-cache' });
   if (!res.ok) {
-    throw new Error('The GDELT lookup file could not be loaded (HTTP ' + res.status + ').');
+    throw new Error('No se pudo cargar el archivo de consulta de GDELT (HTTP ' + res.status + ').');
   }
 
   const rows = parseCsv(await res.text());
@@ -1344,7 +1349,7 @@ async function gdeltLoad() {
   const iCode = head.indexOf('countrycode');
   const iCnt = head.indexOf('cnt');
   if (iDom === -1 || iCode === -1) {
-    throw new Error('That CSV does not have domain and countrycode columns.');
+    throw new Error('Ese CSV no tiene las columnas domain y countrycode.');
   }
 
   const top = new Map();
@@ -1418,8 +1423,8 @@ const DOTGOV_URL = 'https://raw.githubusercontent.com/cisagov/dotgov-data/main/c
 const UNIV_URL   = 'https://raw.githubusercontent.com/Hipo/university-domains-list/master/world_universities_and_domains.json';
 
 const REG_TYPES = {
-  us_gov:     'US government (.gov)',
-  university: 'Universities worldwide'
+  us_gov:     'Gobierno de EE. UU. (.gov)',
+  university: 'Universidades de todo el mundo'
 };
 
 let _dotgovCache = null, _univCache = null;
@@ -1445,7 +1450,7 @@ function parseCsv(text) {
 async function univLoad() {
   if (!_univCache) {
     const res = await fetch(UNIV_URL);
-    if (!res.ok) throw new Error('Could not reach the university list');
+    if (!res.ok) throw new Error('No se pudo acceder a la lista de universidades');
     _univCache = await res.json();
   }
   return _univCache;
@@ -1474,7 +1479,7 @@ async function regFetch({ type, country, region }) {
   if (type === 'us_gov') {
     if (!_dotgovCache) {
       const res = await fetch(DOTGOV_URL);
-      if (!res.ok) throw new Error('Could not reach the .gov registry');
+      if (!res.ok) throw new Error('No se pudo acceder al registro .gov');
       const rows = parseCsv(await res.text());
       const head = rows[0].map(h => h.trim().toLowerCase());
       const iDom = head.indexOf('domain name');
@@ -1494,7 +1499,7 @@ async function regFetch({ type, country, region }) {
         domain: r.domain,
         name: r.org || r.domain,
         type: 'gov_agency',
-        country: 'United States',
+        country: countryName('US'),
         region: US_STATE_NAMES[r.state] || r.state,
         source_db: 'registry',
         confidence: 'authoritative'
@@ -1517,7 +1522,7 @@ async function regFetch({ type, country, region }) {
       })))
       .filter(Boolean);
   }
-  throw new Error('Unknown registry');
+  throw new Error('Registro desconocido');
 }
 
 
@@ -1550,7 +1555,7 @@ async function mediacloudLoad() {
 
   const res = await fetch(MEDIACLOUD_URL, { cache: 'no-cache' });
   if (!res.ok) {
-    throw new Error('The Media Cloud lookup file could not be loaded (HTTP ' + res.status + ').');
+    throw new Error('No se pudo cargar el archivo de consulta de Media Cloud (HTTP ' + res.status + ').');
   }
 
   const rows = parseCsv(await res.text());
@@ -1559,7 +1564,7 @@ async function mediacloudLoad() {
   const iCode = head.indexOf('countrycode');
   const iCnt = head.indexOf('cnt');
   if (iDom === -1 || iCode === -1) {
-    throw new Error('That CSV does not have domain and countrycode columns.');
+    throw new Error('Ese CSV no tiene las columnas domain y countrycode.');
   }
 
   const top = new Map();
@@ -1626,26 +1631,26 @@ async function mediacloudFetch({ country }) {
 const DATABASES = {
   mediacloud: {
     label: 'Media Cloud',
-    blurb: 'Media Cloud takes each outlet\'s country from its own national collections and publication country field. It is narrower than GDELT but not guessed from coverage. The list is a Media Cloud export bundled with the tool.',
+    blurb: 'Media Cloud toma el país de cada medio de sus propias colecciones nacionales y del campo de país de publicación. Es más limitada que GDELT, pero no lo deduce de la cobertura. La lista es una exportación de Media Cloud incluida en la herramienta.',
     confidence: 'asserted',
     fetch: mediacloudFetch,
-    types: { news_outlet: 'News outlets (all kinds)' },
+    types: { news_outlet: 'Medios de noticias (todos)' },
     availability: mediacloudAvailability,
     regions: 'none',
     regionSupported: () => false
   },  gdelt: {
     label: 'GDELT',
-    blurb: 'GDELT guesses each outlet\'s country from what it covers, not from any registration record, so it casts the widest net with the loosest fit. The list is GDELT\'s 2015 to 2021 snapshot, bundled with the tool, and some of its sites no longer exist.',
+    blurb: 'GDELT deduce el país de cada medio a partir de lo que cubre, no de ningún registro, así que es la red más amplia y la menos precisa. La lista es la versión de GDELT de 2015 a 2021, incluida en la herramienta, y algunos de sus sitios ya no existen.',
     confidence: 'inferred',
     fetch: gdeltFetch,
-    types: { news_outlet: 'News outlets (all kinds)' },
+    types: { news_outlet: 'Medios de noticias (todos)' },
     availability: gdeltAvailability,
     regions: 'none',
     regionSupported: () => false
   },
   wikidata: {
     label: 'Wikidata',
-    blurb: 'Wikidata is catalogued by volunteers. It has the widest range of source types and is the only database here that goes down to province level for most countries. Fetching from it sends the country and kind of source to query.wikidata.org.',
+    blurb: 'Wikidata la catalogan voluntarios. Tiene la mayor variedad de tipos de fuente y es la única base de datos aquí que llega al nivel de provincia en la mayoría de los países. Al consultarla se envían el país y el tipo de fuente a query.wikidata.org.',
     confidence: 'asserted',
     fetch: wdFetch,
     types: Object.fromEntries(Object.entries(WD_TYPES).map(([k, v]) => [k, v.label])),
@@ -1662,8 +1667,8 @@ const DATABASES = {
     }
   },
   registry: {
-    label: 'Official registries',
-    blurb: 'These lists are published by the registrars themselves, so nothing is inferred or crowdsourced. They are downloaded from raw.githubusercontent.com when you choose this database.',
+    label: 'Registros oficiales',
+    blurb: 'Estas listas las publican los propios registradores, así que nada se deduce ni viene de aportes colectivos. Se descargan de raw.githubusercontent.com cuando eliges esta base de datos.',
     confidence: 'authoritative',
     fetch: regFetch,
     types: REG_TYPES,
@@ -1675,10 +1680,10 @@ const DATABASES = {
 };
 
 const CONF_WORD = {
-  asserted:      'asserted',
-  inferred:      'inferred',
-  authoritative: 'official',
-  custom:        'your list'
+  asserted:      'declaradas',
+  inferred:      'inferidas',
+  authoritative: 'oficiales',
+  custom:        'de tu lista'
 };
 
 /* ══════════════════════════════════════════════════════════════
@@ -1709,33 +1714,33 @@ const allItems = () => state.groups.flatMap(g => g.items);
    step 2, not here — so the buttons below are the operators a search
    only sometimes needs. */
 const OP_DEFS = [
-  { id:'exclude',  name:'Exclude a word',   label:'−',
-    inputType:'text',   defaultVal:'', placeholder:'word to exclude',
-    tip:'Exclude pages that contain this word.',
-    build: v=>`-${v}`,            describe: v=>`excluding <b>${v}</b>` },
-  { id:'intitle',  name:'In the headline',  label:'intitle:',
-    inputType:'text',   defaultVal:'', placeholder:'title keyword',
-    tip:'Only pages with this word in the page title.',
-    build: v=>`intitle:${v}`,     describe: v=>`with <b>${v}</b> in the title` },
-  { id:'inurl',    name:'In the address',   label:'inurl:',
-    inputType:'text',   defaultVal:'', placeholder:'word in URL',
-    tip:'Only pages with this word in the URL.',
-    build: v=>`inurl:${v}`,       describe: v=>`with <b>${v}</b> in the URL` },
-  { id:'intext',   name:'In the body text', label:'intext:',
-    inputType:'text',   defaultVal:'', placeholder:'word in body text',
-    tip:'Only pages with this word in the body text.',
-    build: v=>`intext:${v}`,      describe: v=>`with <b>${v}</b> in the body` },
-  { id:'filetype', name:'File type',        label:'filetype:',
+  { id:'exclude',  name:'Excluir una palabra',   label:'−',
+    inputType:'text',   defaultVal:'', placeholder:'palabra a excluir',
+    tip:'Excluye las páginas que contengan esta palabra.',
+    build: v=>`-${v}`,            describe: v=>`sin <b>${v}</b>` },
+  { id:'intitle',  name:'En el titular',  label:'intitle:',
+    inputType:'text',   defaultVal:'', placeholder:'palabra del título',
+    tip:'Solo páginas con esta palabra en el título.',
+    build: v=>`intitle:${v}`,     describe: v=>`con <b>${v}</b> en el título` },
+  { id:'inurl',    name:'En la dirección',   label:'inurl:',
+    inputType:'text',   defaultVal:'', placeholder:'palabra en la URL',
+    tip:'Solo páginas con esta palabra en la URL.',
+    build: v=>`inurl:${v}`,       describe: v=>`con <b>${v}</b> en la URL` },
+  { id:'intext',   name:'En el cuerpo del texto', label:'intext:',
+    inputType:'text',   defaultVal:'', placeholder:'palabra en el texto',
+    tip:'Solo páginas con esta palabra en el cuerpo del texto.',
+    build: v=>`intext:${v}`,      describe: v=>`con <b>${v}</b> en el texto` },
+  { id:'filetype', name:'Tipo de archivo',        label:'filetype:',
     inputType:'select', defaultOption:'pdf',
     optionGroups: {
-      'Documents':          ['pdf', 'doc', 'docx', 'rtf', 'odt', 'epub', 'hwp'],
-      'Spreadsheets, data': ['xls', 'xlsx', 'ods', 'csv'],
-      'Presentations':      ['ppt', 'pptx', 'odp'],
-      'Text and markup':    ['txt', 'xml', 'tex'],
-      'Maps and GPS':       ['kml', 'kmz', 'gpx'],
+      'Documentos':          ['pdf', 'doc', 'docx', 'rtf', 'odt', 'epub', 'hwp'],
+      'Hojas de cálculo, datos': ['xls', 'xlsx', 'ods', 'csv'],
+      'Presentaciones':      ['ppt', 'pptx', 'odp'],
+      'Texto y marcado':    ['txt', 'xml', 'tex'],
+      'Mapas y GPS':       ['kml', 'kmz', 'gpx'],
     },
-    tip:'Only return files of this type.',
-    build: v=>`filetype:${v}`,    describe: v=>`as <b>${v.toUpperCase()}</b> files` },
+    tip:'Solo devuelve archivos de este tipo.',
+    build: v=>`filetype:${v}`,    describe: v=>`en archivos <b>${v.toUpperCase()}</b>` },
 ];
 
 /* ── The question fields of step 2 ──
@@ -1888,7 +1893,7 @@ function renderOpChips() {
     const chip = document.createElement('span');
     chip.className = 'op-chip';
     chip.dataset.idx = idx;
-    chip.innerHTML = `${escHTML(op.token)}<button class="chip-x" aria-label="Remove ${escAttr(op.token)}">&times;</button>`;
+    chip.innerHTML = `${escHTML(op.token)}<button class="chip-x" aria-label="Quitar ${escAttr(op.token)}">&times;</button>`;
     opChipsEl.appendChild(chip);
   });
 }
@@ -1906,20 +1911,20 @@ opChipsEl.addEventListener('click', e => {
 /* Examples */
 const EXAMPLES = {
   recent: {
-    fields: { termsOr: 'deportation, expulsion, removal', dateFrom: '2026-01-01' },
+    fields: { termsOr: 'deportación, expulsión, devolución', dateFrom: '2026-01-01' },
     operators: [],
   },
   pdf: {
-    fields: { termsAnd: 'climate, migration report' },
+    fields: { termsAnd: 'clima, migración informe' },
     operators: [
-      { token:'filetype:pdf',     describe:'as <b>PDF</b> files' },
-      { token:'intitle:report',   describe:'with <b>report</b> in the title' },
+      { token:'filetype:pdf',     describe:'en archivos <b>PDF</b>' },
+      { token:'intitle:informe',  describe:'con <b>informe</b> en el título' },
     ],
   },
   headline: {
-    fields: { termsAnd: 'forced returns', phrase: 'forced returns' },
+    fields: { termsAnd: 'devoluciones forzadas', phrase: 'devoluciones forzadas' },
     operators: [
-      { token:'intitle:returns',  describe:'with <b>returns</b> in the title' },
+      { token:'intitle:devoluciones', describe:'con <b>devoluciones</b> en el título' },
     ],
   },
 };
@@ -1943,9 +1948,9 @@ function operatorConflicts() {
   const out = [];
   const { after, before } = periodVal();
   if (after && before && after >= before)
-    out.push(`<strong>The dates cannot both hold.</strong> Nothing is published after ${escHTML(after)} and also before ${escHTML(before)}. Widen one of them.`);
+    out.push(`<strong>Las dos fechas no pueden cumplirse a la vez.</strong> Nada se publica después del ${escHTML(after)} y además antes del ${escHTML(before)}. Amplía una de ellas.`);
   if (!termsText() && !phraseVal() && (state.operators.length || after || before))
-    out.push(`<strong>There are no search terms.</strong> The search will return everything that matches the filters alone. Add a term unless you meant to browse.`);
+    out.push(`<strong>No hay términos de búsqueda.</strong> La búsqueda devolverá todo lo que cumpla solo con los filtros. Añade un término, salvo que quieras explorar.`);
   return out;
 }
 
@@ -1972,7 +1977,7 @@ function renderSites() {
   state.extraSites.forEach(url => {
     const chip = document.createElement('div');
     chip.className = 'site-chip';
-    chip.innerHTML = `${escHTML(url)}<button class="chip-x" data-url="${escAttr(url)}" aria-label="Remove ${escAttr(url)}">&times;</button>`;
+    chip.innerHTML = `${escHTML(url)}<button class="chip-x" data-url="${escAttr(url)}" aria-label="Quitar ${escAttr(url)}">&times;</button>`;
     sitesZone.appendChild(chip);
   });
 
@@ -1981,10 +1986,10 @@ function renderSites() {
     siteCountNote.textContent = '';
     siteCountNote.className = 'site-count-note';
   } else if (buildBatches().length > 1) {
-    siteCountNote.textContent = `${n} sites, split into ${buildBatches().length} passes`;
+    siteCountNote.textContent = `${n} sitios, divididos en ${buildBatches().length} pasadas`;
     siteCountNote.className = 'site-count-note warn';
   } else {
-    siteCountNote.textContent = `${n} site${n !== 1 ? 's' : ''} total`;
+    siteCountNote.textContent = `${n} sitio${n !== 1 ? 's' : ''} en total`;
     siteCountNote.className = 'site-count-note';
   }
 }
@@ -2101,23 +2106,23 @@ function countryCount(iso2) {
 
 function countLabel(n) {
   if (n === undefined || n === null) return '';
-  if (n < 0) return 'covered';
-  return n.toLocaleString() + (n === 1 ? ' source' : ' sources');
+  if (n < 0) return 'incluido';
+  return n.toLocaleString('es') + (n === 1 ? ' fuente' : ' fuentes');
 }
 
 // Typing "ni" should offer Nigeria before it offers U-ni-ted States, so
 // where the match landed beats how big the country is.
 function matchRank(c, q) {
   if (c.iso2.toLowerCase() === q || c.iso3.toLowerCase() === q) return 0;
-  const name = c.name.toLowerCase();
-  if (name.startsWith(q)) return 1;
-  if (name.split(/[\s-]+/).some(w => w.startsWith(q))) return 2;
+  const names = [fold(c.name), fold(c.en)];
+  if (names.some(n => n.startsWith(q))) return 1;
+  if (names.some(n => n.split(/[\s-]+/).some(w => w.startsWith(q)))) return 2;
   return 3;
 }
 
 function renderCountryList(filter) {
   const box = $('countryList');
-  const q = (filter || '').trim().toLowerCase();
+  const q = fold((filter || '').trim());
   const matches = q ? COUNTRIES.filter(c => c.hay.includes(q)) : COUNTRIES.slice();
   if (q) matches.sort((a, b) => matchRank(a, q) - matchRank(b, q));
 
@@ -2133,7 +2138,7 @@ function renderCountryList(filter) {
     // Within a rank band, the database's biggest holdings first.
     have.sort((a, b) => (q ? matchRank(a, q) - matchRank(b, q) : 0)
                      || (countryCount(b.iso2) || 0) - (countryCount(a.iso2) || 0)
-                     || a.name.localeCompare(b.name));
+                     || a.name.localeCompare(b.name, 'es'));
   }
 
   box.innerHTML = '';
@@ -2145,19 +2150,19 @@ function renderCountryList(filter) {
     li.appendChild(el('span', 'combo-name', c.name));
     const n = countryCount(c.iso2);
     li.appendChild(el('span', 'combo-count',
-      muted ? (_countryCounts ? 'none here' : '') : countLabel(n)));
+      muted ? (_countryCounts ? 'no hay' : '') : countLabel(n)));
     box.appendChild(li);
   };
   have.forEach(c => add(c, false));
   if (have.length && lack.length) {
-    const h = el('li', 'combo-head', 'Not in this database');
+    const h = el('li', 'combo-head', 'No están en esta base de datos');
     h.setAttribute('role', 'presentation');
     box.appendChild(h);
   }
   lack.forEach(c => add(c, true));
 
   if (!matches.length) {
-    box.appendChild(el('li', 'combo-empty', 'No country matches that.'));
+    box.appendChild(el('li', 'combo-empty', 'Ningún país coincide.'));
   }
   box.hidden = false;
   $('countryPick').setAttribute('aria-expanded', 'true');
@@ -2197,7 +2202,7 @@ async function refreshAvailability() {
   if (cached) { _countryCounts = cached; refreshDbNote(); return; }
 
   _countryCounts = null;
-  $('countryHint').textContent = 'Checking which countries this database covers…';
+  $('countryHint').textContent = 'Comprobando qué países cubre esta base de datos…';
   const counts = await availabilityFor(dbKey, type);
   if (token !== _countryToken) return;
   _countryCounts = counts;
@@ -2274,12 +2279,12 @@ async function refreshRegions() {
   if (db === DATABASES.registry) {
     fillSelect(sel, Object.fromEntries(
       US_STATES.map(s => [s, US_STATE_NAMES[s] || s])
-    ), 'Whole country');
+    ), 'Todo el país');
     restoreIntent(sel);
     return;
   }
   if (db === DATABASES.wikidata) {
-    fillSelect(sel, {}, 'Loading regions…');
+    fillSelect(sel, {}, 'Cargando regiones…');
     sel.disabled = true;
     try {
       const regions = await wdRegions(country);
@@ -2292,9 +2297,9 @@ async function refreshRegions() {
         refreshDbNote();
         return;
       }
-      fillSelect(sel, Object.fromEntries(regions.map(r => [r.id, r.label])), 'Whole country');
+      fillSelect(sel, Object.fromEntries(regions.map(r => [r.id, r.label])), 'Todo el país');
     } catch (e) {
-      fillSelect(sel, {}, 'Whole country (regions unavailable)');
+      fillSelect(sel, {}, 'Todo el país (regiones no disponibles)');
     }
     sel.disabled = false;
     restoreIntent(sel);
@@ -2326,13 +2331,13 @@ function refreshDbNote() {
     const name = countryName(country);
     uncovered = db.availability && !!_countryCounts && n === undefined;
     if (!db.availability) {
-      bits.push(`Coverage for <strong>${name}</strong> is unverified here.`);
+      bits.push(`La cobertura de <strong>${name}</strong> no está verificada aquí.`);
     } else if (n === undefined && _countryCounts) {
       const alt = alternativesFor(country);
-      bits.push(`<strong>No ${name} sources of this kind here.</strong>` +
-        (alt.length ? ` Try ${alt.join(' or ')}.` : ''));
+      bits.push(`<strong>Aquí no hay fuentes de este tipo de ${name}.</strong>` +
+        (alt.length ? ` Prueba ${alt.join(' o ')}.` : ''));
     } else if (n > 0) {
-      bits.push(`${n.toLocaleString()} ${name} ${n === 1 ? 'source' : 'sources'} available.`);
+      bits.push(`${name}: ${n.toLocaleString('es')} ${n === 1 ? 'fuente disponible' : 'fuentes disponibles'}.`);
     }
   }
 
@@ -2340,12 +2345,12 @@ function refreshDbNote() {
   if (country && !uncovered && !db.regionSupported(country, type)) {
     let why;
     if (db.regions === 'none') {
-      why = 'This database has no region field at all, so results come back country-wide.';
+      why = 'Esta base de datos no tiene campo de región, así que los resultados abarcan todo el país.';
     } else {
-      why = 'No subdivisions catalogued for this country, so results come back country-wide.';
+      why = 'No hay subdivisiones catalogadas para este país, así que los resultados abarcan todo el país.';
     }
     if (state.regionIntent) {
-      why += ` You asked for <strong>${state.regionIntent}</strong> — that filter will be dropped.`;
+      why += ` Pediste <strong>${state.regionIntent}</strong>: ese filtro se descartará.`;
     }
     bits.push(why);
   }
@@ -2398,12 +2403,12 @@ function hideDbProgress() {
 function corsHint(dbKey, message) {
   if (!/Failed to fetch|NetworkError|Load failed/i.test(message)) return '';
   if (dbKey === 'gdelt') {
-    return ' — this looks like a block on loading the local CSV. That resolves once the app is served over http(s) rather than opened as a file:// page, and once data/gdelt-news-outlets-by-country.csv actually exists at that path.';
+    return ' — parece que se bloqueó la carga del CSV local. Se resuelve cuando la aplicación se sirve por http(s) en lugar de abrirse como página file://, y cuando data/gdelt-news-outlets-by-country.csv existe de verdad en esa ruta.';
   }
   if (dbKey === 'mediacloud') {
-    return ' — this looks like a block on loading the local CSV. That resolves once the app is served over http(s) rather than opened as a file:// page, and once data/mediacloud-news-outlets-by-country.csv actually exists at that path.';
+    return ' — parece que se bloqueó la carga del CSV local. Se resuelve cuando la aplicación se sirve por http(s) en lugar de abrirse como página file://, y cuando data/mediacloud-news-outlets-by-country.csv existe de verdad en esa ruta.';
   }
-  return ' — this looks like a network problem reaching the database, not a CORS block. Check your connection and try again.';
+  return ' — parece un problema de red al acceder a la base de datos, no un bloqueo CORS. Comprueba tu conexión e inténtalo de nuevo.';
 }
 
 async function runDbFetch() {
@@ -2418,7 +2423,7 @@ async function runDbFetch() {
   // The .gov registry is the United States by definition, so it's the one
   // fetch that needs no country.
   if (!country && !(dbKey === 'registry' && type === 'us_gov')) {
-    $('dbErr').textContent = 'Choose a country first.';
+    $('dbErr').textContent = 'Primero elige un país.';
     $('dbErr').hidden = false;
     $('countryPick').focus();
     return;
@@ -2433,7 +2438,7 @@ async function runDbFetch() {
   const honoured = !(wanted && !region);
 
   $('dbFetch').disabled = true;
-  setDbProgress(null, 'Fetching…');
+  setDbProgress(null, 'Obteniendo…');
 
   try {
     const items = await db.fetch(
@@ -2452,8 +2457,8 @@ async function runDbFetch() {
     });
 
     $('dbStatus').textContent =
-      added + ' added' + (dupes ? `, ${dupes} already in the list` : '');
-    announce(`${added} sources added from ${db.label}`);
+      added + (added === 1 ? ' añadida' : ' añadidas') + (dupes ? `, ${dupes} ya en la lista` : '');
+    announce(`${added} fuentes añadidas desde ${db.label}`);
   } catch (e) {
     $('dbErr').innerHTML = e.message + corsHint(dbKey, e.message);
     $('dbErr').hidden = false;
@@ -2481,7 +2486,7 @@ function csvRowsToSources(rows, iDom, iNam) {
     }))
     .filter(Boolean);
 
-  if (!items.length) throw new Error('No readable domains in that file.');
+  if (!items.length) throw new Error('No hay dominios legibles en ese archivo.');
   return items;
 }
 
@@ -2489,7 +2494,7 @@ function csvRowsToSources(rows, iDom, iNam) {
 // name becomes the label when the file has one, everything else is ignored.
 function csvTextToSources(text) {
   const rows = parseCsv(text);
-  if (rows.length < 2) throw new Error('That file has no rows.');
+  if (rows.length < 2) throw new Error('Ese archivo no tiene filas.');
 
   const head = rows[0].map(h => h.trim().toLowerCase());
   const iDom = head.findIndex(h => ['domain', 'url', 'site', 'website', 'source_url'].includes(h));
@@ -2505,14 +2510,14 @@ function openCsvMapping(rows, onConfirm) {
   const head = rows[0];
   const fillSelect = (sel, withNone) => {
     sel.textContent = '';
-    if (withNone) sel.appendChild(new Option('— none —', '-1'));
-    head.forEach((h, i) => sel.appendChild(new Option(h.trim() || `(column ${i + 1})`, String(i))));
+    if (withNone) sel.appendChild(new Option('— ninguna —', '-1'));
+    head.forEach((h, i) => sel.appendChild(new Option(h.trim() || `(columna ${i + 1})`, String(i))));
   };
   fillSelect($('mapDomain'), false);
   fillSelect($('mapName'), true);
   $('mapIntro').textContent =
-    `This file's columns are: ${head.map(h => h.trim() || '(blank)').join(', ')}. ` +
-    `None of them are named domain, url or site — pick which one holds it.`;
+    `Las columnas de este archivo son: ${head.map(h => h.trim() || '(vacía)').join(', ')}. ` +
+    `Ninguna se llama domain, url ni site: elige cuál contiene ese dato.`;
   $('mapErr').hidden = true;
   pendingCsvMapping = { rows, onConfirm };
   $('mapBackdrop').classList.add('visible');
@@ -2532,7 +2537,7 @@ async function runCsvLoad() {
   $('csvLoad').disabled = true;
   try {
     const res = await fetch(url);
-    if (!res.ok) throw new Error('That URL returned ' + res.status);
+    if (!res.ok) throw new Error('Esa URL respondió ' + res.status);
     const text = await res.text();
     try {
       finishCsvLoad(csvTextToSources(text));
@@ -2543,7 +2548,7 @@ async function runCsvLoad() {
   } catch (e) {
     $('csvErr').textContent = e.message + (
       /Failed to fetch|CORS/i.test(e.message)
-        ? ' — make sure the sheet is published to the web as CSV.'
+        ? ' — comprueba que la hoja esté publicada en la web como CSV.'
         : ''
     );
     $('csvErr').hidden = false;
@@ -2554,9 +2559,9 @@ async function runCsvLoad() {
 
 function finishCsvLoad(items) {
   const { added } = addGroup({
-    label: 'Your list', db: 'custom', confidence: 'custom', items
+    label: 'Tu lista', db: 'custom', confidence: 'custom', items
   });
-  announce(added + ' sources loaded from your list');
+  announce(added + ' fuentes cargadas desde tu lista');
   $('csvUrl').value = '';
 }
 
@@ -2580,11 +2585,11 @@ function runPasteImport() {
 
 function finishPasteImport(items) {
   const { added, dupes } = addGroup({
-    label: 'Your list', db: 'custom', confidence: 'custom', items
+    label: 'Tu lista', db: 'custom', confidence: 'custom', items
   });
   $('pasteStatus').textContent =
-    added + ' added' + (dupes ? `, ${dupes} skipped as duplicates` : '');
-  announce(added + ' sources imported from your pasted list');
+    added + (added === 1 ? ' añadida' : ' añadidas') + (dupes ? `, ${dupes} duplicadas omitidas` : '');
+  announce(added + ' fuentes importadas de tu lista pegada');
   $('csvPaste').value = '';
 }
 
@@ -2607,29 +2612,29 @@ function coverageNotice() {
 
   if (confs.length > 1) {
     const parts = confs.map(c => `${byConf[c]} ${CONF_WORD[c]}`).join(', ');
-    lines.push(`<strong>Mixed sources.</strong> ${parts}. They are not equally reliable, and the source list marks each one.`);
+    lines.push(`<strong>Fuentes mixtas.</strong> ${parts}. No son igual de fiables, y la lista de fuentes marca cada una.`);
   }
 
   if (byConf.inferred) {
-    lines.push(`<strong>${byConf.inferred} inferred.</strong> These are guessed rather than asserted, so misfiled entries can turn up. Check anything surprising.`);
+    lines.push(`<strong>${byConf.inferred} ${byConf.inferred === 1 ? 'inferida' : 'inferidas'}.</strong> El país se dedujo, nadie lo declaró, así que puede haber entradas mal clasificadas. Comprueba lo que te sorprenda.`);
   }
 
   const dropped = groups.filter(g => g.requestedRegion && !g.gotRegion);
   if (dropped.length) {
     const said = dropped.map(g =>
-      `${DATABASES[g.db].label} could not narrow to ${g.requestedRegion}`
+      `${DATABASES[g.db].label} no pudo limitarse a ${g.requestedRegion}`
     ).join('; ');
-    lines.push(`<strong>Region dropped.</strong> ${said}. Those results are country-wide, so they include far more than you asked for.`);
+    lines.push(`<strong>Región descartada.</strong> ${said}. Esos resultados abarcan todo el país, así que incluyen mucho más de lo que pediste.`);
   }
 
   const thin = groups.filter(g => g.db !== 'custom' && g.items.length > 0 && g.items.length < 8);
   if (thin.length) {
-    lines.push(`<strong>Thin result.</strong> ${thin.map(g => `${g.label} returned ${g.items.length}`).join('; ')}. That is a fact about the database, not about the place. Try another database before concluding the sources do not exist.`);
+    lines.push(`<strong>Resultado escaso.</strong> ${thin.map(g => `${g.label} devolvió ${g.items.length}`).join('; ')}. Eso dice algo de la base de datos, no del lugar. Prueba otra base antes de concluir que las fuentes no existen.`);
   }
 
   const empty = groups.filter(g => g.items.length === 0);
   if (empty.length) {
-    lines.push(`<strong>Nothing found.</strong> ${empty.map(g => g.label).join('; ')}. The category may not be catalogued here at all.`);
+    lines.push(`<strong>No se encontró nada.</strong> ${empty.map(g => g.label).join('; ')}. Puede que esta categoría no esté catalogada aquí.`);
   }
 
   if (!lines.length) {
@@ -2639,15 +2644,15 @@ function coverageNotice() {
     // which one actually filled the vault instead of assuming Wikidata.
     const dbs = new Set(groups.map(g => g.db));
     if (only === 'authoritative') {
-      lines.push(`<strong>Official registry.</strong> Complete as published, though a registered domain does not always host a live site.`);
+      lines.push(`<strong>Registro oficial.</strong> Completo tal como se publica, aunque un dominio registrado no siempre tiene un sitio activo.`);
     } else if (only === 'asserted' && dbs.size === 1 && dbs.has('wikidata')) {
-      lines.push(`<strong>Catalogued by volunteers.</strong> Good for North America and Western Europe. Expect real gaps in local media elsewhere.`);
+      lines.push(`<strong>Catalogado por voluntarios.</strong> Bueno para Norteamérica y Europa occidental. En otras partes, cuenta con lagunas importantes en los medios locales.`);
     } else if (only === 'asserted' && dbs.size === 1 && dbs.has('mediacloud')) {
-      lines.push(`<strong>Catalogued by Media Cloud.</strong> Country comes from their own national collections and registry metadata, not guessed from coverage. It is only as complete as their catalogue.`);
+      lines.push(`<strong>Catalogado por Media Cloud.</strong> El país viene de sus colecciones nacionales y de sus metadatos de registro, no se deduce de la cobertura. Es tan completo como su catálogo.`);
     } else if (only === 'asserted') {
-      lines.push(`<strong>Asserted sources.</strong> A cataloguing process assigned these countries directly rather than guessing from coverage.`);
+      lines.push(`<strong>Fuentes declaradas.</strong> Un proceso de catalogación asignó estos países directamente, sin deducirlos de la cobertura.`);
     } else {
-      lines.push(`<strong>Your own list.</strong> Coverage is whatever you put in it.`);
+      lines.push(`<strong>Tu propia lista.</strong> La cobertura es la que tú le pongas.`);
     }
   }
 
@@ -2673,7 +2678,7 @@ function toggleVault() { openVault(!state.vaultOpen); }
 // What the filter leaves of a group: the sources whose address or name fits. The name of the group counts only if none does,
 // because it holds the country, and "libya" is meant to find addresses and not everything.
 function vaultShown(g) {
-  const q = vaultFilter.value.trim().toLowerCase(), has = t => (t || '').toLowerCase().includes(q);
+  const q = fold(vaultFilter.value.trim()), has = t => fold(t || '').includes(q);
   const fit = q ? g.items.filter(it => has(it.domain) || has(it.name)) : g.items;
   return fit.length || !has(g.label) ? fit : g.items;
 }
@@ -2683,7 +2688,7 @@ function renderVault() {
   v.innerHTML = '';
 
   if (!state.groups.length) {
-    v.innerHTML = '<div class="vault-status">No sources yet. Browse a database or load your own list to add some.</div>';
+    v.innerHTML = '<div class="vault-status">Aún no hay fuentes. Explora una base de datos o carga tu propia lista para añadirlas.</div>';
     return;
   }
 
@@ -2702,15 +2707,15 @@ function renderVault() {
     all.type = 'checkbox';
     all.checked = shown.length > 0 && shown.every(i => i.on);
     all.indeterminate = shown.some(i => i.on) && !all.checked;
-    all.setAttribute('aria-label', 'Select all in ' + g.label);
+    all.setAttribute('aria-label', 'Seleccionar todas en ' + g.label);
     all.onchange = () => { shown.forEach(i => i.on = all.checked); state.batchIndex = 0; render(); };
     head.appendChild(all);
 
-    head.appendChild(el('span', 'vgroup-name', `${g.label}, ${g.items.filter(i => i.on).length} of ${g.items.length}`));
+    head.appendChild(el('span', 'vgroup-name', `${g.label}, ${g.items.filter(i => i.on).length} de ${g.items.length}`));
     head.appendChild(el('span', 'tag ' + g.confidence, CONF_WORD[g.confidence]));
 
     const rm = el('button', 'vgroup-remove', '\u00d7');
-    rm.setAttribute('aria-label', 'Remove ' + g.label);
+    rm.setAttribute('aria-label', 'Quitar ' + g.label);
     rm.onclick = () => { state.groups = state.groups.filter(x => x.id !== g.id); state.batchIndex = 0; render(); };
     head.appendChild(rm);
 
@@ -2733,7 +2738,7 @@ function renderVault() {
   }
 
   if (!anyShown) {
-    v.innerHTML = '<div class="vault-status">No sources match that filter.</div>';
+    v.innerHTML = '<div class="vault-status">Ninguna fuente coincide con ese filtro.</div>';
   }
 }
 
@@ -2747,7 +2752,7 @@ $('vaultClear').onclick = () => {
   state.groups = [];
   state.batchIndex = 0;
   render();
-  announce('All sources removed');
+  announce('Se quitaron todas las fuentes');
 };
 
 btnVault.addEventListener('click', toggleVault);
@@ -2867,41 +2872,41 @@ function translateQuery(batch, total) {
   const list = arr => arr.map(b).join(', ');
 
   if (ands.length && ors.length) {
-    pieces.push(`pages mentioning ${ands.length === 1 ? b(ands[0]) : 'all of ' + list(ands)}`);
-    pieces.push(`and any of ${ors.map(b).join(' or ')}`);
+    pieces.push(`páginas que mencionen ${ands.length === 1 ? b(ands[0]) : 'todos estos: ' + list(ands)}`);
+    pieces.push(`y alguno de estos: ${ors.map(b).join(' o ')}`);
   } else if (ands.length) {
     pieces.push(ands.length === 1
-      ? `pages mentioning ${b(ands[0])}`
-      : `pages mentioning all of ${list(ands)}`);
+      ? `páginas que mencionen ${b(ands[0])}`
+      : `páginas que mencionen todos estos: ${list(ands)}`);
   } else if (ors.length) {
     pieces.push(ors.length === 1
-      ? `pages mentioning ${b(ors[0])}`
-      : `pages mentioning any of ${ors.map(b).join(' or ')}`);
+      ? `páginas que mencionen ${b(ors[0])}`
+      : `páginas que mencionen alguno de estos: ${ors.map(b).join(' o ')}`);
   } else {
-    pieces.push('pages');
+    pieces.push('páginas');
   }
 
-  if (phrase) pieces.push(`with the exact phrase <b>"${escHTML(phrase)}"</b>`);
-  if (after && before)      pieces.push(`published between <b>${after}</b> and <b>${before}</b>`);
-  else if (after)           pieces.push(`published after <b>${after}</b>`);
-  else if (before)          pieces.push(`published before <b>${before}</b>`);
+  if (phrase) pieces.push(`con la frase exacta <b>"${escHTML(phrase)}"</b>`);
+  if (after && before)      pieces.push(`publicadas entre <b>${after}</b> y <b>${before}</b>`);
+  else if (after)           pieces.push(`publicadas después de <b>${after}</b>`);
+  else if (before)          pieces.push(`publicadas antes de <b>${before}</b>`);
 
   ops.forEach(op => { if (op.describe) pieces.push(op.describe); });
 
   if (!batch.sites.length) {
     if (nSites === 0) { /* whole web — say nothing extra */ }
   } else if (total > 1) {
-    pieces.push(`across <b>${batch.sites.length}</b> of your <b>${nSites}</b> sites, in pass ${state.batchIndex + 1} of ${total}`);
+    pieces.push(`en <b>${batch.sites.length}</b> de tus <b>${nSites}</b> sitios, pasada ${state.batchIndex + 1} de ${total}`);
   } else if (batch.sites.length === 1) {
-    pieces.push(`on <b>${escHTML(batch.sites[0])}</b>`);
+    pieces.push(`en <b>${escHTML(batch.sites[0])}</b>`);
   } else if (batch.sites.length <= 4) {
     const urls = batch.sites.map(s => `<b>${escHTML(s)}</b>`);
-    pieces.push(`on ${urls.slice(0,-1).join(', ')} or ${urls[urls.length-1]}`);
+    pieces.push(`en ${urls.slice(0,-1).join(', ')} o ${urls[urls.length-1]}`);
   } else {
-    pieces.push(`on any of your <b>${batch.sites.length} selected sites</b>`);
+    pieces.push(`en cualquiera de tus <b>${batch.sites.length} sitios seleccionados</b>`);
   }
 
-  return 'Find ' + pieces.join(', ') + '.';
+  return 'Buscar ' + pieces.join(', ') + '.';
 }
 
 /* ══════════════════════════════════════════════════════════════
@@ -2928,10 +2933,10 @@ function setStep(id, num, done, summary) {
 }
 
 function updateStepStates() {
-  const more = (arr, first) => first + (arr.length > 1 ? ` +${arr.length - 1} more` : '');
+  const more = (arr, first) => first + (arr.length > 1 ? ` +${arr.length - 1} más` : '');
 
   const nSel = selected().length;
-  setStep('step0', '1', nSel > 0, `${nSel} source${nSel !== 1 ? 's' : ''} selected`);
+  setStep('step0', '1', nSel > 0, `${nSel} ${nSel !== 1 ? 'fuentes seleccionadas' : 'fuente seleccionada'}`);
 
   const { after, before } = periodVal();
   // With operators folded into step 2, its collapsed summary stands in for
@@ -2939,7 +2944,7 @@ function updateStepStates() {
   const ops = state.operators;
   const summary = termsText()
     || (phraseVal() ? `"${phraseVal()}"` : '')
-    || (after || before ? `${after || 'any date'} to ${before || 'any date'}` : '')
+    || (after || before ? `${after || 'cualquier fecha'} a ${before || 'cualquier fecha'}` : '')
     || (ops.length ? more(ops, ops[0].token) : '');
   setStep('step1', '2', hasCoreTerms() || ops.length > 0,
     summary.length > 40 ? summary.slice(0, 40) + '…' : summary);
@@ -2960,12 +2965,12 @@ function render() {
   // Vault counts
   const sel = selected().length;
   const tot = allItems().length;
-  $('vaultCount').textContent = `${tot} ${tot === 1 ? 'source' : 'sources'}, ${sel} selected`;
-  $('vaultToolCount').textContent = `${sel} of ${tot} selected`;
+  $('vaultCount').textContent = `${tot} ${tot === 1 ? 'fuente' : 'fuentes'}, ${sel} ${sel === 1 ? 'seleccionada' : 'seleccionadas'}`;
+  $('vaultToolCount').textContent = `${sel} de ${tot} seleccionadas`;
 
   // Query preview
   if (!cur.text) {
-    previewEl.innerHTML = '<span class="preview-empty">Type a term above and the query appears here.</span>';
+    previewEl.innerHTML = '<span class="preview-empty">Escribe un término arriba y la consulta aparecerá aquí.</span>';
   } else {
     previewEl.innerHTML = syntaxHighlight(cur.text);
   }
@@ -2973,7 +2978,7 @@ function render() {
   const tr = translateQuery(cur, batches.length);
   if (!tr) {
     translationEl.classList.add('empty');
-    translationEl.innerHTML = 'The query will be described here in plain words.';
+    translationEl.innerHTML = 'Aquí se describirá la consulta en palabras sencillas.';
   } else {
     translationEl.classList.remove('empty');
     translationEl.innerHTML = tr;
@@ -2989,34 +2994,34 @@ function render() {
   if (words > GOOGLE_WORD_LIMIT) budgetFill.classList.add('red');
   else if (!cur.sites.length && words > GOOGLE_WORD_LIMIT * 0.85) budgetFill.classList.add('amber');
   const nSites = allSites().length;
-  budgetLabel.textContent = `${words} of ${GOOGLE_WORD_LIMIT} words, ${nSites} site${nSites !== 1 ? 's' : ''}`;
+  budgetLabel.textContent = `${words} de ${GOOGLE_WORD_LIMIT} palabras, ${nSites} sitio${nSites !== 1 ? 's' : ''}`;
 
   // Length / sweep warning
   const w = $('lenWarn');
   if (words > GOOGLE_WORD_LIMIT) {
     w.innerHTML =
-      `<strong>Too long for Google.</strong> This query uses ${words} of Google's ${GOOGLE_WORD_LIMIT} words, ` +
-      `and Google ignores everything past that${cur.sites.length ? ', including sites' : ''}. ` +
-      `Remove some terms or filters.`;
+      `<strong>Demasiado larga para Google.</strong> Esta consulta usa ${words} palabras y Google admite ${GOOGLE_WORD_LIMIT}; ` +
+      `ignora todo lo que pase de ahí${cur.sites.length ? ', incluidos los sitios' : ''}. ` +
+      `Quita algunos términos o filtros.`;
     w.hidden = false;
   } else if (batches.length > 1) {
     w.innerHTML =
-      `<strong>Too many sites for one query.</strong> Google reads only ${GOOGLE_WORD_LIMIT} words, so with ` +
-      `these terms one query holds ${batches[0].sites.length} sites and your ${nSites} are split into ${batches.length} passes. ` +
-      `Run every pass and combine the results; a date sweep tracks them for you.`;
+      `<strong>Demasiados sitios para una sola consulta.</strong> Google solo lee ${GOOGLE_WORD_LIMIT} palabras, así que con ` +
+      `estos términos en una consulta caben ${batches[0].sites.length} sitios, y los tuyos (${nSites}) se dividen en ${batches.length} pasadas. ` +
+      `Ejecuta todas las pasadas y combina los resultados; el barrido de fechas lleva la cuenta por ti.`;
     w.hidden = false;
   } else {
     w.hidden = true;
   }
   $('searchNote').textContent = needsNoVerbatim(cur.text)
-    ? 'Opens Google\'s Web results in a new tab without Verbatim, because Verbatim breaks the web address and body text filters.'
-    : 'Opens Google\'s Web results in Verbatim mode in a new tab.';
+    ? 'Abre los resultados Web de Google en una pestaña nueva sin Verbatim, porque Verbatim estropea los filtros de dirección web y de cuerpo del texto.'
+    : 'Abre los resultados Web de Google en modo Verbatim (literal) en una pestaña nueva.';
 
   // Batch nav
   const nav = $('batchNav');
   if (batches.length > 1) {
     nav.hidden = false;
-    $('bLabel').textContent = `pass ${state.batchIndex + 1} of ${batches.length}`;
+    $('bLabel').textContent = `pasada ${state.batchIndex + 1} de ${batches.length}`;
     $('bPrev').disabled = state.batchIndex === 0;
     $('bNext').disabled = state.batchIndex === batches.length - 1;
   } else {
@@ -3088,14 +3093,14 @@ function renderProjectControls() {
     const select = $(id);
     select.replaceChildren();
     projects.filter(p => !p.archived).forEach(p => select.add(new Option(p.name, p.id)));
-    select.add(new Option('New project…', '__new'));
-    select.add(new Option('Manage projects…', '__manage'));
+    select.add(new Option('Nuevo proyecto…', '__new'));
+    select.add(new Option('Gestionar proyectos…', '__manage'));
     select.value = activeProjectId;
     select.disabled = !ledgerAvailable;
   }
   const view = $('ledgerProject');
-  view.replaceChildren(new Option('All projects', 'all'));
-  projects.forEach(p => view.add(new Option(p.name + (p.archived ? ' (archived)' : ''), p.id)));
+  view.replaceChildren(new Option('Todos los proyectos', 'all'));
+  projects.forEach(p => view.add(new Option(p.name + (p.archived ? ' (archivado)' : ''), p.id)));
   view.value = ledgerProjectId;
 }
 async function loadProjects() {
@@ -3119,7 +3124,7 @@ function projectAction(work) {
     if (ledgerProjectId !== 'all' && !projects.some(p => p.id === ledgerProjectId)) ledgerProjectId = activeProjectId;
     renderProjectControls(); renderLedger(); renderProjectList();
     return true;
-  }).catch(error => { $('projectMessage').textContent = error.message || 'The project could not be saved. Try again.'; return false; });
+  }).catch(error => { $('projectMessage').textContent = error.message || 'No se pudo guardar el proyecto. Inténtalo de nuevo.'; return false; });
 }
 function openProjects(create = false) {
   $('projectMessage').textContent = '';
@@ -3132,35 +3137,35 @@ function renderProjectList() {
   projects.forEach(project => {
     const row = el('div', 'project-row');
     const count = visibleLedgerEntries(project.id).filter(e => ['saved', 'performed'].includes(e.event)).length;
-    row.append(el('div', 'project-row-title', `${project.name}${project.archived ? ' (archived)' : ''} · ${count} search${count === 1 ? '' : 'es'}`));
+    row.append(el('div', 'project-row-title', `${project.name}${project.archived ? ' (archivado)' : ''} · ${count} búsqueda${count === 1 ? '' : 's'}`));
     if (project.id !== 'general') {
       const actions = el('div', 'project-row-actions');
-      const rename = el('button', 'btn sm', 'Rename');
+      const rename = el('button', 'btn sm', 'Renombrar');
       rename.onclick = () => {
         actions.replaceChildren();
-        const input = el('input', 'project-input'); input.value = project.name; input.maxLength = 80; input.setAttribute('aria-label', 'Project name');
-        const save = el('button', 'btn sm', 'Save name');
+        const input = el('input', 'project-input'); input.value = project.name; input.maxLength = 80; input.setAttribute('aria-label', 'Nombre del proyecto');
+        const save = el('button', 'btn sm', 'Guardar nombre');
         save.onclick = () => void projectAction(() => {
           const name = validProjectName(input.value, project.id);
           projects.find(p => p.id === project.id).name = name;
         });
         input.onkeydown = e => { if (e.key === 'Enter') save.click(); if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); renderProjectList(); } };
-        const cancel = el('button', 'btn sm', 'Cancel'); cancel.onclick = renderProjectList;
+        const cancel = el('button', 'btn sm', 'Cancelar'); cancel.onclick = renderProjectList;
         actions.append(input, save, cancel); input.focus(); input.select();
       };
-      const archive = el('button', 'btn sm', project.archived ? 'Restore' : 'Archive');
+      const archive = el('button', 'btn sm', project.archived ? 'Restaurar' : 'Archivar');
       archive.onclick = () => void projectAction(() => { const p = projects.find(p => p.id === project.id); p.archived = !p.archived; });
-      const remove = el('button', 'btn sm danger', 'Delete');
+      const remove = el('button', 'btn sm danger', 'Eliminar');
       remove.onclick = () => {
-        actions.replaceChildren(el('p', 'project-hint', `Delete “${project.name}”? Choose what happens to its logs.`));
-        const keep = el('button', 'btn sm', 'Move logs to General and delete project');
+        actions.replaceChildren(el('p', 'project-hint', `¿Eliminar «${project.name}»? Elige qué pasa con sus registros.`));
+        const keep = el('button', 'btn sm', 'Pasar registros a General y eliminar');
         keep.onclick = () => void deleteProject(project.id, false);
-        const erase = el('button', 'btn sm danger', 'Delete project and its logs');
+        const erase = el('button', 'btn sm danger', 'Eliminar proyecto y sus registros');
         erase.onclick = () => {
           if (erase.dataset.confirm === 'yes') return void deleteProject(project.id, true);
-          erase.dataset.confirm = 'yes'; erase.textContent = 'Confirm permanent deletion of logs';
+          erase.dataset.confirm = 'yes'; erase.textContent = 'Confirmar borrado definitivo';
         };
-        const cancel = el('button', 'btn sm', 'Cancel'); cancel.onclick = renderProjectList;
+        const cancel = el('button', 'btn sm', 'Cancelar'); cancel.onclick = renderProjectList;
         actions.append(keep, erase, cancel);
       };
       actions.append(rename, archive, remove); row.append(actions);
@@ -3170,28 +3175,28 @@ function renderProjectList() {
 }
 function validProjectName(value, exceptId = '') {
   const name = value.trim();
-  if (!name || name.length > 80) throw new Error('Use a project name between 1 and 80 characters.');
-  if (projects.some(p => p.id !== exceptId && p.name.toLocaleLowerCase() === name.toLocaleLowerCase())) throw new Error('That project name already exists. Choose another name.');
+  if (!name || name.length > 80) throw new Error('Usa un nombre de proyecto de entre 1 y 80 caracteres.');
+  if (projects.some(p => p.id !== exceptId && p.name.toLocaleLowerCase() === name.toLocaleLowerCase())) throw new Error('Ya existe un proyecto con ese nombre. Elige otro.');
   return name;
 }
 async function moveLedgerEntry(entry, destination) {
   return projectAction(async () => {
-    if (!projects.some(p => p.id === destination && !p.archived)) throw new Error('Choose an active project.');
-    if (!ledgerEntries.some(e => e.id === entry.id)) throw new Error('This entry is no longer in the ledger.');
-    await appendLedgerEntry({ event: 'project_move', projectId: destination, note: 'Search moved to another project.', details: { targetId: entry.id, toProjectId: destination } });
+    if (!projects.some(p => p.id === destination && !p.archived)) throw new Error('Elige un proyecto activo.');
+    if (!ledgerEntries.some(e => e.id === entry.id)) throw new Error('Esta entrada ya no está en el registro.');
+    await appendLedgerEntry({ event: 'project_move', projectId: destination, note: 'Búsqueda movida a otro proyecto.', details: { targetId: entry.id, toProjectId: destination } });
   });
 }
 function deleteProject(id, erase) {
   return projectAction(async () => {
-    if (id === 'general') throw new Error('General cannot be deleted.');
+    if (id === 'general') throw new Error('General no se puede eliminar.');
     const entries = visibleLedgerEntries(id);
     if (erase) {
       const ids = new Set(entries.map(e => e.id));
       await resealLedger(ledgerEntries.filter(e => !ids.has(e.id)));
-      await appendLedgerEntry({ event: 'redaction', projectId: 'general', note: 'A project and its logs were deleted.', details: { removedProjectId: id, removedCount: entries.length } });
+      await appendLedgerEntry({ event: 'redaction', projectId: 'general', note: 'Se eliminaron un proyecto y sus registros.', details: { removedProjectId: id, removedCount: entries.length } });
     } else {
       for (const e of entries.filter(e => !['annotation', 'project_move'].includes(e.event)))
-        await appendLedgerEntry({ event: 'project_move', projectId: 'general', note: 'Entry moved to General when its project was deleted.', details: { targetId: e.id, toProjectId: 'general' } });
+        await appendLedgerEntry({ event: 'project_move', projectId: 'general', note: 'Entrada movida a General al eliminar su proyecto.', details: { targetId: e.id, toProjectId: 'general' } });
     }
     projects = projects.filter(p => p.id !== id);
   });
@@ -3200,22 +3205,22 @@ function deleteProject(id, erase) {
 function idbRequest(req) {
   return new Promise((resolve, reject) => {
     req.onsuccess = () => resolve(req.result);
-    req.onerror = () => reject(req.error || new Error('Browser storage request failed.'));
+    req.onerror = () => reject(req.error || new Error('Falló una petición al almacenamiento del navegador.'));
   });
 }
 
 function idbTransactionDone(tx) {
   return new Promise((resolve, reject) => {
     tx.oncomplete = () => resolve();
-    tx.onabort = () => reject(tx.error || new Error('Browser storage transaction was aborted.'));
-    tx.onerror = () => reject(tx.error || new Error('Browser storage transaction failed.'));
+    tx.onabort = () => reject(tx.error || new Error('Se canceló una operación en el almacenamiento del navegador.'));
+    tx.onerror = () => reject(tx.error || new Error('Falló una operación en el almacenamiento del navegador.'));
   });
 }
 
 function openLedgerDb() {
   if (ledgerDbPromise) return ledgerDbPromise;
   ledgerDbPromise = new Promise((resolve, reject) => {
-    if (!window.indexedDB) return reject(new Error('This browser does not support IndexedDB.'));
+    if (!window.indexedDB) return reject(new Error('Este navegador no admite IndexedDB.'));
     const req = indexedDB.open(LEDGER_DB, LEDGER_DB_VERSION);
     req.onupgradeneeded = () => {
       const db = req.result;
@@ -3231,8 +3236,8 @@ function openLedgerDb() {
       db.onversionchange = () => db.close();
       resolve(db);
     };
-    req.onerror = () => reject(req.error || new Error('The local ledger could not be opened.'));
-    req.onblocked = () => reject(new Error('Close other QueryForge tabs, then try opening the ledger again.'));
+    req.onerror = () => reject(req.error || new Error('No se pudo abrir el registro local.'));
+    req.onblocked = () => reject(new Error('Cierra las otras pestañas de QueryForge e intenta abrir el registro de nuevo.'));
   });
   return ledgerDbPromise;
 }
@@ -3250,7 +3255,7 @@ function ledgerCanonical(entry) {
 }
 
 async function sha256Hex(text) {
-  if (!window.crypto || !crypto.subtle) throw new Error('Secure hashing is unavailable. Serve QueryForge over HTTPS or localhost.');
+  if (!window.crypto || !crypto.subtle) throw new Error('El cálculo seguro de hashes no está disponible. Sirve QueryForge por HTTPS o localhost.');
   const bytes = new TextEncoder().encode(text);
   const digest = await crypto.subtle.digest('SHA-256', bytes);
   return [...new Uint8Array(digest)].map(b => b.toString(16).padStart(2, '0')).join('');
@@ -3374,9 +3379,9 @@ function ledgerMeaningfulCount() {
 function ledgerEntryMeta(entry) {
   const bits = [];
   if (entry.engine) bits.push(entry.engine === 'google-web' ? 'Google Web' : entry.engine);
-  if (entry.batch && entry.batch.total > 1) bits.push(`pass ${entry.batch.index} of ${entry.batch.total}`);
-  if (entry.sweepWindow) bits.push(`${entry.sweepWindow.from} through ${entry.sweepWindow.to}`);
-  if (entry.sourceCount) bits.push(`${entry.sourceCount} source${entry.sourceCount === 1 ? '' : 's'}`);
+  if (entry.batch && entry.batch.total > 1) bits.push(`pasada ${entry.batch.index} de ${entry.batch.total}`);
+  if (entry.sweepWindow) bits.push(`del ${entry.sweepWindow.from} al ${entry.sweepWindow.to}`);
+  if (entry.sourceCount) bits.push(`${entry.sourceCount} fuente${entry.sourceCount === 1 ? '' : 's'}`);
   return bits.join(' · ');
 }
 
@@ -3391,30 +3396,33 @@ function ledgerNotesFor(entry) {
 // What the kit's "Save to case" button offers: the searches in this project, newest first, with what was noted about them.
 window.kitCase = {
   offer: () => [...visibleLedgerEntries()].reverse().filter(entry => entry.query && ['saved', 'performed'].includes(entry.event)).slice(0, 100).map((entry, i) => ({
-    key: `queryforge:${entry.id}`, title: `Search: ${entry.query}`.slice(0, 200), kind: 'search', link: googleSearchUrl(entry.query), pick: i === 0,
-    text: [entry.event === 'performed' ? `Opened on ${new Date(entry.createdAt).toISOString().slice(0, 16).replace('T', ' ')} UTC.` : 'Saved, not yet run.', ledgerEntryMeta(entry), entry.note, ...ledgerNotesFor(entry), `Sealed in the search ledger as entry ${entry.chainIndex}, ${entry.hash.slice(0, 16)}.`].filter(Boolean).join(' ')
+    key: `queryforge:${entry.id}`, title: `Búsqueda: ${entry.query}`.slice(0, 200), kind: 'search', link: googleSearchUrl(entry.query), pick: i === 0,
+    text: [entry.event === 'performed' ? `Abierta el ${new Date(entry.createdAt).toISOString().slice(0, 16).replace('T', ' ')} UTC.` : 'Guardada, aún sin ejecutar.', ledgerEntryMeta(entry), entry.note, ...ledgerNotesFor(entry), `Sellada en el registro de búsquedas como entrada ${entry.chainIndex}, ${entry.hash.slice(0, 16)}.`].filter(Boolean).join(' ')
   }))
 };
+
+// Stored event names stay in English; only what is shown is translated.
+const EVENT_LABELS = { saved: 'Guardada', performed: 'Ejecutada', annotation: 'Nota', project_move: 'Cambio de proyecto', redaction: 'Eliminación', retention: 'Conservación' };
 
 function renderLedger() {
   $('ledgerCount').textContent = String(ledgerMeaningfulCount());
   const list = $('ledgerList');
   const visible = visibleLedgerEntries();
   const assignments = projectAssignments();
-  $('ledgerClear').textContent = ledgerProjectId === 'all' ? 'Clear all projects’ logs' : 'Clear project logs';
+  $('ledgerClear').textContent = ledgerProjectId === 'all' ? 'Borrar todos los registros' : 'Borrar registros del proyecto';
   $('ledgerClear').dataset.confirm = '';
   $('ledgerExportJsonl').disabled = $('ledgerExportCsv').disabled = $('ledgerClear').disabled = !visible.length;
   $('ledgerScope').textContent = ledgerProjectId === 'all'
-    ? 'Exports include the complete chain across all projects. Verifying the chain checks all projects.'
-    : 'Exports contain this project’s entries, notes and moves. They are a subset of the shared chain; use All projects for a complete verifiable JSONL backup. Verifying the chain checks all projects.';
+    ? 'Las exportaciones incluyen la cadena completa de todos los proyectos. La verificación revisa todos los proyectos.'
+    : 'Las exportaciones contienen las entradas, notas y movimientos de este proyecto. Son una parte de la cadena común; usa «Todos los proyectos» para una copia JSONL completa y verificable. La verificación revisa todos los proyectos.';
   list.innerHTML = '';
   if (!ledgerAvailable) {
-    list.innerHTML = '<div class="ledger-empty">The local ledger is unavailable in this browser context.<br>Your searches will still open normally.</div>';
+    list.innerHTML = '<div class="ledger-empty">El registro local no está disponible en este contexto del navegador.<br>Tus búsquedas se seguirán abriendo con normalidad.</div>';
     return;
   }
   if (!visible.length) {
-    list.innerHTML = '<div class="ledger-empty">No entries in this project yet.<br>Save a query or perform a search to start its log.</div>';
-    setLedgerStatus('Empty ledger · stored only in this browser', 'good');
+    list.innerHTML = '<div class="ledger-empty">Este proyecto aún no tiene entradas.<br>Guarda una consulta o haz una búsqueda para empezar su registro.</div>';
+    setLedgerStatus('Registro vacío · guardado solo en este navegador', 'good');
     return;
   }
 
@@ -3422,8 +3430,8 @@ function renderLedger() {
     const row = el('article', 'ledger-entry');
     const head = el('div', 'ledger-entry-head');
     const systemEvent = !['saved', 'performed'].includes(entry.event);
-    head.appendChild(el('span', 'ledger-event ' + (systemEvent ? 'system' : entry.event), entry.event));
-    head.appendChild(el('time', 'ledger-when', new Date(entry.createdAt).toLocaleString()));
+    head.appendChild(el('span', 'ledger-event ' + (systemEvent ? 'system' : entry.event), EVENT_LABELS[entry.event] || entry.event));
+    head.appendChild(el('time', 'ledger-when', new Date(entry.createdAt).toLocaleString('es')));
     head.appendChild(el('span', 'ledger-seal', '#' + entry.chainIndex + ' · ' + entry.hash.slice(0, 10)));
     row.appendChild(head);
 
@@ -3435,7 +3443,7 @@ function renderLedger() {
 
     if (entry.query) {
       const actions = el('div', 'ledger-entry-actions');
-      const rerun = el('button', 'btn sm', 'Run again');
+      const rerun = el('button', 'btn sm', 'Repetir');
       rerun.addEventListener('click', () => {
         window.open(googleSearchUrl(entry.query), '_blank');
         void recordLedgerEvent('performed', entry.query, {
@@ -3443,16 +3451,16 @@ function renderLedger() {
           batch: entry.batch, sweepWindow: entry.sweepWindow, details: { rerunOf: entry.id }
         });
       });
-      const annotate = el('button', 'btn sm', 'Add note');
+      const annotate = el('button', 'btn sm', 'Añadir nota');
       annotate.addEventListener('click', () => {
         if (row.querySelector('.ledger-note-editor')) return;
         annotate.disabled = true;
         const editor = el('div', 'ledger-note-editor');
         const input = el('input', 'ledger-note-input');
-        input.type = 'text'; input.maxLength = 500; input.placeholder = 'What it found, or why it matters…';
-        input.setAttribute('aria-label', 'Ledger note');
-        const save = el('button', 'btn sm', 'Seal note');
-        const cancel = el('button', 'btn sm', 'cancel');
+        input.type = 'text'; input.maxLength = 500; input.placeholder = 'Qué encontró o por qué importa…';
+        input.setAttribute('aria-label', 'Nota del registro');
+        const save = el('button', 'btn sm', 'Sellar nota');
+        const cancel = el('button', 'btn sm', 'Cancelar');
         const closeEditor = () => { editor.remove(); annotate.disabled = false; };
         const saveNote = () => {
           const note = input.value.trim();
@@ -3472,29 +3480,29 @@ function renderLedger() {
         row.appendChild(editor);
         input.focus();
       });
-      const remove = el('button', 'btn sm danger', 'Remove');
+      const remove = el('button', 'btn sm danger', 'Quitar');
       remove.addEventListener('click', () => {
         if (remove.dataset.confirm === 'true') return void removeLedgerEntry(entry);
         remove.dataset.confirm = 'true';
-        remove.textContent = 'Confirm remove';
-        const cancelRemove = el('button', 'btn sm', 'cancel');
+        remove.textContent = 'Confirmar';
+        const cancelRemove = el('button', 'btn sm', 'Cancelar');
         cancelRemove.addEventListener('click', () => {
           remove.dataset.confirm = '';
-          remove.textContent = 'Remove';
+          remove.textContent = 'Quitar';
           cancelRemove.remove();
         });
         actions.appendChild(cancelRemove);
       });
       const move = el('select', 'project-move');
-      move.setAttribute('aria-label', 'Move search to project');
-      move.add(new Option('Move to project…', ''));
+      move.setAttribute('aria-label', 'Mover la búsqueda a un proyecto');
+      move.add(new Option('Mover a proyecto…', ''));
       const currentProject = assignments.get(entry.id);
       projects.filter(p => !p.archived && p.id !== currentProject).forEach(p => move.add(new Option(p.name, p.id)));
       move.onchange = () => { if (move.value) { move.disabled = true; void moveLedgerEntry(entry, move.value).then(ok => { if (!ok) { move.disabled = false; setLedgerStatus($('projectMessage').textContent, 'bad'); } }); } };
       // A search that finds nothing is part of the record too.
-      const nothing = el('button', 'btn sm', 'Found nothing');
-      nothing.title = 'Seal a note that this search found nothing relevant';
-      nothing.addEventListener('click', () => { nothing.disabled = true; void recordLedgerEvent('annotation', '', { projectId: projectAssignments().get(entry.id), note: 'Looked through the results and found nothing relevant.', details: { targetId: entry.id, targetHash: entry.hash } }); });
+      const nothing = el('button', 'btn sm', 'Sin resultados');
+      nothing.title = 'Sellar una nota de que esta búsqueda no encontró nada relevante';
+      nothing.addEventListener('click', () => { nothing.disabled = true; void recordLedgerEvent('annotation', '', { projectId: projectAssignments().get(entry.id), note: 'Revisé los resultados y no encontré nada relevante.', details: { targetId: entry.id, targetHash: entry.hash } }); });
       actions.append(rerun, annotate, nothing, move, remove);
       row.appendChild(actions);
     }
@@ -3502,7 +3510,7 @@ function renderLedger() {
   });
 
   const head = ledgerEntries[ledgerEntries.length - 1].hash.slice(0, 12).toUpperCase();
-  setLedgerStatus(`${visible.length} entries shown · ${ledgerEntries.length} sealed entries across all projects · ledger fingerprint ${head}`, 'good');
+  setLedgerStatus(`Entradas visibles: ${visible.length} · entradas selladas en todos los proyectos: ${ledgerEntries.length} · huella del registro ${head}`, 'good');
 }
 
 async function verifyLedger() {
@@ -3513,16 +3521,16 @@ async function verifyLedger() {
     for (let i = 0; i < ledgerEntries.length; i++) {
       const entry = ledgerEntries[i];
       if (entry.chainIndex !== i + 1 || entry.previousHash !== previousHash)
-        throw new Error(`Chain break detected at entry ${i + 1}. Export the ledger before making changes.`);
+        throw new Error(`Se detectó una ruptura de la cadena en la entrada ${i + 1}. Exporta el registro antes de hacer cambios.`);
       const actual = await sha256Hex(ledgerCanonical(entry));
       if (actual !== entry.hash)
-        throw new Error(`Integrity check failed at entry ${i + 1}. Its sealed contents have changed.`);
+        throw new Error(`Falló la comprobación de integridad en la entrada ${i + 1}. Su contenido sellado ha cambiado.`);
       previousHash = entry.hash;
     }
-    const head = previousHash ? previousHash.slice(0, 12).toUpperCase() : 'EMPTY';
-    setLedgerStatus(`Chain verified · ${ledgerEntries.length} entr${ledgerEntries.length === 1 ? 'y' : 'ies'} · fingerprint ${head}`, 'good');
+    const head = previousHash ? previousHash.slice(0, 12).toUpperCase() : 'VACÍA';
+    setLedgerStatus(`Cadena verificada · ${ledgerEntries.length} entrada${ledgerEntries.length === 1 ? '' : 's'} · huella ${head}`, 'good');
     return true;
-  }).catch(error => setLedgerStatus(error.message || 'The ledger could not be verified.', 'bad'));
+  }).catch(error => setLedgerStatus(error.message || 'No se pudo verificar el registro.', 'bad'));
 }
 
 async function recordLedgerEvent(event, query, context = {}) {
@@ -3540,12 +3548,12 @@ async function recordLedgerEvent(event, query, context = {}) {
       });
     });
     renderLedger();
-    announce(event === 'saved' ? 'Query saved to the local ledger' : 'Search recorded in the local ledger');
+    announce(event === 'saved' ? 'Consulta guardada en el registro local' : 'Búsqueda anotada en el registro local');
     return true;
   }).catch(error => {
     ledgerAvailable = false;
     renderLedger();
-    setLedgerStatus(error.message || 'The search could not be written to local storage.', 'bad');
+    setLedgerStatus(error.message || 'No se pudo guardar la búsqueda en el almacenamiento local.', 'bad');
     return false;
   });
 }
@@ -3559,12 +3567,12 @@ async function removeLedgerEntry(entry) {
       const projectId = projectAssignments().get(current.id);
       await resealLedger(ledgerEntries.filter(e => e.id !== entry.id && e.details?.targetId !== entry.id));
       await appendLedgerEntry({
-        event: 'redaction', projectId, note: 'An entry was removed by the user.',
+        event: 'redaction', projectId, note: 'La persona usuaria quitó una entrada.',
         details: { removedHash: current.hash, removedEvent: current.event, removedAt: new Date().toISOString() }
       });
     });
     renderLedger();
-  }).catch(error => setLedgerStatus(error.message || 'The entry could not be removed.', 'bad'));
+  }).catch(error => setLedgerStatus(error.message || 'No se pudo quitar la entrada.', 'bad'));
 }
 
 async function applyLedgerRetention(recordChange = true) {
@@ -3580,7 +3588,7 @@ async function applyLedgerRetention(recordChange = true) {
     await resealLedger(keep);
     if (recordChange) {
       await appendLedgerEntry({
-        event: 'retention', note: `${removed} expired entr${removed === 1 ? 'y was' : 'ies were'} removed by the retention policy.`,
+        event: 'retention', note: `La política de conservación ${removed === 1 ? 'eliminó 1 entrada vencida' : `eliminó ${removed} entradas vencidas`}.`,
         details: { cutoff: cutoff.toISOString(), removedCount: removed }
       });
     }
@@ -3638,11 +3646,11 @@ async function clearLedger() {
       ledgerEntries = await ledgerGetAll();
       const ids = new Set(visibleLedgerEntries(scope).map(e => e.id));
       await resealLedger(ledgerEntries.filter(e => !ids.has(e.id)));
-      if (scope !== 'all') await appendLedgerEntry({ event: 'redaction', projectId: scope, note: 'Project logs were cleared.', details: { removedCount: ids.size } });
+      if (scope !== 'all') await appendLedgerEntry({ event: 'redaction', projectId: scope, note: 'Se borraron los registros del proyecto.', details: { removedCount: ids.size } });
     });
     renderLedger();
-    announce('Local search ledger cleared');
-  }).catch(error => setLedgerStatus(error.message || 'The ledger could not be cleared.', 'bad'));
+    announce('Registro local de búsquedas borrado');
+  }).catch(error => setLedgerStatus(error.message || 'No se pudo borrar el registro.', 'bad'));
 }
 
 async function initialiseLedger() {
@@ -3661,7 +3669,7 @@ async function initialiseLedger() {
   } catch (error) {
     ledgerAvailable = false;
     renderProjectControls();
-    setLedgerStatus(error.message || 'The local ledger could not be opened.', 'bad');
+    setLedgerStatus(error.message || 'No se pudo abrir el registro local.', 'bad');
     renderLedger();
   }
 }
@@ -3793,7 +3801,7 @@ for (const id of ['startProject', 'activeProject']) {
     e.target.value = activeProjectId;
     if (selected === '__new' || selected === '__manage') return openProjects(selected === '__new');
     await projectAction(async () => {
-      if (!projects.some(p => p.id === selected && !p.archived)) throw new Error('This project is no longer active.');
+      if (!projects.some(p => p.id === selected && !p.archived)) throw new Error('Este proyecto ya no está activo.');
       await ledgerSetPref('activeProject', selected);
       activeProjectId = selected; ledgerProjectId = selected;
     });
@@ -3830,7 +3838,7 @@ function openLedger() {
     await ledgerReady;
     ledgerEntries = await ledgerGetAll();
     renderLedger();
-  }).catch(error => setLedgerStatus(error.message || 'The local ledger could not be refreshed.', 'bad'));
+  }).catch(error => setLedgerStatus(error.message || 'No se pudo actualizar el registro local.', 'bad'));
 }
 function closeLedger() { ledgerBackdrop.classList.remove('visible'); }
 
@@ -3845,15 +3853,15 @@ $('ledgerClear').addEventListener('click', () => {
   const btn = $('ledgerClear');
   if (btn.dataset.confirm === 'true') {
     btn.dataset.confirm = '';
-    btn.textContent = ledgerProjectId === 'all' ? 'Clear all projects’ logs' : 'Clear project logs';
+    btn.textContent = ledgerProjectId === 'all' ? 'Borrar todos los registros' : 'Borrar registros del proyecto';
     return void clearLedger();
   }
   btn.dataset.confirm = 'true';
-  btn.textContent = 'Confirm clear';
+  btn.textContent = 'Confirmar borrado';
   setTimeout(() => {
     if (btn.dataset.confirm === 'true') {
       btn.dataset.confirm = '';
-      btn.textContent = ledgerProjectId === 'all' ? 'Clear all projects’ logs' : 'Clear project logs';
+      btn.textContent = ledgerProjectId === 'all' ? 'Borrar todos los registros' : 'Borrar registros del proyecto';
     }
   }, 5000);
 });
@@ -3863,7 +3871,7 @@ $('ledgerRetention').addEventListener('change', () => {
     await ledgerSetPref('retention', $('ledgerRetention').value);
     await applyLedgerRetention(true);
     renderLedger();
-  }).catch(error => setLedgerStatus(error.message || 'The retention policy could not be saved.', 'bad'));
+  }).catch(error => setLedgerStatus(error.message || 'No se pudo guardar la política de conservación.', 'bad'));
 });
 
 /* Copy */
@@ -3879,8 +3887,8 @@ $('copyBtn').addEventListener('click', async () => {
     document.body.appendChild(ta); ta.select(); document.execCommand('copy');
     document.body.removeChild(ta);
   }
-  btn.textContent = 'Copied';
-  setTimeout(() => { btn.textContent = 'Copy query'; }, 1800);
+  btn.textContent = 'Copiada';
+  setTimeout(() => { btn.textContent = 'Copiar consulta'; }, 1800);
 });
 
 /* Save a deliberate query snapshot without claiming it was performed. */
@@ -3894,8 +3902,8 @@ $('btnSaveLedger').addEventListener('click', () => {
     batch: { index: state.batchIndex + 1, total: batches.length }
   }).then(saved => {
     if (!saved) return;
-    btn.textContent = 'Saved';
-    setTimeout(() => { btn.textContent = 'Save query'; }, 1800);
+    btn.textContent = 'Guardada';
+    setTimeout(() => { btn.textContent = 'Guardar consulta'; }, 1800);
   });
 });
 
@@ -3972,9 +3980,9 @@ function addWindowUnit(d, n, unit) {
 
 function sweepWindows() {
   const start = $('sweepStart').value, end = $('sweepEnd').value;
-  if (!start || !end) return { error: 'Pick a start date and an end date.' };
+  if (!start || !end) return { error: 'Elige una fecha de inicio y una de fin.' };
   const s0 = parseLocalDate(start), e0 = parseLocalDate(end);
-  if (s0 > e0) return { error: 'The start date has to come before the end date.' };
+  if (s0 > e0) return { error: 'La fecha de inicio tiene que ser anterior a la de fin.' };
   const n = Math.max(1, parseInt($('sweepSize').value, 10) || 1);
   const unit = $('sweepUnit').value;
   const wins = [];
@@ -3986,7 +3994,7 @@ function sweepWindows() {
     wins.push({ from: new Date(cur), to: wEnd });
     cur = new Date(wEnd);
     cur.setDate(cur.getDate() + 1);
-    if (wins.length > 366) return { error: 'That makes more than 366 windows. Choose a larger window size.' };
+    if (wins.length > 366) return { error: 'Eso da más de 366 ventanas. Elige un tamaño de ventana mayor.' };
   }
   return { windows: wins };
 }
@@ -4055,7 +4063,7 @@ function openSweepSearch(w, pass) {
   saveSession();
 }
 
-const fmtWin = d => d.toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
+const fmtWin = d => d.toLocaleDateString('es', { month: 'short', day: 'numeric', year: 'numeric' });
 
 function renderSweep() {
   const list = $('sweepList');
@@ -4073,8 +4081,8 @@ function renderSweep() {
   const s = (n, one, many) => `${n} ${n === 1 ? one : many}`;
 
   $('sweepSummary').innerHTML = complete
-    ? `<b>Sweep complete.</b> All ${total} searches have been run: ${s(passes, 'site pass', 'site passes')} in each of ${s(wins.length, 'window', 'windows')}.`
-    : `<b>${done} of ${total}</b> searches run, ${s(passes, 'site pass', 'site passes')} in each of ${s(wins.length, 'window', 'windows')}.`;
+    ? `<b>Barrido completo.</b> Búsquedas ejecutadas: las ${total}. ${s(passes, 'pasada', 'pasadas')} de sitios en cada ventana (${s(wins.length, 'ventana', 'ventanas')}).`
+    : `<b>${done} de ${total}</b> búsquedas ejecutadas; ${s(passes, 'pasada', 'pasadas')} de sitios en cada ventana (${s(wins.length, 'ventana', 'ventanas')}).`;
 
   wins.forEach((w, i) => {
     const keys = Array.from({ length: passes }, (_, p) => winKey(w, p));
@@ -4084,7 +4092,7 @@ function renderSweep() {
     cb.type = 'checkbox';
     cb.checked = rowDone;
     cb.indeterminate = !rowDone && keys.some(k => sweepDone.has(k));
-    cb.setAttribute('aria-label', `Mark window ${i + 1} as searched` + (passes > 1 ? ' in every pass' : ''));
+    cb.setAttribute('aria-label', `Marcar la ventana ${i + 1} como buscada` + (passes > 1 ? ' en todas las pasadas' : ''));
     cb.addEventListener('change', () => {
       keys.forEach(k => cb.checked ? sweepDone.add(k) : sweepDone.delete(k));
       renderSweep();
@@ -4092,14 +4100,14 @@ function renderSweep() {
     });
     row.appendChild(cb);
     row.appendChild(el('span', 'sweep-row-num', String(i + 1)));
-    row.appendChild(el('span', 'sweep-row-dates', `${fmtWin(w.from)} to ${fmtWin(w.to)}`));
+    row.appendChild(el('span', 'sweep-row-dates', `${fmtWin(w.from)} a ${fmtWin(w.to)}`));
     const cells = el('span', 'sweep-cells');
     for (let p = 0; p < passes; p++) {
       const isDone = sweepDone.has(keys[p]);
-      const cell = el('button', 'sweep-cell' + (isDone ? ' done' : ''), passes === 1 ? (isDone ? 'Search again' : 'Search') : String(p + 1));
+      const cell = el('button', 'sweep-cell' + (isDone ? ' done' : ''), passes === 1 ? (isDone ? 'Repetir' : 'Buscar') : String(p + 1));
       cell.type = 'button';
       cell.disabled = !hasQuery;
-      cell.setAttribute('aria-label', `Search window ${i + 1}` + (passes > 1 ? `, site pass ${p + 1} of ${passes}` : '') + (isDone ? ', already run' : ''));
+      cell.setAttribute('aria-label', `Buscar en la ventana ${i + 1}` + (passes > 1 ? `, pasada de sitios ${p + 1} de ${passes}` : '') + (isDone ? ', ya ejecutada' : ''));
       cell.title = cell.getAttribute('aria-label');
       cell.addEventListener('click', () => openSweepSearch(w, p));
       cells.appendChild(cell);
@@ -4110,17 +4118,17 @@ function renderSweep() {
 
   const notes = [];
   if (!hasQuery)
-    notes.push('<strong>There is no query yet.</strong> Add search terms first, because the sweep runs the query you build.');
+    notes.push('<strong>Todavía no hay consulta.</strong> Añade primero los términos de búsqueda, porque el barrido ejecuta la consulta que armes.');
   if (state.operators.some(o => /^(after|before):/.test(o.token)))
-    notes.push('Your own after: and before: filters are replaced by each window&rsquo;s dates.');
+    notes.push('Tus filtros after: y before: se sustituyen por las fechas de cada ventana.');
   if (passes > 1)
-    notes.push(`Your ${allSites().length} sites do not fit in one Google query, so each window has to be searched ${passes} times, once per site pass. The numbered buttons are the passes, and a window counts as done only when all of them are.`);
-  notes.push('Google dates pages from its own index, and those dates shift when pages are edited, so the edges of each window are approximate. Check the date on the page itself before relying on it.');
+    notes.push(`Tus sitios (${allSites().length}) no caben en una sola consulta de Google, así que cada ventana se busca ${passes} veces, una por pasada. Los botones numerados son las pasadas, y una ventana solo cuenta como hecha cuando están todas.`);
+  notes.push('Google fecha las páginas según su propio índice, y esas fechas cambian cuando se editan, así que los límites de cada ventana son aproximados. Comprueba la fecha en la propia página antes de fiarte de ella.');
   $('sweepNote').innerHTML = notes.join('<br><br>');
 
   const next = $('sweepNext');
   next.disabled = !hasQuery || complete;
-  next.textContent = complete ? 'Sweep complete' : 'Open the next search';
+  next.textContent = complete ? 'Barrido completo' : 'Abrir la siguiente búsqueda';
 }
 
 // The sweep begins with the period of the query: "between" leaves both days out, the windows count theirs in. Dates
@@ -4237,48 +4245,48 @@ function restoreSession() {
 
 const TUT_STEPS = [
   {
-    label: 'What it does',
-    heading: 'Precise Google searches you can account for',
+    label: 'Qué hace',
+    heading: 'Búsquedas precisas en Google que puedes justificar',
     content: `
-      <p class="tut-text">QueryForge combines your terms, filters and site lists into a Google query, and describes in plain words what each part does while you build it.</p>
+      <p class="tut-text">QueryForge combina tus términos, filtros y listas de sitios en una consulta de Google, y describe en palabras sencillas qué hace cada parte mientras la armas.</p>
       <div class="tut-example">
-        <span class="hl-muted">deportation OR expulsion </span><span class="hl-op">after:2026-01-01 </span><span class="hl-muted">(</span><span class="hl-site">site:latimes.com</span> <span class="hl-kw">OR</span> <span class="hl-site">site:sfchronicle.com</span><span class="hl-muted">)</span>
+        <span class="hl-muted">deportación OR expulsión </span><span class="hl-op">after:2026-01-01 </span><span class="hl-muted">(</span><span class="hl-site">site:latimes.com</span> <span class="hl-kw">OR</span> <span class="hl-site">site:sfchronicle.com</span><span class="hl-muted">)</span>
       </div>
-      <div class="tut-translation">Find pages mentioning <b>deportation</b> or <b>expulsion</b>, published after <b>2026-01-01</b>, on <b>latimes.com</b> or <b>sfchronicle.com</b>.</div>
-      <p class="tut-tip">Searches open in Google's Web results with Verbatim on, which turns off synonyms, spelling corrections and AI summaries. Queries that use the web address or body text filters open without Verbatim, because Google ignores those filters when it is on.</p>
+      <div class="tut-translation">Buscar páginas que mencionen <b>deportación</b> o <b>expulsión</b>, publicadas después de <b>2026-01-01</b>, en <b>latimes.com</b> o <b>sfchronicle.com</b>.</div>
+      <p class="tut-tip">Las búsquedas se abren en los resultados Web de Google con Verbatim (literal) activado, que desactiva sinónimos, correcciones ortográficas y resúmenes de IA. Las consultas con filtros de dirección web o de cuerpo del texto se abren sin Verbatim, porque Google ignora esos filtros cuando está activado.</p>
     `,
   },
   {
-    label: 'What to look for',
-    heading: 'Answer plain questions',
+    label: 'Qué buscar',
+    heading: 'Responde preguntas sencillas',
     content: `
-      <p class="tut-text">The first card asks which terms must all appear, which terms are interchangeable, whether there is an exact phrase and which period you care about. Under each field you can see the Google syntax your answer becomes.</p>
-      <p class="tut-tip">Rarer filters, such as words in the headline, the web address or the file type, wait under "Narrow it down further" until you need them.</p>
+      <p class="tut-text">La primera tarjeta pregunta qué términos deben aparecer todos, cuáles son intercambiables, si hay una frase exacta y qué periodo te interesa. Bajo cada campo verás la sintaxis de Google en la que se convierte tu respuesta.</p>
+      <p class="tut-tip">Los filtros menos habituales, como palabras en el titular, en la dirección web o el tipo de archivo, esperan en «Acótala más» hasta que los necesites.</p>
     `,
   },
   {
-    label: 'Where to search',
-    heading: 'Search inside a list of sites',
+    label: 'Dónde buscar',
+    heading: 'Busca dentro de una lista de sitios',
     content: `
-      <p class="tut-text">You can limit a search to a list of sites. Load your own list from a published sheet or pasted text, or browse the source databases (Media Cloud, GDELT, Wikidata and official registries) for, say, every newspaper in a country or province.</p>
-      <p class="tut-text">Each source is labelled by how its country was established: asserted by a catalogue, inferred from coverage, or taken from an official registry. A note under the list points out gaps and guesses.</p>
-      <p class="tut-tip">Google reads only the first 32 words of a query, so a long list is split into numbered passes. Each pass is a separate search, and the pass buttons under the query step through them.</p>
+      <p class="tut-text">Puedes limitar una búsqueda a una lista de sitios. Carga tu propia lista desde una hoja publicada o un texto pegado, o explora las bases de fuentes (Media Cloud, GDELT, Wikidata y registros oficiales) para obtener, por ejemplo, todos los periódicos de un país o una provincia.</p>
+      <p class="tut-text">Cada fuente lleva una etiqueta según cómo se estableció su país: declarado por un catálogo, inferido de la cobertura o tomado de un registro oficial. Una nota bajo la lista señala lagunas y suposiciones.</p>
+      <p class="tut-tip">Google solo lee las primeras 32 palabras de una consulta, así que una lista larga se divide en pasadas numeradas. Cada pasada es una búsqueda aparte, y los botones de pasada bajo la consulta permiten recorrerlas.</p>
     `,
   },
   {
-    label: 'Date sweep',
-    heading: 'Cover a period completely',
+    label: 'Barrido de fechas',
+    heading: 'Cubre un periodo por completo',
     content: `
-      <p class="tut-text">A date sweep splits a period into windows of days, weeks or months and runs the query once per window, and once per site pass in each window. The sweep counts as complete only when every pass has been run in every window.</p>
-      <p class="tut-tip">Progress is kept in this browser, so a reload does not lose it.</p>
+      <p class="tut-text">Un barrido de fechas divide un periodo en ventanas de días, semanas o meses y ejecuta la consulta una vez por ventana, y una vez por cada pasada de sitios en cada ventana. El barrido solo cuenta como completo cuando todas las pasadas se han ejecutado en todas las ventanas.</p>
+      <p class="tut-tip">El progreso se guarda en este navegador, así que no se pierde al recargar.</p>
     `,
   },
   {
-    label: 'Search ledger',
-    heading: 'A record of what you searched',
+    label: 'Registro de búsquedas',
+    heading: 'Constancia de lo que buscaste',
     content: `
-      <p class="tut-text">Every query you save or run is recorded in the search ledger, filed under the current project. Entries are chained by hash so that later edits or gaps can be detected, and the ledger can be exported as JSONL or CSV for your methodology notes.</p>
-      <p class="tut-tip">The ledger lives only in this browser. Export it when you need a lasting copy.</p>
+      <p class="tut-text">Cada consulta que guardas o ejecutas queda en el registro de búsquedas, dentro del proyecto actual. Las entradas se encadenan con hashes para detectar cambios o huecos posteriores, y el registro se puede exportar como JSONL o CSV para tus notas de metodología.</p>
+      <p class="tut-tip">El registro vive solo en este navegador. Expórtalo cuando necesites una copia duradera.</p>
     `,
   },
 ];
@@ -4296,7 +4304,7 @@ function renderTutStep() {
   const isLast = tutStep === TUT_STEPS.length - 1;
 
   tutBody.innerHTML = `
-    <div class="tut-step-label">${escHTML(step.label)}, ${tutStep + 1} of ${TUT_STEPS.length}</div>
+    <div class="tut-step-label">${escHTML(step.label)}, ${tutStep + 1} de ${TUT_STEPS.length}</div>
     <div class="tut-heading" id="tutHeading">${escHTML(step.heading)}</div>
     ${step.content}
   `;
@@ -4309,7 +4317,7 @@ function renderTutStep() {
   });
 
   tutPrev.disabled = tutStep === 0;
-  tutNext.textContent = isLast ? 'Close the guide' : 'Next';
+  tutNext.textContent = isLast ? 'Cerrar la guía' : 'Siguiente';
 }
 
 function openTutorial() {
@@ -4386,7 +4394,7 @@ if (restored) {
   if (state.groups.length) $('step0').open = true;
   if (state.extraSites.length) $('step3').open = true;
   chooseMode('advanced');
-  announce('Your previous session was restored');
+  announce('Se restauró tu sesión anterior');
 } else {
   chooseMode('start');
 }

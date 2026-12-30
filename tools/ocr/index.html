@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Text Reader · Investigations Lab</title>
+<title>Lector de texto · Investigations Lab</title>
 <script src="../shared/kit-context.js" data-tool="ocr" defer></script>
 <link rel="stylesheet" href="../shared/toolkit.css">
 <style>
@@ -33,44 +33,44 @@
 <body>
 <div class="app">
   <header class="bar">
-    <button class="brand" id="brand" type="button" title="Add other files"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 6V2h4M14 2h4v4M18 14v4h-4M6 18H2v-4M6 7h8M10 7v7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><b>Investigations Lab</b><span>Text Reader</span></button>
+    <button class="brand" id="brand" type="button" title="Añadir otros archivos"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 6V2h4M14 2h4v4M18 14v4h-4M6 18H2v-4M6 7h8M10 7v7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><b>Investigations Lab</b><span>Lector de texto</span></button>
     <div class="sp"></div>
-    <button class="btn" type="button" id="more" hidden>Add files</button>
+    <button class="btn" type="button" id="more" hidden>Añadir archivos</button>
   </header>
   <section class="screen wrap" id="scr-in">
     <div class="imp">
       <div>
-        <h1>Read the text in scans, signs and screenshots</h1>
-        <p class="lede">Add photos or scanned PDFs and the tool writes out the text beside the picture, so you can check and correct it. Your files stay in this browser.</p>
-        <div class="drop" id="drop"><strong>Drop images or PDFs here</strong><span class="muted">or</span><button class="btn pri" type="button" id="pick">Choose files</button><input type="file" id="file" accept="image/*,.pdf" multiple hidden></div>
+        <h1>Lee el texto de documentos escaneados, carteles y capturas de pantalla</h1>
+        <p class="lede">Añade fotos o PDF escaneados y la herramienta escribe el texto junto a la imagen, para que puedas revisarlo y corregirlo. Tus archivos se quedan en este navegador.</p>
+        <div class="drop" id="drop"><strong>Suelta imágenes o PDF aquí</strong><span class="muted">o</span><button class="btn pri" type="button" id="pick">Elegir archivos</button><input type="file" id="file" accept="image/*,.pdf" multiple hidden></div>
         <p class="imp-msg err" id="msg" role="status" hidden></p>
-        <p class="note">It reads printed text. Handwriting, decorated lettering, and text that is blurred, curved or at an angle come out wrong or not at all, and it can write plausible words that are not there. Check names, numbers and dates against the picture every time.</p>
-        <details class="fmt-d"><summary>What gets downloaded, and what is kept</summary><p>The first time, the page fetches the reader and one small file per language from jsDelivr. The browser keeps them. jsDelivr does not receive your files.</p></details>
+        <p class="note">Lee texto impreso. La escritura a mano, las letras decorativas y el texto borroso, curvo o inclinado salen mal o no salen, y puede escribir palabras verosímiles que no están. Coteja siempre nombres, números y fechas con la imagen.</p>
+        <details class="fmt-d"><summary>Qué se descarga y qué se conserva</summary><p>La primera vez, la página descarga desde jsDelivr el lector y un pequeño archivo por idioma. El navegador los guarda. jsDelivr no recibe tus archivos.</p></details>
       </div>
-      <aside class="imp-side"><h2 class="eyebrow">Or start with an example</h2>
-        <div class="sample own"><span class="badge">2 pages · Example</span><strong>A letter from Korea, 1950</strong><span class="muted">The US ambassador tells Washington what was decided about refugees who come near the American lines. The copy is worn, and stamps cover some of the words.</span>
-          <div class="row"><a class="btn pri" href="../learn/?ocr" target="_top">Learn it step by step</a><button class="btn" type="button" id="sample">Try it on your own</button></div>
-          <span class="hint">Letter: US Embassy in Korea, 26 July 1950, public domain. <a href="https://commons.wikimedia.org/wiki/File:No_Gun_Ri_06a_-_Muccio_letter_26_July_-_Decision_to_shoot_refugees.png" target="_blank" rel="noopener">Page 1</a> and <a href="https://commons.wikimedia.org/wiki/File:No_Gun_Ri_06b_-_Muccio_letter_26_July_-_Decision_to_shoot_refugees.png" target="_blank" rel="noopener">page 2</a> on Wikimedia Commons, made smaller</span></div>
+      <aside class="imp-side"><h2 class="eyebrow">O empieza con un ejemplo</h2>
+        <div class="sample own"><span class="badge">2 páginas · Ejemplo</span><strong>Una carta desde Corea, 1950</strong><span class="muted">El embajador de Estados Unidos informa a Washington de lo decidido sobre los refugiados que se acerquen a las líneas estadounidenses. La copia está gastada y algunos sellos tapan palabras. La carta está en inglés.</span>
+          <div class="row"><a class="btn pri" href="../learn/?ocr" target="_top">Apréndelo paso a paso</a><button class="btn" type="button" id="sample">Probarlo por tu cuenta</button></div>
+          <span class="hint">Carta: Embajada de Estados Unidos en Corea, 26 de julio de 1950, dominio público. <a href="https://commons.wikimedia.org/wiki/File:No_Gun_Ri_06a_-_Muccio_letter_26_July_-_Decision_to_shoot_refugees.png" target="_blank" rel="noopener">Página 1</a> y <a href="https://commons.wikimedia.org/wiki/File:No_Gun_Ri_06b_-_Muccio_letter_26_July_-_Decision_to_shoot_refugees.png" target="_blank" rel="noopener">página 2</a> en Wikimedia Commons, reducidas de tamaño</span></div>
       </aside>
     </div>
   </section>
   <section class="screen" id="scr-work" hidden>
     <div class="exp">
-      <aside class="side" data-phone="Pages" aria-label="Pages">
-        <div class="fsec"><h3 class="fsec-h">Pages <span class="cnt" id="count"></span></h3><div class="pgs" id="pages"></div></div>
+      <aside class="side" data-phone="Páginas" aria-label="Páginas">
+        <div class="fsec"><h3 class="fsec-h">Páginas <span class="cnt" id="count"></span></h3><div class="pgs" id="pages"></div></div>
       </aside>
       <main class="main">
         <p class="headline" id="headline"></p>
         <div class="readbar">
-          <label class="fld"><span>Language of the text</span><select id="l1" aria-describedby="lhint"></select></label>
-          <label class="fld"><span>Also in the text</span><select id="l2"></select></label>
-          <button class="btn pri" type="button" id="read">Read this page</button><button class="btn" type="button" id="add" hidden>Add this part to the text</button><button class="btn" type="button" id="readAll" hidden>Read all pages</button><button class="btn" type="button" id="stop" hidden>Stop</button>
-          <p class="hint" id="lhint">Choose only the languages that are there. A wrong one adds mistakes.</p>
+          <label class="fld"><span>Idioma del texto</span><select id="l1" aria-describedby="lhint"></select></label>
+          <label class="fld"><span>También en el texto</span><select id="l2"></select></label>
+          <button class="btn pri" type="button" id="read">Leer esta página</button><button class="btn" type="button" id="add" hidden>Añadir esta parte al texto</button><button class="btn" type="button" id="readAll" hidden>Leer todas las páginas</button><button class="btn" type="button" id="stop" hidden>Detener</button>
+          <p class="hint" id="lhint">Elige solo los idiomas que aparecen. Uno equivocado añade errores.</p>
         </div>
         <div class="prog" id="prog" hidden><i></i></div><p class="hint" id="status" role="status" aria-live="polite"></p>
         <div class="pair">
-          <section class="card"><header class="card-h"><div><h3>Picture</h3><p class="sub">Drag a box to read only that part. Marked words are the ones the reader was least sure of. Click a word to find it in the text.</p></div><div class="ctl"><button class="btn sm" type="button" id="box" aria-pressed="false">Draw a box</button><button class="btn sm" type="button" id="turn">Turn</button><button class="btn sm" type="button" id="whole" hidden>Use the whole page</button></div></header><div class="view" id="view"><canvas id="cv"></canvas><svg id="ov" preserveAspectRatio="none" aria-hidden="true"></svg></div></section>
-          <section class="card"><header class="card-h"><div><h3>Text</h3><p class="sub" id="tsub">Not read yet.</p></div><div class="ctl"><button class="btn sm" type="button" id="toTr" disabled>Translate</button><button class="btn sm" type="button" id="toRag" disabled>Search with B-RAG</button><button class="btn sm" type="button" id="save" disabled>Download (.txt)</button></div></header><div class="marks"><button class="btn sm" type="button" id="next" hidden>Next marked word</button><span class="hint" id="where"></span></div><canvas id="line" aria-hidden="true" hidden></canvas><textarea id="text" dir="auto" aria-label="Text on this page" spellcheck="false" readonly></textarea></section>
+          <section class="card"><header class="card-h"><div><h3>Imagen</h3><p class="sub">Arrastra un recuadro para leer solo esa parte. Las palabras marcadas son las que el lector reconoció con menos seguridad. Haz clic en una palabra para encontrarla en el texto.</p></div><div class="ctl"><button class="btn sm" type="button" id="box" aria-pressed="false">Dibujar recuadro</button><button class="btn sm" type="button" id="turn">Girar</button><button class="btn sm" type="button" id="whole" hidden>Usar toda la página</button></div></header><div class="view" id="view"><canvas id="cv"></canvas><svg id="ov" preserveAspectRatio="none" aria-hidden="true"></svg></div></section>
+          <section class="card"><header class="card-h"><div><h3>Texto</h3><p class="sub" id="tsub">Aún sin leer.</p></div><div class="ctl"><button class="btn sm" type="button" id="toTr" disabled>Traducir</button><button class="btn sm" type="button" id="toRag" disabled>Buscar con B-RAG</button><button class="btn sm" type="button" id="save" disabled>Descargar (.txt)</button></div></header><div class="marks"><button class="btn sm" type="button" id="next" hidden>Siguiente palabra marcada</button><span class="hint" id="where"></span></div><canvas id="line" aria-hidden="true" hidden></canvas><textarea id="text" dir="auto" aria-label="Texto de esta página" spellcheck="false" readonly></textarea></section>
         </div>
       </main>
     </div>

@@ -28,14 +28,14 @@ let gen = 0, queue = Promise.resolve(), scanErr = "";
 let msPer = 0, done = 0;
 let wantPlay = false, drawnT = -1, unchecked = -1, held = 0, dirty = true, onScreen = null;
 
-const downloading = () => arrived ? `Getting the models ready: ${Math.round(arrived)} of about ${SIZE_MB[who()]} MB.` : "Getting the models ready.";
+const downloading = () => arrived ? `Preparando los modelos: ${Math.round(arrived)} de unos ${SIZE_MB[who()]} MB.` : "Preparando los modelos.";
 const status = (msg, live = "polite") => { const el = $("#status"); el.ariaLive = live; el.textContent = msg; }; // "off": screen readers stay quiet
 const fmtTime = (s) => {
   if (!Number.isFinite(s)) return "0:00";
   const m = Math.floor(s / 60), r = String(Math.floor(s % 60)).padStart(2, "0");
   return m >= 60 ? `${Math.floor(m / 60)}:${String(m % 60).padStart(2, "0")}:${r}` : `${m}:${r}`;
 };
-const roughly = (s) => (s < 50 ? `about ${Math.max(5, Math.ceil(s / 5) * 5)} seconds` : s < 90 ? "about a minute" : `about ${Math.round(s / 60)} minutes`);
+const roughly = (s) => (s < 50 ? `unos ${Math.max(5, Math.ceil(s / 5) * 5)} segundos` : s < 90 ? "un minuto, aproximadamente" : `unos ${Math.round(s / 60)} minutos`);
 // The size of the kept pictures, and of the screen from the start, so that nothing jumps when the first one is ready.
 const shownSize = () => { const sc = Math.min(1, MAX_SIDE / Math.max(meta.w, meta.h)); return [Math.round(meta.w * sc), Math.round(meta.h * sc)]; };
 const sampleAt = (t) => Math.min(samples.length - 1, Math.floor(t * fps + 1e-6));
@@ -47,8 +47,8 @@ const canWatch = () => modelState === "ready" && meta?.w > 0 && !scanErr;
 /* ─── Preparing the video ─── */
 function seekTo(v, t) {
   return new Promise((ok, bad) => {
-    const timer = setTimeout(() => end(bad, new Error("the browser could not read this part of the video")), 20000);
-    const onSeeked = () => end(ok), onError = () => end(bad, new Error("the browser could not read the video"));
+    const timer = setTimeout(() => end(bad, new Error("el navegador no pudo leer esta parte del video")), 20000);
+    const onSeeked = () => end(ok), onError = () => end(bad, new Error("el navegador no pudo leer el video"));
     const end = (f, x) => { clearTimeout(timer); v.removeEventListener("seeked", onSeeked); v.removeEventListener("error", onError); f(x); };
     v.addEventListener("seeked", onSeeked); v.addEventListener("error", onError);
     v.currentTime = t;
@@ -183,7 +183,7 @@ async function still(i) {
 function stop(err) {
   console.error(err);
   wantPlay = false; video.pause(); blank();
-  status(`This picture could not be covered, so it stays hidden: ${err.message}`);
+  status(`No se pudo cubrir esta imagen, así que sigue oculta: ${err.message}`);
 }
 
 // The checked pictures that are needed around picture k before anything there may be shown.
@@ -203,7 +203,7 @@ function loop() {
   const t = video.currentTime, k = sampleAt(t);
   if (ready1(k)) {
     try { if (t !== drawnT || dirty) draw(t, k); } catch (err) { stop(err); return; }
-    if (wantPlay && video.paused && !video.ended && runsThrough(k)) video.play().catch((e) => { wantPlay = false; render(); status(`The video could not be played: ${e.message}`); });
+    if (wantPlay && video.paused && !video.ended && runsThrough(k)) video.play().catch((e) => { wantPlay = false; render(); status(`No se pudo reproducir el video: ${e.message}`); });
   } else {
     if (!video.paused) video.pause(); // the last covered picture stays up while we wait
     $("#veil").hidden = false;
@@ -229,17 +229,17 @@ function render() {
   for (const b of $("#nav").querySelectorAll("button")) if (b.dataset.go === "work") b.disabled = !canWatch();
   renderCheck();
   renderHeadline();
-  $("#play").textContent = wantPlay ? "Pause" : "Play";
+  $("#play").textContent = wantPlay ? "Pausar" : "Reproducir";
   $("#prog").value = samples.length ? done / samples.length : 0;
   $("#progText").textContent = progress();
 }
 
 function progress() {
   if (!samples.length) return "";
-  if (done === samples.length) return "The whole video is ready to watch.";
-  return `${Math.floor((100 * done) / samples.length)}% of the video is ready` +
-    (msPer ? `, and the rest should take ${roughly(((samples.length - done) * msPer) / 1000)}.` : ".") +
-    " You can press Play now. The video starts by itself as soon as it should be able to run to the end without stopping.";
+  if (done === samples.length) return "Todo el video está listo para mirar.";
+  return `${Math.floor((100 * done) / samples.length)} % del video está listo` +
+    (msPer ? `, y el resto debería tardar ${roughly(((samples.length - done) * msPer) / 1000)}.` : ".") +
+    " Ya puedes pulsar Reproducir. El video empezará solo en cuanto pueda llegar hasta el final sin detenerse.";
 }
 
 /* ─── 1. Bring in ─── */
@@ -248,10 +248,10 @@ function impError(msg) { const el = $("#impMsg"); el.textContent = msg; el.hidde
 function openFile(f) {
   if (STALE) return; // the reason is already on the screen
   if (!f.type.startsWith("video/") && !/\.(mp4|m4v|mov|webm|mkv|ogv|avi)$/i.test(f.name)) {
-    impError(`${f.name} does not look like a video. Please choose an MP4, MOV or WebM file.`);
+    impError(`${f.name} no parece un video. Elige un archivo MP4, MOV o WebM.`);
     return;
   }
-  if (!notesSaved && notes.length && !confirm("Your notes on the last video have not been saved. Open another one and lose them?")) return;
+  if (!notesSaved && notes.length && !confirm("No has guardado las notas del último video. ¿Abrir otro y perderlas?")) return;
   impError("");
   file = f; notes = []; notesSaved = true; renderNotes(); meta = null;
   restart();
@@ -287,7 +287,7 @@ function renderNotes() {
   $("#notes").replaceChildren(...notes.map((n) => {
     const li = document.createElement("li"), go = document.createElement("button"), text = document.createElement("span"), del = document.createElement("button");
     li.style.cssText = "display:grid;grid-template-columns:70px minmax(0,1fr) auto;gap:10px;padding:8px 14px;border-top:1px solid var(--line)";
-    go.type = del.type = "button"; go.className = del.className = "lnk"; go.textContent = fmtTime(n.t); go.title = "Go to this moment"; del.textContent = "Delete"; text.textContent = n.text; text.style.overflowWrap = "anywhere";
+    go.type = del.type = "button"; go.className = del.className = "lnk"; go.textContent = fmtTime(n.t); go.title = "Ir a este momento"; del.textContent = "Eliminar"; text.textContent = n.text; text.style.overflowWrap = "anywhere";
     go.onclick = () => { wantPlay = false; video.pause(); blank(); video.currentTime = n.t; render(); };
     del.onclick = () => { notes = notes.filter((x) => x !== n); renderNotes(); };
     li.append(go, text, del); return li;
@@ -297,11 +297,11 @@ $("#noteForm").addEventListener("submit", (e) => {
   e.preventDefault();
   const text = $("#noteText").value.trim(); if (!text || !file) return;
   notes.push({ t: video.currentTime, text }); notes.sort((a, b) => a.t - b.t); notesSaved = false;
-  $("#noteText").value = ""; renderNotes(); status(`Noted at ${fmtTime(video.currentTime)}.`);
+  $("#noteText").value = ""; renderNotes(); status(`Nota añadida en ${fmtTime(video.currentTime)}.`);
 });
 $("#notesCsv").addEventListener("click", () => {
   const cell = (v) => `"${String(v).replace(/^[=+\-@]/, "'$&").replace(/"/g, '""')}"`;
-  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["\ufeff" + [["Video", "Time", "Seconds", "Note"], ...notes.map((n) => [file.name, fmtTime(n.t), n.t.toFixed(2), n.text])].map((r) => r.map(cell).join(",")).join("\r\n")], { type: "text/csv" }));
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["\ufeff" + [["Video", "Tiempo", "Segundos", "Nota"], ...notes.map((n) => [file.name, fmtTime(n.t), n.t.toFixed(2), n.text])].map((r) => r.map(cell).join(",")).join("\r\n")], { type: "text/csv" }));
   a.download = "video-notes.csv"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); notesSaved = true;
 });
 addEventListener("beforeunload", (e) => { if (!notesSaved && notes.length) e.preventDefault(); });
@@ -317,25 +317,25 @@ function renderCheck() {
   for (const m of $("#who").querySelectorAll(".mode")) m.classList.toggle("on", m.firstElementChild.checked);
   $("#poses").hidden = $("#mostOpts").hidden = hurt;
   $("#care").hidden = !hurt;
-  $("#whoText").textContent = hurt ? "Only people who look hurt or dead are covered, and everyone else stays visible."
-    : "Everyone is covered, apart from people in the postures you untick here.";
+  $("#whoText").textContent = hurt ? "Solo se cubre a quienes parezcan heridos o muertos; los demás siguen visibles."
+    : "Se cubre a todos, salvo a quienes estén en las posturas que desmarques aquí.";
   if (!file) return;
   $("#ckTitle").textContent = file.name;
   const list = [], ck = (cls, text) => list.push([cls, text]);
-  if (meta?.error === "length") ck("bad", "This video does not say how long it is, so it cannot be prepared. Converting it to MP4 (H.264) and opening it again should help.");
-  else if (meta?.error || meta?.w === 0) ck("bad", "This browser cannot play the file, or it has no picture. Converting it to MP4 (H.264) and opening it again should help.");
-  else if (!meta) ck("warn", "Reading the video.");
+  if (meta?.error === "length") ck("bad", "Este video no indica cuánto dura, así que no se puede preparar. Convertirlo a MP4 (H.264) y abrirlo de nuevo debería ayudar.");
+  else if (meta?.error || meta?.w === 0) ck("bad", "Este navegador no puede reproducir el archivo, o no tiene imagen. Convertirlo a MP4 (H.264) y abrirlo de nuevo debería ayudar.");
+  else if (!meta) ck("warn", "Leyendo el video.");
   else {
     const small = meta.h < 300;
-    ck(small ? "warn" : "ok", `The video is ${fmtTime(meta.dur)} long and its picture is ${meta.w} × ${meta.h} pixels.` +
-      (small ? " People look small at this size, and small people are the ones the models miss most often." : ""));
+    ck(small ? "warn" : "ok", `El video dura ${fmtTime(meta.dur)} y su imagen es de ${meta.w} × ${meta.h} píxeles.` +
+      (small ? " A este tamaño las personas se ven pequeñas, y esas son las que los modelos pasan por alto con más frecuencia." : ""));
   }
-  if (modelState === "error") ck("bad", `The models could not be loaded (${modelErr}). Please reload the page to try again.`);
-  else if (modelState === "loading") ck("warn", `${downloading()} This takes a little while the first time you use them.`);
-  else if (LEARN) ck("ok", "This example shows what the models found in this film. With your own video they run on your device.");
-  else if (M.device === "webgpu") ck("ok", "The models are ready and running on your graphics card.");
-  else ck("warn", "The models are ready, but this browser cannot use your graphics card, so preparing the video will be very slow. A recent version of Chrome or Edge should be much faster.");
-  if (scanErr) ck("bad", `Preparing the video stopped, so nothing is shown: ${scanErr}. Changing an option or opening the video again will start over.`);
+  if (modelState === "error") ck("bad", `No se pudieron cargar los modelos (${modelErr}). Recarga la página para intentarlo de nuevo.`);
+  else if (modelState === "loading") ck("warn", `${downloading()} La primera vez que los usas, esto tarda un poco.`);
+  else if (LEARN) ck("ok", "Este ejemplo muestra lo que los modelos encontraron en esta película. Con tu propio video, se ejecutan en tu dispositivo.");
+  else if (M.device === "webgpu") ck("ok", "Los modelos están listos y se ejecutan en tu tarjeta gráfica.");
+  else ck("warn", "Los modelos están listos, pero este navegador no puede usar tu tarjeta gráfica, así que preparar el video será muy lento. Con una versión reciente de Chrome o Edge debería ser mucho más rápido.");
+  if (scanErr) ck("bad", `La preparación del video se detuvo, así que no se muestra nada: ${scanErr}. Si cambias una opción o abres el video de nuevo, volverá a empezar.`);
   else if (samples.length) ck(done === samples.length ? "ok" : "warn", progress());
   $("#checks").replaceChildren(...list.map(([cls, text]) => {
     const li = document.createElement("li"), ic = document.createElement("span"), tx = document.createElement("span");
@@ -345,8 +345,8 @@ function renderCheck() {
     return li;
   }));
   $("#watchBtn").disabled = !canWatch();
-  $("#watchHint").textContent = canWatch() ? "The video opens paused and blurred, so you can begin whenever you feel ready."
-    : modelState === "loading" ? "The models are getting ready." : "Please look at the notes about your video first.";
+  $("#watchHint").textContent = canWatch() ? "El video se abre en pausa y difuminado, para que empieces cuando sientas que puedes."
+    : modelState === "loading" ? "Los modelos se están preparando." : "Primero revisa las notas sobre tu video.";
 }
 for (const id of ["fps", "trace", "th"]) $(`#${id}`).addEventListener("change", restart);
 $("#who").addEventListener("change", ready);
@@ -355,19 +355,19 @@ $("#th").addEventListener("input", (e) => { $("#thV").textContent = Number(e.tar
 /* ─── 3. Watch ─── */
 function renderHeadline() {
   const el = $("#headline");
-  if (scanErr) { el.textContent = `Preparing the video stopped, so nothing is shown: ${scanErr}.`; return; }
-  if (!onScreen) { el.textContent = "The screen stays dark until the people in this part of the video have been covered."; return; }
+  if (scanErr) { el.textContent = `La preparación del video se detuvo, así que no se muestra nada: ${scanErr}.`; return; }
+  if (!onScreen) { el.textContent = "La pantalla permanece oscura hasta que las personas de esta parte del video estén cubiertas."; return; }
   const { found, covered, areas } = onScreen, b = document.createElement("b");
   if (who() === "hurt") { // counts what is on the screen, because the models often mark one person more than once
     b.textContent = areas;
-    if (areas) el.replaceChildren(b, ` ${areas === 1 ? "area is" : "areas are"} covered in this picture because someone there may be hurt.`);
-    else el.textContent = "The models did not see anyone hurt in this picture.";
+    if (areas) el.replaceChildren(b, ` ${areas === 1 ? "zona está cubierta" : "zonas están cubiertas"} en esta imagen porque puede que haya alguien herido.`);
+    else el.textContent = "Los modelos no vieron a nadie herido en esta imagen.";
     return;
   }
   b.textContent = covered;
   el.replaceChildren(b, found === covered
-    ? ` ${covered === 1 ? "person is" : "people are"} covered in this picture.`
-    : ` of the ${found} people found in this picture ${covered === 1 ? "is" : "are"} covered, and the rest seem to be in a posture you chose to leave visible.`);
+    ? ` ${covered === 1 ? "persona está cubierta" : "personas están cubiertas"} en esta imagen.`
+    : ` de las ${found} personas encontradas en esta imagen ${covered === 1 ? "está cubierta" : "están cubiertas"}, y las demás parecen estar en una postura que decidiste dejar visible.`);
 }
 
 $("#play").addEventListener("click", () => {
@@ -407,18 +407,18 @@ async function ready() {
     }));
     if (want !== who()) return; // the choice changed meanwhile, and that change has its own call
     modelState = "ready";
-    status("The models are ready.");
+    status("Los modelos están listos.");
   } catch (err) {
     if (want !== who()) return;
     console.error(err);
     modelState = "error"; modelErr = err.message || String(err);
-    status("The models could not be loaded.");
+    status("No se pudieron cargar los modelos.");
   }
   restart();
 }
 if (STALE) {
   $("#pick").disabled = true;
-  impError("Please open this page in Chrome or Edge on a computer. In Safari, and in every browser on an iPhone or iPad, the picture can get stuck while the video moves on, so you might miss something important without knowing it.");
+  impError("Abre esta página en Chrome o Edge en una computadora. En Safari, y en cualquier navegador de un iPhone o iPad, la imagen puede quedarse fija mientras el video avanza, y podrías perderte algo importante sin darte cuenta.");
 } else ready();
 // For the example: the picture on the screen is the one at this moment, covered with the settings of now.
 if (LEARN) window.kitLearn = { ready: () => !!onScreen && !dirty && !video.seeking && drawnT === video.currentTime && $("#veil").hidden };

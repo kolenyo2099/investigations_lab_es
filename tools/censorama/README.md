@@ -1,76 +1,76 @@
 # Censorama
 
-Plays a video with the people who look hurt or dead covered and everything else left visible, so investigators can follow what happens in distressing footage with less exposure. It runs entirely in the browser: the video is read on the device and never uploaded. The models come from Hugging Face and transformers.js comes from jsDelivr, and everything else is served from this folder. It is a viewing aid, not an anonymisation tool, and it cannot save a covered copy.
+Reproduce un video cubriendo a las personas que parecen heridas o muertas y dejando visible todo lo demás, para que quienes investigan puedan seguir lo que pasa en imágenes angustiantes con menos exposición. Funciona por completo en el navegador: el video se lee en el dispositivo y nunca se sube. Los modelos vienen de Hugging Face y transformers.js viene de jsDelivr; todo lo demás se sirve desde esta carpeta. Es una ayuda para mirar, no una herramienta de anonimización, y no puede guardar una copia cubierta.
 
-## The two ways of covering
+## Las dos formas de cubrir
 
-- **Only people who look hurt or dead** (the default). Grounding DINO tiny finds the people, and a YOLO26 detector trained only on hurt people looks at the whole picture. A DINOv2 classifier then judges each person who was found, and also each place where the detector had only a faint suspicion. Someone is covered if the classifier thinks they may be hurt, or if the detector is sure enough by itself. Each cover follows the outline of the person (SAM 2.1 tiny), and falls back to the plain box when the outline is doubtful. Two settings, which the viewer can switch while watching, decide how sure that must be: the careful one is the default and covers anyone who might be hurt, and the lighter one covers only the people who clearly look hurt. Both use the same models with different cut-offs, so switching does not prepare the video again.
-- **Everyone, apart from some postures**. Everyone who is found gets a cover that follows their outline (SAM 2.1 tiny), unless a second DINOv2 classifier is very sure of a posture the viewer has unticked. This is the more careful choice.
+- **Solo a quienes parezcan heridos o muertos** (por defecto). Grounding DINO tiny encuentra a las personas, y un detector YOLO26 entrenado solo con personas heridas mira la imagen entera. Luego un clasificador DINOv2 juzga a cada persona encontrada, y también cada lugar donde el detector solo tuvo una leve sospecha. Se cubre a alguien si el clasificador cree que puede estar herido, o si el detector está bastante seguro por sí solo. Cada cobertura sigue la silueta de la persona (SAM 2.1 tiny), y recurre al rectángulo simple cuando la silueta es dudosa. Dos ajustes, que se pueden cambiar mientras se mira, deciden cuánta seguridad hace falta: el precavido es el predeterminado y cubre a cualquiera que pueda estar herido, y el ligero cubre solo a quienes claramente parezcan heridos. Ambos usan los mismos modelos con distintos umbrales, así que cambiar no obliga a preparar el video de nuevo.
+- **A todos, salvo en algunas posturas**. Toda persona encontrada recibe una cobertura que sigue su silueta (SAM 2.1 tiny), a menos que un segundo clasificador DINOv2 esté muy seguro de una postura que hayas desmarcado. Es la opción más precavida.
 
-The models are too slow to run live, so the page checks the video ahead of the viewer, 4 pictures a second by default. The video itself plays at its own speed, and starts once it should be able to run to the end without waiting. On an Apple M4 Max, a 26-second clip took 50 seconds to prepare in Chrome with the default choices. Pictures with many people take longer, above all with the second way of covering, which can need several seconds for one picture of a large crowd. The page and the browser's graphics process together used about 4 GB of memory on that Mac, and computers with less memory have not been tried.
+Los modelos son demasiado lentos para ejecutarse en directo, así que la página analiza el video por delante de quien mira, 4 imágenes por segundo por defecto. El video se reproduce a su velocidad y empieza cuando debería poder llegar al final sin esperas. En un Apple M4 Max, un fragmento de 26 segundos tardó 50 segundos en prepararse en Chrome con las opciones predeterminadas. Las imágenes con muchas personas tardan más, sobre todo con la segunda forma de cubrir, que puede necesitar varios segundos para una sola imagen de una multitud. La página y el proceso gráfico del navegador usaron juntos unos 4 GB de memoria en esa Mac, y no se han probado computadoras con menos memoria.
 
-## How it fails closed
+## Cómo falla sin mostrar nada
 
-Neither `<video>` element is ever visible. A picture of the video is drawn together with the covers of the checked pictures on both sides of it and of their neighbours, in one step, and only when all of those have been processed. The pictures in between have not been checked themselves. If one looks like neither of the checked pictures around it, for example after a cut, the nearest checked picture is shown in its place. Someone who enters and leaves the picture between two checks, within a quarter of a second, can still be seen. Seeking, changing a detection option, an unusable model result or any other error turns the screen black. The whole picture also starts out blurred. Browsers that cannot blur inside a canvas get the same blur from the page's styling instead.
+Ninguno de los dos elementos `<video>` es visible nunca. Una imagen del video se dibuja junto con las coberturas de las imágenes analizadas a ambos lados y de sus vecinas, en un solo paso, y solo cuando todas ellas se han procesado. Las imágenes intermedias no se han analizado. Si una no se parece a ninguna de las analizadas a su alrededor, por ejemplo tras un corte, se muestra en su lugar la imagen analizada más cercana. Alguien que entre y salga del cuadro entre dos análisis, en un cuarto de segundo, puede llegar a verse. Saltar a otro punto, cambiar una opción de detección, un resultado inservible del modelo o cualquier otro error dejan la pantalla en negro. Además, toda la imagen empieza difuminada. Los navegadores que no pueden difuminar dentro de un canvas obtienen el mismo difuminado con los estilos de la página.
 
-The page does not open videos in Safari, or in any browser on an iPhone or iPad, because they all share its engine. After about half a minute, that engine still reports every seek as finished but hands over the same old picture (seen in macOS 26.7.3), so a viewer would miss what happens. The models themselves gave nearly the same answers there.
+La página no abre videos en Safari, ni en ningún navegador de un iPhone o iPad, porque todos comparten su motor. Pasado medio minuto aproximadamente, ese motor sigue informando cada salto como terminado pero entrega la misma imagen antigua (visto en macOS 26.7.3), de modo que quien mira se perdería lo que pasa. Los modelos en sí dieron allí casi las mismas respuestas.
 
-A model can also run without any error on some graphics cards and still return nonsense, which would look just like "nobody here". So each time the page loads, the models first look at `check.png`, a NASA portrait of the astronaut Eileen Collins, and the page refuses to continue unless their answers match the `check` lists in `hurt.json` and `posture.json`. After changing a model, load it in the page, run `(await import("./models.js")).look("hurt")` (or `"most"`) in the console, and put the new answers in that list.
+En algunas tarjetas gráficas un modelo puede además ejecutarse sin ningún error y aun así devolver disparates, que se verían igual que «aquí no hay nadie». Por eso, cada vez que se carga la página, los modelos miran primero `check.png`, un retrato de la NASA de la astronauta Eileen Collins, y la página se niega a continuar a menos que sus respuestas coincidan con las listas `check` de `hurt.json` y `posture.json`. Después de cambiar un modelo, cárgalo en la página, ejecuta `(await import("./models.js")).look("hurt")` (o `"most"`) en la consola y pon las nuevas respuestas en esa lista.
 
-## Limits
+## Límites
 
-The table below was made with plain boxes. With outlines, on the 274 pictures of an earlier test (127 hurt people), 120 people had at least half of their body hidden, against 121 with boxes, and the pictures with someone hurt were 31% hidden instead of 41%. Their real outlines were drawn by the same SAM model, so this comparison is not independent. Outlines leave the ground around a person visible, and any blood on it.
+La tabla siguiente se hizo con rectángulos simples. Con siluetas, en las 274 imágenes de una prueba anterior (127 personas heridas), 120 personas tenían al menos la mitad del cuerpo oculta, frente a 121 con rectángulos, y las imágenes con algún herido quedaron ocultas en un 31 % en lugar de un 41 %. Sus siluetas de referencia las dibujó el mismo modelo SAM, así que esta comparación no es independiente. Las siluetas dejan visible el suelo alrededor de la persona, y la sangre que haya en él.
 
-These numbers come from this page's own code, run in Chrome on pictures the models had not seen. Someone counts as covered when at least half of them is hidden.
+Estas cifras salen del código de esta misma página, ejecutado en Chrome sobre imágenes que los modelos no habían visto. Se considera cubierta a una persona cuando al menos la mitad está oculta.
 
-| Pictures | Setting | Hurt people covered | Pictures with nobody hurt where something was covered | How much of those pictures was hidden |
+| Imágenes | Ajuste | Personas heridas cubiertas | Imágenes sin heridos en las que se cubrió algo | Qué parte de esas imágenes quedó oculta |
 | --- | --- | --- | --- | --- |
-| 322 of falls, protests, Hurricane Maria and the 2017 Mexico earthquake | careful | 93 of 98 | 97 of 235 | 13% |
-| The same | lighter | 91 of 98 | 38 of 235 | 5% |
-| 98 from Syria, checked by hand | careful | 34 of 37 | 17 of 62 | 10% |
-| The same | lighter | 31 of 37 | 7 of 62 | 4% |
+| 322 de caídas, protestas, el huracán María y el terremoto de México de 2017 | precavido | 93 de 98 | 97 de 235 | 13 % |
+| Las mismas | ligero | 91 de 98 | 38 de 235 | 5 % |
+| 98 de Siria, revisadas a mano | precavido | 34 de 37 | 17 de 62 | 10 % |
+| Las mismas | ligero | 31 de 37 | 7 de 62 | 4 % |
 
-Most of the hurt people in the first set, 88 of 98, are people who fell, and its labels are the ones on which two separate passes of an AI reviewer (Claude Sonnet) agreed. That set was kept aside and used only once, after the models and cut-offs had been chosen on other pictures from the same sources, so footage that looks very different may give worse results. In a video, each person also keeps the covers from the pictures a quarter of a second before and after, which these tests on single pictures do not count.
+La mayoría de las personas heridas del primer conjunto, 88 de 98, son personas que cayeron, y sus etiquetas son aquellas en las que coincidieron dos pasadas independientes de un revisor de IA (Claude Sonnet). Ese conjunto se reservó y se usó una sola vez, después de elegir los modelos y umbrales con otras imágenes de las mismas fuentes, así que con material muy distinto los resultados pueden ser peores. En un video, además, cada persona conserva las coberturas de las imágenes de un cuarto de segundo antes y después, algo que estas pruebas con imágenes sueltas no cuentan.
 
-Blood, injuries and remains on their own are not looked for, and neither way of covering finds everyone.
+No se buscan sangre, lesiones ni restos humanos por sí solos, y ninguna de las dos formas de cubrir encuentra a todo el mundo.
 
-## The example
+## El ejemplo
 
-`../learn/?censorama` goes through the page step by step with 22 seconds of a real newsreel: "France Digs In for Total Algerian War", Universal Newsreel, 21 May 1956, [public domain](https://commons.wikimedia.org/wiki/File:1956-05-21_France_Digs_in_For_Total_War_in_Algeria.ogv), the file `../same-same/samples/newsreel-1956.mp4`. It shows soldiers on a road, a fire, smoke and debris. Nobody is hurt in it. The models do not run there: `models.js` was run once on its 87 checked pictures, on a processor instead of a graphics card, and the answers are kept unchanged. The film, the covers and the settings work as they do with any other video.
+`../learn/?censorama` recorre la página paso a paso con 22 segundos de un noticiero real: «France Digs In for Total Algerian War», Universal Newsreel, 21 de mayo de 1956, [dominio público](https://commons.wikimedia.org/wiki/File:1956-05-21_France_Digs_in_For_Total_War_in_Algeria.ogv), el archivo `../same-same/samples/newsreel-1956.mp4`. Muestra soldados en una carretera, un incendio, humo y escombros. Nadie resulta herido. Allí los modelos no se ejecutan: `models.js` se ejecutó una vez sobre sus 87 imágenes analizadas, en un procesador en lugar de una tarjeta gráfica, y las respuestas se conservan sin cambios. La película, las coberturas y los ajustes funcionan como con cualquier otro video.
 
-## Notes
+## Notas
 
-While watching you can write notes on moments, so that nobody has to watch them again. They are kept until the tab closes, download as a spreadsheet, and can be saved to the kit's [case file](../case/README.md). No picture is saved with them.
+Mientras miras puedes escribir notas sobre momentos concretos, para que nadie tenga que volver a verlos. Se conservan hasta que se cierra la pestaña, se descargan como hoja de cálculo y se pueden guardar en el [expediente](../case/README.md) del kit. No se guarda ninguna imagen con ellas.
 
-## Files
+## Archivos
 
-- `index.html`, `styles.css`, `app.js`: the page. `models.js`: the pipeline. `masks.js`: mask and picture arithmetic, checked by `node test_masks.mjs`.
-- `example.js`, `example.json.gz`: what the models found in the film of the step-by-step example. The steps are in `../learn/steps/censorama.js`.
-- `check.png`: the picture for the check described above. NASA's portrait is in the public domain; this copy comes from the scikit-image package, upright on the left and turned on its side on the right.
-- `vendor/`: onnxruntime-web 1.31.1 (MIT, Microsoft), which runs the models.
-- transformers.js 4.3.2 (Apache-2.0, Hugging Face) is loaded from jsDelivr. The import map in `index.html` names the version and its checksum, so browsers refuse any other file. It is not kept in `vendor/`, because GitHub's secret scanning mistakes one of its class names for an API key and declines the push.
-- `LICENSE.txt`: the licence of this folder.
+- `index.html`, `styles.css`, `app.js`: la página. `models.js`: el proceso de modelos. `masks.js`: aritmética de máscaras e imágenes, comprobada con `node test_masks.mjs`.
+- `example.js`, `example.json.gz`: lo que los modelos encontraron en la película del ejemplo paso a paso. Los pasos están en `../learn/steps/censorama.js`.
+- `check.png`: la imagen para la comprobación descrita arriba. El retrato de la NASA es de dominio público; esta copia viene del paquete scikit-image, derecha a la izquierda y girada de lado a la derecha.
+- `vendor/`: onnxruntime-web 1.31.1 (MIT, Microsoft), que ejecuta los modelos.
+- transformers.js 4.3.2 (Apache-2.0, Hugging Face) se carga desde jsDelivr. El import map de `index.html` indica la versión y su suma de verificación, así que los navegadores rechazan cualquier otro archivo. No se guarda en `vendor/` porque el análisis de secretos de GitHub confunde uno de sus nombres de clase con una clave de API y rechaza el push.
+- `LICENSE.txt`: la licencia de esta carpeta.
 
-## Models
+## Modelos
 
-The weights are in [kolenyo/censorama-2](https://huggingface.co/kolenyo/censorama-2) on Hugging Face, and `MODELS` at the top of `models.js` pins them to one commit. The browser keeps them after the first visit. The page there also describes the training pictures, and it holds the training scripts.
+Los pesos están en [kolenyo/censorama-2](https://huggingface.co/kolenyo/censorama-2) en Hugging Face, y `MODELS`, al principio de `models.js`, los fija a un commit concreto. El navegador los conserva después de la primera visita. Esa página describe además las imágenes de entrenamiento y contiene los scripts de entrenamiento.
 
-| Model | What it is for | Size | Licence |
+| Modelo | Para qué sirve | Tamaño | Licencia |
 | --- | --- | --- | --- |
-| `people`: Grounding DINO tiny, fine-tuned | finds the people, with both ways of covering | 141 MB | CC BY-NC 4.0 |
-| `hurt/yolo.onnx`: YOLO26s, trained on hurt people | looks for hurt people in the whole picture | 38 MB | AGPL-3.0 |
-| `hurt/hurt.onnx`: DINOv2 base, the average of three trainings | judges whether someone looks hurt or dead | 50 MB | CC BY-NC-SA 4.0 |
-| `posture`: DINOv2 base | estimates postures, for the second way of covering | 50 MB | CC BY-NC 4.0 |
-| `sam2.1-tiny`: SAM 2.1 tiny, unchanged | traces outlines, for the second way of covering | 34 MB | Apache-2.0 |
+| `people`: Grounding DINO tiny, ajustado | encuentra a las personas, en las dos formas de cubrir | 141 MB | CC BY-NC 4.0 |
+| `hurt/yolo.onnx`: YOLO26s, entrenado con personas heridas | busca personas heridas en la imagen entera | 38 MB | AGPL-3.0 |
+| `hurt/hurt.onnx`: DINOv2 base, promedio de tres entrenamientos | juzga si alguien parece herido o muerto | 50 MB | CC BY-NC-SA 4.0 |
+| `posture`: DINOv2 base | estima posturas, para la segunda forma de cubrir | 50 MB | CC BY-NC 4.0 |
+| `sam2.1-tiny`: SAM 2.1 tiny, sin cambios | traza siluetas, para la segunda forma de cubrir | 34 MB | Apache-2.0 |
 
-`hurt/hurt.json` holds the cut-offs of both settings. To try a changed model, upload it to that repository and put the new commit in `MODELS`.
+`hurt/hurt.json` contiene los umbrales de los dos ajustes. Para probar un modelo modificado, súbelo a ese repositorio y pon el nuevo commit en `MODELS`.
 
-## Licence
+## Licencia
 
-The YOLO26 detector is under the AGPL-3.0, which asks a site that serves it to publish its source, so everything written for this folder is under the [AGPL-3.0](LICENSE.txt) too. The first screen of the page links to this source and to the models. Some of the pictures that trained the models in `hurt` come from CrisisMMD, which is for non-commercial use, so please keep to non-commercial use of the models.
+El detector YOLO26 está bajo AGPL-3.0, que exige que un sitio que lo sirva publique su código, así que todo lo escrito para esta carpeta también está bajo [AGPL-3.0](LICENSE.txt). La primera pantalla de la página enlaza a este código y a los modelos. Algunas de las imágenes que entrenaron los modelos de `hurt` provienen de CrisisMMD, que es para uso no comercial, así que limita el uso de los modelos a fines no comerciales.
 
-## Running it
+## Cómo ejecutarlo
 
-Serve the parent folder, for example `python3 -m http.server 8774`, and open `/censorama/`. It needs Chrome or Edge on a computer, and WebGPU is strongly recommended. It has been tested in Chrome's engine on a Mac, and not yet in Firefox or on Windows.
+Sirve la carpeta superior, por ejemplo con `python3 -m http.server 8774`, y abre `/censorama/`. Necesita Chrome o Edge en una computadora, y se recomienda mucho WebGPU. Se ha probado en el motor de Chrome en una Mac, y todavía no en Firefox ni en Windows.
 
-Tests, from the folder with the tools: `node censorama/test_masks.mjs`, `node learn/tests/learn.e2e.cjs censorama`, and `MODELS=1 VIDEO=<a video> node shared/tests/tools.e2e.cjs censorama`, which needs the models.
+Pruebas, desde la carpeta de las herramientas: `node censorama/test_masks.mjs`, `node learn/tests/learn.e2e.cjs censorama` y `MODELS=1 VIDEO=<un video> node shared/tests/tools.e2e.cjs censorama`, que necesita los modelos.
