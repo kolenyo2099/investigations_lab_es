@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en">
+<html lang="es">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#ffffff" />
-  <meta name="description" content="Find where and when a landscape changed, using satellite imagery and a search that runs in your browser." />
+  <meta name="description" content="Descubre dónde y cuándo cambió un paisaje, con imágenes de satélite y una búsqueda que se ejecuta en tu navegador." />
   <title>Ch-Ch-Changes | Investigations Lab</title>
   <link rel="stylesheet" href="../shared/toolkit.css">
   <link rel="icon" href="data:," />
@@ -17,134 +17,134 @@
   <header class="bar own-phone">
     <div class="brand"><b>Investigations Lab</b><h1>| Ch-Ch-Changes</h1></div>
     <span class="sp"></span>
-    <button id="open-about" class="btn sm" type="button" aria-haspopup="dialog">About this app</button>
+    <button id="open-about" class="btn sm" type="button" aria-haspopup="dialog">Acerca de esta app</button>
   </header>
   <main class="workspace">
-    <aside class="side sidebar" aria-label="Search">
+    <aside class="side sidebar" aria-label="Búsqueda">
       <div class="intro" id="first-run">
-        <h2>Find where and when the land changed</h2>
-        <p class="hint">Say what changed, such as desert becoming a solar farm, and the app looks for it in satellite pictures of the area you choose. Your words and your results stay in this browser.</p>
+        <h2>Descubre dónde y cuándo cambió el terreno</h2>
+        <p class="hint">Di qué cambió, por ejemplo un desierto convertido en planta solar, y la app lo busca en imágenes de satélite de la zona que elijas. Tus palabras y resultados se quedan en este navegador.</p>
         <a class="sample" href="../learn/?ch-ch-changes" target="_top">
-          <span class="badge">3 MB of data · Example</span>
-          <strong>When was this detention center built?</strong>
-          <span class="muted">In 2018 reporters found a huge walled site near Dabancheng, China, where there had been desert. Find out when it was built, and where the model is wrong.</span>
-          <span class="go">Learn it step by step</span>
+          <span class="badge">3 MB de datos · Ejemplo</span>
+          <strong>¿Cuándo se construyó este centro de detención?</strong>
+          <span class="muted">En 2018, periodistas hallaron un enorme recinto amurallado cerca de Dabancheng, China, donde antes había desierto. Averigua cuándo se construyó y dónde se equivoca el modelo.</span>
+          <span class="go">Aprender paso a paso</span>
         </a>
       </div>
       <section class="fsec" aria-labelledby="area-h">
-        <h2 class="fsec-h" id="area-h">1. Choose an area</h2>
-        <form class="place-search" id="place-search" role="search" aria-label="Find a place on the map">
+        <h2 class="fsec-h" id="area-h">1. Elige una zona</h2>
+        <form class="place-search" id="place-search" role="search" aria-label="Buscar un lugar en el mapa">
           <div class="place-search-row">
-            <label class="sr" for="map-place">Place name, or latitude and longitude</label>
-            <input id="map-place" type="search" placeholder="Place name, or lat, lon" maxlength="160" required />
-            <button type="submit" class="btn">Go</button>
+            <label class="sr" for="map-place">Nombre de un lugar, o latitud y longitud</label>
+            <input id="map-place" type="search" placeholder="Lugar, o lat, lon" maxlength="160" required />
+            <button type="submit" class="btn">Ir</button>
           </div>
           <p id="place-status" role="status" aria-live="polite"></p>
         </form>
         <div class="buttons">
-          <button type="button" class="btn pri" id="use-view">Use what the map shows</button>
-          <button type="button" class="lnk" id="draw" aria-pressed="false">Draw a box instead</button>
-          <button type="button" class="lnk" id="reset" hidden>Start over</button>
+          <button type="button" class="btn pri" id="use-view">Usar lo que muestra el mapa</button>
+          <button type="button" class="lnk" id="draw" aria-pressed="false">Mejor dibujar un recuadro</button>
+          <button type="button" class="lnk" id="reset" hidden>Empezar de nuevo</button>
         </div>
         <p id="area-size" class="hint" role="status"></p>
-        <p class="hint example">New here? <button type="button" class="lnk" id="example">Try a solar farm built in the Nevada desert</button></p>
+        <p class="hint example">¿Primera vez? <button type="button" class="lnk" id="example">Prueba con una planta solar construida en el desierto de Nevada</button></p>
       </section>
       <form id="search-form">
         <section class="fsec">
-          <h2 class="fsec-h">2. Say what changed</h2>
-          <div class="presets" id="presets" role="group" aria-label="Ready-made changes"></div>
+          <h2 class="fsec-h">2. Di qué cambió</h2>
+          <div class="presets" id="presets" role="group" aria-label="Cambios predefinidos"></div>
           <div class="query-fields">
-            <label class="fld"><span>Before</span><input type="text" id="before" name="before" placeholder="desert" maxlength="90" /></label>
-            <label class="fld"><span>After</span><input type="text" id="after" name="after" placeholder="solar farm" maxlength="90" /></label>
+            <label class="fld"><span>Antes</span><input type="text" id="before" name="before" placeholder="desert" maxlength="90" /></label>
+            <label class="fld"><span>Después</span><input type="text" id="after" name="after" placeholder="solar farm" maxlength="90" /></label>
           </div>
-          <p class="hint">You can also write your own words. If you are not sure what was there before, leave that box empty, because a wrong guess can hide a real change.</p>
+          <p class="hint">También puedes escribir tus propias palabras, <strong>en inglés</strong>: el modelo solo entiende inglés (por ejemplo, <em>desert</em> = desierto y <em>solar farm</em> = planta solar). Si no sabes qué había antes, deja esa casilla vacía, porque suponer mal puede ocultar un cambio real.</p>
           <details class="vocabulary more">
-            <summary>More words to search with</summary>
-            <p class="hint">These <span id="vocabulary-count"></span> words come from ChangeScan, the method behind this app. They are only ideas, and your own words work too.</p>
+            <summary>Más palabras para buscar</summary>
+            <p class="hint">Estas <span id="vocabulary-count"></span> palabras, en inglés, vienen de ChangeScan, el método en el que se basa esta app. Son solo ideas; tus propias palabras en inglés también sirven.</p>
             <div class="vocabulary-controls">
-              <label class="fld"><span>Look for</span><input id="filter-terms" type="search" placeholder="for example, quarry" /></label>
-              <label class="fld"><span>Put it in</span><select id="term-target"><option value="before">Before</option><option value="after">After</option></select></label>
+              <label class="fld"><span>Buscar palabra</span><input id="filter-terms" type="search" placeholder="por ejemplo, quarry" /></label>
+              <label class="fld"><span>Ponerla en</span><select id="term-target"><option value="before">Antes</option><option value="after">Después</option></select></label>
             </div>
-            <select id="term-list" class="term-list" size="6" aria-label="Words to search with"></select>
-            <button type="button" class="btn term-use" id="use-term">Use this word</button>
+            <select id="term-list" class="term-list" size="6" aria-label="Palabras para buscar"></select>
+            <button type="button" class="btn term-use" id="use-term">Usar esta palabra</button>
             <p id="term-count" class="hint" role="status"></p>
           </details>
         </section>
         <section class="fsec">
-          <h2 class="fsec-h">3. Choose the years</h2>
+          <h2 class="fsec-h">3. Elige los años</h2>
           <div class="dates">
-            <label class="fld"><span>From</span><select id="start" name="start"></select></label>
-            <label class="fld"><span>To</span><select id="end" name="end"></select></label>
-            <label class="fld"><span>Month</span><select id="month" name="month"></select></label>
+            <label class="fld"><span>Desde</span><select id="start" name="start"></select></label>
+            <label class="fld"><span>Hasta</span><select id="end" name="end"></select></label>
+            <label class="fld"><span>Mes</span><select id="month" name="month"></select></label>
           </div>
-          <p class="hint">The app takes one picture a year, always from the same month, so that the seasons do not look like a change. A month with few clouds works best.</p>
+          <p class="hint">La app toma una imagen por año, siempre del mismo mes, para que las estaciones no parezcan un cambio. Funciona mejor un mes con pocas nubes.</p>
         </section>
         <p id="scan-workload" class="cost" aria-live="polite" hidden></p>
-        <button id="submit" class="btn pri search-submit" type="submit">Search this area</button>
+        <button id="submit" class="btn pri search-submit" type="submit">Buscar en esta zona</button>
         <div class="scan-progress" id="scan-progress" hidden>
           <div class="scan-progress-meta">
-            <label for="scan-meter" id="scan-meter-label">Searching</label>
+            <label for="scan-meter" id="scan-meter-label">Buscando</label>
             <span id="scan-percent" aria-hidden="true"></span>
           </div>
           <progress id="scan-meter" aria-labelledby="scan-meter-label"></progress>
           <p id="scan-count" aria-hidden="true"></p>
         </div>
-        <button id="cancel" class="btn" type="button" hidden>Stop the search</button>
+        <button id="cancel" class="btn" type="button" hidden>Detener la búsqueda</button>
         <p id="status" role="status" aria-live="polite"></p>
       </form>
       <section id="results" class="results" hidden aria-labelledby="results-title">
-        <h2 id="results-title">Where it may have changed</h2>
+        <h2 id="results-title">Dónde puede haber cambiado</h2>
         <p id="searched-terms" class="searched"></p>
         <p id="result-count" class="hint" role="status"></p>
         <p id="weak-note" class="note warn" hidden></p>
         <ol id="result-list"></ol>
-        <p id="fit-note" class="note">Each result is a place to check, not a finding. Strength compares the results of this search with each other: 1 is the strongest, and it says nothing about how certain the change is.</p>
+        <p id="fit-note" class="note">Cada resultado es un lugar que revisar, no un hallazgo. La intensidad compara entre sí los resultados de esta búsqueda: 1 es el más intenso y no dice nada sobre lo seguro que es el cambio.</p>
         <div class="buttons" id="save-results">
-          <button type="button" class="btn" id="save-report">Report</button>
-          <button type="button" class="btn" id="save-csv">Table (CSV)</button>
-          <button type="button" class="btn" id="save-geojson">Map file (GeoJSON)</button>
+          <button type="button" class="btn" id="save-report">Informe</button>
+          <button type="button" class="btn" id="save-csv">Tabla (CSV)</button>
+          <button type="button" class="btn" id="save-geojson">Archivo de mapa (GeoJSON)</button>
         </div>
         <details class="more" id="result-options">
-          <summary>More options</summary>
-          <label class="fld rank-by"><span>Put first</span><select id="rank-by"><option value="years">Clearest change over all the years</option><option value="fit">Two pictures that fit my words best</option><option value="interval">ChangeScan, by place and time</option><option value="location">ChangeScan, by place</option></select></label>
-          <div class="threshold"><label for="threshold">Lowest strength to show</label><input id="threshold" type="range" min="0" max="1" step="0.05" value="0.5"><span id="threshold-value">0.50</span></div>
+          <summary>Más opciones</summary>
+          <label class="fld rank-by"><span>Poner primero</span><select id="rank-by"><option value="years">Cambio más claro en todos los años</option><option value="fit">Las dos imágenes que mejor encajan con mis palabras</option><option value="interval">ChangeScan, por lugar y tiempo</option><option value="location">ChangeScan, por lugar</option></select></label>
+          <div class="threshold"><label for="threshold">Intensidad mínima que mostrar</label><input id="threshold" type="range" min="0" max="1" step="0.05" value="0.5"><span id="threshold-value">0,50</span></div>
         </details>
       </section>
       <details id="saved" class="saved" hidden>
-        <summary>Saved searches <span id="saved-count" class="mono"></span></summary>
+        <summary>Búsquedas guardadas <span id="saved-count" class="mono"></span></summary>
         <ul id="saved-list"></ul>
         <p id="saved-usage" class="hint"></p>
-        <button type="button" class="lnk" id="saved-clear">Delete everything</button>
+        <button type="button" class="lnk" id="saved-clear">Borrar todo</button>
       </details>
-      <p class="place-credit">Place names from <a href="https://open-meteo.com/en/docs/geocoding-api" target="_blank" rel="noopener">Open-Meteo</a> and <a href="https://www.geonames.org/" target="_blank" rel="noopener">GeoNames</a>.</p>
+      <p class="place-credit">Nombres de lugares de <a href="https://open-meteo.com/en/docs/geocoding-api" target="_blank" rel="noopener">Open-Meteo</a> y <a href="https://www.geonames.org/" target="_blank" rel="noopener">GeoNames</a>.</p>
     </aside>
-    <section class="atlas" aria-label="Map and imagery">
-      <div id="map" aria-label="Satellite map"></div>
-      <div id="draw-tip" class="draw-tip" hidden>Pick two opposite corners of the area. Press Esc to cancel.</div>
+    <section class="atlas" aria-label="Mapa e imágenes">
+      <div id="map" aria-label="Mapa satelital"></div>
+      <div id="draw-tip" class="draw-tip" hidden>Marca dos esquinas opuestas de la zona. Pulsa Esc para cancelar.</div>
       <section id="inspection" class="inspection" hidden aria-labelledby="inspection-title">
-        <div class="section-title"><h2 id="inspection-title">Before and after</h2>
+        <div class="section-title"><h2 id="inspection-title">Antes y después</h2>
           <div class="inspection-actions">
             <details class="menu" id="open-in">
-              <summary>Open in</summary>
+              <summary>Abrir en</summary>
               <ul class="menu-panel" id="open-in-list"></ul>
             </details>
-            <button id="close-inspection" type="button" class="lnk">Close</button>
+            <button id="close-inspection" type="button" class="lnk">Cerrar</button>
           </div>
         </div>
-        <div class="imagery" role="group" aria-label="Which pictures">
-          <button type="button" id="imagery-sentinel" aria-pressed="true">Searched pictures</button>
-          <button type="button" id="imagery-esri" aria-pressed="false">Sharper pictures (Esri)</button>
+        <div class="imagery" role="group" aria-label="Qué imágenes">
+          <button type="button" id="imagery-sentinel" aria-pressed="true">Imágenes buscadas</button>
+          <button type="button" id="imagery-esri" aria-pressed="false">Imágenes más nítidas (Esri)</button>
         </div>
         <div class="comparison" id="comparison">
-          <img id="image-before" alt="Earlier satellite picture" />
-          <img id="image-after" alt="Later satellite picture" />
+          <img id="image-before" alt="Imagen de satélite anterior" />
+          <img id="image-after" alt="Imagen de satélite posterior" />
           <div class="divider" aria-hidden="true"></div>
-          <label class="sr" for="swipe">Show more of the earlier or the later picture</label><input id="swipe" type="range" min="0" max="100" value="50" />
+          <label class="sr" for="swipe">Mostrar más de la imagen anterior o de la posterior</label><input id="swipe" type="range" min="0" max="100" value="50" />
         </div>
         <div class="source-dates"><a id="source-before" target="_blank" rel="noopener"></a><a id="source-after" target="_blank" rel="noopener"></a></div>
         <p id="inspection-fit" class="inspection-fit" aria-live="polite"></p>
-        <p class="hint">Drag across the picture to compare, or choose other dates below.</p>
-        <div class="observations"><label class="fld"><span>Earlier</span><select id="observation-before"></select></label><label class="fld"><span>Later</span><select id="observation-after"></select></label></div>
+        <p class="hint">Arrastra sobre la imagen para comparar, o elige otras fechas abajo.</p>
+        <div class="observations"><label class="fld"><span>Anterior</span><select id="observation-before"></select></label><label class="fld"><span>Posterior</span><select id="observation-after"></select></label></div>
         <p class="image-credit" id="image-credit">Copernicus Sentinel-2 · Element 84 Earth Search</p>
       </section>
     </section>
@@ -152,41 +152,41 @@
   </div>
   <dialog id="about-dialog" class="about-dialog" aria-labelledby="about-title">
     <header class="about-heading">
-      <h2 id="about-title" tabindex="-1" autofocus>About this app</h2>
-      <form method="dialog"><button class="btn sm" type="submit">Close</button></form>
+      <h2 id="about-title" tabindex="-1" autofocus>Acerca de esta app</h2>
+      <form method="dialog"><button class="btn sm" type="submit">Cerrar</button></form>
     </header>
-    <div class="about-content" tabindex="0" role="region" aria-label="How the app works">
-      <p class="about-lead">Ch-Ch-Changes helps you find where a change like “desert to solar farm” may have happened in an area you choose, and between which two satellite pictures.</p>
+    <div class="about-content" tabindex="0" role="region" aria-label="Cómo funciona la app">
+      <p class="about-lead">Ch-Ch-Changes te ayuda a encontrar dónde puede haber ocurrido un cambio como «de desierto a planta solar» en la zona que elijas, y entre qué dos imágenes de satélite.</p>
 
       <section aria-labelledby="about-imagery">
-        <h3 id="about-imagery">How a search works</h3>
-        <p>The app divides your area into squares of about 1.28 km and gathers one Sentinel-2 picture of each square per year, always from the month you choose, for three to seven years. It needs at least three years because it compares each change with the pictures around it, and that is how it tells a lasting change, such as a new building, from one that comes and goes, such as a harvested field. Pictures with too much cloud over a square are skipped.</p>
-        <p>A model called GeoRSCLIP, which learned to match pictures with captions from millions of satellite and aerial images, then compares your words with every picture. It estimates how much a square looks like your <strong>Before</strong> words and your <strong>After</strong> words, both as a whole and in each of its nine parts, so that a change in one corner can still count.</p>
-        <p>An area of more than 144 squares is searched in parts and needs a browser that can use the graphics card, such as a recent Chrome or Edge. A large search can take hours, so the app saves what it has finished, shows results after every part, and lets you stop and continue later. Searching the same area again is much quicker, even with other words.</p>
+        <h3 id="about-imagery">Cómo funciona una búsqueda</h3>
+        <p>La app divide tu zona en cuadrados de unos 1,28 km y reúne una imagen de Sentinel-2 de cada cuadrado por año, siempre del mes que elijas, durante tres a siete años. Necesita al menos tres años porque compara cada cambio con las imágenes de alrededor: así distingue un cambio duradero, como un edificio nuevo, de uno pasajero, como un campo cosechado. Se omiten las imágenes con demasiadas nubes sobre un cuadrado.</p>
+        <p>Después, un modelo llamado GeoRSCLIP, que aprendió a relacionar imágenes con descripciones en inglés a partir de millones de imágenes aéreas y de satélite, compara tus palabras con cada imagen. Calcula cuánto se parece un cuadrado a tus palabras de <strong>Antes</strong> y de <strong>Después</strong>, tanto entero como en cada una de sus nueve partes, para que un cambio en una esquina también cuente.</p>
+        <p>Una zona de más de 144 cuadrados se busca por partes y necesita un navegador que pueda usar la tarjeta gráfica, como una versión reciente de Chrome o Edge. Una búsqueda grande puede tardar horas, así que la app guarda lo terminado, muestra resultados tras cada parte y te deja parar y seguir más tarde. Volver a buscar en la misma zona es mucho más rápido, incluso con otras palabras.</p>
       </section>
 
       <section aria-labelledby="about-results">
-        <h3 id="about-results">How to read a result</h3>
-        <p>Strength only compares the squares of one search with each other. The strongest result always gets 1, even when nothing changed at all, so it does not tell you how certain a change is. When even the strongest result fits your words poorly, the app says so above the list. You can show weaker results, or order them in another way, under <strong>More options</strong>.</p>
-        <p>The two dates are when the satellite took the pictures. If you can see the change between them, it happened at some point in that time. If you cannot, try the pictures of a year earlier or later, because in our tests the change lay between the two dates in six out of ten right results, and at most a year away in eight out of ten. Compare the pictures with the slider and open the original scenes. Shadows, seasons and long gaps between clear pictures can all mislead the app, so please treat every result as a place to check.</p>
-        <p>To look closer, switch to Esri’s archive of sharper satellite and aerial pictures. It has a new picture of a place every year or two, in any season, and often nothing from the last year or two. The app does not use those pictures to search.</p>
+        <h3 id="about-results">Cómo leer un resultado</h3>
+        <p>La intensidad solo compara entre sí los cuadrados de una búsqueda. El resultado más intenso siempre recibe 1, aunque no haya cambiado nada, así que no indica lo seguro que es un cambio. Cuando incluso el mejor resultado encaja mal con tus palabras, la app lo dice encima de la lista. En <strong>Más opciones</strong> puedes mostrar resultados más débiles u ordenarlos de otra forma.</p>
+        <p>Las dos fechas son aquellas en que el satélite tomó las imágenes. Si ves el cambio entre ellas, ocurrió en algún momento de ese periodo. Si no, prueba las imágenes de un año antes o después: en nuestras pruebas, el cambio estaba entre las dos fechas en seis de cada diez resultados correctos, y a lo sumo a un año en ocho de cada diez. Compara las imágenes con el deslizador y abre las escenas originales. Las sombras, las estaciones y los huecos largos entre imágenes nítidas pueden engañar a la app, así que trata cada resultado como un lugar que revisar.</p>
+        <p>Para ver más de cerca, pasa al archivo de Esri con imágenes aéreas y de satélite más nítidas. Tiene una imagen nueva de un lugar cada uno o dos años, de cualquier estación, y a menudo nada de los últimos uno o dos años. La app no usa esas imágenes para buscar.</p>
       </section>
 
       <section aria-labelledby="about-method">
-        <h3 id="about-method">Where the method comes from</h3>
-        <p>The search is adapted from ChangeScan, a method for finding changes described in plain words in archives of satellite and aerial images (Christopoulos and colleagues, 2026). The app uses the paper’s formulas, ported from the authors’ code and checked against it. They look for the Before words to fade and the After words to appear, and they compare every pair of dates to find where a change happened and the steps from one picture to the next to find when. If you fill in only one of the two boxes, the app follows just that one.</p>
-        <p>The setting is the app’s own. The paper used pictures with a resolution between half a metre and three metres, while this app uses free Sentinel-2 pictures at 10 metres, in which small things may not show at all. It also uses a smaller version of the model, compressed so that it can be downloaded into a browser. The order you see first is the app’s addition too. For every possible moment, it compares all the pictures taken before it with all the pictures taken after it, so that one odd picture does not pass for a change. The paper’s own two orders are under <strong>More options</strong>.</p>
-        <p>We tested the ready-made changes on 33 areas where a solar farm, farmland, houses or a reservoir is known to have appeared between 2018 and 2023. The first result was right in 29 of them, and so were 57% of the first ten results, where chance alone would give 19%. New reservoirs were found best and new houses worst. When we searched for a change that had not happened in an area, the app said so in 70 of 99 searches. Other words have not been measured.</p>
+        <h3 id="about-method">De dónde viene el método</h3>
+        <p>La búsqueda está adaptada de ChangeScan, un método para encontrar cambios descritos con palabras sencillas en archivos de imágenes aéreas y de satélite (Christopoulos et al., 2026). La app usa las fórmulas del artículo, trasladadas desde el código de los autores y contrastadas con él. Buscan que las palabras de Antes se desvanezcan y las de Después aparezcan; comparan cada par de fechas para ver dónde hubo un cambio, y los pasos de una imagen a la siguiente para ver cuándo. Si rellenas solo una de las dos casillas, la app sigue solo esa.</p>
+        <p>El contexto es propio de la app. El artículo usó imágenes con una resolución de entre medio metro y tres metros, mientras que esta app usa imágenes gratuitas de Sentinel-2 de 10 metros, en las que las cosas pequeñas pueden no verse. Además usa una versión reducida del modelo, comprimida para descargarla en un navegador. El orden que ves primero también es un añadido de la app: para cada momento posible, compara todas las imágenes anteriores con todas las posteriores, para que una imagen rara no pase por un cambio. Los dos órdenes del artículo están en <strong>Más opciones</strong>.</p>
+        <p>Probamos los cambios predefinidos en 33 zonas donde se sabe que entre 2018 y 2023 apareció una planta solar, cultivos, casas o un embalse. El primer resultado fue correcto en 29 de ellas, y también el 57% de los diez primeros, cuando el azar daría un 19%. Lo que mejor se encontró fueron los embalses nuevos y lo peor, las casas nuevas. Cuando buscamos un cambio que no había ocurrido en una zona, la app lo indicó en 70 de 99 búsquedas. No se han medido otras palabras.</p>
       </section>
 
       <section aria-labelledby="about-data">
-        <h3 id="about-data">Data and privacy</h3>
-        <p>The model and the search run in your browser, and your words and results stay there. The browser also keeps the pictures of your searches and the downloaded model, so that you can return to a search later. You can delete one search, or everything the app has stored, from the list of saved searches.</p>
-        <p>The app fetches satellite pictures through Element 84, the map and the sharper pictures from Esri, the model from Hugging Face, and its machine-learning code from jsDelivr. These services can see which places you look at. The place names you type in the search box go to Open-Meteo.</p>
+        <h3 id="about-data">Datos y privacidad</h3>
+        <p>El modelo y la búsqueda se ejecutan en tu navegador, y tus palabras y resultados se quedan ahí. El navegador guarda además las imágenes de tus búsquedas y el modelo descargado, para que puedas volver a una búsqueda más tarde. Desde la lista de búsquedas guardadas puedes borrar una búsqueda o todo lo que la app ha almacenado.</p>
+        <p>La app obtiene las imágenes de satélite a través de Element 84; el mapa y las imágenes más nítidas, de Esri; el modelo, de Hugging Face; y su código de aprendizaje automático, de jsDelivr. Estos servicios pueden ver qué lugares consultas. Los nombres de lugares que escribes en la casilla de búsqueda se envían a Open-Meteo.</p>
         <p class="about-links">
-          <a href="https://arxiv.org/abs/2612.13564" target="_blank" rel="noopener">ChangeScan paper</a>
-          <a href="https://github.com/DionysisChristopoulos/changescan" target="_blank" rel="noopener">Reference code</a>
-          <a href="https://github.com/Element84/earth-search" target="_blank" rel="noopener">Earth Search imagery</a>
+          <a href="https://arxiv.org/abs/2612.13564" target="_blank" rel="noopener">Artículo de ChangeScan</a>
+          <a href="https://github.com/DionysisChristopoulos/changescan" target="_blank" rel="noopener">Código de referencia</a>
+          <a href="https://github.com/Element84/earth-search" target="_blank" rel="noopener">Imágenes de Earth Search</a>
         </p>
       </section>
     </div>

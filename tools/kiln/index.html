@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -14,50 +14,50 @@
       <header class="bar">
         <span class="brand"><b>Investigations Lab</b><span>| Kiln</span></span>
         <span class="sp"></span>
-        <span id="app-status" class="status" role="status">Starting…</span>
-        <button id="about-btn" class="btn sm" type="button">About Kiln</button>
+        <span id="app-status" class="status" role="status">Iniciando…</span>
+        <button id="about-btn" class="btn sm" type="button">Acerca de Kiln</button>
       </header>
 
       <div class="work">
-        <aside class="side" id="panel" aria-label="Controls">
+        <aside class="side" id="panel" aria-label="Controles">
 
           <div id="first-run" class="intro">
-            <h1>Find places that look alike, or see where the land changed</h1>
-            <p class="hint">Kiln compares satellite pictures of the ground, one square of 1.28 km at a time. Your work stays in this browser.</p>
-            <a class="sample" href="../learn/?kiln" target="_top"><span class="badge">3 MB of data · Example</span><strong>Where did 742,000 people settle?</strong><span class="muted">In 2017 the Rohingya fled from Myanmar to Bangladesh. Find the new camps, and tell them from cut forest and from the sea.</span><span class="go">Learn it step by step</span></a>
+            <h1>Encuentra lugares parecidos o ve dónde cambió el terreno</h1>
+            <p class="hint">Kiln compara imágenes de satélite del terreno, cuadrado a cuadrado de 1,28 km. Tu trabajo se queda en este navegador.</p>
+            <a class="sample" href="../learn/?kiln" target="_top"><span class="badge">3 MB de datos · Ejemplo</span><strong>¿Dónde se asentaron 742 000 personas?</strong><span class="muted">En 2017 los rohinyá huyeron de Myanmar a Bangladés. Encuentra los nuevos campamentos y distínguelos del bosque talado y del mar.</span><span class="go">Aprender paso a paso</span></a>
           </div>
 
           <!-- What to do -->
           <section class="fsec" id="analysis-mode-section" aria-labelledby="task-h">
-            <h2 id="task-h">What would you like to do?</h2>
+            <h2 id="task-h">¿Qué quieres hacer?</h2>
             <div class="tasks" role="group" aria-labelledby="task-h">
-              <button id="mode-similarity-btn" class="active" type="button" aria-pressed="true"><b>Find similar places</b><span>Click one place, and see which others look like it</span></button>
-              <button id="mode-change-btn" type="button" aria-pressed="false"><b>See what changed</b><span>Compare the same area in two different years</span></button>
-              <button id="mode-probe-btn" type="button" aria-pressed="false"><b>Teach Kiln with labels</b><span>Mark squares that show something and squares that do not</span></button>
+              <button id="mode-similarity-btn" class="active" type="button" aria-pressed="true"><b>Buscar lugares parecidos</b><span>Haz clic en un lugar y mira cuáles se le parecen</span></button>
+              <button id="mode-change-btn" type="button" aria-pressed="false"><b>Ver qué cambió</b><span>Compara la misma zona en dos años distintos</span></button>
+              <button id="mode-probe-btn" type="button" aria-pressed="false"><b>Enseñar a Kiln con etiquetas</b><span>Marca cuadrados que muestran algo y cuadrados que no</span></button>
             </div>
           </section>
 
           <!-- Step 1: area -->
           <section class="fsec" aria-labelledby="area-h">
-            <h2 id="area-h">1. Choose an area</h2>
+            <h2 id="area-h">1. Elige una zona</h2>
             <div class="row">
-              <label class="sr" for="coord-input">Place name or coordinates</label>
-              <input id="coord-input" class="grow" type="text" placeholder="Place name, or lat, lon" enterkeyhint="search" />
-              <button id="coord-go" class="btn" type="button">Go</button>
+              <label class="sr" for="coord-input">Nombre de un lugar o coordenadas</label>
+              <input id="coord-input" class="grow" type="text" placeholder="Lugar, o lat, lon" enterkeyhint="search" />
+              <button id="coord-go" class="btn" type="button">Ir</button>
             </div>
             <div class="actions">
-              <button id="area-view-btn" class="btn pri" type="button">Use what the map shows</button>
-              <button id="draw-btn" class="lnk" type="button">Draw a box instead</button>
-              <button id="clear-btn" class="lnk" type="button" disabled>Start over</button>
+              <button id="area-view-btn" class="btn pri" type="button">Usar lo que muestra el mapa</button>
+              <button id="draw-btn" class="lnk" type="button">Mejor dibujar un recuadro</button>
+              <button id="clear-btn" class="lnk" type="button" disabled>Empezar de nuevo</button>
             </div>
             <p class="status-line" id="area-hint" role="status"></p>
 
             <div id="confirm-panel" class="hidden">
-              <label class="fld" style="margin-top:12px"><span>Month</span><select id="period-select"></select></label>
+              <label class="fld" style="margin-top:12px"><span>Mes</span><select id="period-select"></select></label>
               <p id="cost-text" class="cost" aria-live="polite"></p>
               <div class="actions">
-                <button id="load-btn" class="btn pri" type="button" disabled>Load</button>
-                <button id="clear-area-btn" class="lnk" type="button">Choose another area</button>
+                <button id="load-btn" class="btn pri" type="button" disabled>Cargar</button>
+                <button id="clear-area-btn" class="lnk" type="button">Elegir otra zona</button>
               </div>
             </div>
 
@@ -68,124 +68,124 @@
           </section>
 
           <!-- Step 2: depends on the task -->
-          <section class="fsec" aria-label="Step 2">
+          <section class="fsec" aria-label="Paso 2">
             <div id="similarity-panel">
-              <h2>2. Show Kiln an example</h2>
-              <p class="hint">Once the area is loaded, click the square on the map that shows what you are looking for. Zoom in if the squares are small.</p>
+              <h2>2. Muéstrale a Kiln un ejemplo</h2>
+              <p class="hint">Cuando la zona esté cargada, haz clic en el cuadrado del mapa que muestre lo que buscas. Acerca el mapa si los cuadrados son pequeños.</p>
               <div id="similarity-section" class="hidden">
                 <p id="reference-info" class="status-line" role="status"></p>
-                <div class="actions"><button id="clear-reference-btn" class="btn" type="button">Choose another example</button></div>
+                <div class="actions"><button id="clear-reference-btn" class="btn" type="button">Elegir otro ejemplo</button></div>
                 <details class="more">
-                  <summary>More options</summary>
+                  <summary>Más opciones</summary>
                   <div class="threshold-row">
-                    <label for="threshold-slider">Lowest score</label>
+                    <label for="threshold-slider">Puntuación mínima</label>
                     <input id="threshold-slider" type="range" min="0" max="100" value="50" />
                     <span id="threshold-value">50%</span>
                   </div>
                   <div id="temporal-section" class="hidden">
-                    <h3>Your example through the years</h3>
+                    <h3>Tu ejemplo a lo largo de los años</h3>
                     <p id="temporal-baseline-info"></p>
                     <div id="timeline-chart-container"></div>
                     <p id="temporal-status"></p>
-                    <button id="probe-all-periods-btn" class="btn sm" type="button" disabled>Check all months</button>
+                    <button id="probe-all-periods-btn" class="btn sm" type="button" disabled>Comprobar todos los meses</button>
                   </div>
                 </details>
               </div>
             </div>
 
             <div id="change-section" class="hidden">
-              <h2>2. Choose two moments</h2>
+              <h2>2. Elige dos momentos</h2>
               <div class="row two">
-                <label class="fld grow"><span>Before</span><select id="change-baseline-select"></select></label>
-                <label class="fld grow"><span>After</span><select id="change-compare-select"></select></label>
+                <label class="fld grow"><span>Antes</span><select id="change-baseline-select"></select></label>
+                <label class="fld grow"><span>Después</span><select id="change-compare-select"></select></label>
               </div>
               <p id="change-seasonality-hint" class="change-hint"></p>
               <label class="check-row hidden"><input id="change-also-chk" type="checkbox" checked /><span id="change-also-label"></span></label>
               <p id="change-cost" class="cost hidden" aria-live="polite"></p>
               <div class="actions">
-                <button id="change-compute-btn" class="btn pri" type="button" disabled>Compare</button>
-                <button id="change-swap-btn" class="lnk" type="button" disabled>Swap before and after</button>
+                <button id="change-compute-btn" class="btn pri" type="button" disabled>Comparar</button>
+                <button id="change-swap-btn" class="lnk" type="button" disabled>Intercambiar antes y después</button>
               </div>
               <p id="change-status" class="status-line" role="status"></p>
               <div id="change-analog-block" class="hidden">
                 <details class="more">
-                  <summary>More options</summary>
+                  <summary>Más opciones</summary>
                   <div class="threshold-row">
-                    <label for="change-threshold-slider">Least change</label>
+                    <label for="change-threshold-slider">Cambio mínimo</label>
                     <input id="change-threshold-slider" type="range" min="0" max="100" value="30" />
                     <span id="change-threshold-value"></span>
                   </div>
-                  <h3>Other places that changed in the same way</h3>
+                  <h3>Otros lugares que cambiaron de la misma forma</h3>
                   <p id="change-analog-selected" class="status-line"></p>
                   <div class="actions">
-                    <button id="change-analog-btn" class="btn" type="button" disabled>Find the same kind of change</button>
-                    <button id="change-analog-back-btn" class="lnk hidden" type="button">Back to all changes</button>
+                    <button id="change-analog-btn" class="btn" type="button" disabled>Buscar el mismo tipo de cambio</button>
+                    <button id="change-analog-back-btn" class="lnk hidden" type="button">Volver a todos los cambios</button>
                   </div>
                 </details>
               </div>
             </div>
 
             <div id="probe-section" class="hidden">
-              <h2>2. Label some squares</h2>
-              <p class="hint" id="probe-brush-hint">Choose a label, then click squares on the map. Click one again to take its label off. Around ten of each works best.</p>
-              <div class="seg mode-seg probe-brush-toggle" role="group" aria-label="Label to give" style="margin-top:10px">
-                <button id="probe-positive-btn" class="probe-brush-pos active" type="button">Shows it</button>
-                <button id="probe-negative-btn" class="probe-brush-neg" type="button">Does not</button>
+              <h2>2. Etiqueta algunos cuadrados</h2>
+              <p class="hint" id="probe-brush-hint">Elige una etiqueta y haz clic en cuadrados del mapa. Vuelve a hacer clic para quitarla. Lo ideal son unos diez de cada tipo.</p>
+              <div class="seg mode-seg probe-brush-toggle" role="group" aria-label="Etiqueta que poner" style="margin-top:10px">
+                <button id="probe-positive-btn" class="probe-brush-pos active" type="button">Lo muestra</button>
+                <button id="probe-negative-btn" class="probe-brush-neg" type="button">No lo muestra</button>
               </div>
               <p id="probe-counts" class="status-line"></p>
-              <div class="actions"><button id="probe-train-btn" class="btn pri" type="button" disabled>Learn and search</button></div>
+              <div class="actions"><button id="probe-train-btn" class="btn pri" type="button" disabled>Aprender y buscar</button></div>
               <p id="probe-status" class="status-line" role="status"></p>
               <details class="more">
-                <summary>More options</summary>
+                <summary>Más opciones</summary>
                 <div class="threshold-row">
-                  <label for="probe-threshold-slider">Lowest score</label>
+                  <label for="probe-threshold-slider">Puntuación mínima</label>
                   <input id="probe-threshold-slider" type="range" min="0" max="100" value="50" />
                   <span id="probe-threshold-value">50%</span>
                 </div>
                 <div class="check-row">
                   <input id="probe-exclude-training-chk" type="checkbox" />
-                  <label for="probe-exclude-training-chk">Only show areas I did not label in, which is a fairer test</label>
+                  <label for="probe-exclude-training-chk">Mostrar solo zonas que no etiqueté (una prueba más justa)</label>
                 </div>
-                <div class="actions"><button id="probe-clear-labels-btn" class="btn sm" type="button">Clear labels</button></div>
+                <div class="actions"><button id="probe-clear-labels-btn" class="btn sm" type="button">Borrar etiquetas</button></div>
               </details>
             </div>
           </section>
 
           <!-- Results: hidden until a search runs -->
           <section id="results-section" class="fsec hidden">
-            <h2>The closest matches</h2>
+            <h2>Las coincidencias más cercanas</h2>
             <div class="row results-head">
               <span id="results-count" class="grow hint" role="status"></span>
-              <label class="show-n">Show <select id="show-count"><option>20</option><option>50</option><option>100</option><option value="0">All</option></select></label>
+              <label class="show-n">Mostrar <select id="show-count"><option>20</option><option>50</option><option>100</option><option value="0">Todos</option></select></label>
             </div>
-            <p class="note">Each result is a place to check, not a finding. The pictures are from Esri and undated, so open a square to see the scene Kiln compared.</p>
+            <p class="note">Cada resultado es un lugar que revisar, no un hallazgo. Las imágenes son de Esri y no tienen fecha, así que abre un cuadrado para ver la escena que comparó Kiln.</p>
             <div id="results-list"></div>
           </section>
 
           <!-- Loaded regions: hidden until first load -->
           <section id="regions-section" class="fsec hidden">
-            <h2>Loaded areas</h2>
+            <h2>Zonas cargadas</h2>
             <div id="regions-list"></div>
           </section>
 
           <section id="export-section" class="fsec">
-            <h2>Save</h2>
+            <h2>Guardar</h2>
             <div class="actions">
-              <button id="export-report-btn" class="btn" type="button" disabled>Report</button>
-              <button id="export-csv-btn" class="btn" type="button" disabled>Table (CSV)</button>
-              <button id="export-geojson-btn" class="btn" type="button" disabled>Map file (GeoJSON)</button>
+              <button id="export-report-btn" class="btn" type="button" disabled>Informe</button>
+              <button id="export-csv-btn" class="btn" type="button" disabled>Tabla (CSV)</button>
+              <button id="export-geojson-btn" class="btn" type="button" disabled>Archivo de mapa (GeoJSON)</button>
             </div>
             <details class="more">
-              <summary>More options</summary>
+              <summary>Más opciones</summary>
               <div class="check-row">
                 <input id="export-threshold-chk" type="checkbox" checked />
-                <label for="export-threshold-chk">Only save the squares in the list, not every square loaded</label>
+                <label for="export-threshold-chk">Guardar solo los cuadrados de la lista, no todos los cargados</label>
               </div>
               <div class="actions">
-                <button id="export-session-btn" class="btn sm" type="button" disabled>Save this search</button>
-                <button id="import-session-btn" class="btn sm" type="button">Open a saved search</button>
+                <button id="export-session-btn" class="btn sm" type="button" disabled>Guardar esta búsqueda</button>
+                <button id="import-session-btn" class="btn sm" type="button">Abrir una búsqueda guardada</button>
               </div>
-              <p class="hint">A saved search keeps the area, month and examples. The satellite data is downloaded again when you open it.</p>
+              <p class="hint">Una búsqueda guardada conserva la zona, el mes y los ejemplos. Los datos de satélite se descargan de nuevo al abrirla.</p>
             </details>
           </section>
 
@@ -199,7 +199,7 @@
           </div>
         </aside>
 
-        <main class="mapcol" aria-label="Map">
+        <main class="mapcol" aria-label="Mapa">
           <div id="map"></div>
           <div id="coord-readout" aria-hidden="true"></div>
         </main>
@@ -210,42 +210,42 @@
         <div class="about-modal-card">
           <div class="about-modal-header">
             <div>
-              <p class="eyebrow">About</p>
+              <p class="eyebrow">Acerca de</p>
               <h2 id="about-modal-title">Kiln</h2>
             </div>
-            <button id="about-close-btn" class="modal-close" type="button" aria-label="Close">&times;</button>
+            <button id="about-close-btn" class="modal-close" type="button" aria-label="Cerrar">&times;</button>
           </div>
 
           <div class="about-section">
-            <h3>What Kiln does</h3>
-            <p>Kiln searches satellite imagery by resemblance instead of by keyword. An open model called Clay v1.5, from LGND AI, has already turned every 1.28 km square of Sentinel-2 imagery into 256 numbers that describe what the ground looks like. Squares that look alike have similar numbers, so Kiln can rank places by how close they are to your example, measure how much a square changed, or learn from squares you label.</p>
-            <p>The numbers come from a public collection on Source Cooperative. Kiln fetches only the parts that cover your area, and it tells you the size before it downloads anything. That is usually between 15 and 130 MB for a month, depending on how the file for that month is stored.</p>
+            <h3>Qué hace Kiln</h3>
+            <p>Kiln busca en imágenes de satélite por parecido y no por palabras clave. Un modelo abierto llamado Clay v1.5, de LGND AI, ya ha convertido cada cuadrado de 1,28 km de imágenes de Sentinel-2 en 256 números que describen el aspecto del terreno. Los cuadrados parecidos tienen números similares, así que Kiln puede ordenar lugares según su cercanía a tu ejemplo, medir cuánto cambió un cuadrado o aprender de los cuadrados que etiquetes.</p>
+            <p>Los números provienen de una colección pública en Source Cooperative. Kiln descarga solo las partes que cubren tu zona e indica el tamaño antes de descargar nada. Suele ser entre 15 y 130 MB por mes, según cómo esté guardado el archivo de ese mes.</p>
           </div>
 
           <div class="about-section">
-            <h3>What Kiln contacts</h3>
-            <p>Your work is never uploaded, and everything is worked out in this browser. Kiln does fetch data from four public services, and each of them can see something about where you look:</p>
+            <h3>Con qué se conecta Kiln</h3>
+            <p>Tu trabajo nunca se sube y todo se calcula en este navegador. Kiln sí descarga datos de cuatro servicios públicos, y cada uno puede ver algo sobre dónde miras:</p>
             <ul>
-              <li>Source Cooperative (data.source.coop) serves the embedding files. Your requests show it which area and months you load.</li>
-              <li>Element 84 Earth Search (earth-search.aws.element84.com) is asked only when you open the whole scene of a square.</li>
-              <li>OpenStreetMap Nominatim (nominatim.openstreetmap.org) receives any place name you type into the search box.</li>
-              <li>Esri (arcgisonline.com) serves the map and the small pictures in the results, so it sees which places you view. Esri imagery has its own terms of use.</li>
+              <li>Source Cooperative (data.source.coop) sirve los archivos de embeddings. Tus peticiones le muestran qué zona y qué meses cargas.</li>
+              <li>A Element 84 Earth Search (earth-search.aws.element84.com) solo se le consulta cuando abres la escena completa de un cuadrado.</li>
+              <li>OpenStreetMap Nominatim (nominatim.openstreetmap.org) recibe los nombres de lugares que escribes en la casilla de búsqueda.</li>
+              <li>Esri (arcgisonline.com) sirve el mapa y las miniaturas de los resultados, así que ve qué lugares consultas. Las imágenes de Esri tienen sus propias condiciones de uso.</li>
             </ul>
           </div>
 
           <div class="about-section">
-            <h3>Reading the scores</h3>
-            <p>A similarity score is only good for ranking the squares of one search. In a test around Phoenix with places marked in OpenStreetMap, half of the 20 best matches for a single golf course were golf courses too, against one square in ten by chance, and with five examples it was 78%. For quarries it was 15% with one example and 25% with five, against 1.4% by chance. Small or unusual sites, such as airfields and landfills, were hardly found at all.</p>
-            <p>A change score says how many times more a square changed than is usual in your area. Kiln compares with two earlier years where it can, because one cloudy or odd picture otherwise looks just like a change.</p>
+            <h3>Cómo leer las puntuaciones</h3>
+            <p>Una puntuación de parecido solo sirve para ordenar los cuadrados de una búsqueda. En una prueba alrededor de Phoenix con lugares marcados en OpenStreetMap, la mitad de las 20 mejores coincidencias para un solo campo de golf eran también campos de golf, frente a un cuadrado de cada diez por azar, y con cinco ejemplos fue el 78%. En las canteras fue el 15% con un ejemplo y el 25% con cinco, frente al 1,4% por azar. Los sitios pequeños o poco comunes, como aeródromos y vertederos, casi no se encontraron.</p>
+            <p>La puntuación de cambio indica cuántas veces más cambió un cuadrado respecto a lo habitual en tu zona. Cuando puede, Kiln compara con dos años anteriores, porque si no una imagen nublada o rara parece un cambio.</p>
           </div>
 
           <div class="about-section">
-            <h3>Limits</h3>
-            <p>A square is 1.28 km across, so a single building, a small camp or a narrow burn scar is usually too small to stand out. The data are monthly. Most tiles start in 2017, some start later, and months can be missing. Clouds, haze and the seasons can still look like change. Please check every result against dated imagery before you rely on it.</p>
+            <h3>Límites</h3>
+            <p>Un cuadrado mide 1,28 km de lado, así que un solo edificio, un campamento pequeño o una franja quemada estrecha suelen ser demasiado pequeños para destacar. Los datos son mensuales. La mayoría de las teselas empiezan en 2017, algunas más tarde, y puede faltar algún mes. Las nubes, la bruma y las estaciones aún pueden parecer un cambio. Contrasta cada resultado con imágenes fechadas antes de fiarte de él.</p>
           </div>
 
           <div class="about-footer">
-            Made by Guillen Torres with Claude. Comments are welcome at <a href="mailto:info@osinv.org">info@osinv.org</a>.
+            Hecho por Guillen Torres con Claude. Puedes enviar comentarios a <a href="mailto:info@osinv.org">info@osinv.org</a>.
           </div>
         </div>
       </div>

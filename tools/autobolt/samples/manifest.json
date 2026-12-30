@@ -1,32 +1,32 @@
 [
   {
     "id": "nagasaki",
-    "title": "Nagasaki, Japan",
-    "subtitle": "A photo we used to check the compressed model against the full one.",
+    "title": "Nagasaki, Japón",
+    "subtitle": "Una foto que usamos para comparar el modelo comprimido con el completo.",
     "url": "samples/nagasaki.jpg",
     "expectedCountry": "Japan",
     "expectedCity": "Nagasaki"
   },
   {
     "id": "sanfrancisco",
-    "title": "San Francisco, United States",
-    "subtitle": "A photo we used to check the compressed model against the full one.",
+    "title": "San Francisco, Estados Unidos",
+    "subtitle": "Una foto que usamos para comparar el modelo comprimido con el completo.",
     "url": "samples/sanfrancisco.jpeg",
     "expectedCountry": "United States",
     "expectedCity": "San Francisco"
   },
   {
     "id": "eu-panoramax",
-    "title": "Lindow (Mark), Germany",
-    "subtitle": "A photo from our held-out test set.",
+    "title": "Lindow (Mark), Alemania",
+    "subtitle": "Una foto de nuestro conjunto de prueba reservado.",
     "url": "samples/eu_panoramax.jpg",
     "expectedCountry": "Germany",
     "expectedCity": "Lindow (Mark)"
   },
   {
     "id": "us-sign",
-    "title": "New California, Ohio, United States",
-    "subtitle": "A photo from our held-out test set.",
+    "title": "New California, Ohio, Estados Unidos",
+    "subtitle": "Una foto de nuestro conjunto de prueba reservado.",
     "url": "samples/us_sign.jpg",
     "expectedCountry": "United States",
     "expectedCity": "New California"

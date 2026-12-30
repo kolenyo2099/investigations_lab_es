@@ -1,80 +1,80 @@
 # Ch-Ch-Changes
 
-Ch-Ch-Changes finds where and when the land changed. Say what changed in your own words, such as "desert" before and "solar farm" after, choose an area, and it looks for that change in yearly Sentinel-2 satellite pictures. The search runs in your browser, on a computer or a phone.
+Ch-Ch-Changes descubre dónde y cuándo cambió el terreno. Di qué cambió con tus propias palabras (en inglés, porque el modelo solo entiende inglés), por ejemplo «desert» antes y «solar farm» después, elige una zona y la app busca ese cambio en imágenes anuales del satélite Sentinel-2. La búsqueda se ejecuta en tu navegador, en un ordenador o un teléfono.
 
-Every result is a place to check, not a finding.
+Cada resultado es un lugar que revisar, no un hallazgo.
 
-## Using it
+## Cómo usarlo
 
-1. Search for a place, then press **Use what the map shows** (the middle 15 km at most) or draw a box.
-2. Press a ready-made change, such as *New solar farm*, or write your own words. If you are not sure what was there before, leave that box empty, because a wrong guess can hide a real change.
-3. Choose the years, and a month with few clouds. The app takes one picture a year, always from that month.
-4. Press **Search this area**. The first search also downloads the model, about 150 MB, which the browser then keeps.
-5. Open a result to compare its two pictures, try other dates, see Esri's sharper pictures of the place, or open the place in other maps.
-6. Save a report with numbers and pictures, a table (CSV) or a map file (GeoJSON).
+1. Busca un lugar y pulsa **Usar lo que muestra el mapa** (como máximo los 15 km centrales) o dibuja un recuadro.
+2. Pulsa un cambio predefinido, como *Nueva planta solar*, o escribe tus propias palabras en inglés. Si no sabes qué había antes, deja esa casilla vacía, porque suponer mal puede ocultar un cambio real.
+3. Elige los años y un mes con pocas nubes. La app toma una imagen por año, siempre de ese mes.
+4. Pulsa **Buscar en esta zona**. La primera búsqueda descarga además el modelo, unos 150 MB, que el navegador conserva.
+5. Abre un resultado para comparar sus dos imágenes, probar otras fechas, ver las imágenes más nítidas de Esri o abrir el lugar en otros mapas.
+6. Guarda un informe con cifras e imágenes, una tabla (CSV) o un archivo de mapa (GeoJSON).
 
-Under *More options* are the lowest strength to show and three other ways of ordering the results. Searches are saved in the browser, and one that you stopped can be continued.
+En *Más opciones* están la intensidad mínima que mostrar y otras tres formas de ordenar los resultados. Las búsquedas se guardan en el navegador, y una que detuviste se puede continuar.
 
-## The example
+## El ejemplo
 
-“Learn it step by step” looks for the time at which a detention center near Dabancheng, in Xinjiang, China, was built. In October 2018 the BBC reported on [a huge site behind walls](https://bbc.in/2ytNBMY) there, on ground that had been empty sand in July 2015. In 2021 the Associated Press [was shown the place from inside](https://religionnews.com/2021/07/22/room-for-10000-inside-chinas-largest-detention-center/).
+«Aprender paso a paso» busca el momento en que se construyó un centro de detención cerca de Dabancheng, en Xinjiang, China. En octubre de 2018 la BBC informó de [un enorme recinto amurallado](https://bbc.in/2ytNBMY) allí, en un terreno que en julio de 2015 era arena vacía. En 2021, a la agencia Associated Press [le mostraron el lugar por dentro](https://religionnews.com/2021/07/22/room-for-10000-inside-chinas-largest-detention-center/).
 
-The area has 48 squares, and the years are 2017 to 2023. With the words *large buildings* the first four results are all parts of the site. With *prison* the third is the town and the fourth is a village where nothing was built, and the example uses that to show how to find false results.
+La zona tiene 48 cuadrados y los años van de 2017 a 2023. Con las palabras *large buildings* (edificios grandes), los cuatro primeros resultados son partes del recinto. Con *prison* (prisión), el tercero es el pueblo y el cuarto una aldea donde no se construyó nada, y el ejemplo lo usa para mostrar cómo detectar resultados falsos.
 
-The search was recorded with the app itself on 28 December 2026, so nobody has to download the model to learn. `samples/pictures.bin` holds the pictures (contains modified Copernicus Sentinel data, 2017 to 2023) and `samples/search.json` says how well each of them fits 24 words. The list is worked out from that in the browser, in the same way as after a real search. Words that were not recorded start a real one. The example keeps its searches apart from your own.
+La búsqueda se grabó con la propia app el 28 de diciembre de 2026, para que nadie tenga que descargar el modelo para aprender. `samples/pictures.bin` contiene las imágenes (contiene datos modificados de Copernicus Sentinel, de 2017 a 2023) y `samples/search.json` indica cómo de bien encaja cada una con 24 palabras. La lista se calcula a partir de ahí en el navegador, igual que tras una búsqueda real. Las palabras que no se grabaron inician una búsqueda real. El ejemplo guarda sus búsquedas aparte de las tuyas.
 
-## How it works
+## Cómo funciona
 
-The area is divided into squares of up to 1.28 km. For each square and year the app reads one picture of 144 by 144 pixels, at about 9 metres per pixel, from the public Sentinel-2 archive, and skips pictures in which more than 8% is cloud, shadow or snow, or in which a part is missing.
+La zona se divide en cuadrados de hasta 1,28 km. Para cada cuadrado y año, la app lee una imagen de 144 por 144 píxeles, a unos 9 metros por píxel, del archivo público de Sentinel-2, y omite las imágenes en las que más del 8% es nube, sombra o nieve, o en las que falta una parte.
 
-A compressed GeoRSCLIP model (ViT-B/32) compares every picture with your words, as a whole and in nine parts. The app then follows both descriptions through the years with the formulas of [ChangeScan](https://arxiv.org/abs/2612.13564), ported from the authors' code and tested against it.
+Un modelo GeoRSCLIP comprimido (ViT-B/32) compara cada imagen con tus palabras, entera y en nueve partes. Después la app sigue ambas descripciones a lo largo de los años con las fórmulas de [ChangeScan](https://arxiv.org/abs/2612.13564), trasladadas desde el código de los autores y contrastadas con él.
 
-The app puts first the squares where all the years fit your words best. For every possible moment, it compares all the pictures taken before it with all the pictures taken after it: the *Before* words should be there and fade, and the *After* words should appear and stay. One odd picture therefore does not pass for a change. ChangeScan's own two orders are under *More options*, and so is the fit of just two pictures. When even the strongest result fits your words poorly, the app says that the search has probably found nothing.
+La app pone primero los cuadrados en los que el conjunto de los años encaja mejor con tus palabras. Para cada momento posible, compara todas las imágenes anteriores con todas las posteriores: las palabras de *Antes* deben estar y desvanecerse, y las de *Después* deben aparecer y mantenerse. Así, una imagen rara no pasa por un cambio. Los dos órdenes propios de ChangeScan están en *Más opciones*, igual que el ajuste de solo dos imágenes. Cuando incluso el mejor resultado encaja mal con tus palabras, la app advierte de que la búsqueda probablemente no encontró nada.
 
-## What was measured
+## Qué se midió
 
-We tested the ready-made changes on 33 areas of 12.7 by 12.7 km in 13 countries, in which one of these changes is known to have happened between 2018 and 2023. A square counts as right when at least a tenth of it changed.
+Probamos los cambios predefinidos en 33 zonas de 12,7 por 12,7 km en 13 países, donde se sabe que uno de estos cambios ocurrió entre 2018 y 2023. Un cuadrado cuenta como correcto cuando cambió al menos una décima parte.
 
-| Search | Areas | Right by chance | Right among the first ten | First result right | Real changes in the list |
+| Búsqueda | Zonas | Correctos por azar | Correctos entre los diez primeros | Primer resultado correcto | Cambios reales en la lista |
 |---|---|---|---|---|---|
-| New solar farm | 8 | 7% | 43% | 8 of 8 | 62% |
-| Forest to farmland | 10 | 19% | 64% | 9 of 10 | 68% |
-| New houses | 9 | 22% | 37% | 6 of 9 | 33% |
-| New reservoir | 6 | 28% | 97% | 6 of 6 | 69% |
-| All | 33 | 19% | 57% | 29 of 33 | 57% |
+| Nueva planta solar | 8 | 7% | 43% | 8 de 8 | 62% |
+| De bosque a cultivos | 10 | 19% | 64% | 9 de 10 | 68% |
+| Casas nuevas | 9 | 22% | 37% | 6 de 9 | 33% |
+| Nuevo embalse | 6 | 28% | 97% | 6 de 6 | 69% |
+| Todas | 33 | 19% | 57% | 29 de 33 | 57% |
 
-- **Dates.** The year of the change lay between the two dates in 59% of the right results, and was at most one year off in 80%.
-- **Changes that did not happen.** In 99 searches for a change that had not happened in that area, the list was empty or came with the warning in 70. The warning never appeared where the change was real.
-- **ChangeScan's own orders.** They put 50% and 55% right among the first ten, and the first result was right in 20 and 25 of the 33 areas.
+- **Fechas.** El año del cambio estaba entre las dos fechas en el 59% de los resultados correctos, y se desviaba como mucho un año en el 80%.
+- **Cambios que no ocurrieron.** En 99 búsquedas de un cambio que no había ocurrido en esa zona, la lista estaba vacía o venía con la advertencia en 70. La advertencia nunca apareció cuando el cambio era real.
+- **Órdenes propios de ChangeScan.** Daban un 50% y un 55% de correctos entre los diez primeros, y el primer resultado era correcto en 20 y 25 de las 33 zonas.
 
-The words, the order and the limits of the warning were chosen on these same areas, so expect somewhat less elsewhere. Other words have not been measured. The check was made before the app began to skip every picture with a missing part. Until then, up to 8% could be missing. The solar farms were picked at random in the United States, the forests in ten regions where much forest is cleared, and the houses around large cities; the reservoirs lie behind dams known to have been closed in those years, because there are few. What changed there comes from the US Large-Scale Solar Photovoltaic Database, Hansen Global Forest Change, and the yearly land cover of Impact Observatory and Esri.
+Las palabras, el orden y los umbrales de la advertencia se eligieron sobre estas mismas zonas, así que en otras espera algo menos. No se han medido otras palabras. La comprobación se hizo antes de que la app empezara a omitir toda imagen con una parte ausente; hasta entonces podía faltar hasta un 8%. Las plantas solares se eligieron al azar en Estados Unidos, los bosques en diez regiones donde se tala mucho y las casas alrededor de grandes ciudades; los embalses están detrás de presas que se sabe que se cerraron en esos años, porque hay pocas. Lo que cambió allí procede de la US Large-Scale Solar Photovoltaic Database, de Hansen Global Forest Change y de la cobertura anual del suelo de Impact Observatory y Esri.
 
-## Limits
+## Límites
 
-- Pictures of 10 metres show fields, forests, water, large sites and neighbourhoods. A single house, a road or a small camp is usually too small.
-- One picture a year says between which two dates something changed, not on which day.
-- Haze, light and seasons can still look like change.
-- An area of more than 144 squares is searched in parts and needs a browser that can use the graphics card. On a fast computer, 180 squares with three pictures each took half a minute, but a slower computer or connection can need many times as long.
-- Without a graphics card a search still works, but it takes ten minutes to an hour, or more for a large area.
-- Esri's sharper pictures carry the date on which they were taken. If Esri's date service does not answer within 15 seconds, the app only knows when a picture was published, and says for example “before 27 Feb 2017”.
+- Las imágenes de 10 metros muestran campos, bosques, agua, grandes instalaciones y barrios. Una casa, una carretera o un campamento pequeño suelen ser demasiado pequeños.
+- Con una imagen por año se sabe entre qué dos fechas cambió algo, no qué día.
+- La bruma, la luz y las estaciones aún pueden parecer un cambio.
+- Una zona de más de 144 cuadrados se busca por partes y necesita un navegador que pueda usar la tarjeta gráfica. En un ordenador rápido, 180 cuadrados con tres imágenes cada uno tardaron medio minuto, pero un ordenador o una conexión más lentos pueden necesitar muchas veces más.
+- Sin tarjeta gráfica la búsqueda funciona, pero tarda de diez minutos a una hora, o más en una zona grande.
+- Las imágenes más nítidas de Esri llevan la fecha en que se tomaron. Si el servicio de fechas de Esri no responde en 15 segundos, la app solo sabe cuándo se publicó la imagen y dice, por ejemplo, «antes del 27 feb 2017».
 
-## What it contacts
+## Con qué se conecta
 
-Your words and your results stay in your browser. These services see where you look:
+Tus palabras y resultados se quedan en tu navegador. Estos servicios ven dónde miras:
 
-| Service | When | What it can see |
+| Servicio | Cuándo | Qué puede ver |
 |---|---|---|
-| Element 84 Earth Search and its picture storage | Searching | The area, the years and the month |
-| Esri (ArcGIS Online) | The map, and *Sharper pictures* | The places on screen |
-| Open-Meteo | Searching for a place name | The name |
-| Hugging Face and jsDelivr | The first search | That the model and its code are downloaded |
+| Element 84 Earth Search y su almacenamiento de imágenes | Al buscar | La zona, los años y el mes |
+| Esri (ArcGIS Online) | El mapa y las *imágenes más nítidas* | Los lugares en pantalla |
+| Open-Meteo | Al buscar un nombre de lugar | El nombre |
+| Hugging Face y jsDelivr | La primera búsqueda | Que se descargan el modelo y su código |
 
-Google Maps, the Copernicus Browser and the other maps under *Open in* are contacted only when you follow their links.
+Con Google Maps, el Copernicus Browser y los demás mapas de *Abrir en* solo hay conexión cuando sigues sus enlaces.
 
-## Source and build
+## Código fuente y compilación
 
-This folder is build output. The source is a Vite and TypeScript project in the private repository kolenyo2099/ch-ch-changes, which also holds the accuracy check. Replace `index.html`, `assets/` and `samples/` with those of `npm run build:lab`.
+Esta carpeta es el resultado de una compilación. El código fuente es un proyecto de Vite y TypeScript en el repositorio privado kolenyo2099/ch-ch-changes, que incluye también la comprobación de precisión. Sustituye `index.html`, `assets/` y `samples/` por los de `npm run build:lab`. Ten en cuenta que la traducción al español se aplicó directamente sobre los archivos compilados: una nueva compilación la sobrescribiría.
 
-## Credits
+## Créditos
 
-ChangeScan by Christopoulos and colleagues (MIT), GeoRSCLIP by Zhang and colleagues, Copernicus Sentinel-2 data through Element 84 Earth Search, Esri World Imagery and its Wayback archive, the reference data named above, Open-Meteo and GeoNames for place names, MapLibre GL JS, geotiff.js, transformers.js and ONNX Runtime Web. Made by Guillen Torres with Claude.
+ChangeScan de Christopoulos y colaboradores (MIT), GeoRSCLIP de Zhang y colaboradores, datos de Copernicus Sentinel-2 a través de Element 84 Earth Search, Esri World Imagery y su archivo Wayback, los datos de referencia citados arriba, Open-Meteo y GeoNames para los nombres de lugares, MapLibre GL JS, geotiff.js, transformers.js y ONNX Runtime Web. Hecho por Guillen Torres con Claude.

@@ -1,89 +1,91 @@
 # Kiln
 
-Kiln searches satellite imagery by resemblance. Show it one place and it finds others that look like it, compare the same area in two years to see where the land changed, or label some squares and let it learn what to look for. Everything is worked out in your browser, on a computer or a phone.
+Kiln busca en imágenes de satélite por parecido. Muéstrale un lugar y encontrará otros que se le parecen, compara la misma zona en dos años para ver dónde cambió el terreno, o etiqueta algunos cuadrados y deja que aprenda qué buscar. Todo se calcula en tu navegador, en una computadora o en un teléfono.
 
-Every result is a place to check, not a finding.
+Cada resultado es un lugar que revisar, no un hallazgo.
 
-## Using it
+## Cómo se usa
 
-1. Say what you would like to do: **find similar places**, **see what changed**, or **teach Kiln with labels**.
-2. Search for a place, then press **Use what the map shows** (at most 40 km across) or draw a box. Kiln says how much it will download before it downloads anything.
-3. Click the square that shows what you are looking for, choose the two moments to compare, or label squares, depending on the task.
-4. Open a result to see it larger, look at the exact Sentinel-2 scene in the Copernicus Browser, or press **More like this too** to add it to your examples.
-5. Save a report with numbers and pictures, a table (CSV), a map file (GeoJSON), or the search itself.
+1. Di qué quieres hacer: **buscar lugares parecidos**, **ver qué cambió** o **enseñar a Kiln con etiquetas**.
+2. Busca un lugar y pulsa **Usar lo que muestra el mapa** (como máximo 40 km de lado) o dibuja un recuadro. Kiln indica cuánto va a descargar antes de descargar nada.
+3. Según la tarea, haz clic en el cuadrado que muestre lo que buscas, elige los dos momentos que comparar o etiqueta cuadrados.
+4. Abre un resultado para verlo más grande, mira la escena exacta de Sentinel-2 en el Copernicus Browser o pulsa **Más como este también** para añadirlo a tus ejemplos.
+5. Guarda un informe con cifras e imágenes, una tabla (CSV), un archivo de mapa (GeoJSON) o la propia búsqueda.
 
-Under *More options* are the lowest score to show, one square through all the years, places that changed in the same way, a fairer test for labels, and exporting every loaded square.
+En *Más opciones* están la puntuación mínima que se muestra, un cuadrado a lo largo de todos los años, los lugares que cambiaron de la misma forma, una prueba más justa para las etiquetas y la exportación de todos los cuadrados cargados.
 
-## How it works
+## Cómo funciona
 
-An open model, Clay v1.5 from LGND AI, has turned each 1.28 km square of monthly Sentinel-2 imagery into 256 numbers (an embedding). They are public on [Source Cooperative](https://source.coop/clay/lgnd-embeddings). No model runs in the browser.
+Un modelo abierto, Clay v1.5 de LGND AI, ha convertido cada cuadrado de 1,28 km de imágenes mensuales de Sentinel-2 en 256 números (un embedding). Son públicos en [Source Cooperative](https://source.coop/clay/lgnd-embeddings). En el navegador no se ejecuta ningún modelo.
 
-- **Similar places** ranks squares by cosine similarity to your example, or to the average of several.
-- **Change** is the cosine distance between the months, shown as a multiple of what is usual in the area. By default a square is compared with two earlier years and keeps the smaller difference, so one cloudy or odd picture does not pass for a change.
-- **Labels** trains a logistic regression in a web worker.
+- **Lugares parecidos** ordena los cuadrados por similitud del coseno con tu ejemplo, o con el promedio de varios.
+- **Cambio** es la distancia del coseno entre los meses, expresada como múltiplo de lo habitual en la zona. De forma predeterminada, cada cuadrado se compara con dos años anteriores y se queda con la diferencia menor, para que una imagen nublada o rara no pase por un cambio.
+- **Etiquetas** entrena una regresión logística en un web worker.
 
-### Small downloads
+### Descargas pequeñas
 
-A month of one tile holds up to 200,000 squares per part, and their embeddings take 100 to 190 MB. The squares are stored in geographic order, so an area needs only a few pages of about 1 MB. The files have no page index, so Kiln estimates where those pages are, finds their headers, and checks eight points along the column to make sure it has not landed on a neighbour. If anything does not add up, the whole column is read instead.
+Un mes de una tesela contiene hasta 200 000 cuadrados por parte, y sus embeddings ocupan entre 100 y 190 MB. Los cuadrados se guardan en orden geográfico, así que una zona necesita solo unas pocas páginas de alrededor de 1 MB. Los archivos no tienen índice de páginas, por lo que Kiln estima dónde están esas páginas, encuentra sus encabezados y comprueba ocho puntos a lo largo de la columna para asegurarse de no haber caído en una vecina. Si algo no cuadra, se lee la columna entera.
 
-About half the files (51 of 90 in a sample) are written in pages small enough for this. The others hold one page of about 98 MB and are read whole. Typical downloads are 15 to 35 MB and about 126 MB.
+Más o menos la mitad de los archivos (51 de 90 en una muestra) están escritos en páginas lo bastante pequeñas para esto. Los demás tienen una sola página de unos 98 MB y se leen enteros. Las descargas típicas son de 15 a 35 MB y de unos 126 MB.
 
-## What was measured
+## Qué se midió
 
-All around Phoenix, Arizona, in April 2024, 2,931 squares, against places in OpenStreetMap. Share of the 20 best matches that are of the same kind:
+Todos los alrededores de Phoenix, Arizona, en abril de 2024, 2931 cuadrados, frente a lugares de OpenStreetMap. Proporción de las 20 mejores coincidencias que son del mismo tipo:
 
-| Kind | By chance | 1 example | 3 examples | 5 examples |
+| Tipo | Por azar | 1 ejemplo | 3 ejemplos | 5 ejemplos |
 |---|---|---|---|---|
-| Golf course | 10% | 50% | 65% | 78% |
-| Quarry | 1.4% | 15% | 23% | 25% |
-| Landfill | 0.5% | 9% | 7% | 6% |
-| Airfield | 0.6% | 5% | 5% | 4% |
+| Campo de golf | 10% | 50% | 65% | 78% |
+| Cantera | 1,4% | 15% | 23% | 25% |
+| Vertedero | 0,5% | 9% | 7% | 6% |
+| Aeródromo | 0,6% | 5% | 5% | 4% |
 
-Centring and whitening the embeddings did not help consistently, so plain cosine similarity stayed.
+Centrar y blanquear los embeddings no ayudó de forma consistente, así que se mantuvo la similitud del coseno simple.
 
-For change, 60 squares were swapped for other squares in 2024, and 10% of squares were given one odd picture in 2023. Of the 50 highest scores, 16% were planted changes with one earlier year and 96% with two. This is an artificial test: Kiln has not been measured on real, dated changes.
+Para el cambio, se intercambiaron 60 cuadrados por otros en 2024 y al 10% de los cuadrados se le puso una imagen rara en 2023. De las 50 puntuaciones más altas, el 16% eran cambios introducidos a propósito con un año anterior y el 96% con dos. Es una prueba artificial: Kiln no se ha medido con cambios reales y fechados.
 
-Not tested: Safari, Firefox, a physical phone, or other regions for the scoring. The quick reader was compared number for number with full reads on seven files from seven tiles.
+Sin probar: Safari, Firefox, un teléfono físico u otras regiones para las puntuaciones. El lector rápido se comparó número por número con lecturas completas en siete archivos de siete teselas.
 
-## The example
+## El ejemplo
 
-“Learn it step by step” on the start page (`../learn/?kiln`) asks where the people settled who fled from Myanmar to Bangladesh in 2017. The steps are in `../learn/steps/kiln.js`. With `?learn` in its address Kiln reads ten months from `samples/` instead of the network: the squares of two small areas in the district of Cox’s Bazar, taken from the public files unchanged.
+«Aprender paso a paso», en la página de inicio (`../learn/?kiln`), pregunta dónde se asentaron las personas que huyeron de Myanmar a Bangladés en 2017. Los pasos están en `../learn/steps/kiln.js`. Con `?learn` en su dirección, Kiln lee diez meses de `samples/` en lugar de la red: los cuadrados de dos zonas pequeñas del distrito de Cox’s Bazar, tomados sin cambios de los archivos públicos.
 
-What comes out:
+Lo que se obtiene:
 
-- **See what changed**, January 2017 to January 2018, 191 squares: the five that changed most are camps, with 7.2 to 11.2 times the usual change. Number 8 (5.9 times) is forest that has turned partly brown. Number 9 (5.9 times) is open sea, where nothing happened.
-- **Find the same kind of change** puts five squares with camps first. The brown forest falls to place 19 and the sea to place 118.
-- **Find similar places** with one square of a camp: the first six are camps, and from number 7 on a camp fills only a part of the square, or there is none. Number 14, with 86%, is a village with fields.
-- **Teach Kiln with labels**, 5 squares of camps and 6 others: in an area farther south, from which it had not learned, 6 of 200 squares reach 50%. The first five touch the camps at Nayapara and Leda. The sixth is the town of Teknaf.
+- **Ver qué cambió**, de enero de 2017 a enero de 2018, 191 cuadrados: los cinco que más cambiaron son campamentos, con entre 7,2 y 11,2 veces el cambio habitual. El número 8 (5,9 veces) es un bosque que se ha vuelto en parte marrón. El número 9 (5,9 veces) es mar abierto, donde no pasó nada.
+- **Buscar el mismo tipo de cambio** pone primero cinco cuadrados con campamentos. El bosque marrón baja al puesto 19 y el mar al puesto 118.
+- **Buscar lugares parecidos** con un cuadrado de un campamento: los seis primeros son campamentos, y a partir del número 7 el campamento ocupa solo una parte del cuadrado o no hay ninguno. El número 14, con el 86%, es un pueblo con campos de cultivo.
+- **Enseñar a Kiln con etiquetas**, 5 cuadrados de campamentos y 6 de otras cosas: en una zona más al sur, de la que no había aprendido, 6 de 200 cuadrados llegan al 50%. Los cinco primeros tocan los campamentos de Nayapara y Leda. El sexto es la ciudad de Teknaf.
 
-This is one case and not a measurement. What a square shows was judged by eye on the Sentinel-2 scenes behind it. Camps were also looked up on OpenStreetMap. Who cut the forest, and why, cannot be seen from space: the example quotes [Mongabay](https://news.mongabay.com/2018/01/bangladeshi-forests-stripped-bare-as-rohingya-refugees-battle-to-survive/) for it, and [UNHCR](https://www.unhcr.org/asia/emergencies/rohingya-emergency) for the number of people.
+Es un solo caso y no una medición. Lo que muestra cada cuadrado se juzgó a ojo en las escenas de Sentinel-2 correspondientes. Los campamentos también se buscaron en OpenStreetMap. Quién taló el bosque, y por qué, no se puede ver desde el espacio: para eso el ejemplo cita a [Mongabay](https://news.mongabay.com/2018/01/bangladeshi-forests-stripped-bare-as-rohingya-refugees-battle-to-survive/), y al [ACNUR](https://www.unhcr.org/asia/emergencies/rohingya-emergency) para el número de personas.
 
-The embeddings in `samples/` are by LGND AI, CC BY 4.0. The pictures there contain modified Copernicus Sentinel data 2017 and 2018.
+Los embeddings de `samples/` son de LGND AI, CC BY 4.0. Las imágenes que hay allí contienen datos modificados de Copernicus Sentinel de 2017 y 2018.
 
-## Limits
+## Límites
 
-- A building, a small camp or a narrow burn scar is usually too small to stand out in a 1.28 km square.
-- Most tiles start in 2017, some later, and months can be missing.
-- Clouds, haze and seasons can still look like change.
-- The small pictures are current Esri imagery without a date, not the scene that was compared.
+- Un edificio, un campamento pequeño o una franja quemada estrecha suelen ser demasiado pequeños para destacar en un cuadrado de 1,28 km.
+- La mayoría de las teselas empiezan en 2017, algunas más tarde, y puede faltar algún mes.
+- Las nubes, la bruma y las estaciones aún pueden parecer un cambio.
+- Las miniaturas son imágenes actuales de Esri sin fecha, no la escena que se comparó.
 
-## What it contacts
+## Con qué se conecta
 
-Nothing you do is uploaded. These services see where you look:
+Nada de lo que haces se sube. Estos servicios ven dónde miras:
 
-| Service | When | What it can see |
+| Servicio | Cuándo | Qué puede ver |
 |---|---|---|
-| Source Cooperative | Choosing and loading an area | The area and months |
-| Esri (ArcGIS Online) | Map and result pictures | The places on screen |
-| OpenStreetMap Nominatim | Searching for a place name | The name |
-| Element 84 Earth Search | Opening *The whole Sentinel-2 scene* | The scene |
+| Source Cooperative | Al elegir y cargar una zona | La zona y los meses |
+| Esri (ArcGIS Online) | Mapa e imágenes de resultados | Los lugares en pantalla |
+| OpenStreetMap Nominatim | Al buscar el nombre de un lugar | El nombre |
+| Element 84 Earth Search | Al abrir *La escena completa de Sentinel-2* | La escena |
 
-The Copernicus Browser and Google Maps are contacted only when you follow their links.
+Con el Copernicus Browser y Google Maps solo hay conexión cuando sigues sus enlaces.
 
-## Source and build
+## Código fuente y compilación
 
-This folder is build output. The source is a Vite and TypeScript project in the private repository kolenyo2099/kiln, and its README explains the build. Replace everything here except this README.
+Esta carpeta es el resultado de la compilación. El código fuente es un proyecto de Vite y TypeScript en el repositorio privado kolenyo2099/kiln, y su README explica la compilación. Reemplaza todo lo que hay aquí excepto este README.
 
-## Credits
+La traducción al español se aplicó directamente sobre los archivos compilados: si vuelves a compilar, se sobrescribirá.
 
-Clay v1.5 by the Clay Foundation and LGND AI, data on Source Cooperative on the MajorTOM grid, MapLibre GL JS, hyparquet, Esri World Imagery, OpenStreetMap, Element 84. Made by Guillen Torres with Claude.
+## Créditos
+
+Clay v1.5 de Clay Foundation y LGND AI, datos en Source Cooperative sobre la cuadrícula MajorTOM, MapLibre GL JS, hyparquet, Esri World Imagery, OpenStreetMap, Element 84. Hecho por Guillen Torres con Claude.
