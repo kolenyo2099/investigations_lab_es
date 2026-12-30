@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en">
+<html lang="es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Building Your Own Event Dataset · Investigations Lab</title>
-<meta name="description" content="Decide what counts as an event, collect events from existing data and web searches, and put them on a map and a timeline.">
+<title>Crear tu propio conjunto de datos de eventos · Investigations Lab</title>
+<meta name="description" content="Decide qué cuenta como un evento, recopila eventos a partir de datos existentes y búsquedas web, y ponlos en un mapa y una cronología.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght,400;0,600;0,700;0,800;1,400&family=Red+Hat+Mono:wght;500;600&display=swap" rel="stylesheet">
@@ -13,38 +13,50 @@
 <body class="reader">
 <header class="doc-bar">
   <a href="../#analyze">← Investigations Lab</a>
-  <a href="event-dataset.docx" download>Download .docx</a>
+  <a href="event-dataset.docx" download>Descargar .docx</a>
 </header>
 <div class="reader-wrap">
-<nav class="toc" aria-label="Contents"><p>Contents</p><ol><li class=sub><a href="#introduction">Introduction</a></li><li class=sub><a href="#decide-what-you-are-counting">1. Decide What You Are Counting</a></li><li class=sub><a href="#set-up-your-spreadsheet">2. Set Up Your Spreadsheet</a></li><li class=sub><a href="#check-the-data-that-already-exists">3. Check the Data That Already Exists</a></li><li class=sub><a href="#find-events-with-web-searches">4. Find Events with Web Searches</a></li><li class=sub><a href="#collect-and-preserve-what-you-find">5. Collect and Preserve What You Find</a></li><li class=sub><a href="#turn-articles-into-events">6. Turn Articles into Events</a></li><li class=sub><a href="#add-coordinates">7. Add Coordinates</a></li><li class=sub><a href="#check-load-and-tell-the-story">8. Check, Load and Tell the Story</a></li><li class=sub><a href="#stay-safe-and-do-no-harm">9. Stay Safe and Do No Harm</a></li></ol></nav>
+<nav class="toc" aria-label="Contenido"><p>Contenido</p><ol><li class=sub><a href="#introducción">Introducción</a></li><li class=sub><a href="#decide-qué-vas-a-contar">1. Decide qué vas a contar</a></li><li class=sub><a href="#prepara-tu-hoja-de-cálculo">2. Prepara tu hoja de cálculo</a></li><li class=sub><a href="#revisa-los-datos-que-ya-existen">3. Revisa los datos que ya existen</a></li><li class=sub><a href="#encuentra-eventos-con-búsquedas-web">4. Encuentra eventos con búsquedas web</a></li><li class=sub><a href="#recopila-y-preserva-lo-que-encuentres">5. Recopila y preserva lo que encuentres</a></li><li class=sub><a href="#convierte-artículos-en-eventos">6. Convierte artículos en eventos</a></li><li class=sub><a href="#añade-coordenadas">7. Añade coordenadas</a></li><li class=sub><a href="#comprueba-carga-y-cuenta-la-historia">8. Comprueba, carga y cuenta la historia</a></li><li class=sub><a href="#protégete-y-no-causes-daño">9. Protégete y no causes daño</a></li></ol></nav>
 <main class="doc">
-  <p class="kicker">Worksheet · Analyze · December 2026</p>
-  <h1 class="misreg" data-text="Building Your Own Event Dataset">Building Your Own Event Dataset</h1>
-<p><strong>Pre-requisites:</strong></p>
+  <p class="kicker">Hoja de trabajo · Analizar · Diciembre de 2026</p>
+  <h1 class="misreg" data-text="Crear tu propio conjunto de datos de eventos">Crear tu propio conjunto de datos de eventos</h1>
+<p><strong>Requisitos previos:</strong></p>
 <ul>
-<li><p>Read the <a href="question-to-data.html">From Research Question to Data</a> worksheet. You need a question before you can count anything.</p></li>
-<li><p>Have a look at the <a href="operators.html">Advanced Search Operators Quick Reference</a>. You will use the operators in section 4.</p></li>
-<li><p>Have a spreadsheet program ready: Google Sheets, Excel or LibreOffice.</p></li>
+<li><blockquote>
+<p>Lee la hoja de trabajo <a href="question-to-data.html">De la pregunta de investigación a los datos</a>. Necesitas una pregunta antes de poder contar nada.</p>
+</blockquote></li>
+<li><blockquote>
+<p>Echa un vistazo a la <a href="operators.html">Guía rápida de operadores de búsqueda avanzada</a>. Usarás los operadores en la sección 4.</p>
+</blockquote></li>
+<li><blockquote>
+<p>Ten listo un programa de hojas de cálculo: Google Sheets, Excel o LibreOffice.</p>
+</blockquote></li>
 </ul>
-<p><strong>Goals:</strong></p>
+<p><strong>Objetivos:</strong></p>
 <ul>
-<li><p>Writing down what you count as an event, so that everyone on your team counts the same way.</p></li>
-<li><p>Building a spreadsheet of events in which every row can be traced back to its sources.</p></li>
-<li><p>Putting your events on a map and a timeline with the Event Data Explorer.</p></li>
+<li><blockquote>
+<p>Poner por escrito qué cuentas como evento, para que todo tu equipo cuente de la misma manera.</p>
+</blockquote></li>
+<li><blockquote>
+<p>Construir una hoja de cálculo de eventos en la que cada fila pueda rastrearse hasta sus fuentes.</p>
+</blockquote></li>
+<li><blockquote>
+<p>Situar tus eventos en un mapa y una cronología con el Event Data Explorer.</p>
+</blockquote></li>
 </ul>
 <div class="table"><table>
 <colgroup>
 <col />
 </colgroup>
 <tbody>
-<tr>
-<td style="text-align: left;"><strong>Note:</strong> Read section 9, <em>Stay Safe and Do No Harm</em>, before you start searching. You can divide sections 3 to 6 among your team, but do section 1 together.</td>
+<tr class="odd">
+<td><strong>Nota:</strong> lee la sección 9, <em>Protégete y no causes daño</em>, antes de empezar a buscar. Pueden repartirse las secciones 3 a 6 en el equipo, pero hagan la sección 1 en conjunto.</td>
 </tr>
 </tbody>
 </table></div>
-<h3 id="introduction">Introduction</h3>
-<p>An event dataset is a table where <strong>each row is one thing that happened, in one place, on one day</strong>: a protest, an airstrike, an attack on a clinic, the arrest of a journalist. The columns describe it: when, where, what, who was involved, how many people were harmed, and where the information came from.</p>
-<p>Once events are in a table, you can put them on a map and a timeline, count them and look for patterns: where attacks cluster, when they rise, which groups are involved. This is a made-up example of a row:</p>
+<h3 id="introducción">Introducción</h3>
+<p>Un conjunto de datos de eventos es una tabla en la que <strong>cada fila es algo que ocurrió, en un lugar, en un día</strong>: una protesta, un ataque aéreo, un ataque contra una clínica, el arresto de un periodista. Las columnas lo describen: cuándo, dónde, qué, quién participó, cuántas personas resultaron perjudicadas y de dónde viene la información.</p>
+<p>Una vez que los eventos están en una tabla, puedes ponerlos en un mapa y una cronología, contarlos y buscar patrones: dónde se concentran los ataques, cuándo aumentan, qué grupos participan. Este es un ejemplo inventado de una fila:</p>
 <div class="table"><table>
 <colgroup>
 <col />
@@ -56,32 +68,32 @@
 <col />
 </colgroup>
 <thead>
-<tr>
-<th style="text-align: left;"><strong>date</strong></th>
-<th style="text-align: left;"><strong>location</strong></th>
-<th style="text-align: left;"><strong>latitude</strong></th>
-<th style="text-align: left;"><strong>longitude</strong></th>
-<th style="text-align: left;"><strong>event_type</strong></th>
-<th style="text-align: left;"><strong>notes</strong></th>
-<th style="text-align: left;"><strong>source</strong></th>
+<tr class="header">
+<th><strong>date</strong></th>
+<th><strong>location</strong></th>
+<th><strong>latitude</strong></th>
+<th><strong>longitude</strong></th>
+<th><strong>event_type</strong></th>
+<th><strong>notes</strong></th>
+<th><strong>source</strong></th>
 </tr>
 </thead>
 <tbody>
-<tr>
-<td style="text-align: left;">2025-03-14</td>
-<td style="text-align: left;">Beni</td>
-<td style="text-align: left;">0.4911</td>
-<td style="text-align: left;">29.4731</td>
-<td style="text-align: left;">Attack on a health facility</td>
-<td style="text-align: left;">Armed men looted a health center at night…</td>
-<td style="text-align: left;">https://…</td>
+<tr class="odd">
+<td>2025-03-14</td>
+<td>Beni</td>
+<td>0.4911</td>
+<td>29.4731</td>
+<td>Ataque a un centro de salud</td>
+<td>Hombres armados saquearon un centro de salud por la noche…</td>
+<td>https://…</td>
 </tr>
 </tbody>
 </table></div>
-<p>This worksheet is the paper version of the guide in the Event Data Explorer, one of the tools in the Investigations Lab kit. The guide in the tool has the buttons to download both spreadsheet templates.</p>
-<h3 id="decide-what-you-are-counting">1. Decide What You Are Counting</h3>
-<p>Before you search, write down in a few sentences what counts as an event for you. This keeps your data consistent, especially when several people work on it.</p>
-<p><strong>Answer these four questions:</strong></p>
+<p>Esta hoja de trabajo es la versión en papel de la guía del Event Data Explorer, una de las herramientas del Investigations Lab Kit. La guía de la herramienta tiene los botones para descargar las dos plantillas de hoja de cálculo.</p>
+<h3 id="decide-qué-vas-a-contar">1. Decide qué vas a contar</h3>
+<p>Antes de buscar, escribe en unas pocas frases qué cuenta como evento para ti. Así tus datos se mantienen coherentes, sobre todo cuando trabajan varias personas en ellos.</p>
+<p><strong>Responde estas cuatro preguntas:</strong></p>
 <div class="table"><table>
 <colgroup>
 <col />
@@ -89,370 +101,66 @@
 <col />
 </colgroup>
 <thead>
-<tr>
-<th style="text-align: left;"><strong>Question</strong></th>
-<th style="text-align: left;"><strong>Example</strong></th>
-<th style="text-align: left;"><strong>Your response</strong></th>
+<tr class="header">
+<th><strong>Pregunta</strong></th>
+<th><strong>Ejemplo</strong></th>
+<th><strong>Tu respuesta</strong></th>
 </tr>
 </thead>
 <tbody>
-<tr>
-<td style="text-align: left;"><strong>What</strong> counts?</td>
-<td style="text-align: left;">Any physical attack on a health facility, health worker or ambulance, including looting and occupation by armed groups.</td>
-<td style="text-align: left;"></td>
+<tr class="odd">
+<td><strong>¿Qué</strong> cuenta?</td>
+<td>Cualquier ataque físico contra un centro de salud, personal sanitario o una ambulancia, incluidos el saqueo y la ocupación por grupos armados.</td>
+<td></td>
 </tr>
-<tr>
-<td style="text-align: left;"><strong>Where and when?</strong></td>
-<td style="text-align: left;">Ituri and North Kivu provinces, January to June 2025.</td>
-<td style="text-align: left;"></td>
+<tr class="even">
+<td><strong>¿Dónde y cuándo?</strong></td>
+<td>Provincias de Ituri y Kivu del Norte, de enero a junio de 2025.</td>
+<td></td>
 </tr>
-<tr>
-<td style="text-align: left;"><strong>What is one event?</strong></td>
-<td style="text-align: left;">Everything one group does in one village on one day is one event.</td>
-<td style="text-align: left;"></td>
+<tr class="odd">
+<td><strong>¿Qué es un evento?</strong></td>
+<td>Todo lo que un grupo hace en una aldea en un mismo día es un solo evento.</td>
+<td></td>
 </tr>
-<tr>
-<td style="text-align: left;"><strong>Which categories?</strong> A short, fixed list, always spelled the same way.</td>
-<td style="text-align: left;">Killing, Abduction, Arson, Looting, Arrest.</td>
-<td style="text-align: left;"></td>
+<tr class="even">
+<td><strong>¿Qué categorías?</strong> Una lista corta y fija, escrita siempre igual.</td>
+<td>Asesinato, Secuestro, Incendio provocado, Saqueo, Arresto.</td>
+<td></td>
 </tr>
 </tbody>
 </table></div>
-<p>Keep these rules in a “Read me” tab of your spreadsheet. Researchers call this document a <strong>codebook</strong>. Add to it each time you meet a case that doesn’t fit.</p>
-<p><strong>Our difficult cases, and what we decided:</strong></p>
+<p>Guarda estas reglas en una pestaña “Léeme” de tu hoja de cálculo. Quienes investigan llaman a este documento <strong>libro de códigos</strong>. Amplíalo cada vez que encuentres un caso que no encaje.</p>
+<p><strong>Nuestros casos difíciles y lo que decidimos:</strong></p>
 <div class="table"><table>
 <colgroup>
 <col />
 <col />
 </colgroup>
 <thead>
-<tr>
-<th style="text-align: left;"><strong>The case</strong></th>
-<th style="text-align: left;"><strong>Our rule</strong></th>
+<tr class="header">
+<th><strong>El caso</strong></th>
+<th><strong>Nuestra regla</strong></th>
 </tr>
 </thead>
 <tbody>
-<tr>
-<td style="text-align: left;"></td>
-<td style="text-align: left;"></td>
+<tr class="odd">
+<td></td>
+<td></td>
 </tr>
-<tr>
-<td style="text-align: left;"></td>
-<td style="text-align: left;"></td>
+<tr class="even">
+<td></td>
+<td></td>
 </tr>
-<tr>
-<td style="text-align: left;"></td>
-<td style="text-align: left;"></td>
-</tr>
-</tbody>
-</table></div>
-<p><strong>Team discussion:</strong> What would your definition leave out? Who might disagree with it, and why?</p>
-<h3 id="set-up-your-spreadsheet">2. Set Up Your Spreadsheet</h3>
-<p>Keep it simple: one header row with column names, one row per event, no merged cells and no empty rows in between. With the column names below, the Event Data Explorer recognizes your columns by itself.</p>
-<div class="table"><table>
-<colgroup>
-<col />
-<col />
-<col />
-<col />
-</colgroup>
-<thead>
-<tr>
-<th style="text-align: left;"><strong>Column</strong></th>
-<th style="text-align: left;"><strong>What to write</strong></th>
-<th style="text-align: left;"><strong>Needed?</strong></th>
-<th style="text-align: left;"><strong>Using it?</strong></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: left;">event_id</td>
-<td style="text-align: left;">A number for each event: 1, 2, 3…</td>
-<td style="text-align: left;">Recommended</td>
-<td style="text-align: left;">☐</td>
-</tr>
-<tr>
-<td style="text-align: left;">date</td>
-<td style="text-align: left;">The day it happened, as year-month-day: 2025-03-14</td>
-<td style="text-align: left;">Yes</td>
-<td style="text-align: left;">☐</td>
-</tr>
-<tr>
-<td style="text-align: left;">date_end</td>
-<td style="text-align: left;">Only if it lasted several days, or you only know it happened between two dates</td>
-<td style="text-align: left;">Optional</td>
-<td style="text-align: left;">☐</td>
-</tr>
-<tr>
-<td style="text-align: left;">country, admin1, location</td>
-<td style="text-align: left;">Country, then province or state, then village, town or site</td>
-<td style="text-align: left;">Recommended</td>
-<td style="text-align: left;">☐</td>
-</tr>
-<tr>
-<td style="text-align: left;">latitude, longitude</td>
-<td style="text-align: left;">Where it happened, as decimal numbers (see section 7)</td>
-<td style="text-align: left;">Yes</td>
-<td style="text-align: left;">☐</td>
-</tr>
-<tr>
-<td style="text-align: left;">geo_precision</td>
-<td style="text-align: left;">How exact the place is: 1 exact spot, 2 village or town, 3 district, 4 province</td>
-<td style="text-align: left;">Recommended</td>
-<td style="text-align: left;">☐</td>
-</tr>
-<tr>
-<td style="text-align: left;">event_type</td>
-<td style="text-align: left;">One of your fixed categories</td>
-<td style="text-align: left;">Recommended</td>
-<td style="text-align: left;">☐</td>
-</tr>
-<tr>
-<td style="text-align: left;">actor1, actor2</td>
-<td style="text-align: left;">Who did it, and to whom: “Unidentified armed group”, “Civilians”</td>
-<td style="text-align: left;">Optional</td>
-<td style="text-align: left;">☐</td>
-</tr>
-<tr>
-<td style="text-align: left;">fatalities</td>
-<td style="text-align: left;">Number of people killed. Leave empty if unknown.</td>
-<td style="text-align: left;">Optional</td>
-<td style="text-align: left;">☐</td>
-</tr>
-<tr>
-<td style="text-align: left;">confidence</td>
-<td style="text-align: left;">How sure you are (see section 6)</td>
-<td style="text-align: left;">Recommended</td>
-<td style="text-align: left;">☐</td>
-</tr>
-<tr>
-<td style="text-align: left;">notes</td>
-<td style="text-align: left;">What happened, in one or two plain sentences, in your own words</td>
-<td style="text-align: left;">Recommended</td>
-<td style="text-align: left;">☐</td>
-</tr>
-<tr>
-<td style="text-align: left;">source</td>
-<td style="text-align: left;">Links to every source, separated by a semicolon ;</td>
-<td style="text-align: left;">Recommended</td>
-<td style="text-align: left;">☐</td>
+<tr class="odd">
+<td></td>
+<td></td>
 </tr>
 </tbody>
 </table></div>
-<p><strong>Which other columns does your question need?</strong> Any column you add shows up in the event’s details and can be used as a filter.</p>
-<div class="table"><table>
-<colgroup>
-<col />
-<col />
-</colgroup>
-<thead>
-<tr>
-<th style="text-align: left;"><strong>Column name</strong></th>
-<th style="text-align: left;"><strong>What to write in it</strong></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: left;"></td>
-<td style="text-align: left;"></td>
-</tr>
-<tr>
-<td style="text-align: left;"></td>
-<td style="text-align: left;"></td>
-</tr>
-</tbody>
-</table></div>
-<h3 id="check-the-data-that-already-exists">3. Check the Data That Already Exists</h3>
-<p>Many organizations already record events. Check them first: they may cover what you need, or give you a starting list to verify and complete. Each one has its own definitions, and each one misses things, especially in places with few journalists or little internet. <strong>Read its codebook before you count anything.</strong></p>
-<p>Where it says “loads directly”, you can drop the downloaded file straight into the Event Data Explorer.</p>
-<h4 id="armed-conflict-and-political-violence">3.1 Armed conflict and political violence</h4>
-<div class="table"><table>
-<colgroup>
-<col />
-<col />
-</colgroup>
-<thead>
-<tr>
-<th style="text-align: left;"><strong>Source</strong></th>
-<th style="text-align: left;"><strong>What it records</strong></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: left;"><a target="_blank" rel="noopener" href="https://acleddata.com">ACLED</a> (loads directly)</td>
-<td style="text-align: left;">Political violence, protests and riots worldwide, updated every week, with actors, notes, coordinates and named sources. Needs a free account.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><a target="_blank" rel="noopener" href="https://ucdp.uu.se">UCDP GED</a> (loads directly)</td>
-<td style="text-align: left;">Organized violence that killed at least one person, worldwide, with low, best and high death estimates and the sources used.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><a target="_blank" rel="noopener" href="https://www.gdeltproject.org">GDELT</a> (loads directly)</td>
-<td style="text-align: left;">Events coded by computer from world news every 15 minutes. Huge and noisy, with many duplicates: good for finding leads, not for counting.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><a target="_blank" rel="noopener" href="https://www.start.umd.edu/gtd/">Global Terrorism Database</a> (loads directly)</td>
-<td style="text-align: left;">Terrorist attacks since 1970. Check which year it currently runs to.</td>
-</tr>
-</tbody>
-</table></div>
-<h4 id="attacks-on-aid-health-care-and-education">3.2 Attacks on aid, health care and education</h4>
-<div class="table"><table>
-<colgroup>
-<col />
-<col />
-</colgroup>
-<thead>
-<tr>
-<th style="text-align: left;"><strong>Source</strong></th>
-<th style="text-align: left;"><strong>What it records</strong></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: left;"><a target="_blank" rel="noopener" href="https://www.aidworkersecurity.org">Aid Worker Security Database</a> (loads directly)</td>
-<td style="text-align: left;">Killings, kidnappings and serious attacks on aid workers since 1997.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><a target="_blank" rel="noopener" href="https://insecurityinsight.org">Insecurity Insight</a></td>
-<td style="text-align: left;">Attacks on health care, education and aid, often published on HDX as event lists with coordinates.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><a target="_blank" rel="noopener" href="https://extranet.who.int/ssa/">WHO Surveillance System for Attacks on Health Care</a></td>
-<td style="text-align: left;">Attacks on health care in selected emergencies, by country and date.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><a target="_blank" rel="noopener" href="https://protectingeducation.org">GCPEA, Education under Attack</a></td>
-<td style="text-align: left;">Reports on attacks on schools, universities, students and teachers, and military use of schools.</td>
-</tr>
-</tbody>
-</table></div>
-<h4 id="explosive-weapons-fires-and-damage">3.3 Explosive weapons, fires and damage</h4>
-<div class="table"><table>
-<colgroup>
-<col />
-<col />
-</colgroup>
-<thead>
-<tr>
-<th style="text-align: left;"><strong>Source</strong></th>
-<th style="text-align: left;"><strong>What it records</strong></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: left;"><a target="_blank" rel="noopener" href="https://airwars.org">Airwars</a></td>
-<td style="text-align: left;">Civilian harm from airstrikes and other explosive weapons, documented incident by incident with sources.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><a target="_blank" rel="noopener" href="https://aoav.org.uk">Action on Armed Violence</a></td>
-<td style="text-align: left;">A worldwide monitor of explosive violence and the civilians it harms, based on English-language news.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><a target="_blank" rel="noopener" href="https://unosat.org">UNOSAT</a></td>
-<td style="text-align: left;">UN satellite analyses of damaged buildings and destroyed villages. Many are published on HDX as points you can map.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><a target="_blank" rel="noopener" href="https://firms.modaps.eosdis.nasa.gov">NASA FIRMS</a></td>
-<td style="text-align: left;">Fires seen by satellites, with coordinates, within hours. Most are farming or wildfires, so every lead needs checking. Download as CSV and pick acq_date as the date.</td>
-</tr>
-</tbody>
-</table></div>
-<h4 id="people-at-risk">3.4 People at risk</h4>
-<div class="table"><table>
-<colgroup>
-<col />
-<col />
-</colgroup>
-<thead>
-<tr>
-<th style="text-align: left;"><strong>Source</strong></th>
-<th style="text-align: left;"><strong>What it records</strong></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: left;"><a target="_blank" rel="noopener" href="https://www.globalwitness.org">Global Witness</a></td>
-<td style="text-align: left;">Killings and disappearances of land and environmental defenders, each year.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><a target="_blank" rel="noopener" href="https://www.frontlinedefenders.org">Front Line Defenders</a></td>
-<td style="text-align: left;">Killings of and attacks on human rights defenders, in a yearly Global Analysis.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><a target="_blank" rel="noopener" href="https://cpj.org/data/">Committee to Protect Journalists</a></td>
-<td style="text-align: left;">Journalists killed, imprisoned or missing since 1992, downloadable.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><a target="_blank" rel="noopener" href="https://rsf.org">Reporters Without Borders</a></td>
-<td style="text-align: left;">A barometer of journalists and media workers killed and detained.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><a target="_blank" rel="noopener" href="https://missingmigrants.iom.int">IOM Missing Migrants Project</a></td>
-<td style="text-align: left;">People who died or went missing on migration routes, with coordinates, downloadable.</td>
-</tr>
-</tbody>
-</table></div>
-<h4 id="displacement-civic-space-and-the-internet">3.5 Displacement, civic space and the internet</h4>
-<div class="table"><table>
-<colgroup>
-<col />
-<col />
-</colgroup>
-<thead>
-<tr>
-<th style="text-align: left;"><strong>Source</strong></th>
-<th style="text-align: left;"><strong>What it records</strong></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: left;"><a target="_blank" rel="noopener" href="https://dtm.iom.int">IOM Displacement Tracking Matrix</a></td>
-<td style="text-align: left;">Where displaced people are and where they came from, often down to camps and villages.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><a target="_blank" rel="noopener" href="https://www.internal-displacement.org">IDMC</a></td>
-<td style="text-align: left;">Internal displacement figures by country, conflict and disaster.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><a target="_blank" rel="noopener" href="https://monitor.civicus.org">CIVICUS Monitor</a></td>
-<td style="text-align: left;">Regular updates on restrictions to protest, speech and association, country by country.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><a target="_blank" rel="noopener" href="https://www.accessnow.org/keepiton/">Access Now #KeepItOn</a></td>
-<td style="text-align: left;">Internet shutdowns worldwide, by country and date.</td>
-</tr>
-</tbody>
-</table></div>
-<h4 id="hubs-and-investigators-archives">3.6 Hubs and investigators’ archives</h4>
-<div class="table"><table>
-<colgroup>
-<col />
-<col />
-</colgroup>
-<thead>
-<tr>
-<th style="text-align: left;"><strong>Source</strong></th>
-<th style="text-align: left;"><strong>What it records</strong></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: left;"><a target="_blank" rel="noopener" href="https://data.humdata.org">HDX, the Humanitarian Data Exchange</a> (loads directly)</td>
-<td style="text-align: left;">Thousands of datasets from UN agencies and NGOs, including many of the above. Files with HXL #tags load directly.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><a target="_blank" rel="noopener" href="https://reliefweb.int">ReliefWeb</a></td>
-<td style="text-align: left;">Reports and situation updates from UN agencies and NGOs. Very good for searching (see section 4).</td>
-</tr>
-<tr>
-<td style="text-align: left;"><a target="_blank" rel="noopener" href="https://www.info-res.org">Centre for Information Resilience</a>, <a target="_blank" rel="noopener" href="https://www.bellingcat.com">Bellingcat</a>, <a target="_blank" rel="noopener" href="https://mnemonic.org">Mnemonic</a></td>
-<td style="text-align: left;">Open-source investigation groups that publish verified, geolocated incidents and archives for crises such as Sudan, Myanmar, Ukraine, Syria and Yemen.</td>
-</tr>
-</tbody>
-</table></div>
-<h4 id="your-assessment">3.7 Your assessment</h4>
-<p>Pick the two or three datasets closest to your question and compare them with your definition from section 1.</p>
+<p><strong>Discusión en equipo:</strong> ¿qué dejaría fuera tu definición? ¿Quién podría estar en desacuerdo con ella y por qué?</p>
+<h3 id="prepara-tu-hoja-de-cálculo">2. Prepara tu hoja de cálculo</h3>
+<p>Que sea simple: una fila de encabezado con los nombres de las columnas, una fila por evento, sin celdas combinadas ni filas vacías en medio. Con los nombres de columna de abajo, el Event Data Explorer reconoce tus columnas por sí solo.</p>
 <div class="table"><table>
 <colgroup>
 <col />
@@ -461,120 +169,438 @@
 <col />
 </colgroup>
 <thead>
-<tr>
-<th style="text-align: left;"><strong>Dataset</strong></th>
-<th style="text-align: left;"><strong>Places and dates it covers</strong></th>
-<th style="text-align: left;"><strong>How its definition differs from ours</strong></th>
-<th style="text-align: left;"><strong>What it probably misses</strong></th>
+<tr class="header">
+<th><strong>Columna</strong></th>
+<th><strong>Qué escribir</strong></th>
+<th><strong>¿Necesaria?</strong></th>
+<th><strong>¿La usas?</strong></th>
 </tr>
 </thead>
 <tbody>
-<tr>
-<td style="text-align: left;"></td>
-<td style="text-align: left;"></td>
-<td style="text-align: left;"></td>
-<td style="text-align: left;"></td>
+<tr class="odd">
+<td>event_id</td>
+<td>Un número para cada evento: 1, 2, 3…</td>
+<td>Recomendada</td>
+<td>☐</td>
 </tr>
-<tr>
-<td style="text-align: left;"></td>
-<td style="text-align: left;"></td>
-<td style="text-align: left;"></td>
-<td style="text-align: left;"></td>
+<tr class="even">
+<td>date</td>
+<td>El día en que ocurrió, como año-mes-día: 2025-03-14</td>
+<td>Sí</td>
+<td>☐</td>
 </tr>
-<tr>
-<td style="text-align: left;"></td>
-<td style="text-align: left;"></td>
-<td style="text-align: left;"></td>
-<td style="text-align: left;"></td>
+<tr class="odd">
+<td>date_end</td>
+<td>Solo si duró varios días, o solo sabes que ocurrió entre dos fechas</td>
+<td>Opcional</td>
+<td>☐</td>
+</tr>
+<tr class="even">
+<td>country, admin1, location</td>
+<td>País, después provincia o estado, después aldea, localidad o sitio</td>
+<td>Recomendada</td>
+<td>☐</td>
+</tr>
+<tr class="odd">
+<td>latitude, longitude</td>
+<td>Dónde ocurrió, en números decimales (ver sección 7)</td>
+<td>Sí</td>
+<td>☐</td>
+</tr>
+<tr class="even">
+<td>geo_precision</td>
+<td>Qué tan exacto es el lugar: 1 punto exacto, 2 aldea o localidad, 3 distrito, 4 provincia</td>
+<td>Recomendada</td>
+<td>☐</td>
+</tr>
+<tr class="odd">
+<td>event_type</td>
+<td>Una de tus categorías fijas</td>
+<td>Recomendada</td>
+<td>☐</td>
+</tr>
+<tr class="even">
+<td>actor1, actor2</td>
+<td>Quién lo hizo y a quién: “Grupo armado no identificado”, “Civiles”</td>
+<td>Opcional</td>
+<td>☐</td>
+</tr>
+<tr class="odd">
+<td>fatalities</td>
+<td>Número de personas muertas. Déjalo vacío si se desconoce.</td>
+<td>Opcional</td>
+<td>☐</td>
+</tr>
+<tr class="even">
+<td>confidence</td>
+<td>Qué tan seguro estás (ver sección 6)</td>
+<td>Recomendada</td>
+<td>☐</td>
+</tr>
+<tr class="odd">
+<td>notes</td>
+<td>Qué pasó, en una o dos frases sencillas, con tus propias palabras</td>
+<td>Recomendada</td>
+<td>☐</td>
+</tr>
+<tr class="even">
+<td>source</td>
+<td>Enlaces a todas las fuentes, separados por punto y coma ;</td>
+<td>Recomendada</td>
+<td>☐</td>
 </tr>
 </tbody>
 </table></div>
-<h3 id="find-events-with-web-searches">4. Find Events with Web Searches</h3>
-<p>When no dataset covers your topic, or you want to check one, you can build your own from news, reports and social media. Combine your words with search operators. These examples show how:</p>
+<p><strong>¿Qué otras columnas necesita tu pregunta?</strong> Cualquier columna que añadas aparece en los detalles del evento y puede usarse como filtro.</p>
 <div class="table"><table>
 <colgroup>
 <col />
 <col />
 </colgroup>
 <thead>
-<tr>
-<th style="text-align: left;"><strong>What you want</strong></th>
-<th style="text-align: left;"><strong>Search</strong></th>
+<tr class="header">
+<th><strong>Nombre de la columna</strong></th>
+<th><strong>Qué escribir en ella</strong></th>
 </tr>
 </thead>
 <tbody>
-<tr>
-<td style="text-align: left;">Attacks on health care in Sudan, from humanitarian reports</td>
-<td style="text-align: left;">site:reliefweb.int (attack OR shelling) (hospital OR clinic OR "health facility") Sudan after:2025-01-01</td>
+<tr class="odd">
+<td></td>
+<td></td>
 </tr>
-<tr>
-<td style="text-align: left;">Local-language news. In eastern DR Congo most reporting is in French</td>
-<td style="text-align: left;">"centre de santé" (attaqué OR pillé OR incendié) Ituri after:2025-01-01 before:2025-02-01</td>
-</tr>
-<tr>
-<td style="text-align: left;">One trusted local outlet, one week at a time</td>
-<td style="text-align: left;">site:radiookapi.net Beni ADF after:2025-03-01 before:2025-03-08</td>
-</tr>
-<tr>
-<td style="text-align: left;">Journalists attacked in one Mexican state, in Spanish</td>
-<td style="text-align: left;">(periodista OR reportero) (asesinado OR atacado OR desaparecido) Sinaloa after:2025-06-01 before:2025-07-01</td>
-</tr>
-<tr>
-<td style="text-align: left;">Villages set on fire in one region of Myanmar, leaving out wildfires</td>
-<td style="text-align: left;">(village OR villages) (torched OR burned OR "set fire") Sagaing -wildfire after:2025-01-01</td>
-</tr>
-<tr>
-<td style="text-align: left;">Official reports that list incidents in tables</td>
-<td style="text-align: left;">filetype:pdf "situation report" Tigray "health facility"</td>
+<tr class="even">
+<td></td>
+<td></td>
 </tr>
 </tbody>
 </table></div>
-<p><strong>Tips to find more:</strong></p>
+<h3 id="revisa-los-datos-que-ya-existen">3. Revisa los datos que ya existen</h3>
+<p>Muchas organizaciones ya registran eventos. Consúltalas primero: puede que cubran lo que necesitas o que te den una lista inicial para verificar y completar. Cada una tiene sus propias definiciones y a cada una se le escapan cosas, sobre todo en lugares con pocos periodistas o poco internet. <strong>Lee su libro de códigos antes de contar nada.</strong></p>
+<p>Donde dice “se carga directamente”, puedes soltar el archivo descargado directamente en el Event Data Explorer.</p>
+<h4 id="conflicto-armado-y-violencia-política">3.1 Conflicto armado y violencia política</h4>
+<div class="table"><table>
+<colgroup>
+<col />
+<col />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Fuente</strong></th>
+<th><strong>Qué registra</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a target="_blank" rel="noopener" href="https://acleddata.com">ACLED</a> (se carga directamente)</td>
+<td>Violencia política, protestas y disturbios en todo el mundo, actualizados cada semana, con actores, notas, coordenadas y fuentes identificadas. Requiere una cuenta gratuita.</td>
+</tr>
+<tr class="even">
+<td><a target="_blank" rel="noopener" href="https://ucdp.uu.se">UCDP GED</a> (se carga directamente)</td>
+<td>Violencia organizada que causó al menos una muerte, en todo el mundo, con estimaciones de muertes baja, óptima y alta, y las fuentes utilizadas.</td>
+</tr>
+<tr class="odd">
+<td><a target="_blank" rel="noopener" href="https://www.gdeltproject.org">GDELT</a> (se carga directamente)</td>
+<td>Eventos codificados por computadora a partir de noticias de todo el mundo cada 15 minutos. Enorme y ruidoso, con muchos duplicados: bueno para encontrar pistas, no para contar.</td>
+</tr>
+<tr class="even">
+<td><a target="_blank" rel="noopener" href="https://www.start.umd.edu/gtd/">Global Terrorism Database</a> (se carga directamente)</td>
+<td>Atentados terroristas desde 1970. Comprueba hasta qué año llega actualmente.</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="ataques-contra-la-ayuda-la-salud-y-la-educación">3.2 Ataques contra la ayuda, la salud y la educación</h4>
+<div class="table"><table>
+<colgroup>
+<col />
+<col />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Fuente</strong></th>
+<th><strong>Qué registra</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a target="_blank" rel="noopener" href="https://www.aidworkersecurity.org">Aid Worker Security Database</a> (se carga directamente)</td>
+<td>Asesinatos, secuestros y ataques graves contra personal humanitario desde 1997.</td>
+</tr>
+<tr class="even">
+<td><a target="_blank" rel="noopener" href="https://insecurityinsight.org">Insecurity Insight</a></td>
+<td>Ataques contra la salud, la educación y la ayuda, a menudo publicados en HDX como listas de eventos con coordenadas.</td>
+</tr>
+<tr class="odd">
+<td><a target="_blank" rel="noopener" href="https://extranet.who.int/ssa/">WHO Surveillance System for Attacks on Health Care</a></td>
+<td>Ataques contra la atención de salud en emergencias seleccionadas, por país y fecha.</td>
+</tr>
+<tr class="even">
+<td><a target="_blank" rel="noopener" href="https://protectingeducation.org">GCPEA, Education under Attack</a></td>
+<td>Informes sobre ataques contra escuelas, universidades, estudiantes y docentes, y sobre el uso militar de escuelas.</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="armas-explosivas-incendios-y-daños">3.3 Armas explosivas, incendios y daños</h4>
+<div class="table"><table>
+<colgroup>
+<col />
+<col />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Fuente</strong></th>
+<th><strong>Qué registra</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a target="_blank" rel="noopener" href="https://airwars.org">Airwars</a></td>
+<td>Daños a civiles por ataques aéreos y otras armas explosivas, documentados incidente por incidente y con fuentes.</td>
+</tr>
+<tr class="even">
+<td><a target="_blank" rel="noopener" href="https://aoav.org.uk">Action on Armed Violence</a></td>
+<td>Un monitor mundial de la violencia explosiva y los civiles a los que daña, basado en noticias en inglés.</td>
+</tr>
+<tr class="odd">
+<td><a target="_blank" rel="noopener" href="https://unosat.org">UNOSAT</a></td>
+<td>Análisis satelitales de la ONU sobre edificios dañados y aldeas destruidas. Muchos se publican en HDX como puntos que puedes llevar a un mapa.</td>
+</tr>
+<tr class="even">
+<td><a target="_blank" rel="noopener" href="https://firms.modaps.eosdis.nasa.gov">NASA FIRMS</a></td>
+<td>Incendios detectados por satélite, con coordenadas, en cuestión de horas. La mayoría son agrícolas o forestales, así que cada pista debe comprobarse. Descarga en CSV y elige acq_date como la fecha.</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="personas-en-riesgo">3.4 Personas en riesgo</h4>
+<div class="table"><table>
+<colgroup>
+<col />
+<col />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Fuente</strong></th>
+<th><strong>Qué registra</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a target="_blank" rel="noopener" href="https://www.globalwitness.org">Global Witness</a></td>
+<td>Asesinatos y desapariciones de personas defensoras de la tierra y el medio ambiente, cada año.</td>
+</tr>
+<tr class="even">
+<td><a target="_blank" rel="noopener" href="https://www.frontlinedefenders.org">Front Line Defenders</a></td>
+<td>Asesinatos y ataques contra personas defensoras de derechos humanos, en un Análisis Global anual.</td>
+</tr>
+<tr class="odd">
+<td><a target="_blank" rel="noopener" href="https://cpj.org/data/">Committee to Protect Journalists</a></td>
+<td>Periodistas asesinados, encarcelados o desaparecidos desde 1992, con datos descargables.</td>
+</tr>
+<tr class="even">
+<td><a target="_blank" rel="noopener" href="https://rsf.org">Reporters Without Borders</a></td>
+<td>Un barómetro de periodistas y trabajadores de medios asesinados y detenidos.</td>
+</tr>
+<tr class="odd">
+<td><a target="_blank" rel="noopener" href="https://missingmigrants.iom.int">IOM Missing Migrants Project</a></td>
+<td>Personas muertas o desaparecidas en rutas migratorias, con coordenadas, con datos descargables.</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="desplazamiento-espacio-cívico-e-internet">3.5 Desplazamiento, espacio cívico e internet</h4>
+<div class="table"><table>
+<colgroup>
+<col />
+<col />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Fuente</strong></th>
+<th><strong>Qué registra</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a target="_blank" rel="noopener" href="https://dtm.iom.int">IOM Displacement Tracking Matrix</a></td>
+<td>Dónde están las personas desplazadas y de dónde vienen, a menudo hasta el nivel de campamentos y aldeas.</td>
+</tr>
+<tr class="even">
+<td><a target="_blank" rel="noopener" href="https://www.internal-displacement.org">IDMC</a></td>
+<td>Cifras de desplazamiento interno por país, conflicto y desastre.</td>
+</tr>
+<tr class="odd">
+<td><a target="_blank" rel="noopener" href="https://monitor.civicus.org">CIVICUS Monitor</a></td>
+<td>Actualizaciones periódicas sobre restricciones a la protesta, la expresión y la asociación, país por país.</td>
+</tr>
+<tr class="even">
+<td><a target="_blank" rel="noopener" href="https://www.accessnow.org/keepiton/">Access Now #KeepItOn</a></td>
+<td>Cortes de internet en todo el mundo, por país y fecha.</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="centros-de-datos-y-archivos-de-investigadores">3.6 Centros de datos y archivos de investigadores</h4>
+<div class="table"><table>
+<colgroup>
+<col />
+<col />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Fuente</strong></th>
+<th><strong>Qué registra</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a target="_blank" rel="noopener" href="https://data.humdata.org">HDX, the Humanitarian Data Exchange</a> (se carga directamente)</td>
+<td>Miles de conjuntos de datos de agencias de la ONU y ONG, incluidos muchos de los anteriores. Los archivos con #tags de HXL se cargan directamente.</td>
+</tr>
+<tr class="even">
+<td><a target="_blank" rel="noopener" href="https://reliefweb.int">ReliefWeb</a></td>
+<td>Informes y actualizaciones de situación de agencias de la ONU y ONG. Muy bueno para buscar (ver sección 4).</td>
+</tr>
+<tr class="odd">
+<td><a target="_blank" rel="noopener" href="https://www.info-res.org">Centre for Information Resilience</a>, <a target="_blank" rel="noopener" href="https://www.bellingcat.com">Bellingcat</a>, <a target="_blank" rel="noopener" href="https://mnemonic.org">Mnemonic</a></td>
+<td>Grupos de investigación de fuentes abiertas que publican incidentes verificados y geolocalizados y archivos sobre crisis como las de Sudán, Myanmar, Ucrania, Siria y Yemen.</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="tu-evaluación">3.7 Tu evaluación</h4>
+<p>Elige los dos o tres conjuntos de datos más cercanos a tu pregunta y compáralos con tu definición de la sección 1.</p>
+<div class="table"><table>
+<colgroup>
+<col />
+<col />
+<col />
+<col />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Conjunto de datos</strong></th>
+<th><strong>Lugares y fechas que cubre</strong></th>
+<th><strong>En qué difiere su definición de la nuestra</strong></th>
+<th><strong>Qué probablemente se le escapa</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="encuentra-eventos-con-búsquedas-web">4. Encuentra eventos con búsquedas web</h3>
+<p>Cuando ningún conjunto de datos cubra tu tema, o quieras comprobar uno, puedes construir el tuyo a partir de noticias, informes y redes sociales. Combina tus palabras con operadores de búsqueda. Estos ejemplos muestran cómo:</p>
+<div class="table"><table>
+<colgroup>
+<col />
+<col />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Lo que buscas</strong></th>
+<th><strong>Búsqueda</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Ataques contra la atención de salud en Sudán, en informes humanitarios</td>
+<td>site:reliefweb.int (attack OR shelling) (hospital OR clinic OR "health facility") Sudan after:2025-01-01</td>
+</tr>
+<tr class="even">
+<td>Noticias en el idioma local. En el este de la RD del Congo, la mayoría de las noticias están en francés</td>
+<td>"centre de santé" (attaqué OR pillé OR incendié) Ituri after:2025-01-01 before:2025-02-01</td>
+</tr>
+<tr class="odd">
+<td>Un medio local de confianza, una semana a la vez</td>
+<td>site:radiookapi.net Beni ADF after:2025-03-01 before:2025-03-08</td>
+</tr>
+<tr class="even">
+<td>Periodistas atacados en un estado mexicano, en español</td>
+<td>(periodista OR reportero) (asesinado OR atacado OR desaparecido) Sinaloa after:2025-06-01 before:2025-07-01</td>
+</tr>
+<tr class="odd">
+<td>Aldeas incendiadas en una región de Myanmar, excluyendo los incendios forestales</td>
+<td>(village OR villages) (torched OR burned OR "set fire") Sagaing -wildfire after:2025-01-01</td>
+</tr>
+<tr class="even">
+<td>Informes oficiales que enumeran incidentes en tablas</td>
+<td>filetype:pdf "situation report" Tigray "health facility"</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Consejos para encontrar más:</strong></p>
 <ul>
-<li><p><strong>Search short periods.</strong> A search engine shows at most a few hundred results, so a search over a whole year hides most events. Go week by week, or month by month. The <em>Doing a Systematic Sweep Search</em> worksheet explains how.</p></li>
-<li><p><strong>Search place by place.</strong> Make a list of the towns and villages in your area and run the same search for each one.</p></li>
-<li><p><strong>Use the local languages</strong> and the words people there use: local names of armed groups, nicknames, and different spellings of places (Beni, Béni).</p></li>
-<li><p><strong>Use the News tab</strong>, then Tools to pick a date range and sort by date. Look past the first page of results.</p></li>
-<li><p><strong>Try other search engines.</strong> Bing, Yandex (strong for Russian-language sources) and Baidu (Chinese) return different results.</p></li>
-<li><p><strong>Search social media.</strong> X’s advanced search accepts since:2025-03-01 until:2025-03-08. Telegram channels are central in many conflicts. Treat every post as a claim until you have verified it.</p></li>
-<li><p><strong>Keep watching.</strong> Turn your best searches into <a target="_blank" rel="noopener" href="https://www.google.com/alerts">Google Alerts</a> so new results arrive by email.</p></li>
+<li><blockquote>
+<p><strong>Busca en periodos cortos.</strong> Un buscador muestra como mucho unos cientos de resultados, así que una búsqueda de todo un año oculta la mayoría de los eventos. Avanza semana por semana o mes por mes. La hoja de trabajo <em>Hacer una búsqueda de barrido sistemática</em> explica cómo.</p>
+</blockquote></li>
+<li><blockquote>
+<p><strong>Busca lugar por lugar.</strong> Haz una lista de las localidades y aldeas de tu zona y repite la misma búsqueda para cada una.</p>
+</blockquote></li>
+<li><blockquote>
+<p><strong>Usa los idiomas locales</strong> y las palabras que la gente usa allí: nombres locales de grupos armados, apodos y distintas grafías de los lugares (Beni, Béni).</p>
+</blockquote></li>
+<li><blockquote>
+<p><strong>Usa la pestaña Noticias</strong> y después Herramientas para elegir un rango de fechas y ordenar por fecha. Mira más allá de la primera página de resultados.</p>
+</blockquote></li>
+<li><blockquote>
+<p><strong>Prueba otros buscadores.</strong> Bing, Yandex (potente para fuentes en ruso) y Baidu (en chino) devuelven resultados distintos.</p>
+</blockquote></li>
+<li><blockquote>
+<p><strong>Busca en redes sociales.</strong> La búsqueda avanzada de X acepta since:2025-03-01 until:2025-03-08. Los canales de Telegram son centrales en muchos conflictos. Trata cada publicación como una afirmación hasta que la hayas verificado.</p>
+</blockquote></li>
+<li><blockquote>
+<p><strong>Sigue atento.</strong> Convierte tus mejores búsquedas en <a target="_blank" rel="noopener" href="https://www.google.com/alerts">Alertas de Google</a> para que los resultados nuevos te lleguen por correo.</p>
+</blockquote></li>
 </ul>
-<p><strong>Prepare the words for your searches:</strong></p>
+<p><strong>Prepara las palabras para tus búsquedas:</strong></p>
 <div class="table"><table>
 <colgroup>
 <col />
 <col />
 </colgroup>
 <thead>
-<tr>
-<th style="text-align: left;"><strong>Field</strong></th>
-<th style="text-align: left;"><strong>Your response</strong></th>
+<tr class="header">
+<th><strong>Campo</strong></th>
+<th><strong>Tu respuesta</strong></th>
 </tr>
 </thead>
 <tbody>
-<tr>
-<td style="text-align: left;">Places, with their other spellings</td>
-<td style="text-align: left;"></td>
+<tr class="odd">
+<td>Lugares, con sus otras grafías</td>
+<td></td>
 </tr>
-<tr>
-<td style="text-align: left;">Local languages</td>
-<td style="text-align: left;"></td>
+<tr class="even">
+<td>Idiomas locales</td>
+<td></td>
 </tr>
-<tr>
-<td style="text-align: left;">Words for what happened, in each language</td>
-<td style="text-align: left;"></td>
+<tr class="odd">
+<td>Palabras para lo que ocurrió, en cada idioma</td>
+<td></td>
 </tr>
-<tr>
-<td style="text-align: left;">Names and nicknames of the groups involved</td>
-<td style="text-align: left;"></td>
+<tr class="even">
+<td>Nombres y apodos de los grupos implicados</td>
+<td></td>
 </tr>
-<tr>
-<td style="text-align: left;">Local outlets and channels worth searching one by one</td>
-<td style="text-align: left;"></td>
+<tr class="odd">
+<td>Medios y canales locales que vale la pena revisar uno por uno</td>
+<td></td>
 </tr>
 </tbody>
 </table></div>
-<p><strong>Write three searches and try them:</strong></p>
+<p><strong>Escribe tres búsquedas y pruébalas:</strong></p>
 <div class="table"><table>
 <colgroup>
 <col />
@@ -582,136 +608,156 @@
 <col />
 </colgroup>
 <thead>
-<tr>
-<th style="text-align: left;"><strong>Your search</strong></th>
-<th style="text-align: left;"><strong>Period</strong></th>
-<th style="text-align: left;"><strong>Useful results</strong></th>
+<tr class="header">
+<th><strong>Tu búsqueda</strong></th>
+<th><strong>Periodo</strong></th>
+<th><strong>Resultados útiles</strong></th>
 </tr>
 </thead>
 <tbody>
-<tr>
-<td style="text-align: left;"></td>
-<td style="text-align: left;"></td>
-<td style="text-align: left;"></td>
+<tr class="odd">
+<td></td>
+<td></td>
+<td></td>
 </tr>
-<tr>
-<td style="text-align: left;"></td>
-<td style="text-align: left;"></td>
-<td style="text-align: left;"></td>
+<tr class="even">
+<td></td>
+<td></td>
+<td></td>
 </tr>
-<tr>
-<td style="text-align: left;"></td>
-<td style="text-align: left;"></td>
-<td style="text-align: left;"></td>
+<tr class="odd">
+<td></td>
+<td></td>
+<td></td>
 </tr>
 </tbody>
 </table></div>
-<h3 id="collect-and-preserve-what-you-find">5. Collect and Preserve What You Find</h3>
-<p>Keep a <strong>search log</strong>: a second tab where every useful result gets a row, before you decide whether it describes an event. It shows how you found things, lets someone else repeat your work, and stops you reading the same article twice.</p>
+<h3 id="recopila-y-preserva-lo-que-encuentres">5. Recopila y preserva lo que encuentres</h3>
+<p>Lleva un <strong>registro de búsquedas</strong>: una segunda pestaña donde cada resultado útil tiene una fila, antes de decidir si describe un evento. Muestra cómo encontraste las cosas, permite que otra persona repita tu trabajo y evita que leas dos veces el mismo artículo.</p>
 <div class="table"><table>
 <colgroup>
 <col />
 <col />
 </colgroup>
 <thead>
-<tr>
-<th style="text-align: left;"><strong>Column</strong></th>
-<th style="text-align: left;"><strong>What to write</strong></th>
+<tr class="header">
+<th><strong>Columna</strong></th>
+<th><strong>Qué escribir</strong></th>
 </tr>
 </thead>
 <tbody>
-<tr>
-<td style="text-align: left;">found_on</td>
-<td style="text-align: left;">The day you found it</td>
+<tr class="odd">
+<td>found_on</td>
+<td>El día en que lo encontraste</td>
 </tr>
-<tr>
-<td style="text-align: left;">query</td>
-<td style="text-align: left;">The exact search you typed</td>
+<tr class="even">
+<td>query</td>
+<td>La búsqueda exacta que escribiste</td>
 </tr>
-<tr>
-<td style="text-align: left;">url, archive_url</td>
-<td style="text-align: left;">The link, and the link to your saved copy</td>
+<tr class="odd">
+<td>url, archive_url</td>
+<td>El enlace y el enlace a tu copia guardada</td>
 </tr>
-<tr>
-<td style="text-align: left;">outlet, published, headline, language</td>
-<td style="text-align: left;">Who published it, when, the title, the language</td>
+<tr class="even">
+<td>outlet, published, headline, language</td>
+<td>Quién lo publicó, cuándo, el título y el idioma</td>
 </tr>
-<tr>
-<td style="text-align: left;">relevant</td>
-<td style="text-align: left;">Yes or no, by your definition</td>
+<tr class="odd">
+<td>relevant</td>
+<td>Sí o no, según tu definición</td>
 </tr>
-<tr>
-<td style="text-align: left;">event_id</td>
-<td style="text-align: left;">Which event in your event tab it describes</td>
+<tr class="even">
+<td>event_id</td>
+<td>Qué evento de tu pestaña de eventos describe</td>
 </tr>
 </tbody>
 </table></div>
-<p><strong>Save a copy of every page as soon as you find it.</strong> Pages are edited and deleted all the time, social media posts most of all. The <em>Archiving Basics</em> worksheet has the details.</p>
+<p><strong>Guarda una copia de cada página en cuanto la encuentres.</strong> Las páginas se editan y se borran constantemente, sobre todo las publicaciones en redes sociales. La hoja de trabajo <em>Fundamentos de archivado</em> da los detalles.</p>
 <ul>
-<li><p>Keep the page with <a href="../tools/keepsake/">Keepsake</a>. It copies the page from your own browser, so it also keeps pages that turn archiving sites away, with a picture, the images and videos, and the time.</p></li>
-<li><p>If you also want a public copy to link to, paste the link into “Save Page Now” on the <a target="_blank" rel="noopener" href="https://web.archive.org">Wayback Machine</a>, and copy the archive link into archive_url. <a target="_blank" rel="noopener" href="https://archive.ph">archive.today</a> can save many pages the Wayback Machine can’t.</p></li>
-<li><p>For posts and videos, also save a screenshot or PDF with the link and the date visible, and download the media where that is legal and safe.</p></li>
-<li><p>If your work may be used as evidence, follow the Berkeley Protocol on Digital Open Source Investigations. It explains how to collect, preserve and verify online information so it holds up. Keepsake writes the report that the protocol asks for with each page you keep. Tools such as <a target="_blank" rel="noopener" href="https://www.hunch.ly">Hunchly</a> record every page you visit automatically.</p></li>
+<li><blockquote>
+<p>Conserva la página con <a href="../tools/keepsake/">Keepsake</a>. Copia la página desde tu propio navegador, así que también conserva páginas que rechazan a los sitios de archivado, con una imagen, las imágenes y los videos, y la hora.</p>
+</blockquote></li>
+<li><blockquote>
+<p>Si además quieres una copia pública que enlazar, pega el enlace en “Save Page Now” en la <a target="_blank" rel="noopener" href="https://web.archive.org">Wayback Machine</a> y copia el enlace archivado en archive_url. <a target="_blank" rel="noopener" href="https://archive.ph">archive.today</a> puede guardar muchas páginas que la Wayback Machine no puede.</p>
+</blockquote></li>
+<li><blockquote>
+<p>En el caso de publicaciones y videos, guarda además una captura de pantalla o un PDF con el enlace y la fecha visibles, y descarga el contenido multimedia cuando sea legal y seguro.</p>
+</blockquote></li>
+<li><blockquote>
+<p>Si tu trabajo puede usarse como prueba, sigue el Protocolo de Berkeley sobre Investigaciones Digitales de Fuentes Abiertas. Explica cómo recopilar, preservar y verificar información en línea para que se sostenga. Keepsake redacta el informe que pide el protocolo con cada página que conservas. Herramientas como <a target="_blank" rel="noopener" href="https://www.hunch.ly">Hunchly</a> registran automáticamente cada página que visitas.</p>
+</blockquote></li>
 </ul>
-<p><strong>Practice with one result from section 4:</strong></p>
+<p><strong>Practica con un resultado de la sección 4:</strong></p>
 <div class="table"><table>
 <colgroup>
 <col />
 <col />
 </colgroup>
 <thead>
-<tr>
-<th style="text-align: left;"><strong>Field</strong></th>
-<th style="text-align: left;"><strong>Your response</strong></th>
+<tr class="header">
+<th><strong>Campo</strong></th>
+<th><strong>Tu respuesta</strong></th>
 </tr>
 </thead>
 <tbody>
-<tr>
-<td style="text-align: left;">Found on</td>
-<td style="text-align: left;"></td>
+<tr class="odd">
+<td>Fecha en que lo encontraste</td>
+<td></td>
 </tr>
-<tr>
-<td style="text-align: left;">Search used</td>
-<td style="text-align: left;"></td>
+<tr class="even">
+<td>Búsqueda usada</td>
+<td></td>
 </tr>
-<tr>
-<td style="text-align: left;">Link</td>
-<td style="text-align: left;"></td>
+<tr class="odd">
+<td>Enlace</td>
+<td></td>
 </tr>
-<tr>
-<td style="text-align: left;">Link to your saved copy</td>
-<td style="text-align: left;"></td>
+<tr class="even">
+<td>Enlace a tu copia guardada</td>
+<td></td>
 </tr>
-<tr>
-<td style="text-align: left;">Outlet, date, language</td>
-<td style="text-align: left;"></td>
+<tr class="odd">
+<td>Medio, fecha, idioma</td>
+<td></td>
 </tr>
-<tr>
-<td style="text-align: left;">Does it fit your definition? Why?</td>
-<td style="text-align: left;"></td>
+<tr class="even">
+<td>¿Encaja en tu definición? ¿Por qué?</td>
+<td></td>
 </tr>
 </tbody>
 </table></div>
-<h3 id="turn-articles-into-events">6. Turn Articles into Events</h3>
+<h3 id="convierte-artículos-en-eventos">6. Convierte artículos en eventos</h3>
 <ol type="1">
-<li><p><strong>Check it against your definition.</strong> If the article doesn’t describe an event you count, mark it “no” in the search log and move on.</p></li>
-<li><p><strong>Find the day of the event, not the day of publication.</strong> If you can only narrow it down, put the first possible day in date and the last in date_end.</p></li>
-<li><p><strong>Look for the event in your sheet first.</strong> Several articles often describe the same event. Don’t add a second row: add the new link to the source column and improve the notes.</p></li>
-<li><p><strong>Fill in the columns.</strong> Write the notes in your own words and say who claims what: “According to local civil society, …”.</p></li>
-<li><p><strong>Be careful with numbers.</strong> When sources disagree about how many people died, put the lowest credible number in fatalities and describe the range in the notes. Leave it empty if nobody knows: 0 means you know that nobody died.</p></li>
-<li><p><strong>Record how sure you are</strong> in confidence, with a few fixed words. For example: <em>Confirmed</em> (two or more independent sources), <em>Single source</em>, or <em>Claim</em> (only one party says so).</p></li>
+<li><blockquote>
+<p><strong>Compáralo con tu definición.</strong> Si el artículo no describe un evento que cuentes, márcalo como “no” en el registro de búsquedas y sigue adelante.</p>
+</blockquote></li>
+<li><blockquote>
+<p><strong>Busca el día del evento, no el de publicación.</strong> Si solo puedes acotarlo, pon el primer día posible en date y el último en date_end.</p>
+</blockquote></li>
+<li><blockquote>
+<p><strong>Busca primero el evento en tu hoja.</strong> Varios artículos suelen describir el mismo evento. No añadas una segunda fila: añade el nuevo enlace a la columna source y mejora las notas.</p>
+</blockquote></li>
+<li><blockquote>
+<p><strong>Rellena las columnas.</strong> Escribe las notas con tus propias palabras y di quién afirma qué: “Según la sociedad civil local, …”.</p>
+</blockquote></li>
+<li><blockquote>
+<p><strong>Cuidado con las cifras.</strong> Cuando las fuentes no coinciden sobre cuántas personas murieron, pon la cifra creíble más baja en fatalities y describe el rango en las notas. Déjalo vacío si nadie lo sabe: 0 significa que sabes que nadie murió.</p>
+</blockquote></li>
+<li><blockquote>
+<p><strong>Registra tu grado de certeza</strong> en confidence, con unas pocas palabras fijas. Por ejemplo: <em>Confirmado</em> (dos o más fuentes independientes), <em>Fuente única</em> o <em>Afirmación</em> (solo lo dice una parte).</p>
+</blockquote></li>
 </ol>
-<p><strong>Practice.</strong> These two reports are made up:</p>
+<p><strong>Practica.</strong> Estos dos reportes son inventados:</p>
 <div class="table"><table>
 <colgroup>
 <col />
 </colgroup>
 <tbody>
-<tr>
-<td style="text-align: left;"><strong>Report A</strong>, published on Tuesday 18 March 2025: “On Sunday night, armed men looted the health center in the village. Residents say three people were killed.”</td>
+<tr class="odd">
+<td><strong>Reporte A</strong>, publicado el martes 18 de marzo de 2025: “El domingo por la noche, hombres armados saquearon el centro de salud de la aldea. Los habitantes dicen que murieron tres personas”.</td>
 </tr>
-<tr>
-<td style="text-align: left;"><strong>Report B</strong>, published on Thursday 20 March 2025: “Local authorities confirmed that two people died when the village’s health center was attacked at the weekend.”</td>
+<tr class="even">
+<td><strong>Reporte B</strong>, publicado el jueves 20 de marzo de 2025: “Las autoridades locales confirmaron que dos personas murieron cuando el centro de salud de la aldea fue atacado durante el fin de semana”.</td>
 </tr>
 </tbody>
 </table></div>
@@ -721,72 +767,82 @@
 <col />
 </colgroup>
 <thead>
-<tr>
-<th style="text-align: left;"><strong>Field</strong></th>
-<th style="text-align: left;"><strong>Your response</strong></th>
+<tr class="header">
+<th><strong>Campo</strong></th>
+<th><strong>Tu respuesta</strong></th>
 </tr>
 </thead>
 <tbody>
-<tr>
-<td style="text-align: left;">How many events are these? Why?</td>
-<td style="text-align: left;"></td>
+<tr class="odd">
+<td>¿Cuántos eventos son? ¿Por qué?</td>
+<td></td>
 </tr>
-<tr>
-<td style="text-align: left;">date</td>
-<td style="text-align: left;"></td>
+<tr class="even">
+<td>date</td>
+<td></td>
 </tr>
-<tr>
-<td style="text-align: left;">fatalities</td>
-<td style="text-align: left;"></td>
+<tr class="odd">
+<td>fatalities</td>
+<td></td>
 </tr>
-<tr>
-<td style="text-align: left;">notes</td>
-<td style="text-align: left;"></td>
+<tr class="even">
+<td>notes</td>
+<td></td>
 </tr>
-<tr>
-<td style="text-align: left;">confidence</td>
-<td style="text-align: left;"></td>
+<tr class="odd">
+<td>confidence</td>
+<td></td>
 </tr>
 </tbody>
 </table></div>
-<p><em>One way to answer:</em> they are probably one event, with two sources, but check that the village is the same. The date is 2025-03-16, the Sunday before Report A. The lowest credible number is 2, and the notes should say that residents speak of 3. It is <em>Confirmed</em> only if the two reports don’t rely on the same source.</p>
-<p><strong>Test your rules.</strong> Ask a colleague to turn the same 20 articles into events on their own, then compare. Where your results differ, your definitions need to be clearer.</p>
+<p><em>Una forma de responder:</em> probablemente son un solo evento, con dos fuentes, pero comprueba que la aldea sea la misma. La fecha es 2025-03-16, el domingo anterior al reporte A. La cifra creíble más baja es 2, y las notas deben decir que los habitantes hablan de 3. Es <em>Confirmado</em> solo si los dos reportes no dependen de la misma fuente.</p>
+<p><strong>Pon a prueba tus reglas.</strong> Pide a un colega que convierta por su cuenta los mismos 20 artículos en eventos y luego comparen. Donde sus resultados difieran, tus definiciones tienen que ser más claras.</p>
 <div class="table"><table>
 <colgroup>
 <col />
 <col />
 </colgroup>
 <thead>
-<tr>
-<th style="text-align: left;"><strong>Field</strong></th>
-<th style="text-align: left;"><strong>Your response</strong></th>
+<tr class="header">
+<th><strong>Campo</strong></th>
+<th><strong>Tu respuesta</strong></th>
 </tr>
 </thead>
 <tbody>
-<tr>
-<td style="text-align: left;">On how many of the 20 did you agree?</td>
-<td style="text-align: left;"></td>
+<tr class="odd">
+<td>¿En cuántos de los 20 coincidieron?</td>
+<td></td>
 </tr>
-<tr>
-<td style="text-align: left;">Where did you differ?</td>
-<td style="text-align: left;"></td>
+<tr class="even">
+<td>¿En qué difirieron?</td>
+<td></td>
 </tr>
-<tr>
-<td style="text-align: left;">What will you change in your codebook?</td>
-<td style="text-align: left;"></td>
+<tr class="odd">
+<td>¿Qué vas a cambiar en tu libro de códigos?</td>
+<td></td>
 </tr>
 </tbody>
 </table></div>
-<h3 id="add-coordinates">7. Add Coordinates</h3>
-<p>The map needs a <strong>latitude</strong> and a <strong>longitude</strong> for each event: two decimal numbers, like 0.4911 and 29.4731. Latitude is negative south of the equator. Longitude is negative west of Greenwich (the Americas, most of West Africa).</p>
+<h3 id="añade-coordenadas">7. Añade coordenadas</h3>
+<p>El mapa necesita <strong>latitude</strong> y <strong>longitude</strong> para cada evento: dos números decimales, como 0.4911 y 29.4731. La latitud es negativa al sur del ecuador. La longitud es negativa al oeste de Greenwich (las Américas y la mayor parte de África occidental).</p>
 <ul>
-<li><p><strong>Google Maps:</strong> find the place, right-click on it and click the two numbers at the top of the menu to copy them. The first is the latitude, the second the longitude.</p></li>
-<li><p><a target="_blank" rel="noopener" href="https://www.openstreetmap.org">OpenStreetMap</a>: right-click on the place and choose “Show address”; the coordinates appear on the left. It often has villages that Google Maps lacks.</p></li>
-<li><p><a target="_blank" rel="noopener" href="https://www.geonames.org">GeoNames</a>: finds places under many spellings and in many languages, useful for small villages.</p></li>
-<li><p><strong>Check it is the right place.</strong> Many villages share a name. Compare with the district or province named in the article.</p></li>
-<li><p><strong>Only as exact as you know.</strong> If you only know the district, use the center of the district and set geo_precision to 3. Never make a place look more exact than it is.</p></li>
+<li><blockquote>
+<p><strong>Google Maps:</strong> encuentra el lugar, haz clic derecho sobre él y haz clic en los dos números de la parte superior del menú para copiarlos. El primero es la latitud; el segundo, la longitud.</p>
+</blockquote></li>
+<li><blockquote>
+<p><a target="_blank" rel="noopener" href="https://www.openstreetmap.org">OpenStreetMap</a>: haz clic derecho en el lugar y elige “Mostrar dirección”; las coordenadas aparecen a la izquierda. A menudo tiene aldeas que Google Maps no tiene.</p>
+</blockquote></li>
+<li><blockquote>
+<p><a target="_blank" rel="noopener" href="https://www.geonames.org">GeoNames</a>: encuentra lugares con muchas grafías y en muchos idiomas, útil para aldeas pequeñas.</p>
+</blockquote></li>
+<li><blockquote>
+<p><strong>Comprueba que sea el lugar correcto.</strong> Muchas aldeas comparten nombre. Compáralo con el distrito o la provincia que menciona el artículo.</p>
+</blockquote></li>
+<li><blockquote>
+<p><strong>Solo tan exacto como lo que sabes.</strong> Si solo conoces el distrito, usa el centro del distrito y pon geo_precision en 3. Nunca hagas que un lugar parezca más exacto de lo que es.</p>
+</blockquote></li>
 </ul>
-<p><strong>Find the coordinates of three places from your own events:</strong></p>
+<p><strong>Busca las coordenadas de tres lugares de tus propios eventos:</strong></p>
 <div class="table"><table>
 <colgroup>
 <col />
@@ -796,100 +852,100 @@
 <col />
 </colgroup>
 <thead>
-<tr>
-<th style="text-align: left;"><strong>Place</strong></th>
-<th style="text-align: left;"><strong>Latitude</strong></th>
-<th style="text-align: left;"><strong>Longitude</strong></th>
-<th style="text-align: left;"><strong>Precision (1–4)</strong></th>
-<th style="text-align: left;"><strong>How do you know it is the right one?</strong></th>
+<tr class="header">
+<th><strong>Lugar</strong></th>
+<th><strong>Latitud</strong></th>
+<th><strong>Longitud</strong></th>
+<th><strong>Precisión (1–4)</strong></th>
+<th><strong>¿Cómo sabes que es el correcto?</strong></th>
 </tr>
 </thead>
 <tbody>
-<tr>
-<td style="text-align: left;"></td>
-<td style="text-align: left;"></td>
-<td style="text-align: left;"></td>
-<td style="text-align: left;"></td>
-<td style="text-align: left;"></td>
+<tr class="odd">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
 </tr>
-<tr>
-<td style="text-align: left;"></td>
-<td style="text-align: left;"></td>
-<td style="text-align: left;"></td>
-<td style="text-align: left;"></td>
-<td style="text-align: left;"></td>
+<tr class="even">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
 </tr>
-<tr>
-<td style="text-align: left;"></td>
-<td style="text-align: left;"></td>
-<td style="text-align: left;"></td>
-<td style="text-align: left;"></td>
-<td style="text-align: left;"></td>
+<tr class="odd">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
 </tr>
 </tbody>
 </table></div>
-<h3 id="check-load-and-tell-the-story">8. Check, Load and Tell the Story</h3>
-<p><strong>Before you export, check that:</strong></p>
+<h3 id="comprueba-carga-y-cuenta-la-historia">8. Comprueba, carga y cuenta la historia</h3>
+<p><strong>Antes de exportar, comprueba que:</strong></p>
 <div class="table"><table>
 <colgroup>
 <col />
 <col />
 </colgroup>
 <tbody>
-<tr>
-<td style="text-align: left;">☐</td>
-<td style="text-align: left;">Dates are written as 2025-03-14. 03/04/2025 can mean 3 April or 4 March.</td>
+<tr class="odd">
+<td>☐</td>
+<td>Las fechas estén escritas como 2025-03-14. 03/04/2025 puede significar 3 de abril o 4 de marzo.</td>
 </tr>
-<tr>
-<td style="text-align: left;">☐</td>
-<td style="text-align: left;">Coordinates use a decimal point, not a comma: 0.4911, not 0,4911. Excel in some languages uses commas.</td>
+<tr class="even">
+<td>☐</td>
+<td>Las coordenadas usen punto decimal, no coma: 0.4911, no 0,4911. Excel en algunos idiomas usa comas.</td>
 </tr>
-<tr>
-<td style="text-align: left;">☐</td>
-<td style="text-align: left;">Latitudes are between -90 and 90, and longitudes between -180 and 180. Swapped columns put events in the wrong place, often in the sea.</td>
+<tr class="odd">
+<td>☐</td>
+<td>Las latitudes estén entre -90 y 90, y las longitudes entre -180 y 180. Las columnas intercambiadas ponen los eventos en el lugar equivocado, a menudo en el mar.</td>
 </tr>
-<tr>
-<td style="text-align: left;">☐</td>
-<td style="text-align: left;">There is one header row, with no merged cells and no totals at the bottom.</td>
+<tr class="even">
+<td>☐</td>
+<td>Haya una sola fila de encabezado, sin celdas combinadas ni totales al final.</td>
 </tr>
-<tr>
-<td style="text-align: left;">☐</td>
-<td style="text-align: left;">Every row has at least one source, and every source has a saved copy.</td>
+<tr class="odd">
+<td>☐</td>
+<td>Cada fila tenga al menos una fuente, y cada fuente tenga una copia guardada.</td>
 </tr>
 </tbody>
 </table></div>
-<p><strong>Save it as CSV.</strong> Google Sheets: File › Download › Comma-separated values. Excel: File › Save As › CSV UTF-8 (this keeps accents and non-Latin letters). LibreOffice: File › Save As › Text CSV, with character set UTF-8.</p>
-<p><strong>Load it.</strong> Drop the CSV on the start page of the Event Data Explorer. It shows which column it thinks is which: fix anything it got wrong and open the map. Dots in odd places usually point to a typo. You can correct mistakes in its Sheet view, then download the CSV to take your changes back to your spreadsheet.</p>
-<p><strong>Look at your map and timeline, and answer:</strong></p>
+<p><strong>Guárdalo como CSV.</strong> Google Sheets: Archivo › Descargar › Valores separados por comas. Excel: Archivo › Guardar como › CSV UTF-8 (así se conservan las tildes y los alfabetos no latinos). LibreOffice: Archivo › Guardar como › Texto CSV, con juego de caracteres UTF-8.</p>
+<p><strong>Cárgalo.</strong> Suelta el CSV en la página de inicio del Event Data Explorer. Muestra qué columna cree que es cada cosa: corrige lo que haya entendido mal y abre el mapa. Los puntos en lugares raros suelen indicar un error de tecleo. Puedes corregir errores en su vista Hoja y luego descargar el CSV para llevar los cambios de vuelta a tu hoja de cálculo.</p>
+<p><strong>Mira tu mapa y tu cronología, y responde:</strong></p>
 <div class="table"><table>
 <colgroup>
 <col />
 <col />
 </colgroup>
 <thead>
-<tr>
-<th style="text-align: left;"><strong>Field</strong></th>
-<th style="text-align: left;"><strong>Your response</strong></th>
+<tr class="header">
+<th><strong>Campo</strong></th>
+<th><strong>Tu respuesta</strong></th>
 </tr>
 </thead>
 <tbody>
-<tr>
-<td style="text-align: left;">Where do events cluster?</td>
-<td style="text-align: left;"></td>
+<tr class="odd">
+<td>¿Dónde se concentran los eventos?</td>
+<td></td>
 </tr>
-<tr>
-<td style="text-align: left;">When do they rise or fall?</td>
-<td style="text-align: left;"></td>
+<tr class="even">
+<td>¿Cuándo aumentan o disminuyen?</td>
+<td></td>
 </tr>
-<tr>
-<td style="text-align: left;">Could this pattern come from how the events were reported or found? How would you check?</td>
-<td style="text-align: left;"></td>
+<tr class="odd">
+<td>¿Podría este patrón deberse a cómo se reportaron o encontraron los eventos? ¿Cómo lo comprobarías?</td>
+<td></td>
 </tr>
 </tbody>
 </table></div>
-<h4 id="plan-a-map-timeline">8.1 Plan a map timeline</h4>
-<p>A map timeline walks readers through your events one at a time, with a headline, an image and the sources for each. Ten to forty events are plenty. Write each headline as a plain sentence saying who did what, where: “Armed men loot the health center in Beni”, not “Tragedy strikes”. In the text, say who claims what, what is confirmed and what is still disputed.</p>
-<p><strong>Draft your first cards:</strong></p>
+<h4 id="planifica-una-cronología-con-mapa">8.1 Planifica una cronología con mapa</h4>
+<p>Una cronología con mapa guía a quien lee por tus eventos uno a uno, con un titular, una imagen y las fuentes de cada uno. Entre diez y cuarenta eventos es más que suficiente. Escribe cada titular como una frase sencilla que diga quién hizo qué y dónde: “Hombres armados saquean el centro de salud de Beni”, no “La tragedia golpea”. En el texto, di quién afirma qué, qué está confirmado y qué sigue en disputa.</p>
+<p><strong>Redacta tus primeras tarjetas:</strong></p>
 <div class="table"><table>
 <colgroup>
 <col />
@@ -898,87 +954,97 @@
 <col />
 </colgroup>
 <thead>
-<tr>
-<th style="text-align: left;"><strong>Date</strong></th>
-<th style="text-align: left;"><strong>Headline</strong></th>
-<th style="text-align: left;"><strong>What is claimed, and by whom</strong></th>
-<th style="text-align: left;"><strong>Image, credit and permission</strong></th>
+<tr class="header">
+<th><strong>Fecha</strong></th>
+<th><strong>Titular</strong></th>
+<th><strong>Qué se afirma y quién lo afirma</strong></th>
+<th><strong>Imagen, crédito y permiso</strong></th>
 </tr>
 </thead>
 <tbody>
-<tr>
-<td style="text-align: left;"></td>
-<td style="text-align: left;"></td>
-<td style="text-align: left;"></td>
-<td style="text-align: left;"></td>
+<tr class="odd">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
 </tr>
-<tr>
-<td style="text-align: left;"></td>
-<td style="text-align: left;"></td>
-<td style="text-align: left;"></td>
-<td style="text-align: left;"></td>
+<tr class="even">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
 </tr>
-<tr>
-<td style="text-align: left;"></td>
-<td style="text-align: left;"></td>
-<td style="text-align: left;"></td>
-<td style="text-align: left;"></td>
+<tr class="odd">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
 </tr>
-<tr>
-<td style="text-align: left;"></td>
-<td style="text-align: left;"></td>
-<td style="text-align: left;"></td>
-<td style="text-align: left;"></td>
+<tr class="even">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
 </tr>
 </tbody>
 </table></div>
-<p><strong>Before you publish</strong>, only use images you have the right to use, and credit them. Think before showing dead or injured people. Tick <strong>Blur locations</strong> when exact places could lead someone to a home or a hiding place. Open the finished article on a phone and step through every card: most readers will see it there. The guide in the Event Data Explorer explains how to embed the map timeline and how to keep a project file as a backup.</p>
-<h3 id="stay-safe-and-do-no-harm">9. Stay Safe and Do No Harm</h3>
+<p><strong>Antes de publicar</strong>, usa solo imágenes que tengas derecho a usar y acredítalas. Piénsalo antes de mostrar personas muertas o heridas. Marca <strong>Difuminar ubicaciones</strong> cuando los lugares exactos puedan llevar a alguien hasta una casa o un escondite. Abre el artículo terminado en un teléfono y recorre cada tarjeta: la mayoría de la gente lo verá así. La guía del Event Data Explorer explica cómo incrustar la cronología con mapa y cómo guardar un archivo de proyecto como respaldo.</p>
+<h3 id="protégete-y-no-causes-daño">9. Protégete y no causes daño</h3>
 <ul>
-<li><p><strong>Protect yourself.</strong> Use a separate browser profile and separate accounts for research. Watch without interacting: don’t like, follow, comment or send messages, and remember that some sites show who viewed a profile.</p></li>
-<li><p><strong>Protect others.</strong> Only record the names of victims, witnesses or sources when you truly need them, and keep the spreadsheet private. Before you publish a map, ask whether it could put anyone in danger.</p></li>
-<li><p><strong>Check images before you publish.</strong> Faces, uniforms, number plates and street signs can identify people. Photos from phones often carry the exact place they were taken: upload them to the Event Data Explorer, which removes that data, rather than sharing the original files.</p></li>
-<li><p><strong>Protect your wellbeing.</strong> Violent images affect everyone. Turn off autoplay, view images small or in black and white, take breaks, and talk with colleagues about what you have seen. The <em>Psycho-Social Threat Modeling</em> worksheet helps you plan for this.</p></li>
-<li><p><strong>Be honest about gaps.</strong> Your dataset shows what was reported and found, not everything that happened. Places without internet, journalists or free media look quieter than they are. Say so when you share your results.</p></li>
+<li><blockquote>
+<p><strong>Protégete.</strong> Usa un perfil de navegador aparte y cuentas separadas para investigar. Observa sin interactuar: no des “me gusta”, no sigas, no comentes ni envíes mensajes, y recuerda que algunos sitios muestran quién vio un perfil.</p>
+</blockquote></li>
+<li><blockquote>
+<p><strong>Protege a otras personas.</strong> Registra los nombres de víctimas, testigos o fuentes solo cuando de verdad los necesites, y mantén privada la hoja de cálculo. Antes de publicar un mapa, pregúntate si podría poner a alguien en peligro.</p>
+</blockquote></li>
+<li><blockquote>
+<p><strong>Revisa las imágenes antes de publicar.</strong> Rostros, uniformes, matrículas y letreros de calles pueden identificar a personas. Las fotos de teléfono a menudo llevan el lugar exacto donde se tomaron: cárgalas en el Event Data Explorer, que elimina esos datos, en lugar de compartir los archivos originales.</p>
+</blockquote></li>
+<li><blockquote>
+<p><strong>Cuida tu bienestar.</strong> Las imágenes violentas afectan a todo el mundo. Desactiva la reproducción automática, mira las imágenes en pequeño o en blanco y negro, haz pausas y habla con colegas de lo que has visto. La hoja de trabajo <em>Modelado de amenazas psicosociales</em> te ayuda a planificarlo.</p>
+</blockquote></li>
+<li><blockquote>
+<p><strong>Reconoce los vacíos.</strong> Tu conjunto de datos muestra lo que se reportó y se encontró, no todo lo que ocurrió. Los lugares sin internet, periodistas o medios libres parecen más tranquilos de lo que son. Dilo cuando compartas tus resultados.</p>
+</blockquote></li>
 </ul>
-<p><strong>Make your plan:</strong></p>
+<p><strong>Haz tu plan:</strong></p>
 <div class="table"><table>
 <colgroup>
 <col />
 <col />
 </colgroup>
 <thead>
-<tr>
-<th style="text-align: left;"><strong>Field</strong></th>
-<th style="text-align: left;"><strong>Your response</strong></th>
+<tr class="header">
+<th><strong>Campo</strong></th>
+<th><strong>Tu respuesta</strong></th>
 </tr>
 </thead>
 <tbody>
-<tr>
-<td style="text-align: left;">Who could be harmed if this spreadsheet or map got out?</td>
-<td style="text-align: left;"></td>
+<tr class="odd">
+<td>¿Quién podría resultar perjudicado si esta hoja de cálculo o este mapa se filtrara?</td>
+<td></td>
 </tr>
-<tr>
-<td style="text-align: left;">What will you leave out or blur?</td>
-<td style="text-align: left;"></td>
+<tr class="even">
+<td>¿Qué vas a omitir o difuminar?</td>
+<td></td>
 </tr>
-<tr>
-<td style="text-align: left;">Who has access to the spreadsheet?</td>
-<td style="text-align: left;"></td>
+<tr class="odd">
+<td>¿Quién tiene acceso a la hoja de cálculo?</td>
+<td></td>
 </tr>
-<tr>
-<td style="text-align: left;">How will you look after each other?</td>
-<td style="text-align: left;"></td>
+<tr class="even">
+<td>¿Cómo se cuidarán entre sí?</td>
+<td></td>
 </tr>
-<tr>
-<td style="text-align: left;">What is missing from your data, and how will you say so?</td>
-<td style="text-align: left;"></td>
+<tr class="odd">
+<td>¿Qué falta en tus datos y cómo lo vas a decir?</td>
+<td></td>
 </tr>
 </tbody>
 </table></div>
 </main>
 <div></div>
 </div>
-<footer class="doc-end"><div><p>Tools for this</p><a href="../#tool-events">Event Data Explorer</a><a href="../#tool-keepsake">Keepsake</a></div><div><p>Back to</p><a href="../#analyze">Analyze</a><a href="event-dataset.docx" download>Download .docx</a></div></footer>
+<footer class="doc-end"><div><p>Herramientas para esto</p><a href="../#tool-events">Explorador de datos de eventos</a><a href="../#tool-keepsake">Keepsake</a></div><div><p>Volver a</p><a href="../#analyze">Analizar</a><a href="event-dataset.docx" download>Descargar .docx</a></div></footer>
 </body>
 </html>

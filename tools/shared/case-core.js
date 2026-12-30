@@ -73,14 +73,14 @@
   async function seal(k, aad, bytes) { const iv = crypto.getRandomValues(new Uint8Array(12)); return { iv, ct: await crypto.subtle.encrypt({ name: 'AES-GCM', iv, additionalData: te.encode(aad) }, k, bytes) }; }
   const unseal = (k, aad, r) => crypto.subtle.decrypt({ name: 'AES-GCM', iv: r.iv, additionalData: te.encode(aad) }, k, r.ct);
   async function lockBox(id, raw, pass) {
-    if (pass.length < MIN_PASS) throw new Error(`Use a passphrase of at least ${MIN_PASS} characters.`);
+    if (pass.length < MIN_PASS) throw new Error(`Usa una frase de contraseña de al menos ${MIN_PASS} caracteres.`);
     const salt = crypto.getRandomValues(new Uint8Array(16)), w = await seal(await wrapKey(pass, salt, ITER), `key|${id}`, raw);
     return { salt: b64(salt), iter: ITER, iv: b64(w.iv), key: b64(w.ct) };
   }
   async function openBox(id, box, pass) {
-    if (!(box?.iter >= 100000 && box.iter <= 10000000)) throw new Error('This case file is damaged.');
+    if (!(box?.iter >= 100000 && box.iter <= 10000000)) throw new Error('Este archivo de caso está dañado.');
     try { return new Uint8Array(await unseal(await wrapKey(pass, unb64(box.salt), box.iter), `key|${id}`, { iv: unb64(box.iv), ct: unb64(box.key) })); }
-    catch { throw new Error('That passphrase does not open this case.'); }
+    catch { throw new Error('Esa frase de contraseña no abre este caso.'); }
   }
 
   // ---------------------------------------------------------------- database
@@ -96,7 +96,7 @@
     const d = await open();
     return new Promise((res, rej) => {
       const t = d.transaction(stores, mode); let out;
-      t.oncomplete = () => res(out instanceof IDBRequest ? out.result : out); t.onerror = t.onabort = () => rej(t.error || new Error('The browser refused to save.'));
+      t.oncomplete = () => res(out instanceof IDBRequest ? out.result : out); t.onerror = t.onabort = () => rej(t.error || new Error('El navegador se negó a guardar.'));
       out = fn(n => t.objectStore(n));
     });
   }
@@ -133,7 +133,7 @@
     await tx(['rows'], 'readwrite', s => { for (const [r, k, row] of rows) { const old = stamps.get(r.id); if (old) s('rows').delete(old); s('rows').put(row, k); } });
     for (const [r, k] of rows) { recs.set(r.id, r); stamps.set(r.id, k); }
   }
-  const locked = () => new Error('The case is locked. Open it with its passphrase first.');
+  const locked = () => new Error('El caso está bloqueado. Ábrelo primero con su frase de contraseña.');
   const change = (fn) => navigator.locks.request(DB, async () => {
     if (!cur) throw locked();
     await sync();
@@ -157,7 +157,7 @@
     on(fn) { listeners.add(fn); return () => listeners.delete(fn); },
     list: () => tx(['cases'], 'readonly', s => s('cases').getAll()).then(l => l.map(({ id, label, created, saved }) => ({ id, label, created, saved })).sort((a, b) => b.created.localeCompare(a.created))),
     async create(label, pass) {
-      label = label.trim(); if (!label) throw new Error('Give the case a name.');
+      label = label.trim(); if (!label) throw new Error('Ponle un nombre al caso.');
       const id = uid(), raw = crypto.getRandomValues(new Uint8Array(32)), row = { id, label, created: now(), box: await lockBox(id, raw, pass) };
       await tx(['cases'], 'readwrite', s => s('cases').put(row));
       navigator.storage?.persist?.().catch(() => {});
@@ -165,7 +165,7 @@
       await change(() => writeRows([{ id: 'meta', type: 'meta', question: '', who: '', writeup: '', created: now(), updated: now() }]));
     },
     async unlock(id, pass) {
-      const row = await tx(['cases'], 'readonly', s => s('cases').get(id)); if (!row) throw new Error('This case is no longer in this browser.');
+      const row = await tx(['cases'], 'readonly', s => s('cases').get(id)); if (!row) throw new Error('Este caso ya no está en este navegador.');
       const raw = await openBox(id, row.box, pass);
       await setOpen(row, raw); chan?.postMessage({ t: 'opened', id, key: b64(raw) });
     },
@@ -204,7 +204,7 @@
         const had = sha256 ? all.find(x => x.sha256 === sha256) : s.url ? all.find(x => x.url === s.url) : same.length === 1 ? same[0] : same.find(x => !x.sha256 && !x.url);
         if (had) return structuredClone(had);
         const was = sha256 && s.url && all.find(x => x.url === s.url && !x.sha256) || null;
-        const r = { id: uid(), type: 'source', n: was?.n ?? nextN('source'), created: now(), copy: null, ...was, kind: sha256 ? 'file' : s.url ? 'link' : 'other', name: was && was.name !== was.url && was.name || s.name || f?.name || s.url || 'Unnamed source', url: s.url || '', sha256, size: s.size ?? f?.size ?? null, mime: s.mime ?? f?.type ?? '', modified: s.modified || (f?.lastModified ? new Date(f.lastModified).toISOString() : null), collected: s.collected || was?.collected || null, collector: s.collector || was?.collector || '', how: [was?.how, s.how].filter(Boolean).join(' '), note: [was?.note, s.note].filter(Boolean).join(' '), updated: now() };
+        const r = { id: uid(), type: 'source', n: was?.n ?? nextN('source'), created: now(), copy: null, ...was, kind: sha256 ? 'file' : s.url ? 'link' : 'other', name: was && was.name !== was.url && was.name || s.name || f?.name || s.url || 'Fuente sin nombre', url: s.url || '', sha256, size: s.size ?? f?.size ?? null, mime: s.mime ?? f?.type ?? '', modified: s.modified || (f?.lastModified ? new Date(f.lastModified).toISOString() : null), collected: s.collected || was?.collected || null, collector: s.collector || was?.collector || '', how: [was?.how, s.how].filter(Boolean).join(' '), note: [was?.note, s.note].filter(Boolean).join(' '), updated: now() };
         await writeRows([r]); return structuredClone(r);
       });
     },
@@ -216,7 +216,7 @@
         if (had) { out.push({ ...had, ...Object.fromEntries(['at', 'place', 'when', 'thumb', 'made', 'data', 'link'].filter(k => d[k] != null).map(k => [k, d[k]])), text: had.edited ? had.text : d.text ?? had.text, title: had.edited ? had.title : d.title || had.title, source: had.source || d.source || null, subjects: subs, updated: t }); continue; }
         added++;
         const status = d.status === 'checked' && d.how || d.status === 'dismissed' ? d.status : 'lead';
-        out.push({ id: uid(), type: 'finding', n: n++, key: d.key || null, kind: d.kind || 'note', title: d.title || 'Untitled finding', text: d.text || '', note: d.note || common.note || '', tool: d.tool || '', made: d.made || null, source: d.source || null, at: d.at || null, place: d.place || null, when: d.when || null, link: d.link || '', thumb: d.thumb || null, data: d.data || null, subjects: subs, status, how: d.how || '', history: [{ at: t, status, how: d.how || '', who: common.who || '' }], created: t, updated: t });
+        out.push({ id: uid(), type: 'finding', n: n++, key: d.key || null, kind: d.kind || 'note', title: d.title || 'Hallazgo sin título', text: d.text || '', note: d.note || common.note || '', tool: d.tool || '', made: d.made || null, source: d.source || null, at: d.at || null, place: d.place || null, when: d.when || null, link: d.link || '', thumb: d.thumb || null, data: d.data || null, subjects: subs, status, how: d.how || '', history: [{ at: t, status, how: d.how || '', who: common.who || '' }], created: t, updated: t });
       }
       await writeRows(out); return { added, updated: out.length - added, ids: out.map(f => f.id) };
     }),
@@ -226,7 +226,7 @@
     async keep(sourceId, file, onPart) {
       const c = cur; if (!c) throw locked();
       const src = api.get(sourceId); if (!src || src.copy) return src;
-      if (src.sha256 && await hash(file, p => onPart?.(p / 2)) !== src.sha256) throw new Error('This is not the same file: its SHA-256 is different.');
+      if (src.sha256 && await hash(file, p => onPart?.(p / 2)) !== src.sha256) throw new Error('No es el mismo archivo: su SHA-256 es distinto.');
       const fid = uid();
       try {
         for (let i = 0, o = 0; o < file.size || i === 0; i++, o += PART) {
@@ -234,7 +234,7 @@
           await tx(['parts'], 'readwrite', s => s('parts').put(row, `${c.id}|${fid}|${String(i).padStart(6, '0')}`));
           onPart?.(0.5 + Math.min(1, (o + PART) / (file.size || 1)) / 2);
         }
-      } catch (e) { await tx(['parts'], 'readwrite', s => s('parts').delete(under(`${c.id}|${fid}`))).catch(() => {}); throw /quota/i.test(e?.name + e?.message) ? new Error('This browser has no room left for a copy of this file.') : e; }
+      } catch (e) { await tx(['parts'], 'readwrite', s => s('parts').delete(under(`${c.id}|${fid}`))).catch(() => {}); throw /quota/i.test(e?.name + e?.message) ? new Error('A este navegador no le queda espacio para una copia de este archivo.') : e; }
       return api.edit(sourceId, s => { s.copy = fid; s.size = file.size; });
     },
     async file(src) {
@@ -242,7 +242,7 @@
       const c = cur, keys = await tx(['parts'], 'readonly', s => s('parts').getAllKeys(under(`${c.id}|${src.copy}`))), out = [];
       for (const k of keys) { const i = +k.split('|')[2]; out.push(new Blob([await unseal(c.key, `${c.id}|${src.copy}|${i}`, await tx(['parts'], 'readonly', s => s('parts').get(k)))])); }
       const f = new File(out, src.name.replace(/^.*[\\/]/, ''), { type: src.mime || '' });
-      if (src.size != null && f.size !== src.size) throw new Error('The copy in the case is incomplete.');
+      if (src.size != null && f.size !== src.size) throw new Error('La copia guardada en el caso está incompleta.');
       return f;
     },
     drop: (sourceId) => change(async () => { const s = recs.get(sourceId); if (!s?.copy) return; await tx(['parts'], 'readwrite', st => st('parts').delete(under(`${cur.id}|${s.copy}`))); await writeRows([{ ...s, copy: null, updated: now() }]); }),
@@ -262,7 +262,7 @@
       return new File([te.encode(MAGIC), len, head, ...blobs], `${c.label.replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '') || 'case'}-${now().slice(0, 10)}.kitcase`, { type: 'application/octet-stream' });
     },
     async peek(file) {
-      const bad = () => new Error('This is not a case file made by this kit, or it is damaged.');
+      const bad = () => new Error('Este no es un archivo de caso creado con este kit, o está dañado.');
       const h = new Uint8Array(await file.slice(0, 12).arrayBuffer()); if (h.length < 12 || td.decode(h.slice(0, 8)) !== MAGIC) throw bad();
       const n = new DataView(h.buffer).getUint32(8); if (12 + n > file.size) throw bad();
       let head; try { head = JSON.parse(await file.slice(12, 12 + n).text()); } catch { throw bad(); }
@@ -278,7 +278,7 @@
       const h = await api.peek(file), raw = await openBox(h.id, h.box, pass), key = await dataKey(raw);
       const read = async (r) => ({ iv: unb64(r.iv), ct: await file.slice(r.from, r.from + r.len).arrayBuffer() });
       const theirs = [];
-      for (const r of h.rows.filter(r => r.store === 'rows')) { const id = r.k.split('|')[1]; let rec; try { rec = JSON.parse(td.decode(await unseal(key, `${h.id}|${id}`, await read(r)))); } catch { throw new Error('Part of this case file is damaged, so nothing was opened.'); } if (rec.id !== id) throw new Error('Part of this case file is damaged, so nothing was opened.'); theirs.push(rec); }
+      for (const r of h.rows.filter(r => r.store === 'rows')) { const id = r.k.split('|')[1]; let rec; try { rec = JSON.parse(td.decode(await unseal(key, `${h.id}|${id}`, await read(r)))); } catch { throw new Error('Parte de este archivo de caso está dañada, así que no se abrió nada.'); } if (rec.id !== id) throw new Error('Parte de este archivo de caso está dañada, así que no se abrió nada.'); theirs.push(rec); }
       const here = await tx(['cases'], 'readonly', s => s('cases').get(h.id));
       const parts = h.rows.filter(r => r.store === 'parts');
       if (!here) await tx(['cases'], 'readwrite', s => s('cases').put({ id: h.id, label: h.label, created: h.created, box: h.box, saved: h.exported }));

@@ -1,40 +1,40 @@
-# Case file
+# Expediente
 
-One record of what every tool in the kit finds. A **source** is a file (known by its SHA-256) or a link, with where it came from. A **finding** points into a source: a moment in a video, a passage, a place, an account, a search. A **subject** is a person, vehicle, place or thing that findings concern. Every finding starts as a **lead**; a person marks it **checked** or **dismissed** and must write how or why.
+Un solo registro de lo que encuentra cada herramienta del kit. Una **fuente** es un archivo (identificado por su SHA-256) o un enlace, con su procedencia. Un **hallazgo** apunta a algo dentro de una fuente: un momento de un video, un pasaje, un lugar, una cuenta, una búsqueda. Un **sujeto** es una persona, un vehículo, un lugar u objeto al que se refieren los hallazgos. Cada hallazgo empieza como **pista**; una persona lo marca como **verificado** o **descartado** y debe escribir cómo o por qué.
 
-The page shows what is still open, a timeline, a map, candidate places side by side, and a write-up that is compared with the findings it cites. The report it saves links each claim to a finding and each finding to its source.
+La página muestra lo que sigue pendiente, una cronología, un mapa, los lugares candidatos uno junto a otro y un informe que se coteja con los hallazgos que cita. El reporte que guarda enlaza cada afirmación con un hallazgo y cada hallazgo con su fuente.
 
-## Example
+## Ejemplo
 
-[Learn it step by step](../learn/README.md) leads through a small case about the regional hospital in Chernihiv, Ukraine, which was hit on 3 March 2022: the question, two sources (a photo of 11 April 2022 and a published report of the attack), two findings from [Standpoint](../standpoint/README.md), one checked and one written by hand, timeline, map, write-up, a colleague’s copy that is merged, and locking. It is a real, encrypted case, in a storage of its own (`?learn=2`), so people's own cases are not touched. It is deleted when the example starts again. `samples/hospital-findings.json` holds the two findings as Standpoint hands them over, for people who jump to a later part.
+[Aprender paso a paso](../learn/README.md) guía por un caso pequeño sobre el hospital regional de Chernígov, en Ucrania, atacado el 3 de marzo de 2022: la pregunta, dos fuentes (una foto del 11 de abril de 2022 y un informe publicado sobre el ataque), dos hallazgos de [Standpoint](../standpoint/README.md), uno verificado y otro escrito a mano, la cronología, el mapa, el informe, la combinación de la copia de un colega y el bloqueo. Es un caso real y cifrado, en un almacenamiento propio (`?learn=2`), de modo que los casos de cada persona no se tocan. Se elimina cuando el ejemplo vuelve a empezar. `samples/hospital-findings.json` contiene los dos hallazgos tal como los entrega Standpoint, para quienes saltan a una parte posterior.
 
-## Files
+## Archivos
 
-- `../shared/case-core.js` stores and encrypts. `../shared/case-bar.js` draws the controls every tool shows and passes files between tools. `../shared/kit-context.js` loads both.
-- `core.js` holds the pure functions (dates, citations, tables, photo metadata, the report). `app.js` is the page.
-- `countries.json` is the outline map from the Event Data Explorer (Natural Earth, public domain).
+- `../shared/case-core.js` almacena y cifra. `../shared/case-bar.js` dibuja los controles que muestran todas las herramientas y pasa archivos entre ellas. `../shared/kit-context.js` carga los dos.
+- `core.js` contiene las funciones puras (fechas, citas, tablas, metadatos de fotos, el reporte). `app.js` es la página.
+- `countries.json` es el mapa de contornos del Explorador de datos de eventos (Natural Earth, dominio público).
 
-A tool takes part by setting `window.kitCase = { offer, file, receive }`; the comment at the top of `case-bar.js` describes each. AutoBolt, Kiln and Ch-Ch-Changes exist in this repository only as built bundles, so `case-bar.js` reads their results from the page or from Kiln's GeoJSON export. If their markup changes, those adapters must change too.
+Una herramienta participa definiendo `window.kitCase = { offer, file, receive }`; el comentario al principio de `case-bar.js` describe cada uno. AutoBolt, Kiln y Ch-Ch-Changes existen en este repositorio solo como paquetes compilados, así que `case-bar.js` lee sus resultados de la página o de la exportación GeoJSON de Kiln. Si cambia su estructura, esos adaptadores también deben cambiar.
 
-## From the Sidekick extension
+## Desde la extensión Sidekick
 
-Sidekick saves what it read as a `.sidekick.zip`: the text, the page, a screenshot, and `sidekick.json`, which lists them with their SHA-256 and the findings. Choose it with **Add files**. The files are compared with their SHA-256, become sources with a copy in the case, and the findings come in as leads. The zip itself is not encrypted, so delete it once it is in the case.
+Sidekick guarda lo que leyó como un `.sidekick.zip`: el texto, la página, una captura de pantalla y `sidekick.json`, que los enumera con su SHA-256 y los hallazgos. Elígelo con **Agregar archivos**. Los archivos se comparan con su SHA-256, pasan a ser fuentes con una copia en el caso, y los hallazgos entran como pistas. El zip en sí no está cifrado, así que elimínalo una vez que esté en el caso.
 
-## What the encryption does and does not do
+## Qué hace el cifrado y qué no
 
-Each case has its own random AES-256-GCM key, wrapped by a key made from the passphrase (PBKDF2-SHA-256, 600,000 rounds). Findings, sources, subjects, the write-up and file copies are sealed with it. The `.kitcase` file holds the same sealed rows, so it is as strong as the passphrase.
+Cada caso tiene su propia clave AES-256-GCM aleatoria, envuelta por una clave derivada de la frase de contraseña (PBKDF2-SHA-256, 600.000 iteraciones). Los hallazgos, las fuentes, los sujetos, el informe y las copias de archivos se sellan con ella. El archivo `.kitcase` contiene las mismas filas selladas, así que es tan seguro como la frase de contraseña.
 
-It does not cover:
+No cubre:
 
-- **The name of the case**, its dates, and how many records and bytes it holds. These can be read without the passphrase.
-- **An open case.** Its key is in the tab's session storage, which a browser may write to disk while the tab is open. Anyone at the computer, and any script running on the same web address, can read it. Everything under `hrcberkeley.github.io` shares one address. For sensitive work, publish the kit on an address of its own.
-- **What the tools store themselves.** Videologue, B-RAG, QueryForge, Geolocator and others keep their own unencrypted data in the browser, as each says.
-- **A weak passphrase**, a compromised computer, or a report, spreadsheet or picture once it is saved outside the case.
+- **El nombre del caso**, sus fechas y cuántos registros y bytes contiene. Se pueden leer sin la frase de contraseña.
+- **Un caso abierto.** Su clave está en el almacenamiento de sesión de la pestaña, que un navegador puede escribir en disco mientras la pestaña esté abierta. Cualquiera que esté frente a la computadora, y cualquier script que se ejecute en la misma dirección web, puede leerlo. Todo lo que está bajo `kolenyo2099.github.io` comparte una misma dirección. Para trabajo sensible, publica el kit en una dirección propia.
+- **Lo que las propias herramientas almacenan.** Videologue, B-RAG, QueryForge, Geolocator y otras guardan sus propios datos sin cifrar en el navegador, como indica cada una.
+- **Una frase de contraseña débil**, una computadora comprometida, ni un reporte, hoja de cálculo o imagen una vez guardados fuera del caso.
 
-The history of decisions is a working record, not proof: someone who has the passphrase could alter it.
+El historial de decisiones es un registro de trabajo, no una prueba: alguien que tenga la frase de contraseña podría alterarlo.
 
-## Tests
+## Pruebas
 
     node --test tools/case/tests/core.test.mjs tools/shared/tests/case-core.test.mjs
-    cd tools && python3 -m http.server 8790      # then, in another terminal, with Playwright installed
+    cd tools && python3 -m http.server 8790      # después, en otra terminal, con Playwright instalado
     node tools/shared/tests/case.e2e.cjs

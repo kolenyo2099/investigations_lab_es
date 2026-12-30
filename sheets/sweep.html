@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en">
+<html lang="es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Doing a Systematic Sweep Search · Investigations Lab</title>
-<meta name="description" content="Slice a long, noisy search into time windows so you can make defensible claims about completeness, and even absence.">
+<title>Hacer una búsqueda de barrido sistemática · Investigations Lab</title>
+<meta name="description" content="Divide una búsqueda larga y ruidosa en ventanas de tiempo para poder sostener afirmaciones sobre su exhaustividad, e incluso sobre la ausencia de resultados.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght,400;0,600;0,700;0,800;1,400&family=Red+Hat+Mono:wght;500;600&display=swap" rel="stylesheet">
@@ -13,38 +13,46 @@
 <body class="reader">
 <header class="doc-bar">
   <a href="../#find">← Investigations Lab</a>
-  <a href="sweep.docx" download>Download .docx</a>
+  <a href="sweep.docx" download>Descargar .docx</a>
 </header>
 <div class="reader-wrap">
-<nav class="toc" aria-label="Contents"></nav>
+<nav class="toc" aria-label="Contenido"></nav>
 <main class="doc">
-  <p class="kicker">Worksheet · Find · June 2026</p>
-  <h1 class="misreg" data-text="Doing a Systematic Sweep Search">Doing a Systematic Sweep Search</h1>
-<p><strong>Pre-requisites:</strong></p>
+  <p class="kicker">Hoja de trabajo · Encontrar · Junio de 2026</p>
+  <h1 class="misreg" data-text="Hacer una búsqueda de barrido sistemática">Hacer una búsqueda de barrido sistemática</h1>
+<p><strong>Requisitos previos:</strong></p>
 <ul>
-<li><p>Read the <a href="question-to-data.html">Data Discovery Framework</a> worksheet, paying special attention to the <em>Time</em> dimension.</p></li>
-<li><p>Be comfortable with the basic advanced search operators for Google and Bing. Test them.</p></li>
+<li><blockquote>
+<p>Lee la hoja de trabajo <a href="question-to-data.html">Buscar datos: un marco para descubrirlos</a>, prestando especial atención a la dimensión <em>Tiempo</em>.</p>
+</blockquote></li>
+<li><blockquote>
+<p>Ten soltura con los operadores básicos de búsqueda avanzada de Google y Bing. Pruébalos.</p>
+</blockquote></li>
 </ul>
-<p><strong>Goals:</strong></p>
+<p><strong>Objetivos:</strong></p>
 <ul>
-<li><p>Acquiring a sense of how to break a long, noisy search into manageable temporal chunks, to;</p></li>
-<li><p>develop a structured search routine that lets you make defensible claims about thoroughness, completeness, and even absence.</p></li>
+<li><blockquote>
+<p>Adquirir una noción de cómo dividir una búsqueda larga y ruidosa en tramos temporales manejables, para;</p>
+</blockquote></li>
+<li><blockquote>
+<p>desarrollar una rutina de búsqueda estructurada que te permita hacer afirmaciones defendibles sobre la exhaustividad, la completitud e incluso la ausencia.</p>
+</blockquote></li>
 </ul>
-<h3 id="introduction">Introduction </h3>
-<p>In this worksheet I’ll try to convince you that there is a big difference between doing normal searching and a Systematic Search Sweep. When you type a query into a search engine and go through the results, regardless of whether you stay in the first page or push through the very far end of the second, you’re dealing with a universe of information that the search engine has curated for you on the basis of its own understanding of what may be relevant for <em>you</em>, in combination with its understanding of how relevant the pre-indexed content is for <em>your</em> query. And here, I’m italicizing <em>you</em> to refer to the more or less accurate picture that platforms have created about who you are, which may be accurate or really not, to our misfortune. In that sense, when departing from that pool of information that the platform has created for us, we’re allocating the considerable privilege of deciding what information we will base our decisions on. Any further step you take on the basis of this information can be reasonably considered “structured” by the search engine.</p>
-<p>As you can see, querying without intention leaves a lot of room for the machine to decide important things on its own, which is totally fine for your run of the mill daily querying, but for digital investigations we need a little bit more systematicity to be able to make claims about thoroughness, completeness, or even absence.</p>
-<p>A systematic search sweep, or SSS for short, is a method that allows you to justifiably make claims about the existence of digital data online: if you didn’t find something after an SSS, it may simply not have been indexed yet and require other strategies to acquire, and the things you do find will amount to a representative picture of whatever it is you’re investigating.</p>
-<p>The challenge tackled by an SSS is that open-ended querying is noisy, given the gargantuan amounts of data we produce and our mercurial friends in Silicon Valley index. For example, if we are searching for international agreements between countries across of the whole of 2025 and 2026 in a single query (or worse, we don’t even narrow things down to those two years, like a cave person), the engine collapses two years of activity into one ranked list that will be dominated by whatever was most recent, most linked, or most aggressively optimized for search. The signal you were actually after (let’s say, a bilateral MOU that didn’t really receive much coverage because it wasn’t announced anywhere) sinks underneath the loud material.</p>
-<p>An SSS gets around the issue of data noise by slicing time into spans small enough that you can exert better control of what the search engine is showing you, as well as the extent to which you exhaust the results. Instead of drowning in the thousands of results of an unbounded query, each SSS covers a window you can reasonably comb all the way through the “bottom” of the results, so that when you finish a window, you’ve genuinely gotten a representative impression of what happened in that time span. In other words, the completeness is made possible by the structure of how you search rather than how stubborn or caffeinated you happen to be on a given afternoon.</p>
-<p>Before we go any further, a quick honest caveat on the tooling, because it shapes how much you should trust everything that follows. The before: and after: operators that the whole method rests on rely on the date that a search engine <em>associates</em> with a page, which is usually but not always the publication date, and pages get re-dated all the time when they're edited, so the edges of your windows are softer than they look. Treat the SSS as a structured way to drive your looking and to keep yourself honest about coverage, and confirm the actual date from the document itself whenever you need a claim to really hold up.</p>
-<p>In what follows, we use the running example of tracking security and health agreements between the US and other countries between 2025 and 2026.</p>
-<h3 id="choosing-your-window-size">Choosing your window size</h3>
-<p>The most important decision for a sweep is how wide to cut each time slice, because cutting too wide drops you right back into the noise you tried to escape, while cutting too narrow may be inefficient. The right width will depend on the type of phenomenon you’re investigating, so a good knowledge of it will help a lot. But, in general, we can say that how often the phenomenon actually occurs (and is therefore datafied by different actors) and how granular your analysis needs to be are things worth considering before settling for a time span.</p>
-<h4 id="how-dense-is-the-activity">How dense is the activity?</h4>
-<p>Rare events tolerate wide windows, so if a particular</p>
+<h3 id="introducción">Introducción </h3>
+<p>En esta hoja de trabajo intentaré convencerte de que hay una gran diferencia entre buscar de forma normal y hacer un barrido de búsqueda sistemático. Cuando escribes una consulta en un buscador y recorres los resultados, tanto si te quedas en la primera página como si avanzas hasta el fondo de la segunda, estás ante un universo de información que el buscador ha seleccionado para ti a partir de su propia idea de lo que puede ser relevante para <em>ti</em>, combinada con su idea de lo relevante que es el contenido preindexado para <em>tu</em> consulta. Y aquí pongo <em>ti</em> en cursiva para referirme a la imagen más o menos precisa que las plataformas se han formado de quién eres, que puede ser exacta o no serlo en absoluto, para nuestra desgracia. En ese sentido, cuando partimos de ese conjunto de información que la plataforma ha creado para nosotros, le estamos cediendo el considerable privilegio de decidir en qué información basaremos nuestras decisiones. Cualquier paso posterior que des a partir de esta información puede considerarse razonablemente “estructurado” por el buscador.</p>
+<p>Como ves, consultar sin intención deja mucho margen para que la máquina decida cosas importantes por su cuenta, lo cual está muy bien para las consultas cotidianas, pero en las investigaciones digitales necesitamos algo más de sistematicidad para poder hacer afirmaciones sobre exhaustividad, completitud o incluso ausencia.</p>
+<p>Un barrido de búsqueda sistemático, o BBS para abreviar, es un método que te permite afirmar de forma justificada la existencia de datos digitales en línea: si no encontraste algo después de un BBS, puede que simplemente aún no esté indexado y requiera otras estrategias para obtenerlo, y lo que sí encuentres formará una imagen representativa de aquello que estás investigando.</p>
+<p>El problema que aborda un BBS es que las consultas abiertas son ruidosas, dadas las gigantescas cantidades de datos que producimos y que indexan nuestros volubles amigos de Silicon Valley. Por ejemplo, si buscamos acuerdos internacionales entre países a lo largo de todo 2025 y 2026 en una sola consulta (o peor, ni siquiera acotamos a esos dos años, como en la época de las cavernas), el buscador comprime dos años de actividad en una sola lista ordenada que estará dominada por lo más reciente, lo más enlazado o lo más agresivamente optimizado para los buscadores. La señal que realmente buscabas (por ejemplo, un memorando de entendimiento bilateral que apenas tuvo cobertura porque no se anunció en ningún sitio) se hunde bajo el material ruidoso.</p>
+<p>Un BBS resuelve el problema del ruido dividiendo el tiempo en tramos lo bastante pequeños como para que puedas controlar mejor lo que te muestra el buscador, así como hasta qué punto agotas los resultados. En lugar de ahogarte en los miles de resultados de una consulta sin límites, cada BBS cubre una ventana que puedes peinar razonablemente hasta el “fondo” de los resultados, de modo que cuando terminas una ventana realmente tienes una impresión representativa de lo que ocurrió en ese lapso. En otras palabras, la completitud es posible por cómo estructuras la búsqueda y no por lo terco o lo cargado de cafeína que estés una tarde cualquiera.</p>
+<p>Antes de seguir, una breve y honesta advertencia sobre las herramientas, porque condiciona cuánto deberías confiar en todo lo que sigue. Los operadores before: y after:, sobre los que descansa todo el método, dependen de la fecha que un buscador <em>asocia</em> a una página, que suele ser (pero no siempre es) la fecha de publicación, y las páginas cambian de fecha constantemente cuando se editan, así que los bordes de tus ventanas son más difusos de lo que parecen. Trata el BBS como una forma estructurada de guiar tu búsqueda y de ser honesto contigo sobre la cobertura, y confirma la fecha real en el propio documento siempre que necesites que una afirmación se sostenga de verdad.</p>
+<p>En lo que sigue usamos como ejemplo continuo el seguimiento de acuerdos de seguridad y salud entre Estados Unidos y otros países entre 2025 y 2026.</p>
+<h3 id="elegir-el-tamaño-de-la-ventana">Elegir el tamaño de la ventana</h3>
+<p>La decisión más importante de un barrido es la anchura de cada tramo temporal, porque un corte demasiado ancho te devuelve directamente al ruido del que intentabas escapar, mientras que uno demasiado estrecho puede ser ineficiente. La anchura adecuada dependerá del tipo de fenómeno que investigues, así que conocerlo bien ayudará mucho. Pero, en general, podemos decir que conviene considerar con qué frecuencia ocurre realmente el fenómeno (y, por tanto, se convierte en datos a través de distintos actores) y cuán granular debe ser tu análisis antes de decidirte por un lapso.</p>
+<h4 id="qué-tan-densa-es-la-actividad">¿Qué tan densa es la actividad?</h4>
+<p>Los eventos raros toleran ventanas amplias, así que si un particular</p>
 </main>
 <div></div>
 </div>
-<footer class="doc-end"><div class="next"><p>Next worksheet</p><a href="archiving.html">Archiving Basics</a></div><div><p>Tools for this</p><a href="../#tool-queryforge">QueryForge</a><a href="../#tool-canary">Canary</a></div><div><p>Back to</p><a href="../#find">Find</a><a href="sweep.docx" download>Download .docx</a></div></footer>
+<footer class="doc-end"><div class="next"><p>Siguiente hoja de trabajo</p><a href="archiving.html">Fundamentos de archivado</a></div><div><p>Herramientas para esto</p><a href="../#tool-queryforge">QueryForge</a><a href="../#tool-canary">Canary</a></div><div><p>Volver a</p><a href="../#find">Encontrar</a><a href="sweep.docx" download>Descargar .docx</a></div></footer>
 </body>
 </html>

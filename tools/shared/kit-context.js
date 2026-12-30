@@ -3,17 +3,17 @@
 // Styles are set through the CSSOM so it works under a strict style-src CSP and in tools
 // that do not load toolkit.css.
 (() => {
-  const KIT = 'https://hrcberkeley.github.io/investigations_lab/';
-  const STAGES = ['Frame', 'Find', 'Preserve', 'Verify', 'Analyze', 'Protect'];
-  const VER = ['verification', 'Digital Verification'];
+  const KIT = 'https://kolenyo2099.github.io/investigations_lab_es/';
+  const STAGES = ['Enfocar', 'Encontrar', 'Preservar', 'Verificar', 'Analizar', 'Proteger'];
+  const VER = ['verification', 'Verificación digital'];
   // id: [stage number, worksheet [id, title] or null]
   const TOOLS = {
-    queryforge: [2, ['searching', 'Searching for Data']], keepsake: [3, ['archiving', 'Archiving Basics']],
+    queryforge: [2, ['searching', 'Buscar datos: un marco para descubrirlos']], keepsake: [3, ['archiving', 'Fundamentos de archivado']],
     geolocator: [4, VER], 'same-same': [4, VER], standpoint: [4, VER], autobolt: [4, VER], kiln: [4, VER], skyline: [4, VER], 'ch-ch-changes': [4, VER],
     embedscape: [5, null], jepajepa: [5, null], videologue: [5, null], 'b-rag': [5, null], transcriber: [5, null],
     translate: [5, null], surfer: [5, null], events: [5, null],
-    ocr: [5, null], case: [0, ['archiving', 'Archiving Basics']],
-    censorama: [6, ['threat-modeling', 'Psycho-Social Threat Modeling']], hrcshare: [6, null]
+    ocr: [5, null], case: [0, ['archiving', 'Fundamentos de archivado']],
+    censorama: [6, ['threat-modeling', 'Modelado de amenazas psicosociales']], hrcshare: [6, null]
   };
   const me = document.currentScript;
   const entry = TOOLS[me && me.dataset.tool];
@@ -24,7 +24,7 @@
   const strip = document.createElement('div');
   strip.className = 'kit-context';
   strip.setAttribute('role', 'note');
-  strip.setAttribute('aria-label', 'Place in the Investigations Lab method');
+  strip.setAttribute('aria-label', 'Lugar en el método del Investigations Lab');
   strip.style.cssText = 'flex:none;display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px;' +
     'padding:5px 16px;min-height:32px;background:#fff;color:#4b5563;border-bottom:1px solid #cdd3db;' +
     'font-size:14px;line-height:1.45;font-weight:400;text-align:left;position:relative;z-index:1';
@@ -51,18 +51,18 @@
   const num = document.createElement('b');
   num.textContent = n;
   num.style.cssText = 'color:#c8102e;font-weight:700';
-  const stage = n ? part('Stage ', num, ` of 6, ${STAGES[n - 1]}`) : part('Used at every stage');
+  const stage = n ? part('Etapa ', num, ` de 6: ${STAGES[n - 1]}`) : part('Se usa en todas las etapas');
   stage.style.color = '#0f1720';
   stage.style.fontWeight = '600';
   const kids = [stage];
-  const all = () => link(new URL('../', me.src).href, 'All tools');
-  if (sheet) { const m = part('Method: ', link(`${KIT}sheets/${sheet[0]}.html`, `${sheet[1]} worksheet`)); wide.push(m); kids.push(sep(), m); }
+  const all = () => link(new URL('../', me.src).href, 'Todas las herramientas');
+  if (sheet) { const m = part('Método: ', link(`${KIT}sheets/${sheet[0]}.html`, `hoja «${sheet[1]}»`)); wide.push(m); kids.push(sep(), m); }
   if (!learning && location.protocol !== 'file:') import(new URL('../learn/examples.js', me.src).href).then(({ EXAMPLES }) => { // an example that people do step by step, if there is one
     const folder = location.pathname.replace(/[^/]*$/, '').split('/').at(-2); if (!EXAMPLES.some(e => e.id === folder)) return;
-    const l = link(new URL(`../learn/?${folder}`, me.src).href, 'Learn it step by step'), p = part(l); l.target = '_blank'; l.title = 'Opens an example in a new tab. What is open here stays as it is'; stage.after(sep(), p); wide.push(p); fit();
+    const l = link(new URL(`../learn/?${folder}`, me.src).href, 'Aprender paso a paso'), p = part(l); l.target = '_blank'; l.title = 'Abre un ejemplo en una pestaña nueva. Lo que tienes abierto aquí no cambia'; stage.after(sep(), p); wide.push(p); fit();
   }).catch(() => {});
   if (learning) strip.addEventListener('click', (e) => { const a = e.target.closest('a[href$="/case/"]'); if (a) { e.preventDefault(); e.stopImmediatePropagation(); window.open(`${a.href}?learn`, '_blank'); } }, true); // the practice case, not one's own
-  const kit = part('Part of the ', link(KIT, 'Investigations Lab kit')), back = part(all()), backSmall = part(all());
+  const kit = part('Parte del ', link(KIT, 'Investigations Lab Kit')), back = part(all()), backSmall = part(all());
   wide.push(back, kit); small.push(backSmall);
   kids.push(sep(), kit, sep(), back, backSmall);
   strip.append(...kids);
@@ -92,9 +92,9 @@
   const flips = () => document.querySelectorAll('.app .exp:not(.own-phone)').forEach(exp => {
     const side = exp.querySelector(':scope > aside'), main = exp.querySelector(':scope > main');
     if (!side || !main || exp.classList.contains('has-flip')) return;
-    const name = side.dataset.phone || 'Settings', b = document.createElement('button');
+    const name = side.dataset.phone || 'Ajustes', b = document.createElement('button');
     b.type = 'button'; b.className = 'btn side-flip';
-    const show = (on) => { exp.classList.toggle('side-open', on); b.setAttribute('aria-expanded', on); b.textContent = on ? `Hide ${name[0].toLowerCase()}${name.slice(1)}` : name; };
+    const show = (on) => { exp.classList.toggle('side-open', on); b.setAttribute('aria-expanded', on); b.textContent = on ? `Ocultar ${name[0].toLowerCase()}${name.slice(1)}` : name; };
     b.onclick = () => show(!exp.classList.contains('side-open'));
     show(false); exp.classList.add('has-flip'); exp.prepend(b);
   });

@@ -7,7 +7,7 @@ const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<
 const $ = (id) => document.getElementById(id);
 const ext = 'target="_blank" rel="noopener"';
 const TOOLS_DIR = "tools/";
-const KIND = { browser: "In the browser", extension: "Chrome extension", desktop: "Desktop app" };
+const KIND = { browser: "En el navegador", extension: "Extensión de Chrome", desktop: "App de escritorio" };
 const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
 const stageOf = new Map(content.stages.map((s, i) => [s.id, { ...s, n: i + 1 }]));
 const toolById = new Map(content.tools.map((t) => [t.id, t]));
@@ -21,43 +21,43 @@ const row = (k, v) => `<dt>${esc(k)}</dt><dd>${v}</dd>`;
 const browserTools = content.tools.filter((t) => t.kind === "browser").length;
 const years = content.investigations.map((v) => v.year);
 $("kit-record").innerHTML = [
-  row("Published by", "Human Rights Center Investigations Lab, UC Berkeley School of Law"),
-  row("Built on", `The <a href="#resources">Berkeley Protocol</a> on Digital Open Source Investigations`),
-  row("Contents", `${mono(content.worksheets.length)} worksheets and ${mono(content.tools.length)} tools, in six stages`),
-  row("Your files", `<span class="safe">${SHIELD}The ${browserTools} browser tools process them on your own device</span>`),
-  row("Investigations", `${mono(content.investigations.length)} published, ${mono(Math.min(...years) + "–" + Math.max(...years))}`),
-  row("Source", `<a class="mono" href="https://github.com/hrcberkeley/investigations_lab">github.com/hrcberkeley/investigations_lab</a>`),
+  row("Publicado por", "Human Rights Center Investigations Lab, UC Berkeley School of Law"),
+  row("Se basa en", `El <a href="#resources">Protocolo de Berkeley</a> sobre investigaciones digitales de fuentes abiertas`),
+  row("Contenido", `${mono(content.worksheets.length)} hojas de trabajo y ${mono(content.tools.length)} herramientas, en seis etapas`),
+  row("Tus archivos", `<span class="safe">${SHIELD}Las ${browserTools} herramientas del navegador los procesan en tu propio dispositivo</span>`),
+  row("Investigaciones", `${mono(content.investigations.length)} publicadas, ${mono(Math.min(...years) + "–" + Math.max(...years))}`),
+  row("Código", `<a class="mono" href="https://github.com/kolenyo2099/investigations_lab_es">github.com/kolenyo2099/investigations_lab_es</a>`),
 ].join("");
 
 // the starting path: the numbered worksheets, in order
-const sheetLinks = (w) => `<a href="sheets/${w.id}.html">Read</a><a href="${encodeURI(w.file)}" download>Word file</a>`;
+const sheetLinks = (w) => `<a href="sheets/${w.id}.html">Leer</a><a href="${encodeURI(w.file)}" download>Archivo Word</a>`;
 $("path").innerHTML = content.worksheets.filter((w) => w.step).sort((a, b) => a.step - b.step).map((w) => `
   <li>
     <span class="step mono" aria-hidden="true">${w.step}</span>
     <div class="path-main"><a class="title" href="sheets/${w.id}.html">${esc(w.title)}</a><p>${esc(w.summary)}</p></div>
-    <span class="meta">Stage ${stageOf.get(w.stage).n}, ${esc(stageOf.get(w.stage).name)}<br>${mono(w.version)}</span>
+    <span class="meta">Etapa ${stageOf.get(w.stage).n}: ${esc(stageOf.get(w.stage).name)}<br>${mono(w.version)}</span>
     <span class="acts">${sheetLinks(w)}</span>
   </li>`).join("");
 
 // the chain: the stages as one linked sequence, which also marks where you are while scrolling
 $("chain").innerHTML = content.stages.map((s, i) => {
   const [ws, ts] = inStage(s.id);
-  return `<li><a href="#${s.id}"><span class="mono n">${i + 1}</span><b>${esc(s.name)}</b><span class="mono c">${plural(ws.length, "worksheet", "worksheets")} · ${plural(ts.length, "tool", "tools")}</span></a></li>`;
+  return `<li><a href="#${s.id}"><span class="mono n">${i + 1}</span><b>${esc(s.name)}</b><span class="mono c">${plural(ws.length, "hoja", "hojas")} · ${plural(ts.length, "herramienta", "herramientas")}</span></a></li>`;
 }).join("");
 
 const toolActions = (t) => {
   const a = [];
-  if (t.launch) a.push(`<a class="btn pri" href="${encodeURI(TOOLS_DIR + t.launch)}" ${ext} aria-label="Open ${esc(t.name)}">Open</a>`);
-  if (t.store) a.push(`<a class="btn" href="${t.store}" ${ext}>Add to Chrome</a>`);
-  if (t.source) a.push(`<a class="btn" href="${t.source}" ${ext}>${a.length ? "Code" : "Get it"}</a>`);
+  if (t.launch) a.push(`<a class="btn pri" href="${encodeURI(TOOLS_DIR + t.launch)}" ${ext} aria-label="Abrir ${esc(t.name)}">Abrir</a>`);
+  if (t.store) a.push(`<a class="btn" href="${t.store}" ${ext}>Añadir a Chrome</a>`);
+  if (t.source) a.push(`<a class="btn" href="${t.source}" ${ext}>${a.length ? "Código" : "Obtener"}</a>`);
   return a.join("");
 };
 
 const worksheet = (w) => `
   <li class="ws" id="ws-${w.id}">
-    <span class="step mono" ${w.step ? `title="Step ${w.step} of the starting path"` : 'aria-hidden="true"'}>${w.step ?? ""}</span>
+    <span class="step mono" ${w.step ? `title="Paso ${w.step} del recorrido inicial"` : 'aria-hidden="true"'}>${w.step ?? ""}</span>
     <div><a class="title" href="sheets/${w.id}.html">${esc(w.title)}</a><p>${esc(w.summary)}</p>
-      ${w.tools ? `<p class="rel">Used with ${w.tools.map((id) => `<a href="#tool-${id}">${esc(toolById.get(id).name)}</a>`).join(", ")}</p>` : ""}</div>
+      ${w.tools ? `<p class="rel">Se usa con ${w.tools.map((id) => `<a href="#tool-${id}">${esc(toolById.get(id).name)}</a>`).join(", ")}</p>` : ""}</div>
     <span class="meta">${mono(w.version)}</span>
     <span class="acts">${sheetLinks(w)}</span>
   </li>`;
@@ -68,7 +68,7 @@ const tool = (t) => {
   <li class="tl" id="tool-${t.id}">
     <b class="name">${esc(t.name)}</b>
     <div><p>${esc(t.summary)}</p>
-      ${taught.length ? `<p class="rel"><b>Read first:</b> ${taught.map((w) => `<a href="sheets/${w.id}.html">${esc(w.title)}</a>`).join(", ")}</p>` : ""}${guided ? `<p class="rel"><b>Learn it:</b> <a href="${TOOLS_DIR}learn/?${guided.id}" ${ext} title="${esc(guided.what)}">step by step, with an example</a></p>` : ""}</div>
+      ${taught.length ? `<p class="rel"><b>Lee antes:</b> ${taught.map((w) => `<a href="sheets/${w.id}.html">${esc(w.title)}</a>`).join(", ")}</p>` : ""}${guided ? `<p class="rel"><b>Aprende:</b> <a href="${TOOLS_DIR}learn/?${guided.id}" ${ext} title="${esc(guided.what)}">paso a paso, con un ejemplo</a></p>` : ""}</div>
     <span class="meta"><b>${KIND[t.kind]}</b>${t.needs ? `<br>${esc(t.needs)}` : ""}</span>
     <span class="acts">${toolActions(t)}</span>
   </li>`;
@@ -82,12 +82,12 @@ $("stage-list").innerHTML = content.stages.map((s, i) => {
       <span class="n mono" aria-hidden="true">${i + 1}</span>
       <h3 id="${s.id}-h">${esc(s.name)}</h3>
       <p>${esc(s.line)}</p>
-      <p class="proto"><b>In the Berkeley Protocol:</b> ${esc(s.protocol)}</p>
+      <p class="proto"><b>En el Protocolo de Berkeley:</b> ${esc(s.protocol)}</p>
     </div>
-    <h4>Worksheets</h4>
-    ${ws.length ? `<ol class="rows">${ws.map(worksheet).join("")}</ol>` : `<p class="none">No worksheet for this stage yet.</p>`}
-    <h4>Tools</h4>
-    ${ts.length ? `<ul class="rows">${ts.map(tool).join("")}</ul>` : `<p class="none">No tool for this stage yet.</p>`}
+    <h4>Hojas de trabajo</h4>
+    ${ws.length ? `<ol class="rows">${ws.map(worksheet).join("")}</ol>` : `<p class="none">Todavía no hay hojas de trabajo para esta etapa.</p>`}
+    <h4>Herramientas</h4>
+    ${ts.length ? `<ul class="rows">${ts.map(tool).join("")}</ul>` : `<p class="none">Todavía no hay herramientas para esta etapa.</p>`}
   </section>`;
 }).join("");
 
@@ -99,9 +99,9 @@ $("readings-list").innerHTML = content.readings.map((r) => `
 // the investigations log: the latest ten, the rest one click away
 const invRows = (list) => list.map((v) => `<tr><td class="mono">${v.year}</td><td><a href="${v.url}" ${ext}>${esc(v.title)}</a></td></tr>`).join("");
 const sorted = [...content.investigations].sort((a, b) => b.year - a.year);
-const table = (list) => `<table class="log"><thead><tr><th scope="col">Year</th><th scope="col">Investigation</th></tr></thead><tbody>${invRows(list)}</tbody></table>`;
+const table = (list) => `<table class="log"><thead><tr><th scope="col">Año</th><th scope="col">Investigación</th></tr></thead><tbody>${invRows(list)}</tbody></table>`;
 $("inv").innerHTML = `${table(sorted.slice(0, 10))}
-  <details class="more"><summary>Show all ${sorted.length} investigations</summary>${table(sorted.slice(10))}</details>`;
+  <details class="more"><summary>Ver las ${sorted.length} investigaciones</summary>${table(sorted.slice(10))}</details>`;
 
 // mark the stage you are reading in the chain
 const links = new Map([...document.querySelectorAll("#chain a")].map((a) => [a.hash.slice(1), a]));

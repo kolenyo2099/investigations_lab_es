@@ -1,6 +1,6 @@
 # Turns each worksheet .docx into a web page next to it (sheets/<id>.html, images under sheets/media/<id>/).
 # Needs pandoc. Run from anywhere after changing a .docx or the worksheets in content.json:  python3 sheets/build.py
-import html, json, re, shutil, subprocess
+import html, json, re, shutil, subprocess, unicodedata
 from pathlib import Path
 
 HERE = Path(__file__).parent
@@ -14,7 +14,7 @@ GDOCS = {"1dalDVGORLph9FSbYIQzExUuCRnh9y9zv9jcWdAGZ1X4": "question-to-data",
          "1kcUooFCQZ855rt-FdO42_7vxHmofWyUEZ2f_vDnichQ": "operators"}
 
 PAGE = """<!doctype html>
-<html lang="en">
+<html lang="es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -28,12 +28,12 @@ PAGE = """<!doctype html>
 <body class="reader">
 <header class="doc-bar">
   <a href="../#{stage}">← Investigations Lab</a>
-  <a href="{id}.docx" download>Download .docx</a>
+  <a href="{id}.docx" download>Descargar .docx</a>
 </header>
 <div class="reader-wrap">
-<nav class="toc" aria-label="Contents">{toc}</nav>
+<nav class="toc" aria-label="Contenido">{toc}</nav>
 <main class="doc">
-  <p class="kicker">Worksheet · {stage_name} · {version}</p>
+  <p class="kicker">Hoja de trabajo · {stage_name} · {version}</p>
   <h1 class="misreg" data-text="{title}">{title}</h1>
 {body}
 </main>
@@ -47,7 +47,7 @@ PAGE = """<!doctype html>
 
 def clean(body, title):
     # the Word header (a table with the title, version and author) is replaced by the page's own header
-    body = re.sub(r"^.*?<table>.*?Investigations Lab Worksheets.*?</table>", "", body, count=1, flags=re.S)
+    body = re.sub(r"^.*?<table>.*?Hojas de trabajo del Investigations Lab.*?</table>", "", body, count=1, flags=re.S)
     body = re.sub(r"<h(\d)[^>]*>\s*(<br />\s*)?</h\1>", "", body)          # empty headings used as spacing
     body = re.sub(r"<li>\s*</li>", "", body)
     body = re.sub(r"</?u>", "", body)                                         # Word underlines its links
@@ -58,7 +58,7 @@ def clean(body, title):
     body = re.sub(r"<(/?)h(\d)", lambda m: f"<{m.group(1)}h{min(int(m.group(2)) + 1, 6)}", body)  # the page's title is the only h1
     for doc, sid in GDOCS.items():
         body = re.sub(rf'https://docs\.google\.com/document/d/{doc}[^"]*', f"{sid}.html", body)
-    body = body.replace('href="https://kolenyo2099.github.io/investigations_lab/', 'href="../')  # the kit's own tools, wherever it is served
+    body = re.sub(r'href="https://kolenyo2099\.github\.io/investigations_lab(_es)?/', 'href="../', body)  # the kit's own tools, wherever it is served
     body = re.sub(r'<a href="http', '<a target="_blank" rel="noopener" href="http', body)
     body = re.sub(r"<table>", '<div class="table"><table>', body).replace("</table>", "</table></div>")
     return body.strip()
@@ -75,7 +75,12 @@ def headings(body):
 
 
 def slug(text):
-    return re.sub(r"[^a-z0-9]+", "-", html.unescape(text).lower()).strip("-")
+    return re.sub(r"[^a-z0-9]+", "-", plain(html.unescape(text))).strip("-")
+
+
+def plain(text):
+    # lower case without accents, so that "Metodología" becomes "metodologia" rather than "metodolog-a"
+    return "".join(c for c in unicodedata.normalize("NFD", text.lower()) if not unicodedata.combining(c))
 
 
 def toc(body):
@@ -83,7 +88,7 @@ def toc(body):
     if len(items) < 3:
         return ""
     lis = "".join(f'<li{" class=sub" if lvl == "3" else ""}><a href="#{i}">{re.sub(r"<[^>]+>", "", t)}</a></li>' for lvl, i, t in items)
-    return f"<p>Contents</p><ol>{lis}</ol>"
+    return f"<p>Contenido</p><ol>{lis}</ol>"
 
 
 def end(w):
@@ -92,15 +97,15 @@ def end(w):
     nxt = sheets[sheets.index(w) + 1] if w is not sheets[-1] else None
     parts = []
     if nxt:
-        parts.append(f'<div class="next"><p>Next worksheet</p><a href="{nxt["id"]}.html">{html.escape(nxt["title"])}</a></div>')
+        parts.append(f'<div class="next"><p>Siguiente hoja de trabajo</p><a href="{nxt["id"]}.html">{html.escape(nxt["title"])}</a></div>')
     if w.get("tools"):
-        parts.append("<div><p>Tools for this</p>" + "".join(f'<a href="../#tool-{t}">{html.escape(tools[t])}</a>' for t in w["tools"]) + "</div>")
-    parts.append(f'<div><p>Back to</p><a href="../#{w["stage"]}">{stages[w["stage"]]}</a><a href="{w["id"]}.docx" download>Download .docx</a></div>')
+        parts.append("<div><p>Herramientas para esto</p>" + "".join(f'<a href="../#tool-{t}">{html.escape(tools[t])}</a>' for t in w["tools"]) + "</div>")
+    parts.append(f'<div><p>Volver a</p><a href="../#{w["stage"]}">{stages[w["stage"]]}</a><a href="{w["id"]}.docx" download>Descargar .docx</a></div>')
     return "".join(parts)
 
 
 def similar(tag, title):
-    words = lambda s: set(re.findall(r"[a-z]+", html.unescape(re.sub(r"<[^>]+>", "", s)).lower())) - {"a", "the", "to", "for", "from"}
+    words = lambda s: set(re.findall(r"[a-z]+", plain(html.unescape(re.sub(r"<[^>]+>", "", s))))) - {"a", "al", "de", "del", "el", "la", "las", "los", "un", "una", "para", "por", "y", "en"}
     a, b = words(tag), words(title)
     return bool(a) and len(a & b) >= len(a) * 0.5
 

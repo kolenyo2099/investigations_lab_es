@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en">
+<html lang="es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Installing the Save to Sheets Extension · Investigations Lab</title>
-<meta name="description" content="Set up the Save to Sheets extension so your team can collect URLs and their metadata in one shared spreadsheet.">
+<title>Instalar la extensión Save to Sheets · Investigations Lab</title>
+<meta name="description" content="Configura la extensión Save to Sheets para que tu equipo reúna URL y sus metadatos en una sola hoja de cálculo compartida.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght,400;0,600;0,700;0,800;1,400&family=Red+Hat+Mono:wght;500;600&display=swap" rel="stylesheet">
@@ -13,89 +13,99 @@
 <body class="reader">
 <header class="doc-bar">
   <a href="../#preserve">← Investigations Lab</a>
-  <a href="save-to-sheets.docx" download>Download .docx</a>
+  <a href="save-to-sheets.docx" download>Descargar .docx</a>
 </header>
 <div class="reader-wrap">
-<nav class="toc" aria-label="Contents"><p>Contents</p><ol><li class=sub><a href="#pre-requisites">Pre-requisites</a></li><li class=sub><a href="#introduction">Introduction</a></li><li class=sub><a href="#installation-instructions">Installation instructions</a></li><li><a href="#setting-up-a-project">Setting up a project</a></li></ol></nav>
+<nav class="toc" aria-label="Contenido"><p>Contenido</p><ol><li class=sub><a href="#requisitos-previos">Requisitos previos</a></li><li class=sub><a href="#introducción">Introducción</a></li><li class=sub><a href="#instrucciones-de-instalación">Instrucciones de instalación</a></li><li><a href="#configurar-un-proyecto">Configurar un proyecto</a></li></ol></nav>
 <main class="doc">
-  <p class="kicker">Worksheet · Preserve · May 2026</p>
-  <h1 class="misreg" data-text="Installing the Save to Sheets Extension">Installing the Save to Sheets Extension</h1>
-<h3 id="pre-requisites">Pre-requisites</h3>
+  <p class="kicker">Hoja de trabajo · Preservar · Mayo de 2026</p>
+  <h1 class="misreg" data-text="Instalar la extensión Save to Sheets">Instalar la extensión Save to Sheets</h1>
+<h3 id="requisitos-previos">Requisitos previos</h3>
 <ul>
-<li><p>Install a Chromium-based browser. It can be <a target="_blank" rel="noopener" href="https://www.google.com/chrome/">Chrome</a>, <a target="_blank" rel="noopener" href="https://brave.com/download/">Brave</a>, <a target="_blank" rel="noopener" href="https://arc.net/">Arc</a>, etc. <strong>This is not an endorsement!</strong></p></li>
-<li><p>Create a Google Spreadsheet</p></li>
+<li><blockquote>
+<p>Instala un navegador basado en Chromium. Puede ser <a target="_blank" rel="noopener" href="https://www.google.com/chrome/">Chrome</a>, <a target="_blank" rel="noopener" href="https://brave.com/download/">Brave</a>, <a target="_blank" rel="noopener" href="https://arc.net/">Arc</a>, etc. <strong>¡Esto no es una recomendación comercial!</strong></p>
+</blockquote></li>
+<li><blockquote>
+<p>Crea una hoja de cálculo de Google</p>
+</blockquote></li>
 </ul>
-<p><strong>Goals:</strong></p>
+<p><strong>Objetivos:</strong></p>
 <ul>
-<li><p>Installing the save-to-sheets extension</p></li>
+<li><blockquote>
+<p>Instalar la extensión Save to Sheets</p>
+</blockquote></li>
 </ul>
-<h3 id="introduction">Introduction</h3>
-<p>The purpose of the save-to-theets Chrome extension is to help individual investigators or teams to create a repository of digital resources in a spreadsheet. The extension does nothing apart from reducing the friction of having to collect individual URLs and their metadata and pasting them into a shared spreadsheet.</p>
-<h3 id="installation-instructions">Installation instructions</h3>
-<p>Go to the extensions’ <a target="_blank" rel="noopener" href="https://github.com/kolenyo2099/save-to-sheets">Github page</a>. Look for the green button that says “code”. Click it.</p>
+<h3 id="introducción">Introducción</h3>
+<p>El propósito de la extensión de Chrome Save to Sheets es ayudar a investigadores o equipos a crear un repositorio de recursos digitales en una hoja de cálculo. La extensión no hace nada más que reducir la fricción de tener que recoger URL una por una, con sus metadatos, y pegarlas en una hoja de cálculo compartida.</p>
+<h3 id="instrucciones-de-instalación">Instrucciones de instalación</h3>
+<p>Ve a la <a target="_blank" rel="noopener" href="https://github.com/kolenyo2099/save-to-sheets">página de GitHub</a> de la extensión. Busca el botón verde que dice “code”. Haz clic en él.</p>
 <p><img loading="lazy" src="media/save-to-sheets/image3.png" /></p>
-<p>You’ll get these options:</p>
+<p>Verás estas opciones:</p>
 <p><img loading="lazy" src="media/save-to-sheets/image23.png" /></p>
-<p>Click on “Download ZIP”, unpack it and save the folder in a place where you can find it later. Then, open Chrome and go to chrome://extensions/</p>
+<p>Haz clic en “Download ZIP”, descomprime el archivo y guarda la carpeta en un lugar donde puedas encontrarla después. Luego abre Chrome y ve a chrome://extensions/</p>
 <p><img loading="lazy" src="media/save-to-sheets/image25.png" /></p>
-<p>You should get a settings tab that looks like this:</p>
+<p>Deberías ver una pestaña de configuración como esta:</p>
 <p><img loading="lazy" src="media/save-to-sheets/image1.png" /></p>
-<p>In the top right corner, you need to toggle the “developer mode” to enable Developer mode. Your tab will change into something like this:</p>
+<p>En la esquina superior derecha, activa el interruptor “developer mode” (modo de desarrollador). La pestaña cambiará a algo así:</p>
 <p><img loading="lazy" src="media/save-to-sheets/image7.png" /></p>
-<p>Click Load unpacked and select the file you downloaded!</p>
-<p>The extension should now appear in your extensions tab!</p>
+<p>¡Haz clic en “Load unpacked” (Cargar descomprimida) y selecciona el archivo que descargaste!</p>
+<p>¡La extensión debería aparecer ahora en tu pestaña de extensiones!</p>
 <p><img loading="lazy" src="media/save-to-sheets/image6.png" /></p>
-<p>You can pin it to your toolbar for easier access. In the toolbar, look for the icon that looks like a puzzle piece:</p>
+<p>Puedes fijarla en la barra de herramientas para acceder más fácilmente. En la barra, busca el icono que parece una pieza de rompecabezas:</p>
 <p><img loading="lazy" src="media/save-to-sheets/image8.png" /></p>
-<p>Click it and you’ll get something that looks like this:</p>
+<p>Haz clic y verás algo así:</p>
 <p><img loading="lazy" src="media/save-to-sheets/image13.png" /></p>
-<p>Click on the pin and the extension will now stay on your tool bar. Or… extensions bar. Now you can click on it to start setting it up.</p>
+<p>Haz clic en el pin y la extensión quedará en tu barra de herramientas. O… barra de extensiones. Ahora puedes hacer clic en ella para empezar a configurarla.</p>
 <p><img loading="lazy" src="media/save-to-sheets/image10.png" /></p>
-<p>If you click on“Manage Projects &amp; Settings”, a new tab will pop up, so you can set up your collection project:</p>
+<p>Si haces clic en “Manage Projects &amp; Settings”, se abrirá una pestaña nueva para que configures tu proyecto de recopilación:</p>
 <p><img loading="lazy" src="media/save-to-sheets/image14.png" /></p>
-<h2 id="setting-up-a-project">Setting up a project</h2>
-<p>Once the extension is installed, you need to fill out the settings of your first project. By default, projects are called “Project 1, Project 2…”, but you can change their names by clicking on the “Rename” button.</p>
+<h2 id="configurar-un-proyecto">Configurar un proyecto</h2>
+<p>Una vez instalada la extensión, debes completar la configuración de tu primer proyecto. Por defecto, los proyectos se llaman “Project 1, Project 2…”, pero puedes cambiarles el nombre con el botón “Rename”.</p>
 <ol type="1">
-<li><p>Who are you?</p></li>
+<li><blockquote>
+<p>¿Quién eres?</p>
+</blockquote></li>
 </ol>
-<p>Each entry that you add to the spreadsheet will have attached this data point so you can track who added what. Agree with your teammates whether you’ll go with full names or pseudonyms in case you need to keep your identity separated from the investigation in publicly accessible documents. In the latter case, remember that at least one person in the team should hold an analogous ledger with people and pseudonyms, stored in a safe place.</p>
-<p>The ID prefix is also decided by your team, and it’s only needed if you are keeping track of your digital objects across multiple projects. You can leave it empty.</p>
+<p>Cada entrada que añadas a la hoja de cálculo llevará este dato, para saber quién añadió qué. Acuerda con tu equipo si usarán nombres completos o seudónimos, en caso de que necesites mantener tu identidad separada de la investigación en documentos de acceso público. En este último caso, recuerda que al menos una persona del equipo debe guardar un registro de quién es cada seudónimo en un lugar seguro.</p>
+<p>El prefijo de ID también lo decide tu equipo, y solo hace falta si llevas el control de tus objetos digitales en varios proyectos. Puedes dejarlo vacío.</p>
 <ol start="2" type="1">
-<li><p>Set up your Google Sheet.</p></li>
+<li><blockquote>
+<p>Configura tu hoja de cálculo de Google.</p>
+</blockquote></li>
 </ol>
-<p>This is the most important (and the only complicated) step. Open a new or existing google spread sheet and look for the “Extensions” menu and the “App Scripts” item.</p>
+<p>Este es el paso más importante (y el único complicado). Abre una hoja de cálculo de Google nueva o existente y busca el menú “Extensiones” y la opción “Apps Script”.</p>
 <p><img loading="lazy" src="media/save-to-sheets/image12.png" /></p>
-<p>When you click on it, a new tab will open and you will be redirected to something that looks like this:</p>
+<p>Al hacer clic, se abrirá una pestaña nueva y llegarás a algo así:</p>
 <p><img loading="lazy" src="media/save-to-sheets/image2.png" /></p>
-<p>Now you need to double click on the code area (the right panel), delete the code, and go back to extensions settings to copy the code in step 2. If you scroll down, you’ll see a “copy script” button. Click it.</p>
+<p>Ahora haz doble clic en el área de código (el panel derecho), borra el código y vuelve a la configuración de la extensión para copiar el código del paso 2. Si bajas, verás un botón “copy script”. Haz clic en él.</p>
 <p><img loading="lazy" src="media/save-to-sheets/image15.png" /></p>
-<p>Now paste the code in the code panel of the Apps Script window, like so:</p>
+<p>Ahora pega el código en el panel de código de la ventana de Apps Script, así:</p>
 <p><img loading="lazy" src="media/save-to-sheets/image4.png" /></p>
-<p>Rename your project by clicking on “Untitled Project” and then click the save button between the undo and redo arrows and the run button. Then, click on the blue “Deploy” button in the top right of the screen. You’ll get the following options:</p>
+<p>Cambia el nombre de tu proyecto haciendo clic en “Untitled Project” (Proyecto sin título) y luego haz clic en el botón de guardar, situado entre las flechas de deshacer y rehacer y el botón de ejecutar. Después haz clic en el botón azul “Deploy” (Implementar), arriba a la derecha. Verás las siguientes opciones:</p>
 <p><img loading="lazy" src="media/save-to-sheets/image5.png" /></p>
-<p>Click “New deployment”. You’ll see a modal popping up asking you to select a deployment type. Click on the gear button next to select type, like so:</p>
+<p>Haz clic en “New deployment” (Nueva implementación). Aparecerá una ventana que te pide seleccionar un tipo de implementación. Haz clic en el botón del engranaje junto a “select type”, así:</p>
 <p><img loading="lazy" src="media/save-to-sheets/image20.png" /></p>
-<p>Select “Web app”. This will change the menu into something like this:</p>
+<p>Selecciona “Web app” (Aplicación web). El menú cambiará a algo así:</p>
 <p><img loading="lazy" src="media/save-to-sheets/image16.png" /></p>
-<p>Add a description and <strong>change the “Who has access” settings so it selects “Anyone”.</strong> Like so:</p>
+<p>Añade una descripción y <strong>cambia el ajuste “Who has access” (Quién tiene acceso) para que quede en “Anyone” (Cualquier persona).</strong> Así:</p>
 <p><img loading="lazy" src="media/save-to-sheets/image18.png" /></p>
-<p>Then click on Deploy. If your Google account is managed or certain security settings are enabled, you may get something like this below. <strong>It’s ok if you don’t!</strong> But if you do, click on “Authorize access”.</p>
+<p>Luego haz clic en “Deploy”. Si tu cuenta de Google es administrada o tiene activados ciertos ajustes de seguridad, puede que veas algo como lo de abajo. <strong>¡No pasa nada si no!</strong> Pero si te aparece, haz clic en “Authorize access” (Autorizar acceso).</p>
 <p><img loading="lazy" src="media/save-to-sheets/image21.png" /></p>
-<p>You’ll get a Google Security pop-up window that looks like this one below. Mine says “Untitled project” because I didn’t change the name. Yours will have the name you decided to give it. Scroll to the bottom and click on “Continue”.</p>
+<p>Aparecerá una ventana emergente de seguridad de Google como la de abajo. La mía dice “Untitled project” porque no cambié el nombre. La tuya tendrá el nombre que hayas elegido. Baja hasta el final y haz clic en “Continue” (Continuar).</p>
 <p><img loading="lazy" src="media/save-to-sheets/image24.png" /></p>
-<p>After clicking “Continue”, you’ll get this modal below. What’s important for us is the Web app URL. Click the copy button! Then click “Done”.</p>
+<p>Después de hacer clic en “Continue”, verás la ventana de abajo. Lo que nos importa es la URL de la aplicación web. ¡Haz clic en el botón de copiar! Luego haz clic en “Done” (Listo).</p>
 <p><img loading="lazy" src="media/save-to-sheets/image22.png" /></p>
-<p>Go back to the Save-to-sheets extension settings tab, and scroll down to step 3 “Paste your Apps Script URL” like so:<img loading="lazy" src="media/save-to-sheets/image17.png" /></p>
-<p>Then click on “Test connection”. You should get a “✅ Connection works! Check your sheet for the test row.” You can delete that row in your spreadsheet. You managed to go over the hardest part!</p>
-<p>By default, the extension saves the fields seen in the image below, but if you’re an advanced user, you can either detect the rows of an existing spreadsheet and map them to what the extension can save, or create your own structure. You can read the <a target="_blank" rel="noopener" href="https://github.com/kolenyo2099/save-to-sheets/blob/main/README.md">README.md</a> on GitHub for these advanced settings.</p>
+<p>Vuelve a la pestaña de configuración de la extensión Save to Sheets y baja hasta el paso 3, “Paste your Apps Script URL”, así:<img loading="lazy" src="media/save-to-sheets/image17.png" /></p>
+<p>Después haz clic en “Test connection”. Deberías ver “✅ Connection works! Check your sheet for the test row.” (La conexión funciona. Busca la fila de prueba en tu hoja). Puedes borrar esa fila de tu hoja de cálculo. ¡Ya superaste la parte más difícil!</p>
+<p>Por defecto, la extensión guarda los campos que se ven en la imagen de abajo, pero si tienes un nivel avanzado, puedes detectar las filas de una hoja de cálculo existente y asignarlas a lo que la extensión puede guardar, o crear tu propia estructura. Puedes leer el <a target="_blank" rel="noopener" href="https://github.com/kolenyo2099/save-to-sheets/blob/main/README.md">README.md</a> en GitHub para estos ajustes avanzados.</p>
 <p><img loading="lazy" src="media/save-to-sheets/image9.png" /></p>
-<p>Now, whenever you want to save a website, you can right click anywhere on the page (be careful that no text is selected, otherwise the extension won’t fire), and run the extension through the menu:</p>
+<p>Ahora, cuando quieras guardar un sitio web, puedes hacer clic derecho en cualquier parte de la página (cuidado de que no haya texto seleccionado; si no, la extensión no se activará) y ejecutar la extensión desde el menú:</p>
 <p><img loading="lazy" src="media/save-to-sheets/image19.png" /></p>
-<p><strong>Note:</strong> The extension adds a nice “Save” icon to Google results, Tweets, Facebook posts and other pre-defined digital objects, but this may break as platforms change their settings. The most reliable way to use the extension is by using the right click menu.</p>
+<p><strong>Nota:</strong> la extensión añade un práctico icono “Save” a los resultados de Google, tuits, publicaciones de Facebook y otros objetos digitales predefinidos, pero esto puede dejar de funcionar cuando las plataformas cambian sus ajustes. La forma más fiable de usar la extensión es el menú del clic derecho.</p>
 <p><img loading="lazy" src="media/save-to-sheets/image11.png" /></p>
 </main>
 <div></div>
 </div>
-<footer class="doc-end"><div class="next"><p>Next worksheet</p><a href="verification.html">Digital Verification</a></div><div><p>Tools for this</p><a href="../#tool-save-to-sheets">Save to Sheets</a></div><div><p>Back to</p><a href="../#preserve">Preserve</a><a href="save-to-sheets.docx" download>Download .docx</a></div></footer>
+<footer class="doc-end"><div class="next"><p>Siguiente hoja de trabajo</p><a href="verification.html">Verificación digital</a></div><div><p>Herramientas para esto</p><a href="../#tool-save-to-sheets">Save to Sheets</a></div><div><p>Volver a</p><a href="../#preserve">Preservar</a><a href="save-to-sheets.docx" download>Descargar .docx</a></div></footer>
 </body>
 </html>

@@ -1,63 +1,63 @@
 # Investigations Lab Kit
 
-Worksheets and open tools from ten years (2016–2026) of the [Human Rights Center Investigations Lab](https://humanrights.berkeley.edu/investigations-lab/) at UC Berkeley, for anyone starting a lab, running one, or teaching and studying this work.
+Hojas de trabajo y herramientas abiertas fruto de diez años (2016–2026) del [Human Rights Center Investigations Lab](https://humanrights.berkeley.edu/investigations-lab/) de UC Berkeley, para quien quiera crear un laboratorio, dirigir uno o enseñar y estudiar este trabajo.
 
-The kit follows the stages of an investigation (Frame, Find, Preserve, Verify, Analyze, Protect), and each stage brings together the worksheets we use to teach the method and the tools we've built to make the work easier.
+El kit sigue las etapas de una investigación (Enfocar, Encontrar, Preservar, Verificar, Analizar, Proteger), y cada etapa reúne las hojas de trabajo que usamos para enseñar el método y las herramientas que creamos para facilitar el trabajo.
 
-## Run it
+## Cómo ejecutarlo
 
-It's a static site with no build step. Serve the folder over HTTP (the page reads `content.json`, which browsers won't load from `file://`):
+Es un sitio estático que no necesita compilación. Sirve la carpeta por HTTP (la página lee `content.json`, que los navegadores no cargan desde `file://`):
 
 ```sh
 python3 -m http.server 8765
 ```
 
-Then open http://localhost:8765. Any static host works too, GitHub Pages included.
+Después abre http://localhost:8765. También sirve cualquier alojamiento estático, incluido GitHub Pages.
 
-## What's here
+## Qué hay aquí
 
-| Path | What it is |
+| Ruta | Qué es |
 | --- | --- |
-| `index.html`, `style.css`, `app.js` | The homepage. `app.js` renders everything from `content.json` and runs the hero. |
-| `content.json` | The single list of stages, worksheets, tools and investigations. |
-| `sheets/` | The worksheets, as Word documents and as web pages built from them. After changing a `.docx` or a worksheet entry, run `python3 sheets/build.py` (needs [pandoc](https://pandoc.org)). |
-| `tools/` | The browser tools. Each folder is self-contained and opens on its own. `tools/index.html` (with `app.js`, `style.css` and `images/`) is the toolkit portal, a single page listing every browser tool; it is copied from the toolkit repository by its `deploy/sync-to-kit.sh`. |
+| `index.html`, `style.css`, `app.js` | La página principal. `app.js` genera todo a partir de `content.json`. |
+| `content.json` | La lista única de etapas, hojas de trabajo, herramientas e investigaciones. |
+| `sheets/` | Las hojas de trabajo, como documentos Word y como páginas web generadas a partir de ellos. Después de cambiar un `.docx` o la entrada de una hoja, ejecuta `python3 sheets/build.py` (requiere [pandoc](https://pandoc.org)). |
+| `tools/` | Las herramientas del navegador. Cada carpeta es autónoma y se abre por sí sola. `tools/index.html` (con `app.js`, `style.css` e `images/`) es el portal de la caja de herramientas, una sola página que enumera todas las herramientas del navegador; se copia desde el repositorio de la caja de herramientas con su `deploy/sync-to-kit.sh`. |
 
-The Chrome extensions and desktop apps (Sidekick, Canary, Save to Sheets, HRC Archiver) live in their own repositories. The page links to them.
+Las extensiones de Chrome y las aplicaciones de escritorio (Sidekick, Canary, Save to Sheets, HRC Archiver) están en sus propios repositorios. La página enlaza a ellos.
 
-## Learning a tool step by step
+## Aprender una herramienta paso a paso
 
-`tools/learn/` leads through a tool with a real example, one step at a time, in the tool itself: a yellow ring shows what to press, a short text says why, and people do each step themselves, have it done for them, or watch. Every tool with an example has a link to it on the homepage, on the toolkit page and at its top. How to add one is in [`tools/learn/README.md`](tools/learn/README.md).
+`tools/learn/` guía por una herramienta con un ejemplo real, paso a paso, dentro de la propia herramienta: un anillo amarillo muestra qué presionar, un texto breve explica por qué, y cada persona hace cada paso, deja que se haga por ella o mira. Cada herramienta con ejemplo tiene un enlace a él en la página principal, en la página de la caja de herramientas y en la parte superior de la herramienta. Cómo agregar uno se explica en [`tools/learn/README.md`](tools/learn/README.md).
 
-## The case file
+## El expediente
 
-`tools/case/` and `tools/shared/` tie the tools together. A strip at the top of every tool has a *Save to case* button; what is saved goes into one record, encrypted with a passphrase and kept in the browser, and comes back as a list of findings, sources, a timeline, a map and a write-up. Every finding arrives as a lead and becomes *checked* only when a person writes down how. `tools/case/README.md` explains what the encryption does and does not protect against.
+`tools/case/` y `tools/shared/` conectan las herramientas entre sí. Una franja en la parte superior de cada herramienta tiene un botón *Guardar en el caso*; lo que se guarda va a un solo registro, cifrado con una frase de contraseña y conservado en el navegador, y vuelve como una lista de hallazgos, las fuentes, una cronología, un mapa y un informe. Cada hallazgo llega como pista y pasa a *verificado* solo cuando una persona escribe cómo lo comprobó. `tools/case/README.md` explica contra qué protege el cifrado y contra qué no.
 
-A tool takes part by setting `window.kitCase`; the comment at the top of `tools/shared/case-bar.js` has the details. The tests are in `tools/shared/tests/`.
+Una herramienta participa definiendo `window.kitCase`; el comentario al principio de `tools/shared/case-bar.js` tiene los detalles. Las pruebas están en `tools/shared/tests/`.
 
-The case lives in the browser's storage for the site's web address, so anything else served from the same address could reach it while it is open. For real casework, serve the kit from an address of its own.
+El caso vive en el almacenamiento del navegador para la dirección web del sitio, así que cualquier otra cosa servida desde la misma dirección podría acceder a él mientras esté abierto. Para casos reales, publica el kit en una dirección propia.
 
-## Adding something
+## Cómo agregar algo
 
-Add an entry to `content.json` and reload the page. Nothing else needs to change.
+Agrega una entrada a `content.json` y recarga la página. No hace falta cambiar nada más.
 
-- **Stage:** `id`, `name`, `line` (one sentence) and `protocol` (the matching part of the Berkeley Protocol, shown on the stage).
-- **Worksheet:** `id`, `stage`, `title`, `version`, `summary`, and `file` (`sheets/<id>.docx`). Optionally `tools` (ids of the tools that go with it, linked both ways) and `step` (its place in the suggested starting path). Then run `python3 sheets/build.py` to make its page.
-- **Tool:** `id`, `stage`, `kind` (`browser`, `extension` or `desktop`), `name`, `summary`, and at least one of `launch` (path under `tools/`), `store` (a Chrome Web Store URL) and `source` (a repository URL). Optionally `image` (a screenshot, usually `images/tools/<id>.jpg`, 16:10) and `needs` (what it downloads or requires).
-- **Investigation:** `title`, `url` and `year`.
-- **Reading:** `title`, `by`, `url`, `note`, and `year` when it has one. Readings are listed under Books and academic resources, after the Berkeley Protocol.
+- **Etapa:** `id`, `name`, `line` (una frase) y `protocol` (la parte correspondiente del Protocolo de Berkeley, que se muestra en la etapa).
+- **Hoja de trabajo:** `id`, `stage`, `title`, `version`, `summary` y `file` (`sheets/<id>.docx`). Opcionalmente, `tools` (los id de las herramientas que la acompañan, enlazadas en ambos sentidos) y `step` (su lugar en el recorrido inicial sugerido). Después ejecuta `python3 sheets/build.py` para generar su página.
+- **Herramienta:** `id`, `stage`, `kind` (`browser`, `extension` o `desktop`), `name`, `summary` y al menos uno de `launch` (ruta dentro de `tools/`), `store` (una URL de Chrome Web Store) y `source` (la URL de un repositorio). Opcionalmente, `image` (una captura de pantalla, por lo general `images/tools/<id>.jpg`, 16:10) y `needs` (lo que descarga o requiere).
+- **Investigación:** `title`, `url` y `year`.
+- **Lectura:** `title`, `by`, `url`, `note`, y `year` si lo tiene. Las lecturas aparecen en Libros y recursos académicos, después del Protocolo de Berkeley.
 
-`stage` is one of the `id`s in `stages`.
+`stage` es uno de los `id` de `stages`.
 
-## Models
+## Modelos
 
-The browser tools run their machine-learning models on your own device. The files you load into them never leave your machine. Small models are included here. Larger ones download from Hugging Face the first time you use them, then come from the browser's cache:
+Las herramientas del navegador ejecutan sus modelos de aprendizaje automático en tu propio dispositivo. Los archivos que cargas en ellas nunca salen de tu computadora. Los modelos pequeños vienen incluidos. Los más grandes se descargan de Hugging Face la primera vez que los usas y después se toman de la caché del navegador:
 
-- **Jepa! Jepa!** loads SigLIP 2 base (about 95 MB, plus about 320 MB for search by description).
-- **Censorama** loads about 260 MB from Hugging Face, pinned by commit: models that find people and judge who looks hurt, and SAM 2.1 tiny for the outlines.
-- **Text Reader** loads Tesseract (about 4 MB) and one file per language (1 to 13 MB) from jsDelivr.
-- **AutoBolt**, **Translate**, **Transcribe**, **B-RAG**, **EmbedScape** and **Schuim Surfer** fetch their models from Hugging Face.
+- **Jepa! Jepa!** carga SigLIP 2 base (unos 95 MB, más unos 320 MB para buscar por descripción).
+- **Censorama** carga unos 260 MB de Hugging Face, fijados por commit: modelos que encuentran personas y juzgan quién parece herido, y SAM 2.1 tiny para los contornos.
+- **Lector de texto** carga Tesseract (unos 4 MB) y un archivo por idioma (de 1 a 13 MB) desde jsDelivr.
+- **AutoBolt**, **HRC Traducir**, **HRC Transcribir**, **B-RAG**, **EmbedScape** y **Schuim Surfer** obtienen sus modelos de Hugging Face.
 
-## A note on the tools
+## Una nota sobre las herramientas
 
-These are prototypes. They work, but treat them as demonstrations of what current technology makes possible, and check what they produce.
+Son prototipos. Funcionan, pero trátalos como demostraciones de lo que la tecnología actual hace posible y comprueba lo que producen.

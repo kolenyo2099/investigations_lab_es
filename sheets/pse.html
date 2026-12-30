@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en">
+<html lang="es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Creating a Programmable Search Engine · Investigations Lab</title>
-<meta name="description" content="Build a Google search engine over sources you choose, trading completeness for precision and less personalization.">
+<title>Crear un motor de búsqueda programable · Investigations Lab</title>
+<meta name="description" content="Crea un buscador de Google sobre las fuentes que elijas, cambiando exhaustividad por precisión y menos personalización.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght,400;0,600;0,700;0,800;1,400&family=Red+Hat+Mono:wght;500;600&display=swap" rel="stylesheet">
@@ -13,108 +13,171 @@
 <body class="reader">
 <header class="doc-bar">
   <a href="../#find">← Investigations Lab</a>
-  <a href="pse.docx" download>Download .docx</a>
+  <a href="pse.docx" download>Descargar .docx</a>
 </header>
 <div class="reader-wrap">
-<nav class="toc" aria-label="Contents"><p>Contents</p><ol><li class=sub><a href="#introduction">Introduction </a></li><li class=sub><a href="#creating-a-google-programmable-search-engine">Creating a Google Programmable Search Engine</a></li><li class=sub><a href="#curating-sources-for-your-investigation">Curating sources for your investigation</a></li><li class=sub><a href="#finding-or-building-the-right-catalogue">Finding or Building the Right Catalogue?</a></li></ol></nav>
+<nav class="toc" aria-label="Contenido"><p>Contenido</p><ol><li><a href="#fundamentos-de-los-motores-de-búsqueda-programables">Fundamentos de los motores de búsqueda programables</a></li><li class=sub><a href="#introducción">Introducción </a></li><li class=sub><a href="#crear-un-motor-de-búsqueda-programable-de-google">Crear un motor de búsqueda programable de Google</a></li><li class=sub><a href="#seleccionar-fuentes-para-tu-investigación">Seleccionar fuentes para tu investigación</a></li><li class=sub><a href="#encontrar-o-crear-el-catálogo-adecuado">¿Encontrar o crear el catálogo adecuado?</a></li></ol></nav>
 <main class="doc">
-  <p class="kicker">Worksheet · Find · March 2026</p>
-  <h1 class="misreg" data-text="Creating a Programmable Search Engine">Creating a Programmable Search Engine</h1>
-<p><strong>Prerequisites:</strong></p>
+  <p class="kicker">Hoja de trabajo · Encontrar · Marzo de 2026</p>
+  <h1 class="misreg" data-text="Crear un motor de búsqueda programable">Crear un motor de búsqueda programable</h1>
+<h2 id="fundamentos-de-los-motores-de-búsqueda-programables">Fundamentos de los motores de búsqueda programables</h2>
+<p><strong>Requisitos previos:</strong></p>
 <ul>
-<li><p><a href="operators.html">Advanced search operators quick reference</a></p></li>
+<li><blockquote>
+<p><a href="operators.html">Guía rápida de operadores de búsqueda avanzada</a></p>
+</blockquote></li>
 </ul>
-<p><strong>Goals:</strong></p>
+<p><strong>Objetivos:</strong></p>
 <ul>
-<li><p>Curating thematic source lists to narrow down your search focus.</p></li>
-<li><p>Learning to create a “custom” search engine to perform more targeted searches.</p></li>
+<li><blockquote>
+<p>Seleccionar listas temáticas de fuentes para acotar el foco de tus búsquedas.</p>
+</blockquote></li>
+<li><blockquote>
+<p>Aprender a crear un motor de búsqueda “personalizado” para hacer búsquedas más dirigidas.</p>
+</blockquote></li>
 </ul>
-<h3 id="introduction">Introduction </h3>
-<p>Programmable search engines allow us to control the sources that Google draws from when producing results for your queries. In practice, this means you can trade completeness for precision: instead of searching the whole web, you search a curated set of sources that you have decided are relevant to your investigation.</p>
-<p>This is useful in at least three scenarios. First, when you want to reduce personalization: Google's default results are shaped by your browsing history, location, and other signals, none of which are necessarily useful for an investigation. Second, when you want to narrow results to a specific class of sources, such as government portals, academic repositories, or local news outlets. Third, when you want to study a particular information environment, such as understanding what a specific community is saying about an event, by building a search engine that only draws from the sources that community relies on.</p>
-<p>The setup process is straightforward, and the following instructions will get you there in a few minutes.</p>
-<h3 id="creating-a-google-programmable-search-engine">Creating a Google Programmable Search Engine</h3>
-<p>Step 1: Access the Platform</p>
+<h3 id="introducción">Introducción </h3>
+<p>Los motores de búsqueda programables nos permiten controlar de qué fuentes se nutre Google al producir resultados para tus consultas. En la práctica, esto significa que puedes cambiar exhaustividad por precisión: en lugar de buscar en toda la web, buscas en un conjunto seleccionado de fuentes que consideras pertinentes para tu investigación.</p>
+<p>Esto es útil al menos en tres situaciones. Primero, cuando quieres reducir la personalización: los resultados predeterminados de Google dependen de tu historial de navegación, tu ubicación y otras señales, ninguna de las cuales es necesariamente útil para una investigación. Segundo, cuando quieres limitar los resultados a un tipo concreto de fuentes, como portales gubernamentales, repositorios académicos o medios locales. Tercero, cuando quieres estudiar un entorno informativo determinado (por ejemplo, entender qué dice una comunidad concreta sobre un suceso) creando un motor de búsqueda que solo se nutra de las fuentes en las que confía esa comunidad.</p>
+<p>La configuración es sencilla, y las siguientes instrucciones te permitirán completarla en unos minutos.</p>
+<h3 id="crear-un-motor-de-búsqueda-programable-de-google">Crear un motor de búsqueda programable de Google</h3>
+<p>Paso 1: Accede a la plataforma</p>
 <ul>
-<li><p>Go to <a target="_blank" rel="noopener" href="http://programmablesearchengine.google.com">programmablesearchengine.google.com</a></p></li>
-<li><p>Sign into the Control Panel using your Google Account</p></li>
+<li><blockquote>
+<p>Ve a <a target="_blank" rel="noopener" href="http://programmablesearchengine.google.com">programmablesearchengine.google.com</a></p>
+</blockquote></li>
+<li><blockquote>
+<p>Inicia sesión en el panel de control con tu cuenta de Google</p>
+</blockquote></li>
 </ul>
-<p>Step 2: Configure Your Search Engine</p>
+<p>Paso 2: Configura tu motor de búsqueda</p>
 <ul>
-<li><p>In the "Name your search engine" section, specify your search engine's name (you can change this anytime)</p></li>
-<li><p>In the "What to search?" section, add the pages you want to include (see the next section). You can add any site, not just sites you own. You can add whole domains or individual page URLs</p></li>
-<li><p>Choose between searching your specified sites only or searching across the entire web (with your sites boosted)</p></li>
+<li><blockquote>
+<p>En la sección “Asigna un nombre a tu motor de búsqueda” (“Name your search engine”), escribe el nombre de tu motor de búsqueda (puedes cambiarlo en cualquier momento)</p>
+</blockquote></li>
+<li><blockquote>
+<p>En la sección “¿Qué quieres buscar?” (“What to search?”), añade las páginas que quieras incluir (ver la siguiente sección). Puedes añadir cualquier sitio, no solo los tuyos. Puedes añadir dominios completos o URL de páginas concretas</p>
+</blockquote></li>
+<li><blockquote>
+<p>Elige entre buscar solo en los sitios que especifiques o buscar en toda la web (dando prioridad a tus sitios)</p>
+</blockquote></li>
 </ul>
-<p>Step 3: Create and Customize</p>
+<p>Paso 3: Crea y personaliza</p>
 <ul>
-<li><p>Select the language for your search engine (this affects button labels, not search results)</p></li>
-<li><p>Click "Create" to generate your search engine</p></li>
+<li><blockquote>
+<p>Selecciona el idioma de tu motor de búsqueda (afecta a las etiquetas de los botones, no a los resultados)</p>
+</blockquote></li>
+<li><blockquote>
+<p>Haz clic en “Crear” (“Create”) para generar tu motor de búsqueda</p>
+</blockquote></li>
 </ul>
-<p>Step 4: Implementation</p>
+<p>Paso 4: Implementación</p>
 <ul>
-<li><p>Click "Get Code" to receive the embeddable HTML snippet</p></li>
-<li><p>Your search engine can be accessed via a Google-hosted public URL (shareable) or embedded as a widget in any website</p></li>
-<li><p>Once you have generated your Programmable Search Engine, you can see the Public URL in the overview. This is the link you can use to access it anytime. Perhaps it’s a good idea to bookmark it.</p></li>
+<li><blockquote>
+<p>Haz clic en “Obtener código” (“Get Code”) para recibir el fragmento HTML insertable</p>
+</blockquote></li>
+<li><blockquote>
+<p>Puedes acceder a tu motor de búsqueda mediante una URL pública alojada por Google (que se puede compartir) o insertarlo como widget en cualquier sitio web</p>
+</blockquote></li>
+<li><blockquote>
+<p>Una vez generado tu motor de búsqueda programable, verás la URL pública en la vista general. Es el enlace que puedes usar para acceder a él en cualquier momento. Quizá sea buena idea guardarlo en tus marcadores.</p>
+</blockquote></li>
 </ul>
-<h4 id="including-specific-sites">Including Specific Sites</h4>
-<p>From the Control Panel, select the search engine you want to edit. Under Overview, scroll to "Sites to search" and click Add. Enter sites one per line:</p>
+<h4 id="incluir-sitios-específicos">Incluir sitios específicos</h4>
+<p>En el panel de control, selecciona el motor de búsqueda que quieres editar. En “Vista general” (“Overview”), desplázate hasta “Sitios en los que buscar” (“Sites to search”) y haz clic en “Añadir” (“Add”). Introduce un sitio por línea:</p>
 <ol type="1">
-<li><p>Entire domains: example.com or https://example.com</p></li>
-<li><p>Specific sections: example.com/news/</p></li>
-<li><p>Individual pages: https://example.com/specific-page.html</p></li>
-<li><p>URL patterns: example.com/category/* (all pages under that path)</p></li>
+<li><blockquote>
+<p>Dominios completos: example.com o https://example.com</p>
+</blockquote></li>
+<li><blockquote>
+<p>Secciones específicas: example.com/news/</p>
+</blockquote></li>
+<li><blockquote>
+<p>Páginas concretas: https://example.com/specific-page.html</p>
+</blockquote></li>
+<li><blockquote>
+<p>Patrones de URL: example.com/category/* (todas las páginas bajo esa ruta)</p>
+</blockquote></li>
 </ol>
-<h4 id="excluding-specific-sites">Excluding Specific Sites</h4>
-<p>Under Overview, scroll to "Sites to exclude" and click Add. Enter sites one per line. Common exclusions:</p>
+<h4 id="excluir-sitios-específicos">Excluir sitios específicos</h4>
+<p>En “Vista general” (“Overview”), desplázate hasta “Sitios que excluir” (“Sites to exclude”) y haz clic en “Añadir” (“Add”). Introduce un sitio por línea. Exclusiones habituales:</p>
 <ol type="1">
-<li><p>Entire domains: unwantedsite.com</p></li>
-<li><p>Content sections: example.com/sponsored/</p></li>
-<li><p>Platforms you don't want surfaced: facebook.com, twitter.com</p></li>
+<li><blockquote>
+<p>Dominios completos: unwantedsite.com</p>
+</blockquote></li>
+<li><blockquote>
+<p>Secciones de contenido: example.com/sponsored/</p>
+</blockquote></li>
+<li><blockquote>
+<p>Plataformas que no quieres que aparezcan: facebook.com, twitter.com</p>
+</blockquote></li>
 </ol>
-<h3 id="curating-sources-for-your-investigation">Curating sources for your investigation</h3>
-<p>The set of sources you include is itself an analytical decision that reflects your understanding of the information environment you're investigating and the question you're trying to answer. Therefore, before you start building your list, you need to be clear about one thing: what is the organizing criterion for your search engine? This is the quality or attribute that makes a source worth including. Depending on your investigation, this criterion could be:</p>
+<h3 id="seleccionar-fuentes-para-tu-investigación">Seleccionar fuentes para tu investigación</h3>
+<p>El conjunto de fuentes que incluyes es en sí mismo una decisión analítica que refleja tu comprensión del entorno informativo que investigas y de la pregunta que intentas responder. Por eso, antes de empezar a armar tu lista, necesitas tener clara una cosa: ¿cuál es el criterio organizador de tu motor de búsqueda? Es la cualidad o el atributo que hace que valga la pena incluir una fuente. Según tu investigación, este criterio podría ser:</p>
 <ul>
-<li><p>geographic scope (e.g. sources based in a specific city, region, or country)</p></li>
-<li><p>topical focus (e.g. sources specializing in health, environment, financial crime, or labor)</p></li>
-<li><p>type of outlet (e.g. only local TV stations, only wire services, only independent media)</p></li>
-<li><p>institutional affiliation (e.g. only official government portals, only university repositories)</p></li>
-<li><p>audience or community (e.g. sources that a particular political, professional, or demographic group relies on)</p></li>
-<li><p>quality or methodological standard (e.g. sources that follow a specific editorial or fact-checking standard.</p></li>
+<li><blockquote>
+<p>alcance geográfico (p. ej., fuentes radicadas en una ciudad, región o país concretos)</p>
+</blockquote></li>
+<li><blockquote>
+<p>enfoque temático (p. ej., fuentes especializadas en salud, medioambiente, delitos financieros o trabajo)</p>
+</blockquote></li>
+<li><blockquote>
+<p>tipo de medio (p. ej., solo cadenas de televisión locales, solo agencias de noticias, solo medios independientes)</p>
+</blockquote></li>
+<li><blockquote>
+<p>afiliación institucional (p. ej., solo portales oficiales de gobierno, solo repositorios universitarios)</p>
+</blockquote></li>
+<li><blockquote>
+<p>público o comunidad (p. ej., fuentes en las que confía un grupo político, profesional o demográfico determinado)</p>
+</blockquote></li>
+<li><blockquote>
+<p>estándar de calidad o metodológico (p. ej., fuentes que siguen un estándar editorial o de verificación de datos específico).</p>
+</blockquote></li>
 </ul>
-<p>The clearer your criterion, the more useful your search engine will be. Note that you can build several engines with different criteria and run the same query across all of them to compare results. This is actually an investigative technique on its own right, though it may be overkill for most digital investigations (but handy if what you’re investigating is Google itself, for example, how it reproduces biases).</p>
-<h3 id="finding-or-building-the-right-catalogue">Finding or Building the Right Catalogue?</h3>
-<p>Once you have a thematic criterion, you need to either assemble a list yourself or find sources that have already been classified. Creating a list from scratch can be extremely time-consuming, and, in most cases, someone has already done the work: there are specialist catalogues, databases, directories, and index services that classify sources in structured, consistent ways. Some examples to get you started:</p>
+<p>Cuanto más claro sea tu criterio, más útil será tu motor de búsqueda. Ten en cuenta que puedes crear varios motores con criterios distintos y ejecutar la misma consulta en todos para comparar resultados. Esta es en realidad una técnica de investigación por derecho propio, aunque puede ser excesiva para la mayoría de las investigaciones digitales (pero práctica si lo que investigas es el propio Google, por ejemplo, cómo reproduce sesgos).</p>
+<h3 id="encontrar-o-crear-el-catálogo-adecuado">¿Encontrar o crear el catálogo adecuado?</h3>
+<p>Una vez que tengas un criterio temático, tienes que elaborar tú la lista o encontrar fuentes que ya estén clasificadas. Crear una lista desde cero puede llevar muchísimo tiempo y, en la mayoría de los casos, alguien ya ha hecho el trabajo: hay catálogos especializados, bases de datos, directorios y servicios de indización que clasifican fuentes de forma estructurada y coherente. Algunos ejemplos para empezar:</p>
 <ul>
-<li><p>For editorial standards and fact-checking track records: Media Bias / Fact Check (mediabiasfactcheck.com), AllSides (allsides.com), the IFCN signatories list (poynter.org)</p></li>
-<li><p>For geographic or language-based coverage: the Wikipedia "List of newspapers by country" pages, <a target="_blank" rel="noopener" href="https://www.einpresswire.com/world-media-directory/">EINPresswire regional directories</a>, <a target="_blank" rel="noopener" href="https://rsf.org/en/2024-world-press-freedom-index-journalism-under-political-pressure">Reporters Without Borders' press freedom indices</a></p></li>
-<li><p>For specialist or niche outlets: professional associations often maintain directories of member publications (e.g. the Society of Environmental Journalists, the Association of Health Care Journalists)</p></li>
-<li><p>For government and institutional sources: data.gov portals, national open data repositories, EU institutions' publication offices</p></li>
-<li><p>For academic and grey literature: DOAJ (Directory of Open Access Journals), institutional repository indexes, preprint servers by discipline</p></li>
+<li><blockquote>
+<p>Para estándares editoriales e historiales de verificación de datos: Media Bias / Fact Check (mediabiasfactcheck.com), AllSides (allsides.com), la lista de signatarios de la IFCN (poynter.org)</p>
+</blockquote></li>
+<li><blockquote>
+<p>Para cobertura por zona geográfica o idioma: las páginas de Wikipedia “List of newspapers by country” (lista de periódicos por país), los <a target="_blank" rel="noopener" href="https://www.einpresswire.com/world-media-directory/">directorios regionales de EINPresswire</a>, <a target="_blank" rel="noopener" href="https://rsf.org/en/2024-world-press-freedom-index-journalism-under-political-pressure">los índices de libertad de prensa de Reporteros Sin Fronteras</a></p>
+</blockquote></li>
+<li><blockquote>
+<p>Para medios especializados o de nicho: las asociaciones profesionales suelen mantener directorios de las publicaciones de sus miembros (p. ej., la Society of Environmental Journalists o la Association of Health Care Journalists)</p>
+</blockquote></li>
+<li><blockquote>
+<p>Para fuentes gubernamentales e institucionales: portales data.gov, repositorios nacionales de datos abiertos, oficinas de publicaciones de las instituciones de la UE</p>
+</blockquote></li>
+<li><blockquote>
+<p>Para literatura académica y gris: DOAJ (Directory of Open Access Journals), índices de repositorios institucionales, servidores de preprints por disciplina</p>
+</blockquote></li>
 </ul>
-<p>You need to be aware of the fact that using someone else’s catalogue implies outsourcing a part of your methodology. It’s ok, it saves time, but you should acknowledge the implications. When evaluating a catalogue, ask yourself: does it classify sources in a way that is consistent and transparent? Does the classification method make sense for my investigation? Is the catalogue itself maintained by a credible institution? These are the same questions you would ask of any source. What is this catalogue likely missing?</p>
-<h4 id="turning-a-catalogue-into-a-query">Turning a Catalogue into a Query</h4>
-<p>Once you have identified a useful catalogue, the next step is figuring out how to extract the relevant entries from it efficiently. Many catalogues are not designed for programmatic access, which means you can't simply download a filtered list (i.e. you need links in the format of <a target="_blank" rel="noopener" href="http://yoursite.com">yoursite.com</a>, and the catalogue is most likely not formatting them like that). But if the catalogue is indexed by Google, you can exploit the structure of its individual entry pages to construct an advanced search query that does the filtering for you.</p>
-<p>The principle is simple: look at a few individual entries in the catalogue and identify text strings that appear consistently in entries that match your criterion but not in entries that don't. These strings become the anchors for your query. Combined with a site: operator that limits results to the catalogue's domain and any geographic or thematic qualifier you need, you can pull a surprisingly precise list.</p>
-<p>Here is a worked example. Suppose your criterion is: local news outlets in the Netherlands that have been assessed as having a low factual reporting record. You could go to Media Bias/Fact Check, look at a few entries for Dutch outlets classified as low-factual, and notice that every entry includes the string "Factual Reporting: LOW" and that Dutch outlets tend to include "netherlands" in their page content. Based on those observations, you can build a query might look like this:</p>
+<p>Debes ser consciente de que usar un catálogo ajeno implica delegar una parte de tu metodología. No pasa nada, ahorra tiempo, pero debes reconocer lo que implica. Al evaluar un catálogo, pregúntate: ¿clasifica las fuentes de forma coherente y transparente? ¿El método de clasificación tiene sentido para mi investigación? ¿El propio catálogo lo mantiene una institución creíble? Son las mismas preguntas que harías sobre cualquier fuente. ¿Qué es probable que le falte a este catálogo?</p>
+<h4 id="convertir-un-catálogo-en-una-consulta">Convertir un catálogo en una consulta</h4>
+<p>Una vez que hayas identificado un catálogo útil, el siguiente paso es averiguar cómo extraer de él las entradas pertinentes de forma eficiente. Muchos catálogos no están diseñados para el acceso automatizado, lo que significa que no puedes simplemente descargar una lista filtrada (es decir, necesitas enlaces con el formato <a target="_blank" rel="noopener" href="http://yoursite.com">yoursite.com</a>, y lo más probable es que el catálogo no los presente así). Pero si Google tiene indexado el catálogo, puedes aprovechar la estructura de sus páginas individuales para construir una consulta de búsqueda avanzada que haga el filtrado por ti.</p>
+<p>El principio es sencillo: examina algunas entradas del catálogo e identifica cadenas de texto que aparezcan de forma sistemática en las entradas que cumplen tu criterio y no en las que no lo cumplen. Esas cadenas serán las anclas de tu consulta. Si las combinas con un operador site: que limite los resultados al dominio del catálogo y con el calificador geográfico o temático que necesites, puedes obtener una lista sorprendentemente precisa.</p>
+<p>Veamos un ejemplo resuelto. Supongamos que tu criterio es: medios locales de los Países Bajos cuyo historial de información factual se ha valorado como bajo. Podrías ir a Media Bias/Fact Check, mirar algunas entradas de medios neerlandeses clasificados como poco factuales y observar que todas incluyen la cadena “Factual Reporting: LOW” y que las de medios neerlandeses suelen incluir “netherlands” en el contenido de la página. A partir de esas observaciones, puedes construir una consulta que podría ser así:</p>
 <p>site:mediabiasfactcheck.com "netherlands" "Factual Reporting: LOW" -inurl:political-bias-profile</p>
-<p>The -inurl: operator excludes category pages that aggregate profiles, so you only get individual source entries. Adjust the strings based on what you actually see in the catalogue's page structure, the logic is always the same.</p>
-<p>Spend a few minutes exploring your chosen catalogue before constructing the query. Check what terms appear consistently in entries matching your criterion, whether the catalogue uses a URL structure that might interfere with your results, and whether there are any pages you want to explicitly exclude.</p>
+<p>El operador -inurl: excluye las páginas de categoría que agrupan perfiles, de modo que solo obtienes entradas de fuentes individuales. Ajusta las cadenas según lo que veas realmente en la estructura de las páginas del catálogo; la lógica es siempre la misma.</p>
+<p>Dedica unos minutos a explorar el catálogo elegido antes de construir la consulta. Comprueba qué términos aparecen de forma sistemática en las entradas que cumplen tu criterio, si el catálogo usa una estructura de URL que pueda interferir con tus resultados y si hay páginas que quieras excluir explícitamente.</p>
 <p><img loading="lazy" src="media/pse/image1.png" /></p>
-<h4 id="building-your-source-list">Building Your Source List</h4>
-<p>You now have a set of search results, each pointing to an entry in your chosen catalogue that matches your criterion. The final step is turning those results into a list of source URLs that you can paste into your programmable search engine. You have two options.</p>
-<h5 id="path-a-automated-extraction">Path A: Automated extraction</h5>
-<p><strong>NOTE: The worksheet recommended before the Instant data scraper, which has since become malware. DON’T DOWNLOAD IT!</strong></p>
-<p>Using a Chrome extension, you can scrape the search results page to extract all the catalogue URLs at once. Fire up the extension on your results page, iterate through the available tables until the extension selects the right one (the one containing the search results), and use the "Locate Next button" feature to paginate through all results. Save the output as a CSV and import it into a spreadsheet.</p>
+<h4 id="crear-tu-lista-de-fuentes">Crear tu lista de fuentes</h4>
+<p>Ahora tienes un conjunto de resultados de búsqueda, cada uno de los cuales apunta a una entrada del catálogo elegido que cumple tu criterio. El último paso es convertir esos resultados en una lista de URL de fuentes que puedas pegar en tu motor de búsqueda programable. Tienes dos opciones.</p>
+<h5 id="vía-a-extracción-automatizada">Vía A: Extracción automatizada</h5>
+<p><strong>NOTA: la hoja de trabajo recomendaba antes Instant Data Scraper, que desde entonces se ha convertido en malware. ¡NO LO DESCARGUES!</strong></p>
+<p>Con una extensión de Chrome puedes extraer de la página de resultados todas las URL del catálogo de una vez. Abre la extensión en tu página de resultados, recorre las tablas disponibles hasta que la extensión seleccione la correcta (la que contiene los resultados de búsqueda) y usa la función “Locate Next button” para recorrer todas las páginas de resultados. Guarda la salida como CSV e impórtala en una hoja de cálculo.</p>
 <p><img loading="lazy" src="media/pse/image2.png" /></p>
-<p>At this point you will have a list of catalogue entry pages, but not the actual URLs of the sources themselves. To get those, you can use a simple Python script in Google Colab (free) that visits each catalogue entry page and extracts the source URL using a Regular Expression — a pattern-matching rule that locates the URL in the page's HTML. Ask a chatbot to help you write this script: give it one or two example entry pages from your catalogue and ask it to identify a regular expression that captures the source URL reliably. Test it on a handful of entries before running it on the full list.</p>
-<p>Once you have the full list of source URLs, paste them into your programmable search engine's "Sites to search" field, one per line.</p>
-<h5 id="path-b-manual-curation">Path B: Manual curation</h5>
-<p>Good’ol manual write up… Go through the search results you produced with your advanced query. For each result, visit the catalogue entry and then the source itself. Use your knowledge of the subject area, your investigative criterion, and your common sense to decide whether to include it. A source that is technically within your criterion but that you know to be defunct, heavily paywalled, or otherwise inaccessible to your queries is probably not worth including.</p>
-<p>You should develop explicit criteria before you start and write them down. Notes like "included because it has the largest circulation in the region" or "excluded because the site is no longer updated" are important for transparency and reproducibility. Aim for a list you can justify and defend.</p>
-<p>Record the URLs of the sources you select in a spreadsheet, along with brief notes on why each was included. Then paste the URLs into your programmable search engine.</p>
+<p>En este punto tendrás una lista de páginas de entradas del catálogo, pero no las URL de las fuentes en sí. Para obtenerlas, puedes usar un script sencillo de Python en Google Colab (gratis) que visite cada página de entrada y extraiga la URL de la fuente mediante una expresión regular: una regla de coincidencia de patrones que localiza la URL en el HTML de la página. Pide a un chatbot que te ayude a escribir el script: dale una o dos páginas de ejemplo de tu catálogo y pídele que identifique una expresión regular que capture la URL de la fuente de forma fiable. Pruébalo con unas cuantas entradas antes de ejecutarlo sobre la lista completa.</p>
+<p>Cuando tengas la lista completa de URL de las fuentes, pégalas en el campo “Sitios en los que buscar” (“Sites to search”) de tu motor de búsqueda programable, una por línea.</p>
+<h5 id="vía-b-selección-manual">Vía B: Selección manual</h5>
+<p>El buen trabajo manual de toda la vida… Repasa los resultados que obtuviste con tu consulta avanzada. Para cada resultado, visita la entrada del catálogo y después la propia fuente. Usa tu conocimiento del tema, tu criterio de investigación y tu sentido común para decidir si la incluyes. Probablemente no valga la pena incluir una fuente que técnicamente cumple tu criterio pero que sabes que ha desaparecido, tiene un muro de pago muy restrictivo o es inaccesible para tus consultas por otro motivo.</p>
+<p>Conviene que definas criterios explícitos antes de empezar y los pongas por escrito. Notas como “incluida porque tiene la mayor circulación de la región” o “excluida porque el sitio ya no se actualiza” son importantes para la transparencia y la reproducibilidad. Aspira a una lista que puedas justificar y defender.</p>
+<p>Registra en una hoja de cálculo las URL de las fuentes que selecciones, con una breve nota sobre por qué incluiste cada una. Después pega las URL en tu motor de búsqueda programable.</p>
 </main>
 <div></div>
 </div>
-<footer class="doc-end"><div class="next"><p>Next worksheet</p><a href="sweep.html">Doing a Systematic Sweep Search</a></div><div><p>Tools for this</p><a href="../#tool-queryforge">QueryForge</a></div><div><p>Back to</p><a href="../#find">Find</a><a href="pse.docx" download>Download .docx</a></div></footer>
+<footer class="doc-end"><div class="next"><p>Siguiente hoja de trabajo</p><a href="sweep.html">Hacer una búsqueda de barrido sistemática</a></div><div><p>Herramientas para esto</p><a href="../#tool-queryforge">QueryForge</a></div><div><p>Volver a</p><a href="../#find">Encontrar</a><a href="pse.docx" download>Descargar .docx</a></div></footer>
 </body>
 </html>

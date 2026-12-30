@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en">
+<html lang="es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>From Research Question to Data · Investigations Lab</title>
-<meta name="description" content="Break a research question into its parts, find proxies that offer indirect evidence, and form a data hypothesis.">
+<title>De la pregunta de investigación a los datos · Investigations Lab</title>
+<meta name="description" content="Divide una pregunta de investigación en sus partes, busca indicadores indirectos que aporten evidencia y formula una hipótesis de datos.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght,400;0,600;0,700;0,800;1,400&family=Red+Hat+Mono:wght;500;600&display=swap" rel="stylesheet">
@@ -13,86 +13,130 @@
 <body class="reader">
 <header class="doc-bar">
   <a href="../#frame">← Investigations Lab</a>
-  <a href="question-to-data.docx" download>Download .docx</a>
+  <a href="question-to-data.docx" download>Descargar .docx</a>
 </header>
 <div class="reader-wrap">
-<nav class="toc" aria-label="Contents"><p>Contents</p><ol><li class=sub><a href="#introduction">Introduction</a></li><li class=sub><a href="#a-three-step-framework">A Three-Step Framework</a></li><li class=sub><a href="#step-1-deconstructing-the-question">Step 1: Deconstructing the Question</a></li><li class=sub><a href="#step-2-identifying-proxies-through-multiple-lenses">Step 2: Identifying Proxies Through Multiple Lenses</a></li><li class=sub><a href="#step-3-knowing-when-to-stop-and-crafting-your-hypothesis">Step 3: Knowing When to Stop and Crafting Your Hypothesis</a></li><li class=sub><a href="#transitioning-to-data-discovery">Transitioning to Data Discovery</a></li></ol></nav>
+<nav class="toc" aria-label="Contenido"><p>Contenido</p><ol><li class=sub><a href="#introducción">Introducción</a></li><li class=sub><a href="#un-marco-de-tres-pasos">Un marco de tres pasos</a></li><li class=sub><a href="#paso-1-deconstruir-la-pregunta">Paso 1: deconstruir la pregunta</a></li><li class=sub><a href="#paso-2-identificar-indicadores-indirectos-desde-varias-perspectivas">Paso 2: identificar indicadores indirectos desde varias perspectivas</a></li><li class=sub><a href="#paso-3-saber-cuándo-parar-y-formular-tu-hipótesis">Paso 3: saber cuándo parar y formular tu hipótesis</a></li><li class=sub><a href="#la-transición-al-descubrimiento-de-datos">La transición al descubrimiento de datos</a></li></ol></nav>
 <main class="doc">
-  <p class="kicker">Worksheet · Frame · August 2025</p>
-  <h1 class="misreg" data-text="From Research Question to Data">From Research Question to Data</h1>
-<p><strong>Learning Objective:</strong> By the end of this guide, you’ll be able to systematically move from a research question to a concrete data hypothesis using a three-step framework: question deconstruction, proxy identification, and data hypothesis crafting.</p>
-<h3 id="introduction">Introduction</h3>
-<p>As a digital investigator, your task is to gather and process digital data to answer a research question. However, you will rarely start with a clear picture of the data you need. Instead, you begin with something messier: a hunch of what it may look like. If you depart from something like “investigate the displacement of rural populations in central Mexico due to cartel violence”, you first need to translate such a general topic into one or more specific research questions. Second, you need to form hypotheses about what data could answer these questions and how to find it. This chapter is about the last bit: moving from research question to data discovery.</p>
-<p>In digital investigations, this movement is iterative rather than linear. You may hypothesize that census data will show clear evidence of the displacement patterns suggested by hundreds of available TikTok videos, only to realize later that official statistics do not represent actual events because they were collected in the context of widespread violence. You shouldn’t understand this as a failure. Rather, it is evidence that different types of data capture different dimensions of the things we investigate, and therefore, that we need to creatively think about what data might be the best for answering each different question.</p>
-<h3 id="a-three-step-framework">A Three-Step Framework</h3>
-<p>Since crafting a research question is an art in itself, this chapter assumes that you already have one. Our goal is to help you make a data hypothesis through a three-step process:</p>
+  <p class="kicker">Hoja de trabajo · Enfocar · Agosto de 2025</p>
+  <h1 class="misreg" data-text="De la pregunta de investigación a los datos">De la pregunta de investigación a los datos</h1>
+<p><strong>Objetivo de aprendizaje:</strong> al terminar esta guía, podrás pasar de forma sistemática de una pregunta de investigación a una hipótesis de datos concreta con un marco de tres pasos: deconstrucción de la pregunta, identificación de indicadores indirectos (proxies) y formulación de la hipótesis de datos.</p>
+<h3 id="introducción">Introducción</h3>
+<p>Cuando investigas en el entorno digital, tu tarea es reunir y procesar datos digitales para responder una pregunta de investigación. Sin embargo, rara vez empezarás con una imagen clara de los datos que necesitas. Empiezas más bien con algo más desordenado: una corazonada de cómo podrían ser. Si partes de algo como “investigar el desplazamiento de poblaciones rurales en el centro de México por la violencia de los cárteles”, primero necesitas traducir un tema tan general en una o más preguntas de investigación específicas. En segundo lugar, necesitas formular hipótesis sobre qué datos podrían responderlas y cómo encontrarlos. Este capítulo trata de lo último: pasar de la pregunta de investigación al descubrimiento de datos.</p>
+<p>En las investigaciones digitales, este movimiento es iterativo más que lineal. Puedes plantear la hipótesis de que los datos censales mostrarán pruebas claras de los patrones de desplazamiento que sugieren cientos de videos de TikTok disponibles, y darte cuenta después de que las estadísticas oficiales no representan los hechos reales porque se recopilaron en un contexto de violencia generalizada. No debes entenderlo como un fracaso. Más bien, es prueba de que distintos tipos de datos captan distintas dimensiones de lo que investigamos y, por tanto, de que tenemos que pensar con creatividad qué datos podrían ser los mejores para responder cada pregunta.</p>
+<h3 id="un-marco-de-tres-pasos">Un marco de tres pasos</h3>
+<p>Como formular una pregunta de investigación es un arte en sí mismo, este capítulo da por hecho que ya tienes una. Nuestro objetivo es ayudarte a construir una hipótesis de datos en un proceso de tres pasos:</p>
 <ol type="1">
-<li><p><strong>Deconstruct</strong> your research question into its component parts</p></li>
-<li><p><strong>Identify proxies</strong> that could provide indirect evidence</p></li>
-<li><p><strong>Craft a data hypothesis</strong> based on feasibility and productivity</p></li>
+<li><blockquote>
+<p><strong>Deconstruye</strong> tu pregunta de investigación en sus partes</p>
+</blockquote></li>
+<li><blockquote>
+<p><strong>Identifica indicadores indirectos</strong> que puedan aportar pruebas indirectas</p>
+</blockquote></li>
+<li><blockquote>
+<p><strong>Formula una hipótesis de datos</strong> según su viabilidad y productividad</p>
+</blockquote></li>
 </ol>
-<p>This process can result in anything from an educated guess to a precise list of data points, depending on your knowledge of the topic, your experience, and the time you invest. Don’t worry if it feels like a wild guess at first. This process is iterative and you will narrow down your focus almost naturally as you gather data, process it in light of your research question, and realize that it does or does not answer your question to different degrees.</p>
-<p>Let’s walk through each step using a concrete example: “How many people left rural Michoacan municipalities between 2020-2025 due to cartel violence?”</p>
-<h3 id="step-1-deconstructing-the-question">Step 1: Deconstructing the Question</h3>
-<p>Research questions are always made of multiple components that we can connect to specific data needs. In social science research (or in any research that uses the scientific method, in fact), these are usually called sub-questions. They help researchers break down the investigative task into smaller components that are not only more manageable, but also provide structure to the research.</p>
-<p>When you ask “How many people left rural Michoacan municipalities between 2020-2025 due to cartel violence?”, there are actually several sub-questions hiding within your main question. Try to see how many questions you can extract from this single one. Lawyers are particularly good at gleaning the many possible interpretations of a single statement, so you may want to ask one for help or at least try to wear your argumentative hat.</p>
-<p><strong>Actors and their roles:</strong> Who are the people leaving? Who or what is making them leave? Who should be preventing this? Who might be keeping records? How do we identify and count them? Where can we access their testimony?</p>
-<p><strong>Actions and evidence:</strong> What does “leaving” actually mean? Permanently? Temporarily? What traces does departure leave behind? Who collects these traces? Where are they stored? How do we measure displacement versus normal migration?</p>
-<p><strong>Geographic boundaries:</strong> What exactly constitutes “rural Michoacan municipalities”? How are they defined? Who maintains that definition? Where is the authoritative list?</p>
-<p><strong>Temporal scope:</strong> In this case the timeframe seems clear (2020-2025), but what if the question was phrased differently: How many people left rural Michoacan during the last cartel offensive? Then we would first need to figure out what is the temporal scope, according to whom and for what reasons.</p>
-<p><strong>Making your list:</strong> Try dissecting your own research question into its multiple components. Aim for 8-12 sub-questions that cover actors, actions, locations, and timeframes. Don’t worry about overlap, at this stage thoroughness matters more than efficiency.</p>
-<h3 id="step-2-identifying-proxies-through-multiple-lenses">Step 2: Identifying Proxies Through Multiple Lenses</h3>
-<p>Research questions are rarely answered through a single existing dataset. Usually, because investigative questions tend to be at the same time quite specific and multidimensional, and because if the question can be answered easily, then maybe it isn’t a good research question in the first place.</p>
-<p>The most likely scenario is that you will have to aggregate a series of data points coming from different places into a new pool of data to find the answer you want. We can call those “different places” proxies, because they serve as indirect indicators or substitutes for whatever you’re trying to measure.</p>
-<p><strong>Start with the ideal:</strong> To identify potential proxies, imagine what a perfect dataset would look like. If a single source could answer our Michoacan question, it would include:</p>
+<p>Este proceso puede dar como resultado cualquier cosa, desde una suposición informada hasta una lista precisa de datos, según tu conocimiento del tema, tu experiencia y el tiempo que inviertas. No te preocupes si al principio parece una conjetura a ciegas. El proceso es iterativo, y afinarás el foco casi naturalmente a medida que reúnas datos, los proceses a la luz de tu pregunta de investigación y veas que responden o no tu pregunta en distinto grado.</p>
+<p>Repasemos cada paso con un ejemplo concreto: “¿Cuántas personas abandonaron municipios rurales de Michoacán entre 2020 y 2025 debido a la violencia de los cárteles?”</p>
+<h3 id="paso-1-deconstruir-la-pregunta">Paso 1: deconstruir la pregunta</h3>
+<p>Las preguntas de investigación siempre se componen de varios elementos que podemos vincular con necesidades de datos específicas. En la investigación en ciencias sociales (de hecho, en cualquier investigación que use el método científico), suelen llamarse subpreguntas. Ayudan a dividir la tarea de investigación en componentes más pequeños que no solo son más manejables, sino que además le dan estructura.</p>
+<p>Cuando preguntas “¿Cuántas personas abandonaron municipios rurales de Michoacán entre 2020 y 2025 debido a la violencia de los cárteles?”, en realidad hay varias subpreguntas escondidas en tu pregunta principal. Intenta ver cuántas preguntas puedes extraer de esta sola. A los abogados se les da especialmente bien descubrir las muchas interpretaciones posibles de un enunciado, así que quizá quieras pedirle ayuda a alguien que lo sea, o al menos ponerte el sombrero de la argumentación.</p>
+<p><strong>Actores y sus roles:</strong> ¿quiénes son las personas que se van? ¿Quién o qué las hace irse? ¿Quién debería impedirlo? ¿Quién podría estar llevando registros? ¿Cómo las identificamos y contamos? ¿Dónde podemos acceder a su testimonio?</p>
+<p><strong>Acciones y pruebas:</strong> ¿qué significa realmente “irse”? ¿De forma permanente? ¿Temporal? ¿Qué rastros deja la partida? ¿Quién recoge esos rastros? ¿Dónde se almacenan? ¿Cómo distinguimos el desplazamiento de la migración habitual?</p>
+<p><strong>Límites geográficos:</strong> ¿qué constituye exactamente los “municipios rurales de Michoacán”? ¿Cómo se definen? ¿Quién mantiene esa definición? ¿Dónde está la lista oficial?</p>
+<p><strong>Alcance temporal:</strong> en este caso el marco temporal parece claro (2020-2025), pero ¿y si la pregunta se formulara de otro modo?: ¿Cuántas personas abandonaron las zonas rurales de Michoacán durante la última ofensiva de los cárteles? Entonces primero tendríamos que averiguar cuál es el alcance temporal, según quién y por qué razones.</p>
+<p><strong>Haz tu lista:</strong> intenta descomponer tu propia pregunta de investigación en sus múltiples elementos. Apunta a entre 8 y 12 subpreguntas que abarquen actores, acciones, lugares y marcos temporales. No te preocupes por las superposiciones: en esta fase la exhaustividad importa más que la eficiencia.</p>
+<h3 id="paso-2-identificar-indicadores-indirectos-desde-varias-perspectivas">Paso 2: identificar indicadores indirectos desde varias perspectivas</h3>
+<p>Las preguntas de investigación rara vez se responden con un único conjunto de datos existente. Normalmente porque las preguntas de investigación suelen ser a la vez bastante específicas y multidimensionales, y porque, si la pregunta se puede responder fácilmente, quizá no sea una buena pregunta de investigación.</p>
+<p>Lo más probable es que tengas que agregar una serie de datos procedentes de distintos lugares en un nuevo conjunto de datos para hallar la respuesta que buscas. A esos “distintos lugares” podemos llamarlos proxies, porque sirven como indicadores indirectos o sustitutos de aquello que intentas medir.</p>
+<p><strong>Empieza por lo ideal:</strong> para identificar posibles proxies, imagina cómo sería un conjunto de datos perfecto. Si una sola fuente pudiera responder nuestra pregunta sobre Michoacán, incluiría:</p>
 <ol type="1">
-<li><p>Geographic data: spatial boundaries, origin/destination tracking, violence locations</p></li>
-<li><p>Temporal data: time series of population changes, incident timing, migration patterns</p></li>
-<li><p>Event data: cartel violence incidents, security responses, casualty information</p></li>
-<li><p>Context data: economic conditions, infrastructure changes, social services availability</p></li>
+<li><blockquote>
+<p>Datos geográficos: límites espaciales, seguimiento de origen y destino, lugares de la violencia</p>
+</blockquote></li>
+<li><blockquote>
+<p>Datos temporales: series temporales de cambios de población, fechas de los incidentes, patrones migratorios</p>
+</blockquote></li>
+<li><blockquote>
+<p>Datos de eventos: incidentes de violencia de los cárteles, respuestas de seguridad, información sobre víctimas</p>
+</blockquote></li>
+<li><blockquote>
+<p>Datos de contexto: condiciones económicas, cambios en la infraestructura, disponibilidad de servicios sociales</p>
+</blockquote></li>
 </ol>
-<p>This ideal dataset doesn’t exist, of course. The Mexican government doesn’t maintain a database called “People displaced by cartels with complete testimonies and digital evidence.” But imagining it helps us identify what types of proxies we need to seek.</p>
-<p><strong>Categorize your proxies:</strong> Think about potential data sources through three complementary lenses:</p>
-<p><strong>Quantitative proxies</strong> provide “hard” numerical data. For displacement, this might include:</p>
+<p>Este conjunto de datos ideal no existe, claro. El gobierno mexicano no mantiene una base de datos llamada “Personas desplazadas por los cárteles, con testimonios completos y pruebas digitales”. Pero imaginarlo nos ayuda a identificar qué tipos de proxies tenemos que buscar.</p>
+<p><strong>Clasifica tus proxies:</strong> piensa en las posibles fuentes de datos a través de tres perspectivas complementarias:</p>
+<p><strong>Los proxies cuantitativos</strong> aportan datos numéricos “duros”. En el caso del desplazamiento, podrían incluir:</p>
 <ol type="1">
-<li><p>Census and intercensal survey data showing population changes</p></li>
-<li><p>Municipal registration records (births, deaths, school enrollment)</p></li>
-<li><p>Economic indicators (business licenses, agricultural production, remittances)</p></li>
-<li><p>Infrastructure usage (electricity consumption, water service connections)</p></li>
+<li><blockquote>
+<p>Datos de censos y encuestas intercensales que muestren cambios de población</p>
+</blockquote></li>
+<li><blockquote>
+<p>Registros municipales (nacimientos, defunciones, matrícula escolar)</p>
+</blockquote></li>
+<li><blockquote>
+<p>Indicadores económicos (licencias comerciales, producción agrícola, remesas)</p>
+</blockquote></li>
+<li><blockquote>
+<p>Uso de infraestructura (consumo de electricidad, conexiones al servicio de agua)</p>
+</blockquote></li>
 </ol>
-<p><strong>Qualitative proxies</strong> provide “soft” interpretive data. Examples:</p>
+<p><strong>Los proxies cualitativos</strong> aportan datos interpretativos “blandos”. Ejemplos:</p>
 <ol type="1">
-<li><p>Personal testimonies collected by NGOs or journalists</p></li>
-<li><p>Local media reports documenting displacement events</p></li>
-<li><p>Municipal government statements about population changes</p></li>
-<li><p>Religious or community leader observations</p></li>
+<li><blockquote>
+<p>Testimonios personales recogidos por ONG o periodistas</p>
+</blockquote></li>
+<li><blockquote>
+<p>Informes de medios locales que documenten episodios de desplazamiento</p>
+</blockquote></li>
+<li><blockquote>
+<p>Declaraciones del gobierno municipal sobre cambios de población</p>
+</blockquote></li>
+<li><blockquote>
+<p>Observaciones de líderes religiosos o comunitarios</p>
+</blockquote></li>
 </ol>
-<p><strong>Observational proxies</strong> provide data you must count or interpret yourself:</p>
+<p><strong>Los proxies observacionales</strong> aportan datos que debes contar o interpretar tú:</p>
 <ol type="1">
-<li><p>Social media posts documenting departures or abandoned communities</p></li>
-<li><p>Satellite imagery showing changes in settlement patterns</p></li>
-<li><p>Google Street View comparisons revealing abandoned properties</p></li>
-<li><p>Migration patterns visible in transportation data or border crossings</p></li>
+<li><blockquote>
+<p>Publicaciones en redes sociales que documenten partidas o comunidades abandonadas</p>
+</blockquote></li>
+<li><blockquote>
+<p>Imágenes satelitales que muestren cambios en los patrones de asentamiento</p>
+</blockquote></li>
+<li><blockquote>
+<p>Comparaciones en Google Street View que revelen propiedades abandonadas</p>
+</blockquote></li>
+<li><blockquote>
+<p>Patrones migratorios visibles en datos de transporte o cruces fronterizos</p>
+</blockquote></li>
 </ol>
-<p>Notice how each proxy type captures different dimensions of the same phenomenon. Census data might show net population changes but miss temporary displacement, while social media posts capture individual experiences but may not represent broader patterns.</p>
-<h3 id="step-3-knowing-when-to-stop-and-crafting-your-hypothesis">Step 3: Knowing When to Stop and Crafting Your Hypothesis</h3>
-<p>When deconstructing questions and identifying proxies, you’ll eventually ask yourself: how much is enough? There’s usually no straightforward answer unless you have specific constraints (time, budget, scope requirements).</p>
-<p><strong>The saturation principle:</strong> A good rule of thumb is to think in terms of “saturation.” At some point, adding one more sub-question or proxy becomes less productive for answering your research question. When you notice diminishing returns, you’ve likely reached saturation. This doesn’t mean you have all possible information, but that you have enough structure to make strategic choices about where to invest your investigative energies.</p>
-<p>For example, you might want to know individual cartel members’ personal details, but would that granular data actually help answer how many people were displaced? Probably not. Similarly, you might consider tracking every business closure, but perhaps focusing on schools and health clinic would be more productive.</p>
-<p><strong>Crafting the data hypothesis:</strong> Having identified the questions within your question and catalogued potential proxies, you’re now ready to create a robust hypothesis about what data you need. Here’s how to organize your thinking:</p>
+<p>Fíjate en que cada tipo de proxy capta distintas dimensiones del mismo fenómeno. Los datos censales pueden mostrar cambios netos de población pero pasar por alto el desplazamiento temporal, mientras que las publicaciones en redes sociales captan experiencias individuales pero pueden no representar patrones más amplios.</p>
+<h3 id="paso-3-saber-cuándo-parar-y-formular-tu-hipótesis">Paso 3: saber cuándo parar y formular tu hipótesis</h3>
+<p>Al deconstruir preguntas e identificar proxies, en algún momento te preguntarás: ¿cuánto es suficiente? Normalmente no hay una respuesta sencilla a menos que tengas restricciones concretas (tiempo, presupuesto, requisitos de alcance).</p>
+<p><strong>El principio de saturación:</strong> una buena regla práctica es pensar en términos de “saturación”. Llega un punto en que añadir una subpregunta o un proxy más aporta cada vez menos para responder tu pregunta de investigación. Cuando notes rendimientos decrecientes, probablemente hayas alcanzado la saturación. Esto no significa que tengas toda la información posible, sino que tienes suficiente estructura para decidir estratégicamente dónde invertir tus energías de investigación.</p>
+<p>Por ejemplo, quizá quieras conocer los datos personales de cada integrante de los cárteles, pero ¿ese nivel de detalle ayudaría realmente a responder cuántas personas fueron desplazadas? Probablemente no. Del mismo modo, podrías plantearte registrar cada cierre de negocio, pero quizá sea más productivo centrarte en las escuelas y los centros de salud.</p>
+<p><strong>Formular la hipótesis de datos:</strong> una vez identificadas las preguntas dentro de tu pregunta y catalogados los posibles proxies, ya puedes formular una hipótesis sólida sobre los datos que necesitas. Así puedes organizar tu razonamiento:</p>
 <ol type="1">
-<li><p><strong>Rank by investigative value:</strong> Look at your lists and organize all potential data points by how directly they help answer your research question. Which proxies would provide the strongest evidence? Which sub-questions are absolutely essential versus nice-to-have?</p></li>
-<li><p><strong>Assess accessibility:</strong> Organize the same data points by how difficult they might be to obtain. Government census data might be public but require technical skills to process. NGO testimony might be richer but require relationship-building to access. It’s ok if this is a rough assessment.</p></li>
-<li><p><strong>Strategic combinations:</strong> The most effective data hypotheses combine accessible high-value sources with harder-to-get unique sources. Think about which combinations would give you both breadth and depth.</p></li>
+<li><blockquote>
+<p><strong>Ordena por valor para la investigación:</strong> revisa tus listas y organiza todos los posibles datos según lo directamente que ayudan a responder tu pregunta. ¿Qué proxies darían las pruebas más sólidas? ¿Qué subpreguntas son imprescindibles y cuáles solo deseables?</p>
+</blockquote></li>
+<li><blockquote>
+<p><strong>Evalúa la accesibilidad:</strong> organiza los mismos datos según lo difícil que sea obtenerlos. Los datos censales del gobierno pueden ser públicos pero requerir habilidades técnicas para procesarlos. El testimonio de una ONG puede ser más rico, pero para acceder a él habrá que construir una relación. Está bien que sea una evaluación aproximada.</p>
+</blockquote></li>
+<li><blockquote>
+<p><strong>Combinaciones estratégicas:</strong> las hipótesis de datos más eficaces combinan fuentes accesibles de alto valor con fuentes únicas más difíciles de obtener. Piensa qué combinaciones te darían a la vez amplitud y profundidad.</p>
+</blockquote></li>
 </ol>
-<p><strong>A complete data hypothesis:</strong> For our displacement question, a strategic data hypothesis might look like this:</p>
-<p>To answer “How many people left rural Michoacan municipalities between 2020-2025 due to cartel violence?”, I hypothesize that the most productive data combination would integrate three evidence streams: <strong>Quantitative data</strong> from census figures and municipal population registries to establish baseline demographics and detect aggregate population changes, supplemented by school enrollment statistics and voter registration numbers as additional population proxies. <strong>Contextual data</strong> from systematic documentation of violent incidents (using local media reports, NGO databases, and social media monitoring) to correlate displacement timing with security events, plus economic indicators like agricultural production and business registration changes that reflect community disruption. <strong>Experiential data</strong> from testimonies collected by civil society organizations, local human rights groups, and religious institutions, combined with observational evidence from satellite imagery showing agricultural pattern changes and social media posts documenting specific events.</p>
-<p>Given resource constraints, I would prioritize the quantitative data layer as most reliable for establishing scope and scale, use the contextual data to understand causation and timing, and employ experiential data for validation and narrative depth. This triangulated approach should provide both quantitative estimates and qualitative understanding of displacement patterns while acknowledging that exact numbers may remain approximate due to the clandestine nature of forced migration.</p>
-<h3 id="transitioning-to-data-discovery">Transitioning to Data Discovery</h3>
-<p>This data hypothesis becomes your roadmap for the next phase of investigation: actually finding and accessing these sources. Remember that this process remains iterative: as you begin collecting data, you’ll likely refine your hypothesis based on what proves available, reliable, and genuinely useful for answering your question.</p>
+<p><strong>Una hipótesis de datos completa:</strong> para nuestra pregunta sobre el desplazamiento, una hipótesis de datos estratégica podría ser así:</p>
+<p>Para responder “¿Cuántas personas abandonaron municipios rurales de Michoacán entre 2020 y 2025 debido a la violencia de los cárteles?”, planteo la hipótesis de que la combinación de datos más productiva integraría tres líneas de evidencia: <strong>datos cuantitativos</strong> de censos y registros municipales de población para establecer la demografía de base y detectar cambios agregados de población, complementados con estadísticas de matrícula escolar y cifras de registro de votantes como proxies adicionales de población. <strong>Datos contextuales</strong> de la documentación sistemática de incidentes violentos (con informes de medios locales, bases de datos de ONG y monitoreo de redes sociales) para relacionar el momento de los desplazamientos con los hechos de seguridad, además de indicadores económicos como la producción agrícola y los cambios en el registro de empresas que reflejen la alteración de las comunidades. <strong>Datos de experiencia</strong> a partir de testimonios recogidos por organizaciones de la sociedad civil, grupos locales de derechos humanos e instituciones religiosas, combinados con pruebas observacionales de imágenes satelitales que muestren cambios en los patrones agrícolas y publicaciones en redes sociales que documenten hechos concretos.</p>
+<p>Dadas las limitaciones de recursos, priorizaría la capa de datos cuantitativos como la más fiable para establecer el alcance y la escala, usaría los datos contextuales para entender las causas y los tiempos, y emplearía los datos de experiencia para validar y dar profundidad narrativa. Este enfoque triangulado debería ofrecer tanto estimaciones cuantitativas como una comprensión cualitativa de los patrones de desplazamiento, reconociendo a la vez que las cifras exactas pueden seguir siendo aproximadas por la naturaleza clandestina de la migración forzada.</p>
+<h3 id="la-transición-al-descubrimiento-de-datos">La transición al descubrimiento de datos</h3>
+<p>Esta hipótesis de datos se convierte en tu hoja de ruta para la siguiente fase de la investigación: encontrar y acceder de verdad a estas fuentes. Recuerda que el proceso sigue siendo iterativo: a medida que empieces a reunir datos, probablemente afinarás tu hipótesis según lo que resulte estar disponible, ser fiable y ser realmente útil para responder tu pregunta.</p>
 </main>
 <div></div>
 </div>
-<footer class="doc-end"><div class="next"><p>Next worksheet</p><a href="landscape.html">Digital Landscape Assessment</a></div><div><p>Back to</p><a href="../#frame">Frame</a><a href="question-to-data.docx" download>Download .docx</a></div></footer>
+<footer class="doc-end"><div class="next"><p>Siguiente hoja de trabajo</p><a href="landscape.html">Evaluación del panorama digital</a></div><div><p>Volver a</p><a href="../#frame">Enfocar</a><a href="question-to-data.docx" download>Descargar .docx</a></div></footer>
 </body>
 </html>
