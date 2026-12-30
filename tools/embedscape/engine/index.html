@@ -1,6 +1,7 @@
 <!DOCTYPE html>
+<html lang="es">
 <meta charset="utf-8">
-<title>EmbedScape engine</title>
+<title>Motor de EmbedScape</title>
 <!-- A hidden frame in which browsers allow several processor threads (see sw.js). It only passes messages between the page and the worker. -->
 <script type="module">
   const say = (data) => parent.postMessage({ engine: data }, location.origin);

@@ -24,7 +24,7 @@ async function load() {
   return pipeline('feature-extraction', MODEL.id, { revision: MODEL.revision, quantized: true, progress_callback: (e) => {
     if (e.status !== 'progress') return;
     got.set(e.file, e.loaded);
-    progress(`Loading the language model: ${Math.round([...got.values()].reduce((a, b) => a + b, 0) / 1e6)} of ${MODEL.mb} MB`);
+    progress(`Cargando el modelo de lenguaje: ${Math.round([...got.values()].reduce((a, b) => a + b, 0) / 1e6)} de ${MODEL.mb} MB`);
   } });
 }
 
@@ -41,7 +41,7 @@ async function read(texts) {
     const now = performance.now(), left = (now - start) / (i + 1) * (fresh.length - i - 1) / 6e4; // minutes
     if (now - told < 300) continue;
     told = now;
-    progress(`Reading what the posts say: ${fmt(i + 1)} of ${fmt(fresh.length)}, ${left < 0.8 ? 'less than a minute' : `about ${plural(Math.round(left), 'minute')}`} left`);
+    progress(`Leyendo lo que dicen las publicaciones: ${fmt(i + 1)} de ${fmt(fresh.length)}, ${left < 0.8 ? 'queda menos de un minuto' : `tiempo restante aproximado: ${plural(Math.round(left), 'minuto')}`}`);
   }
   return table(texts);
 }
@@ -58,7 +58,7 @@ function byText(rows, what) {
 async function sayings(rows) {
   const [texts, posts, users] = byText(rows, said), all = posts.flat().length, who = new Set();
   if (!all) return { posts: 0, left: rows.length, accounts: 0, sets: [] };
-  const [m, dims] = await read(texts), { sets } = await saySame(m, users, dims, LIKE_MEANING, yieldNow, (part) => progress(`Comparing what the posts say: ${Math.round(100 * part)}%`));
+  const [m, dims] = await read(texts), { sets } = await saySame(m, users, dims, LIKE_MEANING, yieldNow, (part) => progress(`Comparando lo que dicen las publicaciones: ${Math.round(100 * part)} %`));
   const out = sets.map(set => {
     const mine = set.flatMap(k => posts[k]).sort((a, b) => (a.t || 1e12) - (b.t || 1e12)), accounts = new Set(mine.map(r => r.user));
     accounts.forEach(u => who.add(u));
@@ -84,8 +84,8 @@ async function sameText(rows, meaning) {
 const hasBurst = (times, window) => { const s = times.filter(t => t > 0).sort((a, b) => a - b); return s.some((t, i) => i >= BURST - 1 && t - s[i - BURST + 1] <= window); };
 
 async function detect(rows, window, meaning) {
-  progress('Counting how often accounts act together');
-  const r = await findCoAction(rows, { window, yieldFn: yieldNow, onProgress: (n, all) => progress(`Comparing with chance: round ${n} of ${all}`) });
+  progress('Contando cuántas veces actúan juntas las cuentas');
+  const r = await findCoAction(rows, { window, yieldFn: yieldNow, onProgress: (n, all) => progress(`Comparando con el azar: ronda ${n} de ${all}`) });
 
   let same = null;
   if (meaning) try { same = await sayings(rows); } catch (err) { same = { failed: true, why: model ? err.message : '' }; } // everything else still stands
@@ -93,8 +93,8 @@ async function detect(rows, window, meaning) {
   const names = new Map(), groups = r.groups.map(users => ({ users }));
   const parts = rowsByGroup(rows, groups);
   for (let i = 0; i < groups.length; i++) {
-    const g = groups[i], mine = parts[i], label = `Group ${i + 1} of ${groups.length}`;
-    progress(`${label}: comparing names and text`);
+    const g = groups[i], mine = parts[i], label = `Grupo ${i + 1} de ${groups.length}`;
+    progress(`${label}: comparando nombres y textos`);
     const e = groupEvidence(mine, window, r.precision.dateOnly), created = new Map(), times = new Map();
     for (const x of mine) { names.set(x.user, x.name); if (x.created) created.set(x.user, x.created); if (!times.has(x.user)) times.set(x.user, []); times.get(x.user).push(x.t); }
     Object.assign(g, { posts: mine.length, times: e.moments.length, links: e.links.length, reposts: e.reposts.length });

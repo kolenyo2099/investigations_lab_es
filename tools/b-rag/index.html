@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="es">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -13,14 +13,14 @@
 <body data-screen="scr-import">
 <div class="app">
   <header class="bar">
-    <button class="brand" id="brand" type="button" title="Back to your documents">
+    <button class="brand" id="brand" type="button" title="Volver a tus documentos">
       <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2h8l4 4v12H4z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M7 9h6M7 12h6M7 15h4" stroke="currentColor" stroke-width="1.6"/></svg>
       <b>Investigations Lab</b><span>B-RAG</span>
     </button>
-    <nav class="seg" id="nav" aria-label="Screens">
-      <button type="button" data-go="scr-import" class="on">Documents</button>
-      <button type="button" data-go="scr-review" disabled>Check</button>
-      <button type="button" data-go="scr-ask" disabled>Ask</button>
+    <nav class="seg" id="nav" aria-label="Pantallas">
+      <button type="button" data-go="scr-import" class="on">Documentos</button>
+      <button type="button" data-go="scr-review" disabled>Revisar</button>
+      <button type="button" data-go="scr-ask" disabled>Preguntar</button>
     </nav>
     <div class="sp"></div>
   </header>
@@ -29,38 +29,38 @@
   <section class="screen wrap" id="scr-import">
     <div class="imp">
       <div>
-        <h1>Search and question your own documents</h1>
-        <p class="lede">Add documents, then find the passages that answer a question, or every place where a name appears. Your files stay in this browser.</p>
+        <h1>Busca y pregunta en tus propios documentos</h1>
+        <p class="lede">Añade documentos y encuentra los pasajes que responden una pregunta, o cada lugar donde aparece un nombre. Tus archivos se quedan en este navegador.</p>
         <div class="drop" id="drop">
           <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><path d="M8 4h12l6 6v20H8z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M20 4v6h6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M17 26V15m-4.5 4.5L17 15l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
-          <strong>Drop documents here</strong>
-          <span class="muted">or</span>
-          <button class="btn pri" type="button" id="pick">Choose files</button>
+          <strong>Suelta aquí tus documentos</strong>
+          <span class="muted">o</span>
+          <button class="btn pri" type="button" id="pick">Elegir archivos</button>
           <input type="file" id="file" multiple accept=".pdf,.docx,.txt,.md,.html,.htm" hidden>
-          <span class="hint">PDF files need a text layer. Scanned pages without one are listed as failures, because this tool does not run OCR; turn them into text with the <a href="../ocr/">Text Reader</a> first.</span>
+          <span class="hint">Los PDF necesitan una capa de texto. Las páginas escaneadas sin ella se señalan como no leídas, porque esta herramienta no hace OCR; conviértelas antes en texto con el <a href="../ocr/">Lector de texto</a>.</span>
         </div>
         <p id="imp-msg" class="imp-msg" role="status" hidden></p>
         <div class="progress" id="imp-prog" hidden><div></div></div>
-        <details class="fmt-d"><summary>What gets downloaded, and what is kept</summary><p>The first time, the page fetches its code from jsDelivr and its search model from Hugging Face (about 165 MB). Only if you ask for a written answer does it also fetch the answer model, about 1.8 GB. The browser keeps both. Neither server receives your documents. The text is split into short passages and stored in this browser until you delete it.</p></details>
+        <details class="fmt-d"><summary>Qué se descarga y qué se guarda</summary><p>La primera vez, la página descarga su código desde jsDelivr y su modelo de búsqueda desde Hugging Face (unos 165 MB). Solo si pides una respuesta redactada descarga también el modelo de respuesta, de unos 1,8 GB. El navegador conserva ambos. Ningún servidor recibe tus documentos. El texto se divide en pasajes cortos y se guarda en este navegador hasta que lo borres.</p></details>
       </div>
       <aside class="imp-side">
         <div id="saved" hidden>
-          <h2 class="eyebrow">Your library in this browser</h2>
-          <div class="loaded"><button type="button" class="ds-row" id="saved-open"><span class="n" id="saved-n"></span><span class="go">Open</span></button></div>
+          <h2 class="eyebrow">Tu biblioteca en este navegador</h2>
+          <div class="loaded"><button type="button" class="ds-row" id="saved-open"><span class="n" id="saved-n"></span><span class="go">Abrir</span></button></div>
         </div>
-        <h2 class="eyebrow">Or start with an example</h2>
+        <h2 class="eyebrow">O empieza con un ejemplo</h2>
         <a class="sample" href="../learn/?b-rag" target="_top">
-          <span class="badge">6 documents · Example</span>
-          <strong>Camps in the United States, 1942</strong>
-          <span class="muted">The United States took people of Japanese ancestry from their homes and held them in camps. What do six official papers say about it, from 1942 to 2022?</span>
-          <span class="go">Learn it step by step</span>
+          <span class="badge">6 documentos · Ejemplo</span>
+          <strong>Campos en Estados Unidos, 1942</strong>
+          <span class="muted">Estados Unidos sacó de sus casas a personas de ascendencia japonesa y las retuvo en campos. ¿Qué dicen sobre ello seis documentos oficiales, de 1942 a 2022?</span>
+          <span class="go">Apréndelo paso a paso</span>
         </a>
-        <p class="hint">Papers of the US government, in the public domain: <a href="https://www.archives.gov/milestone-documents/executive-order-9066" target="_blank" rel="noopener">order of 1942</a>, judgments of <a href="https://www.loc.gov/item/usrep323214/" target="_blank" rel="noopener">1944</a> and <a href="https://static.case.law/f2d/176/cases/0953-01.json" target="_blank" rel="noopener">1949</a> without footnotes, <a href="https://www.presidency.ucsb.edu/documents/proclamation-4417-american-promise" target="_blank" rel="noopener">proclamation of 1976</a>, <a href="https://www.law.cornell.edu/uscode/text/50/4211" target="_blank" rel="noopener">Act of 1988</a>, <a href="https://www.govinfo.gov/content/pkg/FR-2022-02-24/pdf/2022-04103.pdf" target="_blank" rel="noopener">proclamation of 2022</a></p>
+        <p class="hint">Documentos del Gobierno de Estados Unidos, de dominio público: <a href="https://www.archives.gov/milestone-documents/executive-order-9066" target="_blank" rel="noopener">orden de 1942</a>, sentencias de <a href="https://www.loc.gov/item/usrep323214/" target="_blank" rel="noopener">1944</a> y <a href="https://static.case.law/f2d/176/cases/0953-01.json" target="_blank" rel="noopener">1949</a> sin notas al pie, <a href="https://www.presidency.ucsb.edu/documents/proclamation-4417-american-promise" target="_blank" rel="noopener">proclamación de 1976</a>, <a href="https://www.law.cornell.edu/uscode/text/50/4211" target="_blank" rel="noopener">ley de 1988</a>, <a href="https://www.govinfo.gov/content/pkg/FR-2022-02-24/pdf/2022-04103.pdf" target="_blank" rel="noopener">proclamación de 2022</a></p>
         <button class="sample" type="button" id="sample">
-          <span class="badge">Text · Sample</span>
-          <strong>Fictional field report</strong>
-          <span class="muted">A short invented report about a flooded district, to see how answers cite passages</span>
-          <span class="go">Open sample</span>
+          <span class="badge">Texto · Muestra</span>
+          <strong>Informe de campo ficticio</strong>
+          <span class="muted">Un informe breve e inventado, en inglés, sobre un distrito inundado, para ver cómo las respuestas citan pasajes</span>
+          <span class="go">Abrir muestra</span>
         </button>
       </aside>
     </div>
@@ -70,29 +70,29 @@
   <section class="screen wrap" id="scr-review" hidden>
     <div class="rev">
       <div>
-        <p class="eyebrow">Check what was read</p>
+        <p class="eyebrow">Revisa lo que se leyó</p>
         <h2 id="rev-h"></h2>
         <ul class="checks" id="rev-checks"></ul>
-        <p class="note">The text of your documents stays in this browser until you delete it. It is not encrypted, so anyone using this browser profile can read them.</p>
+        <p class="note">El texto de tus documentos se queda en este navegador hasta que lo borres. No está cifrado, así que cualquiera que use este perfil del navegador puede leerlos.</p>
         <details class="mapping">
-          <summary>Documents and passages</summary>
+          <summary>Documentos y pasajes</summary>
           <div id="doc-list" class="doc-list"></div>
         </details>
         <details class="mapping">
-          <summary>Passage settings (used for files you add next)</summary>
+          <summary>Ajustes de pasajes (para los archivos que añadas después)</summary>
           <div class="set-grid">
-            <label class="fld"><span>Passage length, in characters</span><input id="chunkSize" type="number" min="200" max="4000" step="50" value="1000"></label>
-            <label class="fld"><span>Overlap between passages</span><input id="chunkOverlap" type="number" min="0" max="2000" step="25" value="150"></label>
+            <label class="fld"><span>Longitud del pasaje, en caracteres</span><input id="chunkSize" type="number" min="200" max="4000" step="50" value="1000"></label>
+            <label class="fld"><span>Solapamiento entre pasajes</span><input id="chunkOverlap" type="number" min="0" max="2000" step="25" value="150"></label>
           </div>
-          <p style="margin-top:10px"><button type="button" class="btn sm" id="rebuild">Index this session's files again with these settings</button></p>
+          <p style="margin-top:10px"><button type="button" class="btn sm" id="rebuild">Volver a indexar los archivos de esta sesión con estos ajustes</button></p>
         </details>
         <p style="margin-top:22px;display:flex;gap:14px;flex-wrap:wrap">
-          <button type="button" class="lnk" id="add-more">Add more documents</button>
-          <button type="button" class="lnk" id="wipe">Delete all local data</button>
+          <button type="button" class="lnk" id="add-more">Añadir más documentos</button>
+          <button type="button" class="lnk" id="wipe">Borrar todos los datos locales</button>
         </p>
       </div>
       <aside class="rev-side">
-        <button type="button" class="btn pri lg" id="to-ask">Search them</button>
+        <button type="button" class="btn pri lg" id="to-ask">Buscar en ellos</button>
       </aside>
     </div>
   </section>
@@ -100,44 +100,44 @@
   <!-- 3. Ask -->
   <section class="screen" id="scr-ask" hidden>
     <div class="exp">
-      <aside class="side" data-phone="Library and answer model" aria-label="Library and answer settings">
+      <aside class="side" data-phone="Biblioteca y modelo" aria-label="Ajustes de biblioteca y respuestas">
         <div class="fsec">
-          <h3 class="fsec-h">Library</h3>
+          <h3 class="fsec-h">Biblioteca</h3>
           <p class="hint" id="lib-sum"></p>
-          <button type="button" class="lnk" id="lib-check">Check documents</button>
+          <button type="button" class="lnk" id="lib-check">Revisar documentos</button>
           <details id="scope" class="scope" hidden><summary id="scope-n"></summary><button type="button" class="lnk" id="scope-all"></button><div id="scope-list"></div></details>
         </div>
         <div class="fsec">
-          <h3 class="fsec-h">Model for written answers</h3>
+          <h3 class="fsec-h">Modelo para respuestas redactadas</h3>
           <div class="modes" id="engines">
             <label class="mode on"><input type="radio" name="engine" value="granite" checked><strong>Granite 4.0 1B</strong>
-              <span>Runs in this page and covers twelve languages. 1.8 GB, fetched once from Hugging Face. Apache 2.0 licence.</span></label>
-            <label class="mode" id="eng-chrome" hidden><input type="radio" name="engine" value="chrome"><strong>Chrome's built-in model</strong>
-              <span>Gemini Nano, usually faster. Chrome updates it, so this page cannot say which version answered.</span></label>
+              <span>Se ejecuta en esta página y cubre doce idiomas. 1,8 GB, descargados una sola vez desde Hugging Face. Licencia Apache 2.0.</span></label>
+            <label class="mode" id="eng-chrome" hidden><input type="radio" name="engine" value="chrome"><strong>Modelo integrado de Chrome</strong>
+              <span>Gemini Nano, suele ser más rápido. Chrome lo actualiza, así que esta página no puede saber qué versión respondió.</span></label>
           </div>
         </div>
         <details class="fsec">
-          <summary class="fsec-h">More options</summary>
+          <summary class="fsec-h">Más opciones</summary>
           <div class="set-col">
-            <label class="fld"><span>Passages to find</span><input id="topK" type="number" min="1" max="20" step="1" value="5"></label>
-            <label class="fld"><span>Minimum relevance score</span><input id="minScore" type="number" min="0" max="1" step="0.01"></label>
-            <p class="hint">From 0 to 1. A passage below this score is left out, unless it has most of the rare words of the question. Lower it if you miss passages, for example when you ask in another language than the documents.</p>
-            <label class="fld"><span>Granite runs on</span>
-              <select id="device"><option value="auto">WebGPU if available (default)</option><option value="wasm">WASM on the processor, slower</option></select>
+            <label class="fld"><span>Pasajes a buscar</span><input id="topK" type="number" min="1" max="20" step="1" value="5"></label>
+            <label class="fld"><span>Puntuación mínima de relevancia</span><input id="minScore" type="number" min="0" max="1" step="0.01"></label>
+            <p class="hint">De 0 a 1. Se descarta todo pasaje por debajo de esta puntuación, salvo que tenga la mayoría de las palabras poco comunes de la pregunta. Bájala si faltan pasajes, por ejemplo cuando preguntas en un idioma distinto al de los documentos.</p>
+            <label class="fld"><span>Granite se ejecuta en</span>
+              <select id="device"><option value="auto">WebGPU si está disponible (por defecto)</option><option value="wasm">WASM en el procesador, más lento</option></select>
             </label>
           </div>
         </details>
       </aside>
       <main class="main" id="main">
-        <div class="seg" id="mode" role="group" aria-label="Way to search"><button type="button" data-m="ask" class="on" aria-pressed="true">Ask a question</button><button type="button" data-m="find" aria-pressed="false">Find every mention</button></div>
+        <div class="seg" id="mode" role="group" aria-label="Forma de buscar"><button type="button" data-m="ask" class="on" aria-pressed="true">Hacer una pregunta</button><button type="button" data-m="find" aria-pressed="false">Buscar cada mención</button></div>
         <div id="find" hidden>
           <div class="card">
             <form id="find-form" class="ask">
-              <label for="words">Word, name or number</label>
-              <input id="words" type="text" autocomplete="off" dir="auto" placeholder="For example: Saint Amara, St Amara">
-              <p class="hint">Separate different spellings with commas. Capitals, accents and hyphens make no difference.</p>
-              <div class="ask-b"><button type="submit" class="btn pri">Find</button><label class="chk"><input type="checkbox" id="whole" checked> Whole words only</label></div>
-              <p class="hint">Switch off whole words for languages that attach words to each other, such as Arabic. Repeated page headers and footers, and scanned pages, are not searched.</p>
+              <label for="words">Palabra, nombre o número</label>
+              <input id="words" type="text" autocomplete="off" dir="auto" placeholder="Por ejemplo: Saint Amara, St Amara">
+              <p class="hint">Separa las distintas grafías con comas. Las mayúsculas, las tildes y los guiones no importan.</p>
+              <div class="ask-b"><button type="submit" class="btn pri">Buscar</button><label class="chk"><input type="checkbox" id="whole" checked> Solo palabras completas</label></div>
+              <p class="hint">Desactiva las palabras completas en idiomas que unen unas palabras con otras, como el árabe. No se busca en los encabezados y pies de página repetidos ni en las páginas escaneadas.</p>
             </form>
             <div id="find-out" class="find-out" role="status"></div>
           </div>
@@ -145,29 +145,29 @@
         <div id="ask-pane">
         <div class="card">
           <form id="ask-form" class="ask">
-            <label for="question">Your question</label>
-            <textarea id="question" rows="3" dir="auto" placeholder="For example: when did the water reach the clinic?"></textarea>
+            <label for="question">Tu pregunta</label>
+            <textarea id="question" rows="3" dir="auto" placeholder="Por ejemplo: ¿cuándo llegó el agua a la clínica?"></textarea>
             <div class="ask-b">
-              <button type="submit" class="btn pri" id="findBtn">Find passages</button>
-              <button type="button" class="btn" id="askBtn">Find and write an answer</button>
-              <button type="button" class="btn" id="stopBtn" hidden>Stop</button>
+              <button type="submit" class="btn pri" id="findBtn">Buscar pasajes</button>
+              <button type="button" class="btn" id="askBtn">Buscar y redactar respuesta</button>
+              <button type="button" class="btn" id="stopBtn" hidden>Detener</button>
             </div>
             <p class="hint" id="status" role="status" aria-live="polite"></p>
             <div class="progress" id="ask-prog" hidden><div></div></div>
-            <p class="hint">A written answer needs the answer model: 1.8 GB, downloaded once. It sees only the passages found, so it cannot count or list everything.</p>
+            <p class="hint">Para redactar una respuesta hace falta el modelo de respuesta: 1,8 GB, que se descargan una sola vez. Solo ve los pasajes encontrados, así que no puede contar ni enumerarlo todo.</p>
           </form>
         </div>
         <div class="card" id="answer-card" hidden>
-          <div class="card-h"><h3>Answer</h3><button type="button" class="btn sm" id="copyBtn">Copy</button></div>
+          <div class="card-h"><h3>Respuesta</h3><button type="button" class="btn sm" id="copyBtn">Copiar</button></div>
           <div class="answer" id="answer" aria-live="polite"></div>
           <div class="check" id="check" hidden></div>
           <p class="answered" id="answered"></p>
         </div>
         <div class="card" id="sources-card" hidden>
-          <div class="card-h"><div><h3 id="sources-h">Passages found</h3><p class="sub" id="sources-sub"></p></div></div>
+          <div class="card-h"><div><h3 id="sources-h">Pasajes encontrados</h3><p class="sub" id="sources-sub"></p></div></div>
           <ol class="sources" id="sources"></ol>
         </div>
-        <button type="button" class="lnk" id="logBtn" hidden>Download every search of this visit</button>
+        <button type="button" class="lnk" id="logBtn" hidden>Descargar todas las búsquedas de esta visita</button>
         </div>
       </main>
     </div>
@@ -175,11 +175,11 @@
 </div>
 
 <dialog id="passage" aria-labelledby="pg-t">
-  <div class="pg-h"><h2 id="pg-t"></h2><button type="button" class="btn sm" id="pg-close">Close</button></div>
+  <div class="pg-h"><h2 id="pg-t"></h2><button type="button" class="btn sm" id="pg-close">Cerrar</button></div>
   <p class="hint" id="pg-meta"></p>
   <div class="pg-text" id="pg-text"></div>
 </dialog>
-<div id="dropov"><div>Drop to add documents</div></div>
+<div id="dropov"><div>Suelta para añadir documentos</div></div>
 
 <script type="module" src="./app.js"></script>
 </body>

@@ -6,6 +6,8 @@ export const CITE = /\[([^\[\]\n]{1,80})\]/g;
 export const idsIn = (s) => (s.match(/D\d+\s*-\s*C\d+/g) || []).map((x) => x.replace(/\s/g, ''));
 
 const WORDS = 'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty'.split(' ');
+// Spanish too, without accents, as fold() leaves them. From two on: "un" and "una" are also the article.
+const PALABRAS = 'cero . dos tres cuatro cinco seis siete ocho nueve diez once doce trece catorce quince dieciseis diecisiete dieciocho diecinueve veinte'.split(' ');
 // Decimal digits of any script: Unicode keeps each set of ten in order, starting with its zero.
 const ZEROS = [0x30, 0x660, 0x6f0, 0x7c0, 0x966, 0x9e6, 0xa66, 0xae6, 0xb66, 0xbe6, 0xc66, 0xce6, 0xd66, 0xe50, 0xed0, 0xf20, 0x1040, 0x17e0, 0xff10];
 const digits = (s) => s.replace(/\p{Nd}/gu, (c) => { const v = c.codePointAt(0), z = ZEROS.find((k) => v >= k && v < k + 10); return z === undefined ? c : String(v - z); });
@@ -43,12 +45,12 @@ export function split(answer) {
 export function checkAnswer(answer, passages, decline = '') {
   const by = new Map(passages.map((p) => [p.cid, p])), r = { sentences: 0, cited: 0, checked: 0, issues: [], skippedNames: 0 };
   const src = new Map(passages.map((p) => {
-    const f = ` ${fold(p.seen).text} `, n = new Set(numbers(p.seen)); WORDS.forEach((w, i) => { if (f.includes(` ${w} `)) n.add(String(i)); });
+    const f = ` ${fold(p.seen).text} `, n = new Set(numbers(p.seen)); for (const words of [WORDS, PALABRAS]) words.forEach((w, i) => { if (f.includes(` ${w} `)) n.add(String(i)); });
     return [p.cid, { f, n, script: script(p.seen) }];
   }));
   for (const sentence of split(answer)) {
     const ids = [...sentence.matchAll(CITE)].flatMap((m) => idsIn(m[1])), text = sentence.replace(CITE, (m) => (idsIn(m).length ? '' : m)).replace(/^\s*([-*•]|\d{1,3}[.)])\s+/, '').trim();
-    if (!/[\p{L}\p{N}]/u.test(text) || (decline && text.includes(decline.replace(/\.$/, ''))) || /^the (documents?|passages?|text) (do|does) not (answer|contain|mention|say)\b/i.test(text)) continue;
+    if (!/[\p{L}\p{N}]/u.test(text) || (decline && text.includes(decline.replace(/\.$/, ''))) || /^the (documents?|passages?|text) (do|does) not (answer|contain|mention|say)\b/i.test(text) || /^(los?|las?|el) (documentos?|pasajes?|texto) no (responden?|contienen?|mencionan?|dicen?|dice)(?!\p{L})/iu.test(text)) continue;
     r.sentences++;
     const add = (kind, what = '', test) => r.issues.push({ sentence, kind, what, other: test ? passages.filter((p) => !ids.includes(p.cid) && test(src.get(p.cid))).map((p) => p.cid) : [] });
     for (const id of ids) if (!by.has(id)) add('unknown', id);

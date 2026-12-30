@@ -18,31 +18,31 @@ export function updateStatCards(statsData) {
   const hashtags = document.getElementById('stat-hashtags');
   const engagement = document.getElementById('stat-engagement');
 
-  if (posts) posts.textContent = (statsData.posts ?? 0).toLocaleString();
-  if (users) users.textContent = (statsData.users ?? 0).toLocaleString();
-  if (hashtags) hashtags.textContent = (statsData.hashtags ?? 0).toLocaleString();
-  if (engagement) engagement.textContent = (statsData.engagement ?? 0).toLocaleString();
+  if (posts) posts.textContent = (statsData.posts ?? 0).toLocaleString('es');
+  if (users) users.textContent = (statsData.users ?? 0).toLocaleString('es');
+  if (hashtags) hashtags.textContent = (statsData.hashtags ?? 0).toLocaleString('es');
+  if (engagement) engagement.textContent = (statsData.engagement ?? 0).toLocaleString('es');
 }
 
 // What the dots and lines of each network are.
 const COACH = {
-  mention: 'Each line joins an account to one that its posts name. Large dots are named often, or name many others.',
-  repost: 'Each line joins an account to one whose posts it repeats or quotes.',
-  urlCoshare: 'Each line joins an account to a link it posted. Click a link to see who posted it, and when.',
-  coHashtag: 'Each line joins two hashtags used in the same post. Hashtags that always appear together can come from a campaign, or from a popular joke.',
-  userHashtag: 'Each line joins an account to a hashtag it used. Click a hashtag to see who uses it.',
-  hashtag: 'Each dot is a hashtag. The larger it is, the more posts use it.',
-  photoTag: 'Each line joins an account to one it tagged in a photo.',
-  location: 'Each line joins an account to a place it posted from.',
-  coordinationNetwork: 'Each dot is an account in a group, and each line joins two accounts that acted together often enough to count. Click a dot to see with whom, and how often.'
+  mention: 'Cada línea une una cuenta con otra que sus publicaciones mencionan. Los puntos grandes se mencionan a menudo o mencionan a muchas otras.',
+  repost: 'Cada línea une una cuenta con otra cuyas publicaciones repite o cita.',
+  urlCoshare: 'Cada línea une una cuenta con un enlace que publicó. Haz clic en un enlace para ver quién lo publicó y cuándo.',
+  coHashtag: 'Cada línea une dos hashtags usados en la misma publicación. Los hashtags que siempre aparecen juntos pueden venir de una campaña o de una broma popular.',
+  userHashtag: 'Cada línea une una cuenta con un hashtag que usó. Haz clic en un hashtag para ver quién lo usa.',
+  hashtag: 'Cada punto es un hashtag. Cuanto más grande, más publicaciones lo usan.',
+  photoTag: 'Cada línea une una cuenta con otra que etiquetó en una foto.',
+  location: 'Cada línea une una cuenta con un lugar desde el que publicó.',
+  coordinationNetwork: 'Cada punto es una cuenta de un grupo, y cada línea une dos cuentas que actuaron juntas las veces suficientes para contar. Haz clic en un punto para ver con quién y con qué frecuencia.'
 };
 export function updateCoach() {
   const coach = document.getElementById('edu-coach'), of = communities?.count ?? 0, dens = 100 * (parseFloat(networkMetrics?.density) || 0);
   if (!coach) return;
-  if (!graphData?.nodes.length) { coach.innerHTML = '<p>Point at a dot for a summary and click it to read its posts.</p>'; return; }
+  if (!graphData?.nodes.length) { coach.innerHTML = '<p>Pasa el cursor sobre un punto para ver un resumen y haz clic para leer sus publicaciones.</p>'; return; }
   coach.innerHTML = `<p>${COACH[document.getElementById('network-type')?.value] || ''}</p>
-    ${dens ? `<p>Of 100 connections that could exist here, ${dens < 1 ? 'fewer than 1 does' : `about ${fmt(Math.round(dens))} do`}. That is the density.</p>` : ''}
-    <p>${of ? `<b>${fmt(of)}</b> ${of === 1 ? 'community was' : 'communities were'} found. The dots in each are more connected among themselves than with the rest.` : '“Find communities” in the settings sorts the dots into sets that are more connected among themselves than with the rest.'}</p>`;
+    ${dens ? `<p>De cada 100 conexiones que podría haber aquí, ${dens < 1 ? 'existe menos de 1' : `existen unas ${fmt(Math.round(dens))}`}. Eso es la densidad.</p>` : ''}
+    <p>${of ? `${of === 1 ? 'Se encontró' : 'Se encontraron'} <b>${fmt(of)}</b> ${of === 1 ? 'comunidad' : 'comunidades'}. Los puntos de cada una están más conectados entre sí que con el resto.` : '«Buscar comunidades», en los ajustes, ordena los puntos en conjuntos que están más conectados entre sí que con el resto.'}</p>`;
 }
 
 export function renderLegend() {
@@ -61,8 +61,8 @@ export function renderLegend() {
 
   if (mode === 'risk') {
     legendContent.innerHTML = `
-      <div class="legend-item"><div class="legend-dot" style="background:${TOGETHER_COLOR};"></div><span>Acts together with others</span></div>
-      <div class="legend-item"><div class="legend-dot" style="background:${OTHERS_COLOR};"></div><span>Everyone else</span></div>
+      <div class="legend-item"><div class="legend-dot" style="background:${TOGETHER_COLOR};"></div><span>Actúa junto con otras</span></div>
+      <div class="legend-item"><div class="legend-dot" style="background:${OTHERS_COLOR};"></div><span>Las demás</span></div>
     `;
     return;
   }
@@ -71,8 +71,8 @@ export function renderLegend() {
     const stats = vizManager.currentClusterStats;
     if (!stats || stats.size === 0) {
       const kinds = new Set(vizManager.getNodes().map(n => (n.type === 'user' ? (n.verified ? 'userVerified' : 'userUnverified') : n.type)));
-      const names = { userVerified: 'Verified account', userUnverified: 'Account', link: 'Link', hashtag: 'Hashtag', location: 'Place' };
-      legendContent.innerHTML = Object.keys(names).filter(k => kinds.has(k)).map(k => `<div class="legend-item"><div class="legend-dot" style="background:${NODE_TYPE_COLORS[k]};"></div><span>${names[k]}</span></div>`).join('') + '<p class="hint">“Find communities” in the settings groups the dots.</p>';
+      const names = { userVerified: 'Cuenta verificada', userUnverified: 'Cuenta', link: 'Enlace', hashtag: 'Hashtag', location: 'Lugar' };
+      legendContent.innerHTML = Object.keys(names).filter(k => kinds.has(k)).map(k => `<div class="legend-item"><div class="legend-dot" style="background:${NODE_TYPE_COLORS[k]};"></div><span>${names[k]}</span></div>`).join('') + '<p class="hint">«Buscar comunidades», en los ajustes, agrupa los puntos.</p>';
       return;
     }
 
@@ -86,7 +86,7 @@ export function renderLegend() {
       if (stat.isNoise || cid === noiseId) return;
 
       let color = communityColors[(cid - 1) % communityColors.length];
-      const customName = communities?.names?.get(cid) || `Cluster ${cid}`;
+      const customName = communities?.names?.get(cid) || `Comunidad ${cid}`;
 
       const item = document.createElement('div');
       item.className = 'legend-item';
@@ -105,7 +105,7 @@ export function renderLegend() {
           margin-left: 0.5rem;
           border-radius: 4px;
           padding: 2px 4px;
-        " placeholder="Cluster ${cid}">
+        " placeholder="Comunidad ${cid}">
         <span style="font-size:0.7rem; color:#9ca3af; margin-left:auto;">(${stat.size})</span>
       `;
 
@@ -132,7 +132,7 @@ export function renderLegend() {
 // =========================
 
 const SHOWN = 300; // the most posts written into one list
-const when = (t) => (t > 0 ? `${new Date(t * 1000).toLocaleString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', ...(t % 60 ? { second: '2-digit' } : {}), timeZone: 'UTC' })} UTC` : 'no time');
+const when = (t) => (t > 0 ? `${new Date(t * 1000).toLocaleString('es', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', ...(t % 60 ? { second: '2-digit' } : {}), timeZone: 'UTC' })} UTC` : 'sin hora');
 const inView = () => (filteredData?.length ? filteredData : rawData) || [];
 
 /** An account's own posts in the order of time, and those that only name it. For anything else, all posts with it. */
@@ -147,14 +147,14 @@ export function postsOf(node) {
 export function renderPostHTML(p, open = false) {
   const d = p?.data || {}, name = d.author?.uniqueId, text = d.desc || '', url = safeExternalUrl(postUrl(p)), eng = postEngagement(p), place = d._instagram?.location?.name;
   const links = (d.urls || []).map(u => u?.url).filter(u => u && !text.includes(u)), same = sameWords(inView(), p);
-  return `<div class="post"><div class="post-h">${open && name ? `<button type="button" class="lnk" data-account="${escapeAttr(name)}">@${escapeHtml(name)}</button>` : `<b>${name ? `@${escapeHtml(name)}` : '(unknown user)'}</b>`} <span class="hint">${when(d.createTime)}${eng ? ` · engagement ${fmt(eng)}` : ''}${place ? ` · ${escapeHtml(place)}` : ''}</span>${url ? ` <a href="${escapeAttr(url)}" target="_blank" rel="noopener">view post</a>` : ''}</div>
+  return `<div class="post"><div class="post-h">${open && name ? `<button type="button" class="lnk" data-account="${escapeAttr(name)}">@${escapeHtml(name)}</button>` : `<b>${name ? `@${escapeHtml(name)}` : '(usuario desconocido)'}</b>`} <span class="hint">${when(d.createTime)}${eng ? ` · interacciones: ${fmt(eng)}` : ''}${place ? ` · ${escapeHtml(place)}` : ''}</span>${url ? ` <a href="${escapeAttr(url)}" target="_blank" rel="noopener">ver publicación</a>` : ''}</div>
     <div>${escapeHtml(text.slice(0, 600))}${text.length > 600 ? '…' : ''}</div>
-    ${links.length ? `<div class="hint">Link: ${links.map(escapeHtml).join(', ')}</div>` : ''}
-    ${same.length ? `<div class="hint same">The same words from ${plural(same.length, 'other account')}: ${same.slice(0, 6).map(n => `@${escapeHtml(n)}`).join(', ')}${same.length > 6 ? ` and ${fmt(same.length - 6)} more` : ''}</div>` : ''}
+    ${links.length ? `<div class="hint">Enlace: ${links.map(escapeHtml).join(', ')}</div>` : ''}
+    ${same.length ? `<div class="hint same">Las mismas palabras en ${plural(same.length, 'otra cuenta', 'otras cuentas')}: ${same.slice(0, 6).map(n => `@${escapeHtml(n)}`).join(', ')}${same.length > 6 ? ` y ${fmt(same.length - 6)} más` : ''}</div>` : ''}
   </div>`;
 }
-const postList = (posts, none = 'No posts found with the current filters.') => (posts.length
-  ? `<div class="posts">${posts.slice(0, SHOWN).map(renderPostHTML).join('')}</div>${posts.length > SHOWN ? `<p class="hint">The first ${SHOWN} of ${fmt(posts.length)} are shown.</p>` : ''}` : `<p class="hint">${none}</p>`);
+const postList = (posts, none = 'No hay publicaciones con los filtros actuales.') => (posts.length
+  ? `<div class="posts">${posts.slice(0, SHOWN).map(renderPostHTML).join('')}</div>${posts.length > SHOWN ? `<p class="hint">Se muestran las primeras ${SHOWN} de ${fmt(posts.length)}.</p>` : ''}` : `<p class="hint">${none}</p>`);
 
 // =========================
 // Account window
@@ -174,16 +174,16 @@ function openComparisonView(node, name) {
   const other = accountNode(name), pair = node.together.partners.find(p => p.name === name), within = fmtWindow(cibDetection.window), at = (id) => document.getElementById(id), MOST = 100;
   setComparisonState({ primaryNode: node, comparisonNode: other });
   at('modal-content-wrapper').style.width = 'min(1200px, 95vw)';
-  at('modal-title').innerHTML = `@${escapeHtml(node.label)} and @${escapeHtml(name)} <button type="button" class="btn sm" id="back-to-single">Back</button>`;
+  at('modal-title').innerHTML = `@${escapeHtml(node.label)} y @${escapeHtml(name)} <button type="button" class="btn sm" id="back-to-single">Volver</button>`;
   at('back-to-single').onclick = () => openNodeModal(node);
 
   const e = pairEvidence(rowsFromPosts(inView()), node.together.id, pair.id, cibDetection);
   const line = (r) => `<div><b>@${escapeHtml(r.name)}</b> ${escapeHtml(r.text.slice(0, 300))}</div>`;
-  const list = (title, items, head) => (items.length ? `<div><h3>${title} (${fmt(items.length)})</h3><div class="posts">${items.slice(0, MOST).map(x => `<div class="post">${head(x)}${x.posts.slice(0, 8).map(line).join('')}</div>`).join('')}</div>${items.length > MOST ? `<p class="hint">The first ${MOST} are shown.</p>` : ''}</div>` : '');
+  const list = (title, items, head) => (items.length ? `<div><h3>${title} (${fmt(items.length)})</h3><div class="posts">${items.slice(0, MOST).map(x => `<div class="post">${head(x)}${x.posts.slice(0, 8).map(line).join('')}</div>`).join('')}</div>${items.length > MOST ? `<p class="hint">Se muestran los primeros ${MOST}.</p>` : ''}</div>` : '');
   const shared = (x) => `<div class="hint">${when(x.start)}</div><div class="post-l">${escapeHtml(x.item)}</div>`;
-  const column = (n) => { const [own] = postsOf(n); return `<div><h3>All posts of @${escapeHtml(n.label)} (${fmt(own.length)})</h3>${postList(own)}</div>`; };
-  at('modal-body').innerHTML = `<p><b>These two accounts: ${countsText(pair)}</b>, within ${within} of each other.</p>
-    <div class="two">${list('Both posted the same link', e.links, shared)}${list('Both reposted the same post', e.reposts, shared)}${list(`Both posted within ${within}`, e.moments, (x) => `<div class="hint">${when(x.start)}</div>`)}</div>
+  const column = (n) => { const [own] = postsOf(n); return `<div><h3>Todas las publicaciones de @${escapeHtml(n.label)} (${fmt(own.length)})</h3>${postList(own)}</div>`; };
+  at('modal-body').innerHTML = `<p><b>Estas dos cuentas: ${countsText(pair)}</b>, en un margen de ${within} entre sí.</p>
+    <div class="two">${list('Ambas publicaron el mismo enlace', e.links, shared)}${list('Ambas republicaron lo mismo', e.reposts, shared)}${list(`Ambas publicaron en un margen de ${within}`, e.moments, (x) => `<div class="hint">${when(x.start)}</div>`)}</div>
     <div class="two">${column(node)}${column(other)}</div>`;
   at('modal-content-wrapper').scrollTop = 0;
 }
@@ -198,17 +198,17 @@ function togetherHTML(node) {
   if (!x) return '';
   const g = cibDetection.groups[x.group], also = contextLines(g), shown = x.partners.slice(0, 50);
   return `<div class="together">
-    <h3>Acts together with ${plural(x.partners.length, 'account')}</h3>
-    <p class="hint">Group ${x.group + 1}, ${plural(g.users.length, 'account')}. Counted within ${fmtWindow(cibDetection.window)}. Choose an account to compare the two.</p>
-    <table><thead><tr><th>Account</th><th>Times together</th><th>Same links</th><th>Same reposts</th></tr></thead><tbody>
+    <h3>Actúa junto con ${plural(x.partners.length, 'cuenta')}</h3>
+    <p class="hint">Grupo ${x.group + 1}, ${plural(g.users.length, 'cuenta')}. Contado en un margen de ${fmtWindow(cibDetection.window)}. Elige una cuenta para comparar las dos.</p>
+    <table><thead><tr><th>Cuenta</th><th>Veces juntas</th><th>Mismos enlaces</th><th>Mismas republicaciones</th></tr></thead><tbody>
       ${shown.map(p => `<tr><td><a href="#" class="comparison-link" data-username="${escapeAttr(p.name)}">@${escapeHtml(p.name)}</a></td><td>${fmt(p.sync)}</td><td>${fmt(p.links)}</td><td>${fmt(p.reposts)}</td></tr>`).join('')}
     </tbody></table>
-    ${x.partners.length > shown.length ? `<p class="hint">${fmt(x.partners.length - shown.length)} more in the report.</p>` : ''}
-    ${also.length ? `<p class="hint">In this group: ${also.join('; ')}.</p>` : ''}
+    ${x.partners.length > shown.length ? `<p class="hint">Hay ${fmt(x.partners.length - shown.length)} más en el informe.</p>` : ''}
+    ${also.length ? `<p class="hint">En este grupo: ${also.join('; ')}.</p>` : ''}
   </div>`;
 }
 
-const TYPES = { hashtag: 'Hashtag', link: 'Link', location: 'Place' };
+const TYPES = { hashtag: 'Hashtag', link: 'Enlace', location: 'Lugar' };
 function fillNodeModal(node) {
   const at = (id) => document.getElementById(id), account = node.type === 'user', [posts, named] = postsOf(node), near = [...(adjacency.get(node.id) || [])], followers = posts.findLast(p => p.data.authorStats?.followerCount)?.data.authorStats.followerCount || node.followers;
   setComparisonState(null);
@@ -216,20 +216,20 @@ function fillNodeModal(node) {
   at('modal-title').textContent = `${account ? '@' : node.type === 'hashtag' ? '#' : ''}${String(node.label || node.id)}`;
 
   const facts = [
-    !account && ['Type', TYPES[node.type] || node.type],
-    ['Posts', fmt(posts.length)],
-    account && ['Followers', followers ? fmt(followers) : 'not in the data'],
-    near.length > 0 && ['Connections', node.degree > near.length ? `${fmt(node.degree)}, to ${plural(near.length, 'other')}` : fmt(near.length)],
-    account && node.verified && ['Verified', 'Yes'],
-    node.type === 'location' && ['Coordinates', `${node.lat?.toFixed(4) || '?'}, ${node.lng?.toFixed(4) || '?'}`]
+    !account && ['Tipo', TYPES[node.type] || node.type],
+    ['Publicaciones', fmt(posts.length)],
+    account && ['Seguidores', followers ? fmt(followers) : 'no figura en los datos'],
+    near.length > 0 && ['Conexiones', node.degree > near.length ? `${fmt(node.degree)}, con ${plural(near.length, 'punto distinto', 'puntos distintos')}` : fmt(near.length)],
+    account && node.verified && ['Verificada', 'Sí'],
+    node.type === 'location' && ['Coordenadas', `${node.lat?.toFixed(4) || '?'}, ${node.lng?.toFixed(4) || '?'}`]
   ].filter(Boolean);
   at('modal-body').innerHTML = `
     <dl class="facts">${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${escapeHtml(v)}</dd></div>`).join('')}</dl>
     ${togetherHTML(node)}
-    <div><h3>${account ? 'Its posts' : 'Posts'} (${fmt(posts.length)})</h3>${postList(posts)}</div>
-    ${named.length ? `<div><h3>Posts that name it (${fmt(named.length)})</h3>${postList(named)}</div>` : ''}
-    ${near.length ? `<div><h3>Connected to (${fmt(near.length)})</h3><p class="near">${near.slice(0, 30).map(id => `<code>${escapeHtml(idToNode.get(id)?.label || id)}</code>`).join(' ')}${near.length > 30 ? ` and ${fmt(near.length - 30)} more` : ''}</p></div>` : ''}
-    ${node.together ? '<p class="note">Look for an ordinary reason first. One newsroom with several accounts, an app that posts to all of them, fans, the volunteers of a campaign, or people who repeat a joke or a headline act together too.</p>' : ''}`;
+    <div><h3>${account ? 'Sus publicaciones' : 'Publicaciones'} (${fmt(posts.length)})</h3>${postList(posts)}</div>
+    ${named.length ? `<div><h3>Publicaciones que la mencionan (${fmt(named.length)})</h3>${postList(named)}</div>` : ''}
+    ${near.length ? `<div><h3>Conectado con (${fmt(near.length)})</h3><p class="near">${near.slice(0, 30).map(id => `<code>${escapeHtml(idToNode.get(id)?.label || id)}</code>`).join(' ')}${near.length > 30 ? ` y ${fmt(near.length - 30)} más` : ''}</p></div>` : ''}
+    ${node.together ? '<p class="note">Busca primero una explicación corriente. Una redacción con varias cuentas, una aplicación que publica en todas, los fans, los voluntarios de una campaña o la gente que repite una broma o un titular también actúan juntos.</p>' : ''}`;
   at('modal-body').querySelectorAll('.comparison-link').forEach(a => a.addEventListener('click', (e) => { e.preventDefault(); openComparisonView(node, a.dataset.username); }));
   at('modal-content-wrapper').scrollTop = 0;
   at('node-modal').style.display = 'flex';
@@ -239,23 +239,23 @@ export function showNodeInfo(node) {
   const nodeDetails = document.getElementById('node-details');
   const nodeInfo = document.getElementById('node-info');
 
-  let html = `<div class="info-row"><span class="info-label">Name:</span> <span class="info-value">${escapeHtml(node.label)}</span></div>`;
-  html += `<div class="info-row"><span class="info-label">Type:</span> <span class="info-value">${node.type === 'user' ? 'Account' : TYPES[node.type] || escapeHtml(node.type)}</span></div>`;
-  if (node.degree !== undefined) html += `<div class="info-row"><span class="info-label">Connections:</span> <span class="info-value">${node.degree}</span></div>`;
-  if (node.followers !== undefined) html += `<div class="info-row"><span class="info-label">Followers:</span> <span class="info-value">${(node.followers || 0).toLocaleString()}</span></div>`;
-  if (node.count !== undefined) html += `<div class="info-row"><span class="info-label">Used in:</span> <span class="info-value">${node.count} posts</span></div>`;
+  let html = `<div class="info-row"><span class="info-label">Nombre:</span> <span class="info-value">${escapeHtml(node.label)}</span></div>`;
+  html += `<div class="info-row"><span class="info-label">Tipo:</span> <span class="info-value">${node.type === 'user' ? 'Cuenta' : TYPES[node.type] || escapeHtml(node.type)}</span></div>`;
+  if (node.degree !== undefined) html += `<div class="info-row"><span class="info-label">Conexiones:</span> <span class="info-value">${node.degree}</span></div>`;
+  if (node.followers !== undefined) html += `<div class="info-row"><span class="info-label">Seguidores:</span> <span class="info-value">${(node.followers || 0).toLocaleString()}</span></div>`;
+  if (node.count !== undefined) html += `<div class="info-row"><span class="info-label">Usado en:</span> <span class="info-value">${plural(node.count, 'publicación', 'publicaciones')}</span></div>`;
   if (node.suspicious) {
     const x = node.together;
-    html += `<div class="info-row"><span class="info-label">Acts together with:</span> <span class="info-value">${plural(x.partners.length, 'account')}</span></div>`;
-    html += `<div class="info-row"><span class="info-label">Most with one account:</span> <span class="info-value">${countsText(x)}</span></div>`;
+    html += `<div class="info-row"><span class="info-label">Actúa junto con:</span> <span class="info-value">${plural(x.partners.length, 'cuenta')}</span></div>`;
+    html += `<div class="info-row"><span class="info-label">Máximo con una cuenta:</span> <span class="info-value">${countsText(x)}</span></div>`;
   }
   if (communities && communities.communities.has(node.id)) {
     const cid = communities.communities.get(node.id);
     const isNoise = cid === communities.noiseClusterId;
-    const clusterLabel = isNoise ? 'Noise' : `#${cid}`;
-    html += `<div class="info-row"><span class="info-label">Community:</span> <span class="info-value">${clusterLabel}</span></div>`;
+    const clusterLabel = isNoise ? 'Ruido' : `#${cid}`;
+    html += `<div class="info-row"><span class="info-label">Comunidad:</span> <span class="info-value">${clusterLabel}</span></div>`;
   }
-  if (node.verified) html += `<div class="info-row" style="color:#2563eb; font-weight: 600;">✓ Verified</div>`;
+  if (node.verified) html += `<div class="info-row" style="color:#2563eb; font-weight: 600;">✓ Verificada</div>`;
   if (nodeDetails) nodeDetails.innerHTML = html;
   if (nodeInfo) nodeInfo.style.display = 'block';
 }
@@ -281,12 +281,12 @@ export function displayMetrics(metrics) {
   }
 
   const items = [
-    { label: 'Nodes', value: metrics.nodes ?? 0 },
-    { label: 'Edges', value: metrics.edges ?? 0 },
-    { label: 'Density', value: typeof metrics.density === 'number' ? metrics.density.toFixed(4) : '0' },
-    { label: 'Avg Degree', value: typeof metrics.avgDegree === 'number' ? metrics.avgDegree.toFixed(2) : '0' },
-    { label: 'Max Degree', value: metrics.maxDegree ?? 0 },
-    { label: 'Avg Clustering', value: typeof metrics.avgClustering === 'number' ? metrics.avgClustering.toFixed(3) : '0' }
+    { label: 'Nodos', value: metrics.nodes ?? 0 },
+    { label: 'Aristas', value: metrics.edges ?? 0 },
+    { label: 'Densidad', value: typeof metrics.density === 'number' ? metrics.density.toFixed(4) : '0' },
+    { label: 'Grado medio', value: typeof metrics.avgDegree === 'number' ? metrics.avgDegree.toFixed(2) : '0' },
+    { label: 'Grado máximo', value: metrics.maxDegree ?? 0 },
+    { label: 'Agrupamiento medio', value: typeof metrics.avgClustering === 'number' ? metrics.avgClustering.toFixed(3) : '0' }
   ];
 
   // Add modularity if communities are detected
@@ -294,7 +294,7 @@ export function displayMetrics(metrics) {
     const modularityValue = communities.modularity.toFixed(3);
     const modularityClass = communities.modularity > 0.3 ? 'good-modularity' : '';
     items.push({
-      label: 'Modularity',
+      label: 'Modularidad',
       value: modularityValue,
       className: modularityClass
     });

@@ -1,120 +1,122 @@
 # B-RAG
 
-B-RAG searches your own documents inside the browser. You add PDF, DOCX, TXT, Markdown or HTML files, and then:
+B-RAG busca en tus propios documentos sin salir del navegador. Añades archivos PDF, DOCX, TXT, Markdown o HTML, y después:
 
-- **Ask a question** finds the passages that match it, in any of about 100 languages. If you want, a small language model writes an answer from those passages, citing each one.
-- **Find every mention** lists and counts every place where a word, name or number appears, per document.
+- **Hacer una pregunta** encuentra los pasajes que le corresponden, en cualquiera de unos 100 idiomas. Si quieres, un pequeño modelo de lenguaje redacta una respuesta a partir de esos pasajes y cita cada uno.
+- **Buscar cada mención** enumera y cuenta cada lugar donde aparece una palabra, un nombre o un número, documento por documento.
 
-## The example
+## El ejemplo
 
-In 1942 the United States took some 120,000 people of Japanese ancestry from their homes and held them in camps. The example searches six official papers about it. “Learn it step by step” leads through everything in the tool itself: adding the papers, checking how they were read, asking in one's own words and in another language, reading a passage in its document, finding every mention of a name in all its spellings, leaving a document out, what to do when nothing is found, and what a written answer is worth. It lives in [`../learn/`](../learn/README.md).
+En 1942, Estados Unidos sacó de sus casas a unas 120.000 personas de ascendencia japonesa y las retuvo en campos. El ejemplo busca en seis documentos oficiales sobre ello. «Apréndelo paso a paso» recorre todo dentro de la propia herramienta: añadir los documentos, revisar cómo se leyeron, preguntar con tus palabras y en otro idioma, leer un pasaje dentro de su documento, encontrar cada mención de un nombre en todas sus grafías, dejar un documento fuera, qué hacer cuando no se encuentra nada y cuánto vale una respuesta redactada. Está en [`../learn/`](../learn/README.md).
 
-| File in `samples/` | What it is | Printed original |
+| Archivo en `samples/` | Qué es | Original impreso |
 |---|---|---|
-| `1942-executive-order-9066.txt` | Order of President Roosevelt, 19 February 1942, whole | [National Archives](https://www.archives.gov/milestone-documents/executive-order-9066), 7 Fed. Reg. 1407 |
-| `1944-korematsu-v-united-states.txt` | Judgment of the Supreme Court, 18 December 1944, all five opinions, without footnotes | [Library of Congress](https://www.loc.gov/item/usrep323214/), 323 U.S. 214 |
-| `1949-acheson-v-murakami.txt` | Judgment of a Court of Appeals, 26 August 1949, parts A and B of the opinion, without footnotes | 176 F.2d 953, text from the [Caselaw Access Project](https://static.case.law/f2d/176/cases/0953-01.json) |
-| `1976-proclamation-4417.txt` | Proclamation of President Ford, “An American Promise”, 19 February 1976, whole | [American Presidency Project](https://www.presidency.ucsb.edu/documents/proclamation-4417-american-promise) |
-| `1988-civil-liberties-act.txt` | Public Law 100-383, sections 1 and 2 and title I, as they stand in the United States Code, title 50, sections 4201, 4202 and 4211 to 4220 | [Cornell Law School](https://www.law.cornell.edu/uscode/text/50/4211), 102 Stat. 903 |
-| `2022-day-of-remembrance.txt` | Proclamation 10341 of President Biden, 18 February 2022, whole | [Federal Register](https://www.govinfo.gov/content/pkg/FR-2022-02-24/pdf/2022-04103.pdf), 87 FR 10677 |
+| `1942-executive-order-9066.txt` | Orden del presidente Roosevelt, 19 de febrero de 1942, completa | [National Archives](https://www.archives.gov/milestone-documents/executive-order-9066), 7 Fed. Reg. 1407 |
+| `1944-korematsu-v-united-states.txt` | Sentencia de la Corte Suprema, 18 de diciembre de 1944, las cinco opiniones, sin notas al pie | [Library of Congress](https://www.loc.gov/item/usrep323214/), 323 U.S. 214 |
+| `1949-acheson-v-murakami.txt` | Sentencia de un tribunal de apelaciones, 26 de agosto de 1949, partes A y B de la opinión, sin notas al pie | 176 F.2d 953, texto del [Caselaw Access Project](https://static.case.law/f2d/176/cases/0953-01.json) |
+| `1976-proclamation-4417.txt` | Proclamación del presidente Ford, “An American Promise”, 19 de febrero de 1976, completa | [American Presidency Project](https://www.presidency.ucsb.edu/documents/proclamation-4417-american-promise) |
+| `1988-civil-liberties-act.txt` | Ley pública 100-383, secciones 1 y 2 y título I, tal como figuran en el United States Code, título 50, secciones 4201, 4202 y 4211 a 4220 | [Cornell Law School](https://www.law.cornell.edu/uscode/text/50/4211), 102 Stat. 903 |
+| `2022-day-of-remembrance.txt` | Proclamación 10341 del presidente Biden, 18 de febrero de 2022, completa | [Federal Register](https://www.govinfo.gov/content/pkg/FR-2022-02-24/pdf/2022-04103.pdf), 87 FR 10677 |
 
-**Licence.** Works of the United States government are in the public domain. The Caselaw Access Project gives its texts of the two judgments free under CC0.
+Los textos de ejemplo están en inglés, tal como se publicaron.
 
-**How exact the texts are.** They are transcripts and machine readings, taken from public collections and not from the printed pages. The order was compared in five copies, the proclamation of 1976 in two, and the judgment of 1944 word by word with a second reading, which led to about 35 corrections. The judgment of 1949 exists here in one reading only. A fraction that could not be read stands in it as “1[?] square miles”. For a quotation the printed original counts.
+**Licencia.** Las obras del Gobierno de Estados Unidos son de dominio público. El Caselaw Access Project ofrece sus textos de las dos sentencias libremente bajo CC0.
 
-**What comes out.** “What did prisoners earn in a month?” finds “the prison wage of $12 a month to the unskilled and $16 to those skilled”, in which the word “earn” does not appear. “DeWitt” is found 12 times in one paper, with “De Witt” 15 times in two. The papers give four numbers for the people who were taken away: 112,000 (1944), 110,000 (1949), over one hundred thousand (1976) and some 120,000 (2022). The tool can't tell which one is right. Asked how many people were removed, the answer model wrote one sentence, nearly word for word from the proclamation of 1976. It left out the number of 2022, which was in a passage it had been given.
+**Qué tan exactos son los textos.** Son transcripciones y lecturas automáticas, tomadas de colecciones públicas y no de las páginas impresas. La orden se comparó en cinco copias, la proclamación de 1976 en dos y la sentencia de 1944 palabra por palabra con una segunda lectura, lo que dio lugar a unas 35 correcciones. La sentencia de 1949 existe aquí en una sola lectura. Una fracción que no se pudo leer figura en ella como “1[?] square miles”. Para citar, vale el original impreso.
 
-**What comes with it.** The search model is a download of 165 MB and the answer model of 1.8 GB. So that nobody needs them for the example, `samples/papers.json` holds what the two models made of these texts and questions. `tests/record.cjs` makes it by running the tool itself; nothing in it is edited, and the page says so where it shows the answer. The page uses it only with `?learn` and only for exactly the same text. Any other text or question goes to the models as usual. The example has a library of its own (`lmp_rag_learn`) and does not touch yours.
+**Qué sale.** “What did prisoners earn in a month?” encuentra “the prison wage of $12 a month to the unskilled and $16 to those skilled”, donde la palabra “earn” no aparece. “DeWitt” aparece 12 veces en un documento; con “De Witt”, 15 veces en dos. Los documentos dan cuatro cifras de las personas expulsadas: 112.000 (1944), 110.000 (1949), más de cien mil (1976) y unas 120.000 (2022). La herramienta no puede decir cuál es la correcta. Cuando se le preguntó cuántas personas fueron expulsadas, el modelo de respuesta escribió una sola oración, casi palabra por palabra de la proclamación de 1976. Omitió la cifra de 2022, que estaba en un pasaje que había recibido.
 
-The second example on the start page, a field report about a flooded district, is invented.
+**Lo que trae consigo.** El modelo de búsqueda es una descarga de 165 MB y el de respuesta, de 1,8 GB. Para que nadie los necesite para el ejemplo, `samples/papers.json` guarda lo que los dos modelos hicieron con estos textos y preguntas. `tests/record.cjs` lo genera ejecutando la propia herramienta; nada en él está editado, y la página lo indica donde muestra la respuesta. La página solo lo usa con `?learn` y solo para exactamente el mismo texto. Cualquier otro texto o pregunta pasa por los modelos como siempre. El ejemplo tiene su propia biblioteca (`lmp_rag_learn`) y no toca la tuya.
 
-## How documents are prepared
+El segundo ejemplo de la página de inicio, un informe de campo sobre un distrito inundado, es inventado.
 
-`prep.js` holds this step, and `node --test tests/core.test.mjs` checks it.
+## Cómo se preparan los documentos
 
-- **PDF.** Lines are rebuilt from pdf.js text positions. Running headers, footers and page numbers that repeat across pages are dropped, including the date, title and URL a browser prints on saved web pages. Words hyphenated across a line break are rejoined, and paragraphs come from the vertical gaps between lines. Lines set in a larger font become section headings, and a paragraph can continue across a page break.
-- **Word, HTML, text and Markdown.** Paragraphs, headings, list items and table cells are kept apart instead of being run together. Short unpunctuated lines that open a paragraph count as headings.
-- **Tables.** Each row is kept whole, and the names of the columns go with every passage that holds rows of that table. This works for Word, HTML and Markdown, not for PDF.
-- **Passages.** Passages are about 1,000 characters by default. They end on sentence boundaries (`Intl.Segmenter`, so this works in any language), start afresh at each heading and repeat the last sentence or two of the previous passage.
-- **What gets embedded.** Each passage is embedded with its document name, section heading and column names in front, so a passage that never names its subject can still be found.
-- **Duplicates.** A file whose contents are already in the library is skipped.
+`prep.js` contiene este paso, y `node --test tests/core.test.mjs` lo comprueba.
 
-## How passages are found
+- **PDF.** Las líneas se reconstruyen a partir de las posiciones del texto de pdf.js. Se eliminan los encabezados, pies y números de página que se repiten entre páginas, incluidas la fecha, el título y la URL que un navegador imprime en las páginas web guardadas. Las palabras cortadas con guion al final de línea se vuelven a unir, y los párrafos salen de los espacios verticales entre líneas. Las líneas con una letra más grande se convierten en títulos de sección, y un párrafo puede continuar tras un salto de página.
+- **Word, HTML, texto y Markdown.** Los párrafos, títulos, elementos de lista y celdas de tabla se mantienen separados en lugar de juntarse. Las líneas cortas sin puntuación que abren un párrafo cuentan como títulos.
+- **Tablas.** Cada fila se mantiene entera, y los nombres de las columnas acompañan a cada pasaje que contiene filas de esa tabla. Funciona con Word, HTML y Markdown, no con PDF.
+- **Pasajes.** Los pasajes tienen por defecto unos 1.000 caracteres. Terminan en límites de oración (`Intl.Segmenter`, así que funciona en cualquier idioma), empiezan de nuevo en cada título y repiten la última oración o dos del pasaje anterior.
+- **Qué se vectoriza.** Cada pasaje se vectoriza con el nombre del documento, el título de la sección y los nombres de columna por delante, para que se pueda encontrar un pasaje que nunca nombra su tema.
+- **Duplicados.** Se omite un archivo cuyo contenido ya está en la biblioteca.
 
-Each question is scored against every passage in two ways: embedding similarity and BM25 keyword matching. The two rankings are merged by reciprocal rank fusion. Keyword matching catches exact names, numbers, plates and case codes, which small embedding models often blur.
+## Cómo se encuentran los pasajes
 
-A passage is shown and given to the model only if it passes a relevance test. Either its similarity reaches the threshold (0.40, adjustable under More options), or it contains most of the question's distinctive words, weighted by how rare they are in the library. Words found in more than half the passages don't count as distinctive, words found in none count as missing, and a question needs at least two distinctive words for this second route. If no passage passes, the tool says so, shows the closest ones, and does not ask the model.
+Cada pregunta se puntúa frente a cada pasaje de dos maneras: similitud de vectores y coincidencia de palabras clave (BM25). Las dos clasificaciones se combinan por fusión de rangos recíprocos. La coincidencia de palabras clave capta nombres, números, matrículas y códigos de caso exactos, que los modelos pequeños suelen difuminar.
 
-The model also gets up to 300 characters of the text around each passage. You can leave documents out of the search under Library.
+Un pasaje solo se muestra y se entrega al modelo si supera una prueba de relevancia: o su similitud alcanza el umbral (0,40, ajustable en Más opciones), o contiene la mayoría de las palabras distintivas de la pregunta, ponderadas según lo poco comunes que sean en la biblioteca. Las palabras presentes en más de la mitad de los pasajes no cuentan como distintivas, las que no aparecen en ninguno cuentan como ausentes, y una pregunta necesita al menos dos palabras distintivas para esta segunda vía. Si ningún pasaje la supera, la herramienta lo dice, muestra los más cercanos y no consulta al modelo.
 
-Libraries made with the earlier search model are converted from the text already stored, the first time you search. Files that are deleted and added again also get exact counts and column names.
+El modelo recibe además hasta 300 caracteres del texto que rodea cada pasaje. Puedes dejar documentos fuera de la búsqueda en Biblioteca.
 
-### How well it finds them
+Las bibliotecas creadas con el modelo de búsqueda anterior se convierten a partir del texto ya guardado, la primera vez que buscas. Los archivos que se borran y se vuelven a añadir obtienen además recuentos exactos y nombres de columna.
 
-`tests/quality.mjs` asks 80 public questions (XQuAD, 240 short encyclopedia passages) in each of four settings, through the same code as the page. Measured on 27 December 2026:
+### Qué tan bien los encuentra
 
-| Questions, passages | Right passage among those given to the model | Questions about another subject that still got passages |
+`tests/quality.mjs` hace 80 preguntas públicas (XQuAD, 240 pasajes cortos de enciclopedia) en cada una de cuatro configuraciones, con el mismo código que la página. Medido el 27 de diciembre de 2026:
+
+| Preguntas, pasajes | Pasaje correcto entre los entregados al modelo | Preguntas sobre otro tema que aun así obtuvieron pasajes |
 |---|---|---|
-| English, English | 79 of 80 (before: 79) | 4 of 80 (before: 17) |
-| Spanish, Spanish | 80 (80) | 8 (62) |
-| Arabic, Arabic | 77 (78) | 4 (52) |
-| English, Arabic | 62 (12) | 4 (0) |
+| inglés, inglés | 79 de 80 (antes: 79) | 4 de 80 (antes: 17) |
+| español, español | 80 (80) | 8 (62) |
+| árabe, árabe | 77 (78) | 4 (52) |
+| inglés, árabe | 62 (12) | 4 (0) |
 
-"Before" is multilingual-e5-small with a threshold of 0.80. In the last setting the right passage is among the five most similar for 78 of 80 questions, so lowering the threshold helps when you ask in another language than the documents.
+«Antes» es multilingual-e5-small con un umbral de 0,80. En la última configuración, el pasaje correcto está entre los cinco más similares en 78 de 80 preguntas, así que bajar el umbral ayuda cuando preguntas en un idioma distinto al de los documentos.
 
-Real files are messier than this test. Of 32 questions about the six papers of the example, in everyday words, 16 brought the right passage. For 14 nothing counted as relevant, but in 12 of these the right passage was among the closest, which the page then shows. Of 16 questions about other subjects, none got passages.
+Los archivos reales son más desordenados que esta prueba. De 32 preguntas sobre los seis documentos del ejemplo, en palabras corrientes, 16 trajeron el pasaje correcto. En 14 nada contó como relevante, pero en 12 de ellas el pasaje correcto estaba entre los más cercanos, que la página muestra entonces. De 16 preguntas sobre otros temas, ninguna obtuvo pasajes.
 
-## How answers are checked
+## Cómo se comprueban las respuestas
 
-`check.js` compares each sentence of an answer with the passages it cites: numbers, names (words with a capital inside a sentence) and quotes. It lists what is not there, sentences that cite nothing, and citations of passages the model never got. It compares words only. It cannot tell whether a sentence means what its passage says, whether the answer is complete, or whether the document is right. Names are not compared when the passage is in another script, and not in text where most words have capitals, such as German.
+`check.js` compara cada oración de una respuesta con los pasajes que cita: números, nombres (palabras con mayúscula dentro de una oración) y citas textuales. Enumera lo que no está, las oraciones que no citan nada y las citas de pasajes que el modelo nunca recibió. Solo compara palabras. No puede saber si una oración significa lo mismo que su pasaje, si la respuesta está completa ni si el documento tiene razón. Los nombres no se comparan cuando el pasaje está en otro sistema de escritura, ni en textos donde la mayoría de las palabras llevan mayúscula, como en alemán.
 
-## How mentions are counted
+## Cómo se cuentan las menciones
 
-Capitals, accents, hyphens and other punctuation make no difference. Sentences repeated between passages count once, and headings count too. Repeated page headers and footers, page numbers and scanned pages are not part of the text, so they are not counted. Spellings must be given: it finds the words you write, not other names for the same person.
+Las mayúsculas, las tildes, los guiones y demás puntuación no importan. Las oraciones repetidas entre pasajes cuentan una vez, y los títulos también cuentan. Los encabezados y pies de página repetidos, los números de página y las páginas escaneadas no forman parte del texto, así que no se cuentan. Hay que indicar las grafías: encuentra las palabras que escribes, no otros nombres de la misma persona.
 
-## What happens to your files
+## Qué pasa con tus archivos
 
-Files are read in the browser and never uploaded. Passages and their embeddings are stored in this browser's IndexedDB (database `lmp_rag_db`), unencrypted, until you choose "Delete all local data" on the Check screen. The page contacts two servers: jsDelivr, for the code libraries, and Hugging Face, for the model files. The browser caches both after the first download.
+Los archivos se leen en el navegador y nunca se suben. Los pasajes y sus vectores se guardan en la base IndexedDB de este navegador (`lmp_rag_db`), sin cifrar, hasta que elijas «Borrar todos los datos locales» en la pantalla Revisar. La página contacta con dos servidores: jsDelivr, para las bibliotecas de código, y Hugging Face, para los archivos de los modelos. El navegador guarda ambos en caché tras la primera descarga.
 
-## Models
+## Modelos
 
-| Role | Model | Licence | Download | Revision |
+| Función | Modelo | Licencia | Descarga | Revisión |
 |---|---|---|---|---|
-| Search | `hotchpotch/bekko-embedding-v1-a8m`, about 100 languages | MIT | 130 MB, and 34 MB for its word list | `c721113` |
-| Answers (default) | `onnx-community/granite-4.0-1b-ONNX-web` (IBM Granite 4.0 1B instruct, 12 languages) | Apache 2.0 | 1.78 GB (q4, on WebGPU or WASM) | `d65b1a4` |
-| Answers (optional) | Chrome's built-in model (Gemini Nano) through the Prompt API | Chrome's terms | Managed by Chrome | Not visible to the page |
+| Búsqueda | `hotchpotch/bekko-embedding-v1-a8m`, unos 100 idiomas | MIT | 130 MB, más 34 MB de su lista de palabras | `c721113` |
+| Respuestas (por defecto) | `onnx-community/granite-4.0-1b-ONNX-web` (IBM Granite 4.0 1B instruct, 12 idiomas) | Apache 2.0 | 1,78 GB (q4, en WebGPU o WASM) | `d65b1a4` |
+| Respuestas (opcional) | Modelo integrado de Chrome (Gemini Nano) a través de la Prompt API | Condiciones de Chrome | Lo gestiona Chrome | No visible para la página |
 
-Libraries: transformers.js 4.3.2, pdf.js 4.10.38 and mammoth 1.8.0, all from jsDelivr with exact versions. Model revisions are pinned in `app.js`.
+Bibliotecas: transformers.js 4.3.2, pdf.js 4.10.38 y mammoth 1.8.0, todas desde jsDelivr con versiones exactas. Las revisiones de los modelos están fijadas en `app.js`.
 
-The q4f16 file of this revision is smaller (1.25 GB) but produces only exclamation marks on WebGPU, so the tool uses q4.
+El archivo q4f16 de esta revisión es más pequeño (1,25 GB), pero en WebGPU solo produce signos de exclamación, así que la herramienta usa q4.
 
-Chrome's built-in model is offered only when `LanguageModel` reports it as available, and only as a faster alternative. The page cannot tell which version of the model Chrome runs, and every answer says which model wrote it.
+El modelo integrado de Chrome solo se ofrece cuando `LanguageModel` lo declara disponible, y solo como alternativa más rápida. La página no puede saber qué versión del modelo ejecuta Chrome, y cada respuesta dice qué modelo la escribió.
 
-## Limits
+## Límites
 
-- Small models can be wrong even when they cite a source. Open each cited passage before relying on it.
-- Scanned PDFs have no text layer. Their pages are reported on the Check screen; run OCR first. Tables in PDF files lose their column names.
-- Every search scans every passage, and the whole library is held in memory. That is fine for some thousands of passages and slow beyond about 20,000.
-- An answer rests on a few passages, so it can leave things out. Use Find every mention to count or list.
-- Without WebGPU, Granite runs on the processor through WASM and takes much longer to answer.
+- Los modelos pequeños pueden equivocarse aun citando una fuente. Abre cada pasaje citado antes de fiarte de él.
+- Los PDF escaneados no tienen capa de texto. Sus páginas se señalan en la pantalla Revisar; haz OCR antes. Las tablas de los PDF pierden los nombres de columna.
+- Cada búsqueda recorre todos los pasajes y toda la biblioteca está en memoria. Va bien con algunos miles de pasajes y se vuelve lento a partir de unos 20.000.
+- Una respuesta se apoya en unos pocos pasajes, así que puede dejar cosas fuera. Usa Buscar cada mención para contar o enumerar.
+- Sin WebGPU, Granite se ejecuta en el procesador mediante WASM y tarda mucho más en responder.
 
-## Run locally
+## Ejecutarlo en local
 
-Serve the repository root, because the page loads `../shared/toolkit.css`:
+Sirve la raíz del repositorio, porque la página carga `../shared/toolkit.css`:
 
 ```bash
 cd "apps production v1"
 python3 -m http.server 8000
-# open http://localhost:8000/b-rag/
+# abre http://localhost:8000/b-rag/
 ```
 
-## With the rest of the kit
+## Con el resto del kit
 
-Every search of a visit can be downloaded with its passages, its answer and what the check found. The list is kept in memory only. The passages, with their pages, can be saved to the kit's [case file](../case/README.md). Scanned PDFs need the [Text Reader](../ocr/README.md) first.
+Cada búsqueda de una visita se puede descargar con sus pasajes, su respuesta y lo que halló la comprobación. La lista solo se guarda en memoria. Los pasajes, con sus páginas, se pueden guardar en el [expediente](../case/README.md) del kit. Los PDF escaneados necesitan antes el [Lector de texto](../ocr/README.md).
 
-## Tests
+## Pruebas
 
-    node --test tests/core.test.mjs      # reading, searching, counting, checking
-    node tests/b-rag.e2e.cjs             # in a real browser; see the top of the file
-    node tests/quality.mjs               # the table above; see the top of the file
-    node tests/record.cjs                # makes samples/papers.json for the example; see the top of the file
+    node --test tests/core.test.mjs      # lectura, búsqueda, recuento, comprobación
+    node tests/b-rag.e2e.cjs             # en un navegador real; ver el inicio del archivo
+    node tests/quality.mjs               # la tabla de arriba; ver el inicio del archivo
+    node tests/record.cjs                # genera samples/papers.json para el ejemplo; ver el inicio del archivo

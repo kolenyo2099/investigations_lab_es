@@ -7,7 +7,7 @@ import { cibDetection, idToNode, rawData } from './state.js';
 import { normalizeUserIdentifier } from './post-utils.js';
 import { accountIndex, countsText, fmtWindow } from './evidence.js';
 
-export const VERDICTS = { coordinated: 'Looks coordinated', unsure: 'Cannot tell', ruledout: 'Ruled out' };
+export const VERDICTS = { coordinated: 'Parece coordinada', unsure: 'No se puede saber', ruledout: 'Descartada' };
 const verdicts = new Map(); // account -> { v, note, at }
 let current = null, unsaved = false;
 
@@ -25,20 +25,20 @@ export function renderVerdict(node, body) {
   const el = (tag, props, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
   const had = verdictFor(node.id), box = el('fieldset', { className: 'verdict' });
   box.style.cssText = 'border:1px solid var(--line-2);border-radius:3px;margin:14px 0 0;padding:10px 12px;display:grid;gap:8px';
-  const note = el('textarea', { rows: 2, maxLength: 1000, value: had?.note || '', placeholder: 'What you read, and what convinced you' });
+  const note = el('textarea', { rows: 2, maxLength: 1000, value: had?.note || '', placeholder: 'Qué leíste y qué te convenció' });
   note.style.cssText = 'width:100%;font:14px/1.45 var(--sans);border:1px solid var(--line-2);border-radius:3px;padding:6px 8px';
-  note.setAttribute('aria-label', 'Why');
+  note.setAttribute('aria-label', 'Por qué');
   const radios = Object.entries(VERDICTS).map(([k, label]) => el('input', { type: 'radio', name: 'verdict', value: k, checked: had?.v === k, ariaLabel: label }));
   const store = () => {
     const v = radios.find(r => r.checked)?.value;
     if (v) { verdicts.set(normalizeUserIdentifier(node.id), { v, note: note.value.trim(), at: new Date().toISOString() }); unsaved = true; }
   };
   radios.forEach(r => r.addEventListener('change', store)); note.addEventListener('input', store);
-  const clear = el('button', { type: 'button', className: 'btn sm', textContent: 'Clear', onclick: () => { verdicts.delete(normalizeUserIdentifier(node.id)); radios.forEach(r => { r.checked = false; }); note.value = ''; unsaved = true; } });
-  const save = el('button', { type: 'button', className: 'btn sm', textContent: 'Save to case' }); save.dataset.kitSave = '';
+  const clear = el('button', { type: 'button', className: 'btn sm', textContent: 'Borrar', onclick: () => { verdicts.delete(normalizeUserIdentifier(node.id)); radios.forEach(r => { r.checked = false; }); note.value = ''; unsaved = true; } });
+  const save = el('button', { type: 'button', className: 'btn sm', textContent: 'Guardar en el caso' }); save.dataset.kitSave = '';
   const row = el('div', {}, ...radios.map((r, i) => { const l = el('label', { className: 'chk' }, r, ` ${Object.values(VERDICTS)[i]}`); l.style.marginRight = '14px'; return l; }));
   const foot = el('div', {}, clear, ' ', save);
-  box.append(el('legend', { textContent: 'Your verdict, after reading the posts' }), row, note, foot);
+  box.append(el('legend', { textContent: 'Tu veredicto, tras leer las publicaciones' }), row, note, foot);
   body.append(box);
 }
 
@@ -56,9 +56,9 @@ window.kitCase = {
       const posts = rawData.filter(p => p?.data?.author && [p.data.author.id, p.data.author.uniqueId].map(normalizeUserIdentifier).includes(normalizeUserIdentifier(id)));
       const out = v?.v === 'ruledout' && v.note;
       return {
-        key: `surfer:${normalizeUserIdentifier(id)}`, title: `Account @${String(name).replace(/^@/, '')}${v ? `: ${VERDICTS[v.v].toLowerCase()}` : ''}`, kind: 'account',
-        text: [v?.note?.replace(/([^.!?…])$/, '$1.'), x && `In a group of ${cibDetection.groups[x.group].users.length} accounts. Closest to @${x.partners[0].name}: ${countsText(x.partners[0])}, within ${fmtWindow(cibDetection.window)} of each other.`, `${posts.length} posts in the data.`, planted && 'The data included planted test accounts.', 'Counts are a reason to look, not proof of coordination.'].filter(Boolean).join(' '),
-        source: dataFile ? { file: dataFile } : { name: 'Social media data opened in Surfer' }, made: { by: 'Surfer' }, status: out ? 'dismissed' : 'lead', how: out ? v.note : '', pick: open.length > 0 || !!v
+        key: `surfer:${normalizeUserIdentifier(id)}`, title: `Cuenta @${String(name).replace(/^@/, '')}${v ? `: ${VERDICTS[v.v].toLowerCase()}` : ''}`, kind: 'account',
+        text: [v?.note?.replace(/([^.!?…])$/, '$1.'), x && `En un grupo de ${cibDetection.groups[x.group].users.length} cuentas. La más cercana es @${x.partners[0].name}: ${countsText(x.partners[0])}, en un margen de ${fmtWindow(cibDetection.window)} entre sí.`, `Publicaciones en los datos: ${posts.length}.`, planted && 'Los datos incluían cuentas de prueba sembradas.', 'Los recuentos son un motivo para mirar, no una prueba de coordinación.'].filter(Boolean).join(' '),
+        source: dataFile ? { file: dataFile } : { name: 'Datos de redes sociales abiertos en Surfer' }, made: { by: 'Surfer' }, status: out ? 'dismissed' : 'lead', how: out ? v.note : '', pick: open.length > 0 || !!v
       };
     });
   }

@@ -25,7 +25,7 @@ export function toast(message, { type = 'info', duration } = {}) {
   const host = ensureToastHost();
   const el = document.createElement('div');
   el.className = `toast toast-${type}`;
-  el.innerHTML = `<span class="toast-icon" aria-hidden="true">${TOAST_ICONS[type] || TOAST_ICONS.info}</span><span class="toast-msg"></span><button class="toast-close" aria-label="Dismiss">×</button>`;
+  el.innerHTML = `<span class="toast-icon" aria-hidden="true">${TOAST_ICONS[type] || TOAST_ICONS.info}</span><span class="toast-msg"></span><button class="toast-close" aria-label="Cerrar">×</button>`;
   el.querySelector('.toast-msg').textContent = String(message);
 
   const remove = () => {
@@ -45,9 +45,9 @@ export function toast(message, { type = 'info', duration } = {}) {
  * @returns {Promise<boolean>} resolves true on confirm, false on cancel/escape/backdrop.
  */
 export function confirmDialog(message, {
-  title = 'Please confirm',
-  confirmLabel = 'Confirm',
-  cancelLabel = 'Cancel',
+  title = 'Confirma la acción',
+  confirmLabel = 'Confirmar',
+  cancelLabel = 'Cancelar',
   danger = false,
 } = {}) {
   return new Promise((resolve) => {

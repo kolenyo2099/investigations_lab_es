@@ -25,14 +25,14 @@ export function detectCIB() {
 async function run() {
   const loading = $('loading'), text = $('loading-text'), cancel = $('cancel-cib-btn');
   loading.classList.add('active');
-  text.textContent = 'Starting the check';
+  text.textContent = 'Iniciando la comprobación';
   let worker, onMessage, onCancel, timer;
   try {
     worker = await manager.ensureWorker();
-    saveCheckpoint('CIB Detection', 0, { stage: 'Starting the check' }, { includeData: true });
+    saveCheckpoint('CIB Detection', 0, { stage: 'Iniciando la comprobación' }, { includeData: true });
     const result = await new Promise((resolve, reject) => {
       // A browser can stop a worker in a background tab without saying so.
-      const wait = () => { clearTimeout(timer); timer = setTimeout(() => { manager.markUnhealthy(); reject(new Error('Nothing came back for 15 minutes. Try fewer dates or a shorter time window.')); }, TIMEOUT_MS); };
+      const wait = () => { clearTimeout(timer); timer = setTimeout(() => { manager.markUnhealthy(); reject(new Error('No hubo respuesta durante 15 minutos. Prueba con menos fechas o un margen de tiempo más corto.')); }, TIMEOUT_MS); };
       wait();
       onMessage = ({ data: m }) => {
         wait();
@@ -53,7 +53,7 @@ async function run() {
     showDetection();
   } catch (err) {
     clearCheckpoint().catch(() => {});
-    toast('The check could not finish. ' + err.message, { type: 'error' });
+    toast('La comprobación no pudo terminar. ' + err.message, { type: 'error' });
     throw err;
   } finally {
     clearTimeout(timer);
@@ -106,18 +106,18 @@ function displayCIBResults(det) {
   if (det.groups.length) {
     const group = (g, i) => {
       const names = g.users.map(u => det.names.get(u) || u).map(n => `<button type="button" class="lnk" data-account="${escapeAttr(n)}">@${escapeHtml(n)}</button>`), more = names.length - 12;
-      const facts = [`${plural(g.posts, 'post')} in all`, ...contextLines(g)];
-      const shared = [g.links && plural(g.links, 'shared link'), g.reposts && plural(g.reposts, 'shared repost')].filter(Boolean);
-      return `<li><details${i === 0 ? ' open' : ''}><summary><b>Group ${i + 1}</b>: ${plural(g.users.length, 'account')}, together ${[plural(g.times, 'time'), ...shared].join(', ')}</summary>
-        <p class="names">${names.slice(0, 12).join(' ')}${more > 0 ? ` <span hidden>${names.slice(12).join(' ')}</span> <button type="button" class="lnk more">and ${fmt(more)} more</button>` : ''}</p>
+      const facts = [`${plural(g.posts, 'publicación', 'publicaciones')} en total`, ...contextLines(g)];
+      const shared = [g.links && plural(g.links, 'enlace compartido', 'enlaces compartidos'), g.reposts && plural(g.reposts, 'republicación compartida', 'republicaciones compartidas')].filter(Boolean);
+      return `<li><details${i === 0 ? ' open' : ''}><summary><b>Grupo ${i + 1}</b>: ${plural(g.users.length, 'cuenta')}, juntas ${[plural(g.times, 'vez', 'veces'), ...shared].join(', ')}</summary>
+        <p class="names">${names.slice(0, 12).join(' ')}${more > 0 ? ` <span hidden>${names.slice(12).join(' ')}</span> <button type="button" class="lnk more">y ${fmt(more)} más</button>` : ''}</p>
         <p class="hint">${facts.join('. ')}.</p></details></li>`;
     };
-    html += `<h4 class="eyebrow">Groups</h4><ul class="sig-groups">${det.groups.slice(0, GROUPS_SHOWN).map(group).join('')}</ul>`;
-    if (det.groups.length > GROUPS_SHOWN) html += `<p class="hint">${fmt(det.groups.length - GROUPS_SHOWN)} more in the network and the report.</p>`;
-    html += '<div class="sig-foot"><button type="button" class="btn sm" id="view-coord-network-btn">Show these accounts as a network</button></div>';
+    html += `<h4 class="eyebrow">Grupos</h4><ul class="sig-groups">${det.groups.slice(0, GROUPS_SHOWN).map(group).join('')}</ul>`;
+    if (det.groups.length > GROUPS_SHOWN) html += `<p class="hint">Hay ${fmt(det.groups.length - GROUPS_SHOWN)} más en la red y en el informe.</p>`;
+    html += '<div class="sig-foot"><button type="button" class="btn sm" id="view-coord-network-btn">Ver estas cuentas como red</button></div>';
   }
-  const by = det.rounds ? `Chance is measured by moving every post by up to ${fmtWindow(det.shift)} at random and counting again, ${det.rounds} times.` : '';
-  html += `<p class="hint">Times are counted within ${fmtWindow(det.window)}. ${by}</p>`;
+  const by = det.rounds ? `El azar se mide desplazando al azar cada publicación hasta ${fmtWindow(det.shift)} y volviendo a contar, ${det.rounds} veces.` : '';
+  html += `<p class="hint">Las coincidencias se cuentan en un margen de ${fmtWindow(det.window)}. ${by}</p>`;
 
   $('cib-results').innerHTML = html;
   $('cib-panel').style.display = 'block';
@@ -134,17 +134,17 @@ const SETS_SHOWN = 20, POSTS_SHOWN = 100, TITLE = 140;
 function displaySayings(said) {
   const ask = (label) => `<div><button type="button" class="btn" id="compare-now">${label}</button></div>`;
   let html;
-  if (!said) html = `<p>Surfer has not looked for these yet. A language model can read all the posts in view and find them for you. The first time, your browser has to download it, which is 135 MB. Your posts stay on your device.</p>${ask('Compare all posts by meaning')}`;
-  else if (said.failed) html = `<p>${said.why ? `The posts could not be compared. The browser said: ${escapeHtml(said.why)}` : 'The language model could not be loaded, so the posts were not compared. It comes from huggingface.co and cdn.jsdelivr.net, and an ad blocker, a VPN or a strict network can keep it out. Everything else on this page is complete.'}</p>${ask('Try again')}`;
-  else if (!said.posts) html = '<p>There was nothing to compare, because no post in view has five or more words of its own.</p>';
+  if (!said) html = `<p>Surfer todavía no las ha buscado. Un modelo de lenguaje puede leer todas las publicaciones a la vista y encontrarlas por ti. La primera vez, el navegador tiene que descargarlo: son 135 MB. Tus publicaciones no salen de tu dispositivo.</p>${ask('Comparar por significado')}`;
+  else if (said.failed) html = `<p>${said.why ? `No se pudieron comparar las publicaciones. El navegador respondió: ${escapeHtml(said.why)}` : 'No se pudo cargar el modelo de lenguaje, así que las publicaciones no se compararon. Viene de huggingface.co y cdn.jsdelivr.net, y un bloqueador de anuncios, una VPN o una red restrictiva pueden impedirlo. Todo lo demás de esta página está completo.'}</p>${ask('Reintentar')}`;
+  else if (!said.posts) html = '<p>No había nada que comparar, porque ninguna publicación a la vista tiene cinco o más palabras propias.</p>';
   else {
     const set = (x, k) => {
       const text = filteredData[x.i]?.data?.desc || '', more = x.posts.length - POSTS_SHOWN;
       return `<li><details${k ? '' : ' open'}><summary><b>“<bdi>${escapeHtml(text.slice(0, TITLE))}${text.length > TITLE ? '…' : ''}</bdi>”</b> ${setLine(x)}</summary>
-        <div class="posts">${x.posts.slice(0, POSTS_SHOWN).map(i => renderPostHTML(filteredData[i], true)).join('')}</div>${more > 0 ? `<p class="hint">The first ${POSTS_SHOWN} of ${fmt(x.posts.length)} are shown.</p>` : ''}</details></li>`;
+        <div class="posts">${x.posts.slice(0, POSTS_SHOWN).map(i => renderPostHTML(filteredData[i], true)).join('')}</div>${more > 0 ? `<p class="hint">Se muestran las primeras ${POSTS_SHOWN} de ${fmt(x.posts.length)}.</p>` : ''}</details></li>`;
     };
-    html = `<p>${said.sets.length ? `<b>${plural(said.accounts, 'account')}</b> wrote nearly the same as somebody else, in ${plural(said.sets.length, 'set')} of posts.` : '<b>No two accounts</b> wrote nearly the same.'} Surfer read ${readLine(said)}.${said.sets.length ? ' The language model that compared them makes mistakes, so please read the posts before you rely on them.' : ''}</p>
-      ${said.sets.length ? `<ul class="sig-groups">${said.sets.slice(0, SETS_SHOWN).map(set).join('')}</ul>` : ''}${said.sets.length > SETS_SHOWN ? `<p class="hint">${fmt(said.sets.length - SETS_SHOWN)} more sets are in the report.</p>` : ''}`;
+    html = `<p>${said.sets.length ? `<b>${plural(said.accounts, 'cuenta')}</b> escribieron casi lo mismo que otra, en ${plural(said.sets.length, 'conjunto')} de publicaciones.` : '<b>No hay dos cuentas</b> que hayan escrito casi lo mismo.'} Surfer leyó ${readLine(said)}.${said.sets.length ? ' El modelo de lenguaje que las comparó comete errores, así que lee las publicaciones antes de darlo por bueno.' : ''}</p>
+      ${said.sets.length ? `<ul class="sig-groups">${said.sets.slice(0, SETS_SHOWN).map(set).join('')}</ul>` : ''}${said.sets.length > SETS_SHOWN ? `<p class="hint">Hay ${fmt(said.sets.length - SETS_SHOWN)} conjuntos más en el informe.</p>` : ''}`;
   }
   $('said-results').innerHTML = html;
   $('said-panel').style.display = 'block';

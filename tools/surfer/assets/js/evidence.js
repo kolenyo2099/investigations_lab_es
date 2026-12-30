@@ -4,16 +4,16 @@
  */
 import { METHOD, SIGNALS, momentsOf } from './co-action.js';
 
-export const fmt = (n) => Number(n || 0).toLocaleString('en-US');
+export const fmt = (n) => Number(n || 0).toLocaleString('es');
 export const plural = (n, one, many = one + 's') => `${fmt(n)} ${Number(n) === 1 ? one : many}`;
-export const about = (n) => (n < 0.05 ? 'none' : n < 1 ? 'fewer than 1' : `about ${fmt(Math.round(n))}`);
-export const fmtWindow = (s) => (s % 60 ? plural(s, 'second') : plural(s / 60, 'minute'));
+export const about = (n) => (n < 0.05 ? 'ninguna' : n < 1 ? 'menos de 1' : `unas ${fmt(Math.round(n))}`);
+export const fmtWindow = (s) => (s % 60 ? plural(s, 'segundo') : plural(s / 60, 'minuto'));
 
 /** The signals, in the words used everywhere. */
 export const SIGNAL_INFO = {
-  sync: { name: 'Posted at the same time', unit: 'time', color: '#c8102e' },
-  links: { name: 'Posted the same links', unit: 'link', color: '#0072b2' },
-  reposts: { name: 'Reposted the same posts', unit: 'post', color: '#e69f00' },
+  sync: { name: 'Publicaron al mismo tiempo', unit: ['momento distinto', 'momentos distintos'], color: '#c8102e' },
+  links: { name: 'Publicaron los mismos enlaces', unit: ['enlace distinto', 'enlaces distintos'], color: '#0072b2' },
+  reposts: { name: 'Republicaron lo mismo', unit: ['publicación distinta', 'publicaciones distintas'], color: '#e69f00' },
 };
 
 /** Normalized posts -> the few fields the check uses. */
@@ -106,37 +106,37 @@ export function sameWords(posts, post) {
   return [...told.get(posts).get(own(post)) || []].filter(n => n && n !== name(post));
 }
 
-/** "together 6 times, 2 shared links" */
+/** "juntas 6 veces, 2 enlaces compartidos" */
 export const countsText = (c) => [
-  c.sync && `together ${plural(c.sync, 'time')}`, c.links && plural(c.links, 'shared link'), c.reposts && plural(c.reposts, 'shared repost'),
+  c.sync && `juntas ${plural(c.sync, 'vez', 'veces')}`, c.links && plural(c.links, 'enlace compartido', 'enlaces compartidos'), c.reposts && plural(c.reposts, 'republicación compartida', 'republicaciones compartidas'),
 ].filter(Boolean).join(', ');
 
 /** What else is known about a group. Context only: none of it decides who is in the group. */
 export function contextLines(g) {
   const c = g.context || {}, n = g.users.length, out = [];
-  if (c.created) out.push(`${fmt(c.created)} of ${fmt(c.createdKnown)} accounts with a creation date were created within 24 hours of each other`);
-  if (c.names) out.push(`${fmt(c.names)} of ${fmt(n)} accounts have a username at least 80% the same as another's`);
-  if (c.text) out.push(`${fmt(c.text)} of ${fmt(n)} accounts posted text with wording similar to another's`);
-  if (c.meaning !== undefined) out.push(c.meaning ? `${fmt(c.meaning)} of ${fmt(n)} accounts posted text with nearly the same meaning as another's` : 'No account posted text with nearly the same meaning as another\'s');
-  if (c.bursts) out.push(`${fmt(c.bursts)} of ${fmt(n)} accounts posted 5 or more times within the time window`);
+  if (c.created) out.push(`${fmt(c.created)} de ${fmt(c.createdKnown)} cuentas con fecha de creación se crearon con menos de 24 horas de diferencia`);
+  if (c.names) out.push(`${fmt(c.names)} de ${fmt(n)} cuentas tienen un nombre de usuario igual al de otra en un 80 % o más`);
+  if (c.text) out.push(`${fmt(c.text)} de ${fmt(n)} cuentas publicaron textos con una redacción parecida a la de otra`);
+  if (c.meaning !== undefined) out.push(c.meaning ? `${fmt(c.meaning)} de ${fmt(n)} cuentas publicaron textos con casi el mismo significado que los de otra` : 'Ninguna cuenta publicó textos con casi el mismo significado que los de otra');
+  if (c.bursts) out.push(`${fmt(c.bursts)} de ${fmt(n)} cuentas publicaron 5 veces o más dentro del margen de tiempo`);
   return out;
 }
 
 /** Posts that say nearly the same: what was read, and what is in a set. */
-export const readLine = (s) => `${plural(s.posts, 'post')} for this${s.left ? ` and left out ${fmt(s.left)}, which are reposts or have fewer than five words of their own` : ''}`;
-export const setLine = (x) => `${plural(x.accounts, 'account')}, ${plural(x.posts.length, 'post')} ${x.texts > 1 ? `in ${fmt(x.texts)} wordings` : 'in the same words'}`;
+export const readLine = (s) => `${plural(s.posts, 'publicación', 'publicaciones')} para esto${s.left ? ` y dejó fuera ${fmt(s.left)}, que son republicaciones o tienen menos de cinco palabras propias` : ''}`;
+export const setLine = (x) => `${plural(x.accounts, 'cuenta')}, ${plural(x.posts.length, 'publicación', 'publicaciones')} ${x.texts > 1 ? `con ${fmt(x.texts)} redacciones` : 'con las mismas palabras'}`;
 
 /** Whether any post has a time precise enough to compare. */
 export const canCompare = (det) => det.usable && det.precision.timed > det.precision.dateOnly;
 
 /** One line per signal: what was seen, and what chance would give. */
 export function signalLine(det, s) {
-  const x = det.signals[s], w = fmtWindow(det.window), what = s === 'sync' ? 'separate time' : `different ${SIGNAL_INFO[s].unit}`;
-  if (s !== 'sync' && !det.used[s]) return { value: s === 'links' ? 'no links in this data' : 'no reposts in this data', hint: '', off: true };
-  if (!canCompare(det)) return { value: 'cannot be checked', hint: 'The posts have no usable times.', off: true };
-  if (x.need) return { value: plural(x.accounts, 'account'), hint: `Within ${w} of each other, at least ${plural(x.need, what)}. Chance alone would give ${about(x.chanceAccounts)}.`, off: false };
-  if (x.accounts) return { value: 'no more than chance', hint: `${plural(x.accounts, 'account')} did so at least twice; chance alone would give ${about(x.chanceAccounts)}.`, off: true };
-  return { value: 'none', hint: x.once ? `${plural(x.once, 'account')} did so once, which is not counted.` : '', off: true };
+  const x = det.signals[s], w = fmtWindow(det.window), what = SIGNAL_INFO[s].unit;
+  if (s !== 'sync' && !det.used[s]) return { value: s === 'links' ? 'no hay enlaces en estos datos' : 'no hay republicaciones en estos datos', hint: '', off: true };
+  if (!canCompare(det)) return { value: 'no se puede comprobar', hint: 'Las publicaciones no tienen horas utilizables.', off: true };
+  if (x.need) return { value: plural(x.accounts, 'cuenta'), hint: `En un margen de ${w} entre sí, al menos ${plural(x.need, ...what)}. El azar por sí solo daría ${about(x.chanceAccounts)}.`, off: false };
+  if (x.accounts) return { value: 'no más que por azar', hint: `${plural(x.accounts, 'cuenta')} lo hicieron al menos dos veces; el azar por sí solo daría ${about(x.chanceAccounts)}.`, off: true };
+  return { value: 'ninguna', hint: x.once ? `${plural(x.once, 'cuenta')} lo hicieron una sola vez, lo que no cuenta.` : '', off: true };
 }
 
 export function packDetection(det) {

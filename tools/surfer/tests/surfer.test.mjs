@@ -186,25 +186,25 @@ test('the report and CSV give counts, escape what platforms send, and pass no ju
   const det = await detect(posts); assert.equal(det.groups.length, 1);
   setVerdicts([['2', { v: 'unsure', note: 'Read <b>all</b>' }]]);
   const html = generateInvestigationReport(det, posts, { file: '<i>.csv', platform: 'CSV', duplicates: 2, minEngagement: 0, made: new Date(0) });
-  assert.ok(!/<script|<img|<i>\.csv|javascript:|<b>all/.test(html)); assert.ok(html.includes('Read &lt;b&gt;all&lt;/b&gt;')); assert.ok(html.includes('2 repeated copies'));
-  assert.ok(!/score|risk|suspicious|coordinated|recommend|likely|finding/i.test(html.replace(/<style>[\s\S]*?<\/style>/, '')), 'no judgement words');
+  assert.ok(!/<script|<img|<i>\.csv|javascript:|<b>all/.test(html)); assert.ok(html.includes('Read &lt;b&gt;all&lt;/b&gt;')); assert.ok(html.includes('se omitieron: 2.'));
+  assert.ok(!/puntuaci|riesgo|sospechos|coordinad|recomend|probable|hallazgo/i.test(html.replace(/<style>[\s\S]*?<\/style>/, '')), 'no judgement words');
   assert.ok(!/(src|href)="http/.test(html), 'loads nothing');
   const csv = generateCSVReport(det, posts).trim().split('\r\n');
-  assert.equal(csv.length, 3); assert.ok(csv.some(l => l.includes(`"'${evil}"`))); assert.ok(csv.some(l => l.includes('"Cannot tell"')));
+  assert.equal(csv.length, 3); assert.ok(csv.some(l => l.includes(`"'${evil}"`))); assert.ok(csv.some(l => l.includes('"No se puede saber"')));
   const none = await detect(posts.slice(0, 2)); assert.equal(none.groups.length, 0);
-  assert.ok(generateInvestigationReport(none, posts.slice(0, 2), { file: 'x', made: new Date(0) }).includes('not reached'), 'a report with no groups still opens');
+  assert.ok(generateInvestigationReport(none, posts.slice(0, 2), { file: 'x', made: new Date(0) }).includes('no alcanzado'), 'a report with no groups still opens');
 });
 
 test('posts that say nearly the same: nothing is left unsaid, in the report and in a saved project', async () => {
   const posts = [0, 1, 2].flatMap(k => ['ann', 'bob'].map((u, i) => ({ platform: 'csv', data: { id: `${k}${u}`, createTime: T0 + k * 90000 + i * 9, desc: `The bridge <b>${k}</b> is closed until March, says ${u}`, urls: [], author: { id: u, uniqueId: u } } })));
   const det = await detect(posts), report = () => generateInvestigationReport(det, posts, { file: 'x.csv', made: new Date(0) }); assert.equal(det.said, null);
-  assert.ok(report().includes('was not compared')); assert.ok(!contextLines(det.groups[0]).some(l => /meaning/.test(l)));
-  det.said = { failed: true, why: '' }; assert.ok(report().includes('was not compared'));
-  det.groups[0].context.meaning = 0; assert.ok(contextLines(det.groups[0]).some(l => /^No account posted text with nearly the same meaning/.test(l)));
+  assert.ok(report().includes('No se comparó')); assert.ok(!contextLines(det.groups[0]).some(l => /significado/.test(l)));
+  det.said = { failed: true, why: '' }; assert.ok(report().includes('No se comparó'));
+  det.groups[0].context.meaning = 0; assert.ok(contextLines(det.groups[0]).some(l => /^Ninguna cuenta publicó textos con casi el mismo significado/.test(l)));
   det.said = { posts: 5, left: 1, accounts: 2, sets: [{ i: 1, posts: [0, 1, 3], accounts: 2, texts: 3 }] };
   const kept = unpackDetection(JSON.parse(JSON.stringify(packDetection(det)))); assert.deepEqual(kept.said, det.said);
-  const html = report(), part = html.slice(html.indexOf('<h2>Posts that say nearly the same'), html.indexOf('<h2>How this was counted'));
-  assert.match(part, /<dt>posts read<\/dt><dd>5<\/dd>/); assert.match(part, /The bridge &lt;b&gt;0&lt;\/b&gt; is closed until March, says bob<details><summary>3 posts/); assert.equal(part.match(/@bob/g).length, 2);
-  assert.match(html, /read 5 posts for this and left out 1, which/); assert.ok(!html.includes('was not compared'));
-  assert.ok(!/score|risk|suspicious|coordinated|recommend|likely|finding/i.test(html.replace(/<style>[\s\S]*?<\/style>/, '')), 'no judgement words');
+  const html = report(), part = html.slice(html.indexOf('<h2>Publicaciones que dicen casi lo mismo'), html.indexOf('<h2>Cómo se contó'));
+  assert.match(part, /<dt>publicaciones leídas<\/dt><dd>5<\/dd>/); assert.match(part, /The bridge &lt;b&gt;0&lt;\/b&gt; is closed until March, says bob<details><summary>3 publicaciones/); assert.equal(part.match(/@bob/g).length, 2);
+  assert.match(html, /leyó 5 publicaciones para esto y dejó fuera 1, que/); assert.ok(!html.includes('No se comparó'));
+  assert.ok(!/puntuaci|riesgo|sospechos|coordinad|recomend|probable|hallazgo/i.test(html.replace(/<style>[\s\S]*?<\/style>/, '')), 'no judgement words');
 });

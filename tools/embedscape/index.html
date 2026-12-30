@@ -1,27 +1,27 @@
 <!doctype html>
-<html lang="en">
+<html lang="es">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>EmbedScape | Investigations Lab</title>
 <script src="../shared/kit-context.js" data-tool="embedscape" defer></script>
-  <meta name="description" content="Map texts, photos, sound and video together by what they are about, in the browser. The files never leave the device.">
+  <meta name="description" content="Reúne en un mismo mapa textos, fotos, audio y video según de qué tratan, en el navegador. Los archivos no salen del dispositivo.">
   <link rel="stylesheet" href="../shared/toolkit.css">
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>
-<a class="skip" href="#scr-in">Skip to the main content</a>
+<a class="skip" href="#scr-in">Saltar al contenido principal</a>
 <div class="app">
   <header class="bar">
-    <button class="brand" id="brand" type="button" title="Start again with another collection">
+    <button class="brand" id="brand" type="button" title="Empezar de nuevo con otra colección">
       <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="5" cy="6" r="2" fill="currentColor"/><circle cx="9" cy="4" r="1.6" fill="currentColor"/><circle cx="7" cy="9" r="1.6" fill="currentColor"/><circle cx="14" cy="14" r="2" fill="currentColor"/><circle cx="16" cy="10" r="1.6" fill="currentColor"/><circle cx="11" cy="16" r="1.6" fill="currentColor"/></svg>
       <b>Investigations Lab</b><span>EmbedScape</span>
     </button>
     <div class="hdr-ds"><span class="ds-name" id="dsName"></span></div>
-    <nav class="seg" id="nav" aria-label="Screens" hidden>
-      <button type="button" data-go="in">Bring in</button>
-      <button type="button" data-go="check">Check</button>
-      <button type="button" data-go="work">Map</button>
+    <nav class="seg" id="nav" aria-label="Pantallas" hidden>
+      <button type="button" data-go="in">Cargar</button>
+      <button type="button" data-go="check">Revisar</button>
+      <button type="button" data-go="work">Mapa</button>
     </nav>
     <div class="sp"></div>
     <p class="hint" id="status" role="status" aria-live="polite"></p>
@@ -31,42 +31,42 @@
   <section class="screen wrap" id="scr-in" tabindex="-1">
     <div class="imp">
       <div>
-        <h1>See what belongs together in a mixed pile of material</h1>
-        <p class="lede">Drop in posts, documents, photos, recordings and video. EmbedScape links the items that are about the same thing, across languages and across media, and shows the network. Your files stay on this device.</p>
+        <h1>Descubre qué va junto en un montón de material variado</h1>
+        <p class="lede">Añade publicaciones, documentos, fotos, grabaciones y videos. EmbedScape vincula los elementos que tratan de lo mismo, entre idiomas y entre formatos, y muestra la red. Tus archivos se quedan en este dispositivo.</p>
         <div class="drop" id="drop">
           <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><path d="M8 4h12l6 6v20H8z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M20 4v6h6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M17 26V15m-4.5 4.5L17 15l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
-          <strong>Drop files or a folder here, of any mix</strong>
-          <span class="muted">or</span>
-          <button class="btn pri" type="button" id="pick">Choose files</button>
+          <strong>Suelta aquí archivos o una carpeta, en cualquier combinación</strong>
+          <span class="muted">o</span>
+          <button class="btn pri" type="button" id="pick">Elegir archivos</button>
           <input type="file" id="file" multiple accept=".csv,.tsv,.xlsx,.xls,.ndjson,.jsonl,.txt,.md,.pdf,.json,image/*,audio/*,video/*,.mkv,.opus" hidden>
         </div>
         <p class="imp-msg" id="impMsg" role="alert" hidden></p>
         <dl class="formats">
-          <div><dt>Posts and tables</dt><dd>CSV, TSV or Excel with one text per row, or NDJSON from Zeeschuimer.</dd></div>
-          <div><dt>Documents</dt><dd>Plain text or PDF, split into passages. Scanned pages are read as pictures.</dd></div>
-          <div><dt>Photos</dt><dd>JPEG, PNG, WebP, GIF, AVIF or BMP. Each photo is one point.</dd></div>
-          <div><dt>Sound and video</dt><dd>Anything this browser can play. A long file becomes several points.</dd></div>
-          <div><dt>Saved map</dt><dd>A .json file saved from this tool.</dd></div>
+          <div><dt>Publicaciones y tablas</dt><dd>CSV, TSV o Excel con un texto por fila, o NDJSON de Zeeschuimer.</dd></div>
+          <div><dt>Documentos</dt><dd>Texto sin formato o PDF, divididos en pasajes. Las páginas escaneadas se leen como imágenes.</dd></div>
+          <div><dt>Fotos</dt><dd>JPEG, PNG, WebP, GIF, AVIF o BMP. Cada foto es un punto.</dd></div>
+          <div><dt>Audio y video</dt><dd>Todo lo que este navegador pueda reproducir. Un archivo largo se convierte en varios puntos.</dd></div>
+          <div><dt>Mapa guardado</dt><dd>Un archivo .json guardado desde esta herramienta.</dd></div>
         </dl>
-        <p class="hint jepa">To search only pictures and video frame by frame, use <a href="../jepajepa/">Jepa! Jepa!</a></p>
-        <details class="fmt-d"><summary>What gets downloaded, and what is kept</summary><p>The first map fetches the program code from jsDelivr and the model, EmbeddingGemma 2, from Hugging Face: about 207 MB for text, 109 MB more if there are photos or video, and 189 MB more if there is sound. The browser keeps them. Opening an Excel file also fetches a spreadsheet reader from cdn.sheetjs.com. None of them receives your files.</p></details>
+        <p class="hint jepa">Para buscar solo en imágenes y videos, fotograma a fotograma, usa <a href="../jepajepa/">Jepa! Jepa!</a></p>
+        <details class="fmt-d"><summary>Qué se descarga y qué se guarda</summary><p>El primer mapa descarga el código del programa desde jsDelivr y el modelo, EmbeddingGemma 2, desde Hugging Face: unos 207 MB para texto, 109 MB más si hay fotos o video y 189 MB más si hay audio. El navegador los conserva. Al abrir un archivo Excel también se descarga un lector de hojas de cálculo desde cdn.sheetjs.com. Ninguno recibe tus archivos.</p></details>
       </div>
       <aside class="imp-side">
-        <p class="eyebrow">Try it without your own material</p>
+        <p class="eyebrow">Pruébalo sin material propio</p>
         <a class="sample" href="../learn/?embedscape" target="_top">
-          <span class="badge">180 texts, 1 recording · Example</span>
-          <strong>The Universal Declaration of Human Rights</strong>
-          <span class="muted">Its 30 articles in six languages, and a reading in Spanish. Do the translations find each other, and what is said in the recording?</span>
-          <span class="go">Learn it step by step</span>
+          <span class="badge">180 textos, 1 grabación · Ejemplo</span>
+          <strong>La Declaración Universal de Derechos Humanos</strong>
+          <span class="muted">Sus 30 artículos en seis idiomas y una lectura en español. ¿Se encuentran las traducciones entre sí, y qué se dice en la grabación?</span>
+          <span class="go">Apréndelo paso a paso</span>
         </a>
-        <p class="hint">Texts from <a href="https://unicode.org/udhr/" target="_blank" rel="noopener">UDHR in Unicode</a>. Recording by Karen Savage for <a href="https://librivox.org/the-universal-declaration-of-human-rights-by-the-united-nations/" target="_blank" rel="noopener">LibriVox</a>, shortened. Both are in the public domain.</p>
+        <p class="hint">Textos de <a href="https://unicode.org/udhr/" target="_blank" rel="noopener">UDHR in Unicode</a>. Grabación de Karen Savage para <a href="https://librivox.org/the-universal-declaration-of-human-rights-by-the-united-nations/" target="_blank" rel="noopener">LibriVox</a>, acortada. Ambos son de dominio público.</p>
         <button class="sample" type="button" id="sampleBtn">
-          <span class="badge">CSV · 208 rows</span>
-          <strong>Short news items in four languages</strong>
-          <span class="muted">Synthetic sentences written for this tool in English, Spanish, French and Arabic about floods, elections, hospitals and football. On a good map the topics separate and the languages mix.</span>
-          <span class="go">Use this sample</span>
+          <span class="badge">CSV · 208 filas</span>
+          <strong>Noticias breves en cuatro idiomas</strong>
+          <span class="muted">Oraciones sintéticas escritas para esta herramienta en inglés, español, francés y árabe sobre inundaciones, elecciones, hospitales y fútbol. En un buen mapa los temas se separan y los idiomas se mezclan.</span>
+          <span class="go">Usar esta muestra</span>
         </button>
-        <p class="hint">Photos, sound and video need a recent Chrome or Edge on a computer with a graphics card to go quickly. Text works anywhere.</p>
+        <p class="hint">Para que las fotos, el audio y el video vayan rápido hace falta un Chrome o Edge reciente en una computadora con tarjeta gráfica. El texto funciona en cualquier parte.</p>
       </aside>
     </div>
   </section>
@@ -75,24 +75,24 @@
   <section class="screen wrap" id="scr-check" tabindex="-1" hidden>
     <div class="rev">
       <div>
-        <p class="eyebrow">Check what was read</p>
+        <p class="eyebrow">Revisa lo que se leyó</p>
         <h2 id="ckTitle"></h2>
         <ul class="checks" id="checks"></ul>
         <p class="note" id="ckNote" hidden></p>
         <details class="mapping" id="colsBox">
-          <summary>Columns (detected automatically)</summary>
+          <summary>Columnas (detectadas automáticamente)</summary>
           <div id="colsList"></div>
         </details>
-        <p class="row"><button class="btn" type="button" id="moreBtn">Add more files</button></p>
+        <p class="row"><button class="btn" type="button" id="moreBtn">Añadir más archivos</button></p>
         <p class="imp-msg" role="alert" hidden></p>
       </div>
       <div class="rev-side">
         <p class="hint" id="modelNote"></p>
-        <button class="btn pri lg" type="button" id="buildBtn">Build the map</button>
+        <button class="btn pri lg" type="button" id="buildBtn">Crear el mapa</button>
         <div id="prog" hidden>
           <p class="hint" id="progText"></p>
-          <div class="prog" role="progressbar" aria-label="Progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="progFill"></div></div>
-          <button class="btn sm" type="button" id="cancelBtn">Cancel</button>
+          <div class="prog" role="progressbar" aria-label="Progreso" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="progFill"></div></div>
+          <button class="btn sm" type="button" id="cancelBtn">Cancelar</button>
         </div>
       </div>
     </div>
@@ -101,83 +101,83 @@
   <!-- 3. Work -->
   <section class="screen" id="scr-work" tabindex="-1" hidden>
     <div class="exp">
-      <aside class="side" data-phone="Groups, tags and saving" aria-label="Groups, tags and saving">
+      <aside class="side" data-phone="Grupos, etiquetas y guardado" aria-label="Grupos, etiquetas y guardado">
         <div class="fsec">
-          <h3 class="fsec-h">Groups <span class="cnt" id="clCnt"></span></h3>
+          <h3 class="fsec-h">Grupos <span class="cnt" id="clCnt"></span></h3>
           <div class="grps" id="clList"></div>
         </div>
         <div class="fsec" id="medSec">
-          <h3 class="fsec-h">Media</h3>
+          <h3 class="fsec-h">Tipos</h3>
           <div class="cl" id="medList"></div>
         </div>
         <div class="fsec">
-          <h3 class="fsec-h">Show</h3>
-          <div class="seg" role="group" aria-label="Colour points by">
-            <button type="button" data-color="group" class="on" aria-pressed="true">Group</button>
-            <button type="button" data-color="medium" aria-pressed="false">Medium</button>
-            <button type="button" data-color="tag" aria-pressed="false">Tag</button>
+          <h3 class="fsec-h">Mostrar</h3>
+          <div class="seg" role="group" aria-label="Colorear los puntos por">
+            <button type="button" data-color="group" class="on" aria-pressed="true">Grupo</button>
+            <button type="button" data-color="medium" aria-pressed="false">Tipo</button>
+            <button type="button" data-color="tag" aria-pressed="false">Etiqueta</button>
           </div>
-          <label class="chk"><input type="checkbox" id="lines" checked> Draw the links</label>
+          <label class="chk"><input type="checkbox" id="lines" checked> Dibujar los vínculos</label>
         </div>
         <details class="fsec" id="tagSec">
-          <summary class="fsec-h">Tags <span class="cnt" id="selCnt">0 selected</span></summary>
-          <p class="hint">Shift-click points on the map, or select the search results, then name a tag for them.</p>
+          <summary class="fsec-h">Etiquetas <span class="cnt" id="selCnt">Selección: 0</span></summary>
+          <p class="hint">Haz clic con Mayús en puntos del mapa, o selecciona los resultados de búsqueda, y ponles una etiqueta.</p>
           <form class="qrow" id="tagForm">
-            <input type="text" id="tagInput" placeholder="Tag name" aria-label="Tag name" list="tagNames">
+            <input type="text" id="tagInput" placeholder="Nombre de etiqueta" aria-label="Nombre de etiqueta" list="tagNames">
             <datalist id="tagNames"></datalist>
-            <button class="btn" type="submit">Add</button>
-            <button class="btn" type="button" id="untagBtn">Remove</button>
+            <button class="btn" type="submit">Añadir</button>
+            <button class="btn" type="button" id="untagBtn">Quitar</button>
           </form>
-          <p class="row"><button class="lnk" type="button" id="clearSel">Clear the selection</button></p>
+          <p class="row"><button class="lnk" type="button" id="clearSel">Borrar la selección</button></p>
           <div class="cl" id="tagList"></div>
         </details>
         <div class="fsec saves">
-          <h3 class="fsec-h">Save</h3>
-          <button class="btn" type="button" id="saveBtn">Save this map</button>
-          <button class="btn" type="button" id="csvBtn">Download the items (.csv)</button>
-          <button class="btn" type="button" id="linksBtn">Download the links (.csv)</button>
-          <p class="hint">A saved map holds the full texts and small copies of the pictures, so treat it like the original material.</p>
+          <h3 class="fsec-h">Guardar</h3>
+          <button class="btn" type="button" id="saveBtn">Guardar este mapa</button>
+          <button class="btn" type="button" id="csvBtn">Descargar elementos (.csv)</button>
+          <button class="btn" type="button" id="linksBtn">Descargar vínculos (.csv)</button>
+          <p class="hint">Un mapa guardado contiene los textos completos y copias pequeñas de las imágenes, así que trátalo como el material original.</p>
         </div>
       </aside>
       <main class="main">
         <p class="headline" id="headline"></p>
-        <details class="rule"><summary>How the links were counted</summary>
+        <details class="rule"><summary>Cómo se contaron los vínculos</summary>
           <div id="rule"></div>
           <p class="hint" id="ruleNote"></p>
-          <p class="hint">Two items are linked when each is among the other's ten closest of its medium, and closer than pairs get in a scrambled copy of the collection. What all photos, or all texts in one language, have in common is taken out first, so that items are not linked for their form. A group is made of links that held in at least 80% of 20 reruns, each on a random 80% of the items.</p>
+          <p class="hint">Dos elementos se vinculan cuando cada uno está entre los diez más cercanos al otro de su tipo, y más cerca de lo que llegan a estar los pares en una copia desordenada de la colección. Antes se quita lo que tienen en común todas las fotos, o todos los textos de un idioma, para que no se vinculen elementos por su forma. Un grupo se compone de vínculos que se mantuvieron en al menos el 80 % de 20 repeticiones, cada una sobre un 80 % de los elementos al azar.</p>
         </details>
         <form class="qrow find" id="qForm" role="search">
-          <label class="sr" for="q">Search by meaning</label>
-          <input type="search" id="q" placeholder="Search by meaning, for example: hospital without medicine" autocomplete="off">
-          <button class="btn pri" type="submit">Search</button>
+          <label class="sr" for="q">Buscar por significado</label>
+          <input type="search" id="q" placeholder="Buscar por significado, p. ej.: hospital sin medicinas" autocomplete="off">
+          <button class="btn pri" type="submit">Buscar</button>
         </form>
         <div class="mapres">
         <section class="card">
-          <header class="card-h"><div><h3>Network</h3><p class="sub">Drag to pan and scroll to zoom. Click a point to open it and see its links, and shift-click to select it. The eight largest groups have colors, smaller ones are dark gray, and pale points are in no group.</p></div></header>
-          <div class="mapwrap"><div id="deck" class="map" role="img" aria-label="Network map of the items. Use the search results and the group list to reach the points by keyboard."></div><button class="btn sm" type="button" id="fitBtn" hidden>Show the whole map</button></div>
+          <header class="card-h"><div><h3>Red</h3><p class="sub">Arrastra para desplazarte y usa la rueda para acercar o alejar. Haz clic en un punto para abrirlo y ver sus vínculos, y clic con Mayús para seleccionarlo. Los ocho grupos más grandes tienen color, los más pequeños van en gris oscuro y los puntos claros no están en ningún grupo.</p></div></header>
+          <div class="mapwrap"><div id="deck" class="map" role="img" aria-label="Mapa de red de los elementos. Usa los resultados de búsqueda y la lista de grupos para llegar a los puntos con el teclado."></div><button class="btn sm" type="button" id="fitBtn" hidden>Ver el mapa completo</button></div>
         </section>
-        <section class="card found" aria-label="Search results">
-          <div class="card-h"><div><h3 id="resH">Closest items</h3><p class="sub" id="resSum" aria-live="polite"></p></div></div>
+        <section class="card found" aria-label="Resultados de búsqueda">
+          <div class="card-h"><div><h3 id="resH">Elementos más cercanos</h3><p class="sub" id="resSum" aria-live="polite"></p></div></div>
           <div class="found-b">
-            <label class="fld thr"><span>Show the closest <span class="val" id="thVal">10</span></span>
+            <label class="fld thr"><span>Mostrar los más cercanos <span class="val" id="thVal">10</span></span>
               <input type="range" id="th" min="5" max="50" step="5" value="10" aria-describedby="thHint"></label>
             <ol class="res" id="results"></ol>
             <p class="row" id="resTools" hidden>
-              <button class="lnk" type="button" id="selRes">Select these for tagging</button>
-              <button class="lnk" type="button" id="clearQ">Clear the list</button>
+              <button class="lnk" type="button" id="selRes">Seleccionar para etiquetar</button>
+              <button class="lnk" type="button" id="clearQ">Vaciar la lista</button>
             </p>
-            <p class="hint" id="thHint">There is always a closest item, even when nothing is about your search. Compare scores within one medium only: texts always score higher than photos.</p>
+            <p class="hint" id="thHint">Siempre hay un elemento más cercano, aunque ninguno trate de tu búsqueda. Compara puntuaciones solo dentro de un mismo tipo: los textos siempre puntúan más alto que las fotos.</p>
           </div>
         </section>
         </div>
-        <p class="note">A link means that the model puts two items unusually close, not that they have the same source or that one is about the other. Read, look and listen before you rely on it.</p>
+        <p class="note">Un vínculo significa que el modelo sitúa dos elementos inusualmente cerca, no que tengan la misma fuente ni que uno trate del otro. Lee, mira y escucha antes de fiarte.</p>
       </main>
     </div>
   </section>
 </div>
 
 <dialog id="detail" aria-labelledby="dTitle">
-  <form method="dialog" class="d-x"><button class="btn ghost sm" aria-label="Close">Close</button></form>
+  <form method="dialog" class="d-x"><button class="btn ghost sm" aria-label="Cerrar">Cerrar</button></form>
   <h3 id="dTitle"></h3>
   <p class="hint" id="dMeta"></p>
   <div class="d-media" id="dMedia"></div>
@@ -185,13 +185,13 @@
   <p class="hint" id="dAlso"></p>
   <p id="dLink"></p>
   <p class="row">
-    <button class="btn" type="button" id="dSimilar">Find similar items</button>
-    <button class="btn" type="button" data-kit-save>Save to case</button>
-    <button class="btn" type="button" id="dSelect">Select for tagging</button>
+    <button class="btn" type="button" id="dSimilar">Buscar similares</button>
+    <button class="btn" type="button" data-kit-save>Guardar en el caso</button>
+    <button class="btn" type="button" id="dSelect">Seleccionar para etiquetar</button>
   </p>
   <div id="dNear"></div>
 </dialog>
-<div id="dropov"><div>Drop the files to read them</div></div>
+<div id="dropov"><div>Suelta los archivos para leerlos</div></div>
 
 <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/deck.gl@9.4.1/dist.min.js"></script>

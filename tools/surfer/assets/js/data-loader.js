@@ -124,7 +124,7 @@ export async function convertCSVToUnified(csvData, mapping, dateFormat, onProgre
 
     const progress = Math.floor((i + chunk.length) / totalRows * 100);
     if (onProgress) {
-      onProgress(`Converting CSV data... ${progress}% (${i + chunk.length}/${totalRows} rows)`);
+      onProgress(`Convirtiendo los datos CSV... ${progress} % (${i + chunk.length}/${totalRows} filas)`);
     }
 
     await new Promise(resolve => setTimeout(resolve, 0));
@@ -164,7 +164,7 @@ export async function calculateStatsChunked(dataset, onProgress) {
 
     if (onProgress) {
       const progress = Math.floor((end / totalRows) * 100);
-      onProgress(`Calculating statistics... ${progress}% (${end}/${totalRows})`);
+      onProgress(`Calculando estadísticas... ${progress} % (${end}/${totalRows})`);
     }
 
     await new Promise(resolve => setTimeout(resolve, 0));

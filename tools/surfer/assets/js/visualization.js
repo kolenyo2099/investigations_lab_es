@@ -517,8 +517,8 @@ export class VisualizationManager {
             }
 
             label.style.display = 'block';
-            const customName = this.communities.names?.get(i) || `Cluster ${i}`;
-            label.innerHTML = `${escapeHtml(customName)}<small>${escapeHtml(stats.size)} nodes${stats.suspicious ? ` · ${escapeHtml(stats.suspicious)} flagged` : ''}</small>`;
+            const customName = this.communities.names?.get(i) || `Comunidad ${i}`;
+            label.innerHTML = `${escapeHtml(customName)}<small>${escapeHtml(stats.size)} nodos${stats.suspicious ? ` · ${escapeHtml(stats.suspicious)} señalados` : ''}</small>`;
 
             const color = communityColors[(i - 1 + communityColors.length) % communityColors.length];
             label.style.background = `${color}1f`;
@@ -644,11 +644,11 @@ export class VisualizationManager {
         else if (node.type === 'location') prefix = '';
 
         const meta = node.type === 'user'
-            ? `${node.verified ? 'Verified · ' : ''}${(node.followers || 0).toLocaleString()} followers`
-            : `${node.count || 0} posts`;
+            ? `${node.verified ? 'Verificada · ' : ''}Seguidores: ${(node.followers || 0).toLocaleString('es')}`
+            : `Publicaciones: ${node.count || 0}`;
 
         this.tooltipEl.innerHTML = `<div style="font-weight:600">${prefix}${label}</div>` +
-            `<div style="opacity:.85">${node.type === 'user' ? 'account' : escapeHtml(node.type)} · ${deg} connection${deg === 1 ? '' : 's'}${meta ? ' · ' + escapeHtml(meta) : ''}</div>`;
+            `<div style="opacity:.85">${node.type === 'user' ? 'cuenta' : node.type === 'location' ? 'lugar' : node.type === 'link' ? 'enlace' : escapeHtml(node.type)} · ${deg} ${deg === 1 ? 'conexión' : 'conexiones'}${meta ? ' · ' + escapeHtml(meta) : ''}</div>`;
         this.tooltipEl.style.display = 'block';
         this.moveTooltip(event);
     }

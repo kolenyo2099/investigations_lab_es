@@ -121,7 +121,7 @@ export class ProgressiveFileLoader {
 
         // Report loading progress
         const loadProgress = (loadedSize / totalSize) * 50; // 0-50% for loading
-        this.onProgress(loadProgress, `Loading file... ${Math.round(loadProgress)}%`);
+        this.onProgress(loadProgress, `Cargando el archivo... ${Math.round(loadProgress)} %`);
 
         // Process complete lines
         const lines = buffer.split('\n');
@@ -145,7 +145,7 @@ export class ProgressiveFileLoader {
 
               // Report processing progress
               const processProgress = 50 + (allData.length / lineCount) * 25; // 50-75% for processing
-              this.onProgress(processProgress, `Processed ${allData.length} posts...`);
+              this.onProgress(processProgress, `Publicaciones procesadas: ${allData.length}...`);
             }
           } catch (parseError) {
             console.warn(`Failed to parse line ${lineCount}: ${parseError.message}`);
@@ -172,7 +172,7 @@ export class ProgressiveFileLoader {
         allData.push(...chunk);
       }
 
-      this.onProgress(75, `Finalizing ${allData.length} posts...`);
+      this.onProgress(75, `Terminando ${allData.length} publicaciones...`);
 
       return allData;
 
@@ -240,7 +240,7 @@ export class ProgressiveFileLoader {
 
         // Report loading progress
         const loadProgress = (loadedSize / totalSize) * 50; // 0-50% for loading
-        this.onProgress(loadProgress, `Loading CSV... ${Math.round(loadProgress)}%`);
+        this.onProgress(loadProgress, `Cargando el CSV... ${Math.round(loadProgress)} %`);
 
         // Process complete lines
         const lines = buffer.split('\n');
@@ -264,7 +264,7 @@ export class ProgressiveFileLoader {
               // Report progress periodically
               if (rowCount % 100 === 0) {
                 const processProgress = 50 + (rowCount / (rowCount + 100)) * 25;
-                this.onProgress(processProgress, `Processed ${rowCount} rows...`);
+                this.onProgress(processProgress, `Filas procesadas: ${rowCount}...`);
               }
             }
           } catch (parseError) {
@@ -289,7 +289,7 @@ export class ProgressiveFileLoader {
         }
       }
 
-      this.onProgress(75, `Loaded ${rowCount} rows from CSV...`);
+      this.onProgress(75, `Filas cargadas del CSV: ${rowCount}...`);
 
       return {
         headers: headers || [],

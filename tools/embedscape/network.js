@@ -5,8 +5,8 @@ self.onmessage = async ({ data: { X, n, d, media, kinds } }) => {
   try {
     const G = await import('./graph.js'), say = (p, text) => self.postMessage({ type: 'progress', p, text });
     let rows = 0; const total = n * (1 + Math.max(1, Math.min(5, Math.ceil(1500 / n))));
-    const { links, rule, near, few } = G.links(X, n, d, media, { seed: SEED, kinds, onRow: () => { if (++rows % 200 === 0) say((60 * rows) / total, 'Comparing every item with every other, and with chance'); } });
-    const { group, held, sizes, hold } = G.groups(links, n, SEED, (r) => say(60 + r / 2, `Looking for groups, rerun ${r} of ${G.RUNS}`));
+    const { links, rule, near, few } = G.links(X, n, d, media, { seed: SEED, kinds, onRow: () => { if (++rows % 200 === 0) say((60 * rows) / total, 'Comparando cada elemento con todos los demás y con el azar'); } });
+    const { group, held, sizes, hold } = G.groups(links, n, SEED, (r) => say(60 + r / 2, `Buscando grupos, repetición ${r} de ${G.RUNS}`));
 
     // The drawing starts from the links, whatever their media, and fills up with the closest items of the same medium.
     const k = Math.min(AROUND, n - 1), W = near.W, step = W / near.kinds.length, linked = Array.from({ length: n }, () => []);
@@ -26,7 +26,7 @@ self.onmessage = async ({ data: { X, n, d, media, kinds } }) => {
     const umap = new UMAP.UMAP({ nComponents: 2, nNeighbors: k, minDist: 0.15, random: G.rng(SEED) });
     umap.setPrecomputedKNN(idx, dist);
     const epochs = umap.initializeFit(idx);
-    for (let e = 0; e < epochs; e++) { umap.step(); if (e % 20 === 0) say(70 + (28 * e) / epochs, 'Drawing the map'); }
+    for (let e = 0; e < epochs; e++) { umap.step(); if (e % 20 === 0) say(70 + (28 * e) / epochs, 'Dibujando el mapa'); }
     const xy = umap.getEmbedding(), true_ = G.drawn({ idx: Int32Array.from(idx.flatMap((l) => l.slice(1))), k: k - 1 }, xy, n);
     self.postMessage({ type: 'done', net: { links, held, rule, few, group: [...group], sizes, hold, examples: G.examples(links, group, sizes.length), xy, drawn: true_.reduce((a, b) => a + b, 0) / n } });
   } catch (err) { self.postMessage({ type: 'error', message: err?.message || String(err) }); }

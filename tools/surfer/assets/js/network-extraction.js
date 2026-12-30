@@ -61,7 +61,7 @@ export async function extractMentionNetwork(posts, onProgress) {
         // Report progress and yield
         if (onProgress) {
             const progress = Math.floor((end / posts.length) * 100);
-            onProgress(`Building mention network... ${progress}% (${end}/${posts.length} posts)`);
+            onProgress(`Creando la red de menciones... ${progress} % (${end}/${posts.length} publicaciones)`);
         }
 
         if (i + chunkSize < posts.length) {
@@ -103,7 +103,7 @@ export async function extractCoHashtagNetwork(posts, onProgress) {
 
         if (onProgress) {
             const progress = Math.floor((end / posts.length) * 100);
-            onProgress(`Building co-hashtag network... ${progress}%`);
+            onProgress(`Creando la red de hashtags usados juntos... ${progress} %`);
         }
         if (i + chunkSize < posts.length) {
             await new Promise(resolve => setTimeout(resolve, 0));
@@ -147,7 +147,7 @@ export async function extractUserHashtagNetwork(posts, onProgress) {
 
         if (onProgress) {
             const progress = Math.floor((end / posts.length) * 100);
-            onProgress(`Building user-hashtag network... ${progress}%`);
+            onProgress(`Creando la red de cuentas y hashtags... ${progress} %`);
         }
         if (i + chunkSize < posts.length) {
             await new Promise(resolve => setTimeout(resolve, 0));
@@ -179,7 +179,7 @@ export async function extractHashtagNetwork(posts, onProgress) {
 
         if (onProgress) {
             const progress = Math.floor((end / posts.length) * 100);
-            onProgress(`Building hashtag network... ${progress}%`);
+            onProgress(`Creando la red de hashtags... ${progress} %`);
         }
         if (i + chunkSize < posts.length) {
             await new Promise(resolve => setTimeout(resolve, 0));
@@ -241,7 +241,7 @@ export async function extractPhotoTagNetwork(posts, onProgress) {
 
         if (onProgress) {
             const progress = Math.floor((end / posts.length) * 100);
-            onProgress(`Building photo tag network... ${progress}%`);
+            onProgress(`Creando la red de etiquetas en fotos... ${progress} %`);
         }
         if (i + chunkSize < posts.length) {
             await new Promise(resolve => setTimeout(resolve, 0));
@@ -299,7 +299,7 @@ export async function extractLocationNetwork(posts, onProgress) {
 
         if (onProgress) {
             const progress = Math.floor((end / posts.length) * 100);
-            onProgress(`Building location network... ${progress}%`);
+            onProgress(`Creando la red de lugares... ${progress} %`);
         }
         if (i + chunkSize < posts.length) {
             await new Promise(resolve => setTimeout(resolve, 0));
@@ -350,7 +350,7 @@ export async function extractUrlCoshareNetwork(posts, onProgress) {
                 links.push({ source: authorId, target: urlId, postId: post.item_id });
             }
         }
-        if (onProgress) onProgress(`Building URL co-share network... ${Math.floor((end / posts.length) * 100)}%`);
+        if (onProgress) onProgress(`Creando la red de enlaces compartidos... ${Math.floor((end / posts.length) * 100)} %`);
         if (i + chunkSize < posts.length) await new Promise(resolve => setTimeout(resolve, 0));
     }
 
@@ -393,7 +393,7 @@ export async function extractRepostNetwork(posts, onProgress) {
             nodeMap.get(targetId).count++;
             links.push({ source: authorId, target: targetId, postId: post.item_id, kind: repost.kind });
         }
-        if (onProgress) onProgress(`Building repost network... ${Math.floor((end / posts.length) * 100)}%`);
+        if (onProgress) onProgress(`Creando la red de republicaciones... ${Math.floor((end / posts.length) * 100)} %`);
         if (i + chunkSize < posts.length) await new Promise(resolve => setTimeout(resolve, 0));
     }
 

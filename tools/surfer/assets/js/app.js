@@ -171,7 +171,7 @@ function communityNameFor(node) {
   if (!communities || !communities.communities) return '—';
   const cid = communities.communities.get(node.id);
   if (cid === undefined || cid === communities.noiseClusterId || cid === 0) return '—';
-  return communities.names?.get(cid) || `Cluster ${cid}`;
+  return communities.names?.get(cid) || `Comunidad ${cid}`;
 }
 
 function refreshTableView() {
@@ -274,7 +274,7 @@ function refreshTimeline() {
   btn.addEventListener('click', () => {
     const collapsed = strip.classList.toggle('collapsed');
     btn.setAttribute('aria-expanded', String(!collapsed));
-    btn.textContent = collapsed ? 'Show' : 'Hide';
+    btn.textContent = collapsed ? 'Mostrar' : 'Ocultar';
     if (!collapsed) requestAnimationFrame(() => timelineView.render());
   });
 })();
@@ -322,7 +322,7 @@ function syntheticDataPresent() {
   function updateBanner() {
     const count = (rawData || []).filter(p => p?.synthetic).length;
     banner.style.display = count > 0 ? 'block' : 'none';
-    if (count > 0) countEl.textContent = count.toLocaleString();
+    if (count > 0) countEl.textContent = count.toLocaleString('es');
   }
 
   function renderReport() {
@@ -330,8 +330,8 @@ function syntheticDataPresent() {
     const card = buildDetectionReportCard(syntheticAccountIds, cibDetection);
     reportEl.innerHTML = `
       <div class="syn-card">
-        <p><b>${card.caught} of ${card.planted}</b> planted accounts were found, and ${plural(card.others, 'other account')}.</p>
-        <ul>${card.hits.map(([s, n]) => `<li>${SIGNAL_INFO[s].name}: ${n} of ${card.planted}</li>`).join('')}</ul>
+        <p>Cuentas sembradas encontradas: <b>${card.caught} de ${card.planted}</b>. Además, ${plural(card.others, 'cuenta más', 'cuentas más')}.</p>
+        <ul>${card.hits.map(([s, n]) => `<li>${SIGNAL_INFO[s].name}: ${n} de ${card.planted}</li>`).join('')}</ul>
       </div>`;
   }
   // Exposed so a normal CIB run also refreshes the card when a plant is present.
@@ -339,7 +339,7 @@ function syntheticDataPresent() {
 
   synInjectBtn?.addEventListener('click', async () => {
     if (syntheticDataPresent()) {
-      toast('Synthetic data is already present. Remove it before injecting a new cluster.');
+      toast('Ya hay datos de prueba. Quítalos antes de sembrar un grupo nuevo.');
       return;
     }
     const size = Math.max(2, parseInt(document.getElementById('syn-size').value || '6', 10));
@@ -361,7 +361,7 @@ function syntheticDataPresent() {
     syntheticAccountIds = accountIds;
 
     loading.classList.add('active');
-    loadingText.textContent = `Injecting ${posts.length} synthetic posts...`;
+    loadingText.textContent = `Sembrando ${posts.length} publicaciones de prueba...`;
     setRawData([...(rawData || []), ...posts]);
     refreshColumnarDataIndex(rawData, 'with synthetic plant');
     updateStatCards(await calculateStatsChunked(rawData, (m) => loadingText.textContent = m));
@@ -376,7 +376,7 @@ function syntheticDataPresent() {
 
   removeBtn?.addEventListener('click', async () => {
     loading.classList.add('active');
-    loadingText.textContent = 'Removing synthetic data...';
+    loadingText.textContent = 'Quitando los datos de prueba...';
     setRawData((rawData || []).filter(p => !p?.synthetic));
     syntheticAccountIds = [];
     refreshColumnarDataIndex(rawData, 'after synthetic removal');
@@ -405,8 +405,8 @@ const statsDiv = document.getElementById('stats');
 // Screens: bring in -> check -> work (audit/DESIGN-GUIDE.md)
 // =========================
 const screenSeg = document.getElementById('screen-seg');
-const fmtN = (n) => Number(n || 0).toLocaleString('en-US');
-const fmtDay = (sec) => new Date(sec * 1000).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const fmtN = (n) => Number(n || 0).toLocaleString('es');
+const fmtDay = (sec) => new Date(sec * 1000).toLocaleDateString('es', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 let explorerBuilt = false;
 let dataName = ''; // the file the posts came from, for the report
 
@@ -469,35 +469,35 @@ function renderCheck(fileName) {
   }
   const accounts = ix ? ix.authorDict.length : 0;
   const precise = timePrecision(ix ? ix.timestamps : []);
-  const range = timed ? (fmtDay(minT) === fmtDay(maxT) ? `, all on ${fmtDay(minT)}` : `, ${fmtDay(minT)} to ${fmtDay(maxT)}`) : '';
+  const range = timed ? (fmtDay(minT) === fmtDay(maxT) ? `, todas del ${fmtDay(minT)}` : `, del ${fmtDay(minT)} al ${fmtDay(maxT)}`) : '';
   document.getElementById('check-file').textContent = fileName || '';
-  document.getElementById('check-title').textContent = `${fmtN(n)} posts from ${fmtN(accounts)} accounts${range}`;
+  document.getElementById('check-title').textContent = `${fmtN(n)} publicaciones de ${fmtN(accounts)} cuentas${range}`;
 
   const checks = [
     precise.dateOnly
-      ? [precise.dateOnly === timed ? 'bad' : 'warn', `${fmtN(precise.dateOnly)} posts have a date but no time of day, so they cannot be compared. Use an export with full times if there is one.`]
+      ? [precise.dateOnly === timed ? 'bad' : 'warn', `Publicaciones con fecha pero sin hora: ${fmtN(precise.dateOnly)}. No se pueden comparar. Si puedes, usa una exportación con las horas completas.`]
       : timed === n
-      ? ['ok', `Every post has a time, so posting at the same time can be checked.${precise.step > 1 ? ` The times are recorded to the ${precise.step === 60 ? 'minute' : 'half hour'}, not the second.` : ''}`]
+      ? ['ok', `Todas las publicaciones tienen hora, así que se puede comprobar si se publicó al mismo tiempo.${precise.step > 1 ? ` Las horas se registran con precisión de ${precise.step === 60 ? 'minuto' : 'media hora'}, no de segundo.` : ''}`]
       : timed
-        ? ['warn', `${fmtN(timed)} of ${fmtN(n)} posts have a time. The others are left out of the timing checks and the timeline.`]
-        : ['bad', 'No post has a readable time, so nothing can be compared. For a CSV, check the date column and format.'],
+        ? ['warn', `Publicaciones con hora: ${fmtN(timed)} de ${fmtN(n)}. Las demás quedan fuera de las comprobaciones de tiempo y de la cronología.`]
+        : ['bad', 'Ninguna publicación tiene una hora legible, así que no se puede comparar nada. Si es un CSV, revisa la columna de la fecha y su formato.'],
     withUrl
-      ? ['ok', `${fmtN(withUrl)} posts contain a link (${fmtN(ix.urlDict.length)} different links), so shared links can be checked.`]
-      : ['warn', 'No post contains a link, so the shared-link check will find nothing.'],
+      ? ['ok', `Publicaciones con enlace: ${fmtN(withUrl)} (enlaces distintos: ${fmtN(ix.urlDict.length)}), así que se pueden comprobar los enlaces compartidos.`]
+      : ['warn', 'Ninguna publicación contiene un enlace, así que la comprobación de enlaces compartidos no encontrará nada.'],
     reposts
-      ? ['ok', `${fmtN(reposts)} posts are retweets or quotes of ${plural(ix.repostDict.length, 'account')}, so reposting the same posts can be checked.`]
-      : ['warn', 'There are no retweets or quotes. That check needs an X/Twitter export that includes them.'],
+      ? ['ok', `Publicaciones que son retuits o citas: ${fmtN(reposts)}, de ${plural(ix.repostDict.length, 'cuenta')}, así que se puede comprobar si se republicó lo mismo.`]
+      : ['warn', 'No hay retuits ni citas. Esa comprobación necesita una exportación de X/Twitter que los incluya.'],
     texts
-      ? ['ok', `${fmtN(texts)} posts have text (${fmtN(ix.captionDict.length)} different texts).`]
-      : ['warn', 'No post has text.'],
+      ? ['ok', `Publicaciones con texto: ${fmtN(texts)} (textos distintos: ${fmtN(ix.captionDict.length)}).`]
+      : ['warn', 'Ninguna publicación tiene texto.'],
   ];
-  if (repeatsDropped) checks.push(['ok', `${plural(repeatsDropped, 'repeated copy', 'repeated copies')} of posts already in the file ${repeatsDropped === 1 ? 'was' : 'were'} left out.`]);
-  const label = { ok: ['✓', 'Done: '], warn: ['!', 'Check: '], bad: ['✕', 'Problem: '] };
+  if (repeatsDropped) checks.push(['ok', `Se ${repeatsDropped === 1 ? 'omitió' : 'omitieron'} ${plural(repeatsDropped, 'copia repetida', 'copias repetidas')} de publicaciones que ya estaban en el archivo.`]);
+  const label = { ok: ['✓', 'Hecho: '], warn: ['!', 'Revisar: '], bad: ['✕', 'Problema: '] };
   document.getElementById('check-list').innerHTML = checks.map(([st, t]) =>
     `<li class="ck ${st}"><span class="ic" aria-hidden="true">${label[st][0]}</span><span><span class="sr">${label[st][1]}</span>${escapeHtml(t)}</span></li>`).join('');
   document.getElementById('check-detail').innerHTML =
-    `<p>Platforms: ${escapeHtml(platformIndicator.textContent || 'unknown')}.</p>` +
-    `<p>${fmtN(ix ? ix.hashtagDict.length : 0)} different hashtags. ${fmtN(n - timed)} posts without a time.</p>`;
+    `<p>Plataformas: ${escapeHtml(platformIndicator.textContent || 'desconocidas')}.</p>` +
+    `<p>Hashtags distintos: ${fmtN(ix ? ix.hashtagDict.length : 0)}. Publicaciones sin hora: ${fmtN(n - timed)}.</p>`;
 }
 
 // One sentence stating what the screen shows, with real numbers.
@@ -507,18 +507,18 @@ export function renderHeadline() {
   const posts = filteredData?.length || 0;
   // Once there is a result, reading it is the next step and running the check again is not.
   const run = document.getElementById('cib-btn');
-  run.textContent = cibDetection ? 'Look again' : 'Look for coordination';
+  run.textContent = cibDetection ? 'Buscar de nuevo' : 'Buscar coordinación';
   run.classList.toggle('pri', !cibDetection);
   const det = cibDetection;
   if (det?.groups.length) {
-    el.innerHTML = `<b>${plural(det.suspiciousUsers.size, 'account')}</b> in ${plural(det.groups.length, 'group')} acted together more often than chance explains. Chance alone would give ${about(det.chanceAccounts)}. Read their posts before drawing conclusions.`;
+    el.innerHTML = `<b>${plural(det.suspiciousUsers.size, 'cuenta')}</b> de ${plural(det.groups.length, 'grupo')} actuaron juntas con más frecuencia de la que explica el azar. El azar por sí solo daría ${about(det.chanceAccounts)}. Lee sus publicaciones antes de sacar conclusiones.`;
   } else if (det) {
-    const tip = !canCompare(det) ? 'The posts have no usable times, so they cannot be compared.'
-      : det.signals.sync.accounts ? `${plural(det.signals.sync.accounts, 'account')} posted within ${fmtWindow(det.window)} of each other at least twice; chance alone would give ${about(det.signals.sync.chanceAccounts)}.${det.window > 10 ? ' A shorter time window can tell more apart.' : ''}`
-      : `None posted within ${fmtWindow(det.window)} of each other twice, or shared two links or reposts. A longer time window casts a wider net.`;
-    el.innerHTML = `<b>No accounts</b> stand out from chance in ${plural(posts, 'post')}. ${tip}`;
+    const tip = !canCompare(det) ? 'Las publicaciones no tienen horas utilizables, así que no se pueden comparar.'
+      : det.signals.sync.accounts ? `${plural(det.signals.sync.accounts, 'cuenta')} publicaron al menos dos veces en un margen de ${fmtWindow(det.window)} entre sí; el azar por sí solo daría ${about(det.signals.sync.chanceAccounts)}.${det.window > 10 ? ' Un margen de tiempo más corto puede distinguir más.' : ''}`
+      : `Ninguna publicó dos veces en un margen de ${fmtWindow(det.window)} respecto de otra, ni compartió dos enlaces o republicaciones. Un margen de tiempo más largo abarca más.`;
+    el.innerHTML = `<b>Ninguna cuenta</b> destaca por encima del azar en ${plural(posts, 'publicación', 'publicaciones')}. ${tip}`;
   } else {
-    el.innerHTML = `<b>${fmtN(posts)}</b> posts are in view. Choose “Look for coordination” to find accounts that repeatedly post at the same time, post the same links or repost the same posts.`;
+    el.innerHTML = `Publicaciones a la vista: <b>${fmtN(posts)}</b>. Elige «Buscar coordinación» para encontrar cuentas que publican repetidamente al mismo tiempo, publican los mismos enlaces o republican lo mismo.`;
   }
 }
 window.addEventListener('surfer:cib-results', renderHeadline);
@@ -544,7 +544,7 @@ window.addEventListener('surfer:cib-results', renderHeadline);
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       await handleFile(new File([await res.blob()], 'sample-x-export.ndjson'));
     } catch (err) {
-      toast('The sample could not be opened: ' + err.message, { type: 'error' });
+      toast('No se pudo abrir la muestra: ' + err.message, { type: 'error' });
     }
   });
 })();
@@ -641,18 +641,18 @@ async function handleFile(file) {
     } else if (isNDJSON) {
       await handleNDJSONUpload(file);
     } else {
-      toast('Surfer reads .ndjson, .json, .csv and saved .json.gz projects. This file is none of those.', { type: 'error' });
+      toast('Surfer lee archivos .ndjson, .json, .csv y proyectos guardados .json.gz. Este archivo no es de ninguno de esos tipos.', { type: 'error' });
     }
   } catch (err) {
-    toast('The file could not be read: ' + err.message, { type: 'error' });
+    toast('No se pudo leer el archivo: ' + err.message, { type: 'error' });
   }
 }
 
-const PLATFORM_NAMES = { tiktok: 'TikTok', instagram: 'Instagram', twitter: 'X/Twitter', csv: 'CSV', unknown: 'unrecognised' };
+const PLATFORM_NAMES = { tiktok: 'TikTok', instagram: 'Instagram', twitter: 'X/Twitter', csv: 'CSV', unknown: 'sin reconocer' };
 function platformSummary(counts) {
   return Object.entries(counts || {})
     .sort((a, b) => b[1] - a[1])
-    .map(([p, n]) => `${n.toLocaleString('en-US')} ${PLATFORM_NAMES[p] || p}`)
+    .map(([p, n]) => `${n.toLocaleString('es')} ${PLATFORM_NAMES[p] || p}`)
     .join(', ');
 }
 
@@ -666,7 +666,7 @@ function importInWorker(file, onProgress) {
       else if (m.type === 'done') { worker.terminate(); resolve({ posts, index: m.index, platformCounts: m.platformCounts, repeats: m.repeats }); }
       else if (m.type === 'error') { worker.terminate(); reject(new Error(m.error)); }
     };
-    worker.onerror = (e) => { worker.terminate(); reject(new Error(e.message || 'The import worker failed.')); };
+    worker.onerror = (e) => { worker.terminate(); reject(new Error(e.message || 'Falló el proceso de importación.')); };
     worker.postMessage({ file });
   });
 }
@@ -674,7 +674,7 @@ function importInWorker(file, onProgress) {
 // Handle NDJSON file upload
 async function handleNDJSONUpload(file) {
   loading.classList.add('active');
-  loadingText.textContent = 'Loading data...';
+  loadingText.textContent = 'Cargando los datos...';
 
   perfMonitor.start('fileLoad');
 
@@ -685,7 +685,7 @@ async function handleNDJSONUpload(file) {
       loadingText.textContent = `${message}`;
     });
     perfMonitor.end('fileLoad');
-    if (!posts.length) throw new Error('No posts were found in this file.');
+    if (!posts.length) throw new Error('No se encontraron publicaciones en este archivo.');
     setRawData(posts);
     setRepeatsDropped(repeats);
     setVerdicts([]); setDataFile(file);
@@ -694,7 +694,7 @@ async function handleNDJSONUpload(file) {
     platformIndicator.textContent = platformSummary(platformCounts);
 
     // set date bounds from data (avoid spread operator for large datasets)
-    loadingText.textContent = 'Calculating date range...';
+    loadingText.textContent = 'Calculando el intervalo de fechas...';
     let minTimestamp = Infinity;
     let maxTimestamp = -Infinity;
 
@@ -718,7 +718,7 @@ async function handleNDJSONUpload(file) {
       dateEnd.value = maxDate.toISOString().split('T')[0];
     }
 
-    loadingText.textContent = 'Calculating statistics...';
+    loadingText.textContent = 'Calculando estadísticas...';
     const statSummary = await calculateStatsChunked(rawData, (message) => {
       loadingText.textContent = message;
     });
@@ -726,7 +726,7 @@ async function handleNDJSONUpload(file) {
 
     datasetLoaded(file.name);
   } catch (err) {
-    toast('The file could not be read: ' + err.message, { type: 'error' });
+    toast('No se pudo leer el archivo: ' + err.message, { type: 'error' });
   } finally {
     loading.classList.remove('active');
   }
@@ -737,7 +737,7 @@ let csvFileName = '';
 async function handleCSVUpload(file) {
   csvFileName = file.name;
   loading.classList.add('active');
-  loadingText.textContent = 'Loading CSV file...';
+  loadingText.textContent = 'Cargando el archivo CSV...';
 
   try {
     const loader = new ProgressiveFileLoader(
@@ -751,7 +751,7 @@ async function handleCSVUpload(file) {
     // Show column mapper modal
     showCSVMapper(csvData);
   } catch (err) {
-    toast('Error parsing CSV: ' + err.message, { type: 'error' });
+    toast('Error al analizar el CSV: ' + err.message, { type: 'error' });
     loading.classList.remove('active');
   }
 }
@@ -782,22 +782,22 @@ function showCSVMapper(data) {
 
   // Generate mapping controls
   const fieldDefinitions = [
-    { key: 'authorId', label: 'Author ID', desc: 'A number for the account. Without one, the username is used' },
-    { key: 'authorUsername', label: 'Author Username *', desc: 'Display name or handle' },
-    { key: 'postId', label: 'Post ID *', desc: 'Unique post identifier' },
-    { key: 'timestamp', label: 'Timestamp *', desc: 'Post creation time' },
-    { key: 'text', label: 'Post Text/Caption *', desc: 'Main content' },
-    { key: 'links', label: 'Links in the post', desc: 'Full addresses. Without a column, they are read from the text' },
-    { key: 'likes', label: 'Likes Count', desc: 'Number of likes' },
-    { key: 'comments', label: 'Comments Count', desc: 'Number of comments' },
-    { key: 'shares', label: 'Shares/Retweets', desc: 'Number of shares' },
-    { key: 'views', label: 'Views/Plays', desc: 'Number of views' },
-    { key: 'hashtags', label: 'Hashtags', desc: 'Separated by commas. Without a column, they are read from the text' },
-    { key: 'mentions', label: 'Mentions', desc: 'Separated by commas. Without a column, they are read from the text' },
-    { key: 'followers', label: 'Follower Count', desc: 'Author follower count' },
-    { key: 'verified', label: 'Verified Status', desc: 'Is account verified (yes/no, true/false, 1/0)' },
-    { key: 'location', label: 'Location', desc: 'Geographic location' },
-    { key: 'url', label: 'Post URL', desc: 'Link to original post' }
+    { key: 'authorId', label: 'ID del autor', desc: 'Un número de la cuenta. Si no hay, se usa el nombre de usuario' },
+    { key: 'authorUsername', label: 'Usuario del autor *', desc: 'Nombre visible o alias' },
+    { key: 'postId', label: 'ID de la publicación *', desc: 'Identificador único de la publicación' },
+    { key: 'timestamp', label: 'Fecha y hora *', desc: 'Momento en que se publicó' },
+    { key: 'text', label: 'Texto de la publicación *', desc: 'Contenido principal' },
+    { key: 'links', label: 'Enlaces de la publicación', desc: 'Direcciones completas. Sin columna, se leen del texto' },
+    { key: 'likes', label: 'Me gusta', desc: 'Número de «me gusta»' },
+    { key: 'comments', label: 'Comentarios', desc: 'Número de comentarios' },
+    { key: 'shares', label: 'Compartidos/retuits', desc: 'Número de veces compartida' },
+    { key: 'views', label: 'Vistas/reproducciones', desc: 'Número de vistas' },
+    { key: 'hashtags', label: 'Hashtags', desc: 'Separados por comas. Sin columna, se leen del texto' },
+    { key: 'mentions', label: 'Menciones', desc: 'Separadas por comas. Sin columna, se leen del texto' },
+    { key: 'followers', label: 'Seguidores', desc: 'Número de seguidores del autor' },
+    { key: 'verified', label: 'Verificación', desc: 'Si la cuenta está verificada (yes/no, true/false, 1/0)' },
+    { key: 'location', label: 'Ubicación', desc: 'Ubicación geográfica' },
+    { key: 'url', label: 'URL de la publicación', desc: 'Enlace a la publicación original' }
   ];
 
   let mappingHTML = '';
@@ -805,7 +805,7 @@ function showCSVMapper(data) {
     mappingHTML += `
       <label class="fld"><span>${field.label}</span>
         <select id="csv-map-${field.key}" data-field="${field.key}" class="csv-mapping-select" title="${escapeAttr(field.desc)}">
-          <option value="">(none)</option>
+          <option value="">(ninguna)</option>
           ${data.headers.map(h => `<option value="${escapeAttr(h)}">${escapeHtml(h)}</option>`).join('')}
         </select>
         <span class="hint">${field.desc}</span>
@@ -876,10 +876,10 @@ document.getElementById('csv-import')?.addEventListener('click', async () => {
   setCsvMapping(collectedMapping);
 
   // Validate required fields
-  const required = { authorUsername: 'Author Username', postId: 'Post ID', timestamp: 'Timestamp', text: 'Post Text/Caption' };
+  const required = { authorUsername: 'Usuario del autor', postId: 'ID de la publicación', timestamp: 'Fecha y hora', text: 'Texto de la publicación' };
   const missing = Object.keys(required).filter(f => !csvMapping[f]);
   if (missing.length > 0) {
-    toast('Choose a column for: ' + missing.map(f => required[f]).join(', '), { type: 'error' });
+    toast('Elige una columna para: ' + missing.map(f => required[f]).join(', '), { type: 'error' });
     return;
   }
 
@@ -888,7 +888,7 @@ document.getElementById('csv-import')?.addEventListener('click', async () => {
 
   // Convert CSV to unified format
   loading.classList.add('active');
-  loadingText.textContent = 'Converting CSV data...';
+  loadingText.textContent = 'Convirtiendo los datos CSV...';
 
   try {
     const dateFormat = document.getElementById('csv-date-format').value;
@@ -901,17 +901,17 @@ document.getElementById('csv-import')?.addEventListener('click', async () => {
     refreshColumnarDataIndex(rawData, 'CSV import');
 
     if (rawData.length === 0) {
-      throw new Error('No data was converted. Please check your column mappings.');
+      throw new Error('No se convirtió ningún dato. Revisa la correspondencia de columnas.');
     }
 
-    loadingText.textContent = 'Processing data...';
+    loadingText.textContent = 'Procesando los datos...';
 
     // Set platform indicator
-    platformIndicator.textContent = `${rawData.length.toLocaleString('en-US')} posts from a CSV`;
+    platformIndicator.textContent = `${rawData.length.toLocaleString('es')} publicaciones de un CSV`;
     console.log(`Loaded ${rawData.length} posts from CSV`);
 
     // Set date bounds from data (avoid spread operator with large arrays)
-    loadingText.textContent = 'Calculating date range...';
+    loadingText.textContent = 'Calculando el intervalo de fechas...';
     let minTimestamp = Infinity;
     let maxTimestamp = -Infinity;
 
@@ -937,7 +937,7 @@ document.getElementById('csv-import')?.addEventListener('click', async () => {
     }
 
     // Continue with normal flow (calculate stats without creating large intermediate arrays)
-    loadingText.textContent = 'Calculating statistics...';
+    loadingText.textContent = 'Calculando estadísticas...';
     const statSummary = await calculateStatsChunked(rawData, (message) => {
       loadingText.textContent = message;
     });
@@ -945,7 +945,7 @@ document.getElementById('csv-import')?.addEventListener('click', async () => {
 
     datasetLoaded(csvFileName);
   } catch (err) {
-    toast('Error converting CSV: ' + err.message, { type: 'error' });
+    toast('Error al convertir el CSV: ' + err.message, { type: 'error' });
     console.error('CSV conversion error:', err);
   } finally {
     loading.classList.remove('active');
@@ -1025,11 +1025,11 @@ document.getElementById('preset-tiktok')?.addEventListener('click', () => {
  */
 async function resumeFromCheckpoint(checkpoint) {
   if (!checkpoint || !checkpoint.recoveryData) {
-    throw new Error('No recovery data in checkpoint');
+    throw new Error('La copia de recuperación no tiene datos');
   }
 
   if (checkpoint.operation !== 'CIB Detection') {
-    throw new Error(`Recovery not implemented for operation: ${checkpoint.operation}`);
+    throw new Error(`No se puede recuperar esta operación: ${checkpoint.operation}`);
   }
 
   // Validate that we have the necessary data
@@ -1044,12 +1044,12 @@ async function resumeFromCheckpoint(checkpoint) {
 
     // Update UI to reflect loaded data
     if (statElements.posts) statElements.posts.textContent = rawData.length;
-    platformIndicator.textContent = `${rawData.length.toLocaleString('en-US')} posts from the last session`;
+    platformIndicator.textContent = `${rawData.length.toLocaleString('es')} publicaciones de la sesión anterior`;
   }
 
   // Validate that we have the necessary data
   if (!rawData || rawData.length === 0) {
-    throw new Error(`Data restoration failed. Checkpoint did not contain valid data.`);
+    throw new Error(`No se pudieron restaurar los datos. La copia de recuperación no contenía datos válidos.`);
   }
 
   if (rawData.length !== checkpoint.dataSize) {
@@ -1069,7 +1069,7 @@ async function resumeFromCheckpoint(checkpoint) {
   await updateNetwork();
 
   if (!graphData || graphData.nodes.length === 0) {
-    throw new Error('Network rebuild failed. Cannot resume CIB detection without a valid graph.');
+    throw new Error('No se pudo reconstruir la red. No se puede reanudar la comprobación sin una red válida.');
   }
 
   explorerBuilt = true;
@@ -1089,7 +1089,8 @@ window.addEventListener('DOMContentLoaded', () => {
       const minutes = Math.round((Date.now() - checkpoint.timestamp) / 1000 / 60);
       const hours = Math.floor(minutes / 60);
       const remainingMinutes = minutes % 60;
-      const timeAgo = hours > 0 ? `${hours}h ${remainingMinutes}m ago` : `${minutes}m ago`;
+      const timeAgo = hours > 0 ? `hace ${hours} h ${remainingMinutes} min` : `hace ${minutes} min`;
+      const operation = checkpoint.operation === 'CIB Detection' ? 'comprobación de coordinación' : checkpoint.operation;
 
       const hasRecoveryData =
         checkpoint.operation === 'CIB Detection' &&
@@ -1098,23 +1099,23 @@ window.addEventListener('DOMContentLoaded', () => {
 
       let message;
       if (hasRecoveryData) {
-        message = `RECOVERY AVAILABLE\n\n` +
-          `Found incomplete operation: "${checkpoint.operation}"\n` +
-          `Progress: ${checkpoint.progress}% complete\n` +
-          `Time: ${timeAgo}\n` +
-          `Data size: ${checkpoint.dataSize} posts\n` +
-          `Stage: ${checkpoint.recoveryData.completedStage || 'Unknown'}\n\n` +
-          `Recovery data is available!\n\n` +
-          `Would you like to:\n` +
-          `• Click OK to RESUME from checkpoint\n` +
-          `• Click Cancel to START FRESH (clears checkpoint)`;
+        message = `RECUPERACIÓN DISPONIBLE\n\n` +
+          `Hay una operación sin terminar: «${operation}»\n` +
+          `Progreso: ${checkpoint.progress} %\n` +
+          `Cuándo: ${timeAgo}\n` +
+          `Publicaciones: ${checkpoint.dataSize}\n` +
+          `Etapa: ${checkpoint.recoveryData.completedStage || 'Desconocida'}\n\n` +
+          `¡Hay datos de recuperación!\n\n` +
+          `¿Qué quieres hacer?\n` +
+          `• «Reanudar» continúa desde la copia de recuperación\n` +
+          `• «Empezar de cero» borra la copia`;
       } else {
-        message = `CHECKPOINT FOUND\n\n` +
-          `Found incomplete operation: "${checkpoint.operation}"\n` +
-          `Progress: ${checkpoint.progress}% complete\n` +
-          `Time: ${timeAgo}\n\n` +
-          `No recovery data available for this checkpoint.\n` +
-          `Click OK to clear and start fresh.`;
+        message = `COPIA DE RECUPERACIÓN ENCONTRADA\n\n` +
+          `Hay una operación sin terminar: «${operation}»\n` +
+          `Progreso: ${checkpoint.progress} %\n` +
+          `Cuándo: ${timeAgo}\n\n` +
+          `No hay datos de recuperación para esta copia.\n` +
+          `Elige «Borrar» para empezar de cero.`;
       }
 
       if (hasRecoveryData) {
@@ -1123,24 +1124,24 @@ window.addEventListener('DOMContentLoaded', () => {
         const isRecent = minutes < 10;
         if (isRecent) {
           console.log('Auto-resuming from recent checkpoint...');
-          if (loadingText) loadingText.textContent = 'Resuming previous session...';
+          if (loadingText) loadingText.textContent = 'Reanudando la sesión anterior...';
           if (loading) loading.classList.add('active');
           try {
             await resumeFromCheckpoint(checkpoint);
           } catch (error) {
             console.error('Failed to resume from checkpoint:', error);
-            toast(`Recovery failed: ${error.message}\n\nClearing checkpoint. You'll need to restart.`, { type: 'error' });
+            toast(`Falló la recuperación: ${error.message}\n\nSe borrará la copia de recuperación. Tendrás que empezar de nuevo.`, { type: 'error' });
             await clearCheckpoint();
           }
         } else {
           // Offer recovery for older checkpoints
-          if (await confirmDialog(message, { title: 'Resume previous session?', confirmLabel: 'Resume', cancelLabel: 'Start fresh' })) {
+          if (await confirmDialog(message, { title: '¿Reanudar la sesión anterior?', confirmLabel: 'Reanudar', cancelLabel: 'Empezar de cero' })) {
             console.log('Attempting to resume from checkpoint...');
             try {
               await resumeFromCheckpoint(checkpoint);
             } catch (error) {
               console.error('Failed to resume from checkpoint:', error);
-              toast(`Recovery failed: ${error.message}\n\nClearing checkpoint. You'll need to restart.`, { type: 'error' });
+              toast(`Falló la recuperación: ${error.message}\n\nSe borrará la copia de recuperación. Tendrás que empezar de nuevo.`, { type: 'error' });
               await clearCheckpoint();
             }
           } else {
@@ -1151,7 +1152,7 @@ window.addEventListener('DOMContentLoaded', () => {
         }
       } else {
         // No recovery data, just clear
-        if (await confirmDialog(message, { title: 'Clear previous session?', confirmLabel: 'Clear', cancelLabel: 'Keep' })) {
+        if (await confirmDialog(message, { title: '¿Borrar la sesión anterior?', confirmLabel: 'Borrar', cancelLabel: 'Conservar' })) {
           await clearCheckpoint();
           console.log('✓ Checkpoint cleared');
         }
@@ -1238,7 +1239,7 @@ window.addEventListener('beforeunload', () => {
 async function saveProject() {
   try {
     loading.classList.add('active');
-    loadingText.textContent = 'Preparing project file...';
+    loadingText.textContent = 'Preparando el archivo del proyecto...';
 
     // Serialize as an array of JSON string parts (slices the big arrays so no
     // single string approaches the engine's max-string-length).
@@ -1253,11 +1254,11 @@ async function saveProject() {
       dateStart: dateStart.value,
       dateEnd: dateEnd.value,
       vizMode: vizManager ? vizManager.mode : 'community',
-      platform: platformIndicator.textContent || 'Unknown',
+      platform: platformIndicator.textContent || 'Desconocida',
       dataName
     });
 
-    loadingText.textContent = 'Serializing data...';
+    loadingText.textContent = 'Serializando los datos...';
     // Blob from parts: bytes are concatenated without ever building one giant JS
     // string, so the string-length ceiling that broke large saves disappears.
     const jsonBlob = new Blob(parts, { type: 'application/json' });
@@ -1270,14 +1271,14 @@ async function saveProject() {
     let filename = `schuimsurfer-project-${timestamp}.json`;
 
     if (typeof CompressionStream !== 'undefined') {
-      loadingText.textContent = 'Compressing project...';
+      loadingText.textContent = 'Comprimiendo el proyecto...';
       const compressedStream = jsonBlob.stream().pipeThrough(new CompressionStream('gzip'));
       blob = await new Response(compressedStream).blob();
       filename = `schuimsurfer-project-${timestamp}.json.gz`;
       markVerdictsSaved();
     }
 
-    loadingText.textContent = 'Creating download...';
+    loadingText.textContent = 'Creando la descarga...';
     const url = URL.createObjectURL(blob);
 
     // Create download link
@@ -1298,7 +1299,7 @@ async function saveProject() {
 
     // Show success message
     const originalText = loadingText.textContent;
-    loadingText.textContent = `✓ Project saved: ${filename}`;
+    loadingText.textContent = `✓ Proyecto guardado: ${filename}`;
     loading.classList.add('active');
     setTimeout(() => {
       loading.classList.remove('active');
@@ -1310,25 +1311,25 @@ async function saveProject() {
 
     // Try emergency fallback - save raw data as CSV
     try {
-      loadingText.textContent = 'JSON save failed, trying emergency CSV export...';
+      loadingText.textContent = 'No se pudo guardar el JSON; probando una exportación CSV de emergencia...';
       console.warn('Attempting emergency CSV export of raw data...');
 
       await emergencySaveAsCSV();
 
-      toast('Full project save failed due to serialization error.\n\n' +
-        'Emergency backup saved as CSV (raw data only).\n\n' +
+      toast('No se pudo guardar el proyecto completo por un error de serialización.\n\n' +
+        'Se guardó una copia de emergencia en CSV (solo los datos sin procesar).\n\n' +
         'Error: ' + error.message + '\n\n' +
-        'Check console for details.');
+        'Consulta la consola para más detalles.');
     } catch (csvError) {
       console.error('Emergency CSV save also failed:', csvError);
-      toast('Critical error: Failed to save project in any format.\n\n' +
-        'Primary error: ' + error.message + '\n' +
-        'CSV fallback error: ' + csvError.message + '\n\n' +
-        'Your data is still in memory. Do not close this tab.\n' +
-        'Try these steps:\n' +
-        '1. Open browser console (F12)\n' +
-        '2. Copy this command: copy(JSON.stringify(rawData))\n' +
-        '3. Paste into a text file as backup');
+      toast('Error grave: no se pudo guardar el proyecto en ningún formato.\n\n' +
+        'Error principal: ' + error.message + '\n' +
+        'Error del CSV de emergencia: ' + csvError.message + '\n\n' +
+        'Tus datos siguen en la memoria. No cierres esta pestaña.\n' +
+        'Prueba estos pasos:\n' +
+        '1. Abre la consola del navegador (F12)\n' +
+        '2. Copia este comando: copy(JSON.stringify(rawData))\n' +
+        '3. Pega el resultado en un archivo de texto como copia de seguridad');
     }
 
     loading.classList.remove('active');
@@ -1378,30 +1379,30 @@ async function loadProject(file) {
   setIsRestoring(true);
   try {
     loading.classList.add('active');
-    loadingText.textContent = 'Loading project file...';
+    loadingText.textContent = 'Cargando el archivo del proyecto...';
 
     // Read the project file. Saved projects are gzipped (magic bytes 1f 8b);
     // older saves are plain JSON. Detect by content, not filename, so renamed
     // and pre-compression files both load.
-    loadingText.textContent = 'Reading project file...';
+    loadingText.textContent = 'Leyendo el archivo del proyecto...';
     const header = new Uint8Array(await file.slice(0, 2).arrayBuffer());
     const isGzip = header[0] === 0x1f && header[1] === 0x8b;
 
     let text;
     if (isGzip) {
-      loadingText.textContent = 'Decompressing project...';
+      loadingText.textContent = 'Descomprimiendo el proyecto...';
       const stream = file.stream().pipeThrough(new DecompressionStream('gzip'));
       text = await new Response(stream).text();
     } else {
       text = await file.text();
     }
 
-    loadingText.textContent = 'Parsing project data...';
+    loadingText.textContent = 'Analizando los datos del proyecto...';
     const projectData = JSON.parse(text);
 
     // Validate project file
     if (!projectData.version || !projectData.metadata || !projectData.data) {
-      throw new Error('Invalid project file format');
+      throw new Error('El formato del archivo de proyecto no es válido');
     }
 
     console.log(`Loading project from ${projectData.metadata.timestamp}`);
@@ -1410,7 +1411,7 @@ async function loadProject(file) {
     console.log(`  - Has CIB analysis: ${projectData.metadata.hasCibAnalysis}`);
 
     // Restore data
-    loadingText.textContent = 'Restoring dataset...';
+    loadingText.textContent = 'Restaurando los datos...';
     setRawData(projectData.data.rawData);
     setVerdicts(projectData.verdicts);
     setFilteredData(projectData.data.filteredData);
@@ -1422,7 +1423,7 @@ async function loadProject(file) {
     refreshColumnarDataIndex(rawData, 'project restore');
 
     // Restore analysis results
-    loadingText.textContent = 'Restoring analysis...';
+    loadingText.textContent = 'Restaurando el análisis...';
     setGraphData(projectData.analysis.graphData);
     setNetworkMetrics(projectData.analysis.networkMetrics);
     setCommunities(projectData.analysis.communities);
@@ -1449,10 +1450,10 @@ async function loadProject(file) {
 
     // Results of the older, score-based check cannot be compared with the current one.
     setCibDetection(unpackDetection(projectData.analysis.cibDetection));
-    if (projectData.analysis.cibDetection && !cibDetection) toast('This project was saved with an older version of the check. Its posts and verdicts are here; choose “Look for coordination” to count again.');
+    if (projectData.analysis.cibDetection && !cibDetection) toast('Este proyecto se guardó con una versión anterior de la comprobación. Sus publicaciones y veredictos están aquí; elige «Buscar coordinación» para volver a contar.');
 
     // Restore UI state
-    loadingText.textContent = 'Restoring UI state...';
+    loadingText.textContent = 'Restaurando la interfaz...';
     if (projectData.uiState) {
       networkTypeSelect.value = projectData.uiState.networkType;
       nodeSizeBySelect.value = projectData.uiState.nodeSizeBy;
@@ -1472,7 +1473,7 @@ async function loadProject(file) {
     platformIndicator.textContent = projectData.metadata.platform;
 
     // Update stats
-    loadingText.textContent = 'Calculating statistics...';
+    loadingText.textContent = 'Calculando estadísticas...';
     const statSummary = await calculateStatsChunked(rawData, (message) => {
       loadingText.textContent = message;
     });
@@ -1526,7 +1527,7 @@ async function loadProject(file) {
 
   } catch (error) {
     console.error('Failed to load project:', error);
-    toast('Failed to load project: ' + error.message, { type: 'error' });
+    toast('No se pudo cargar el proyecto: ' + error.message, { type: 'error' });
     loading.classList.remove('active');
   }
 }
@@ -1561,7 +1562,7 @@ const showNewResult = () => (networkTypeSelect.value === 'coordinationNetwork' ?
 function updateNetwork() {
   return new Promise((resolve) => {
     loading.classList.add('active');
-    loadingText.textContent = 'Building network...';
+    loadingText.textContent = 'Creando la red...';
 
     // Clear caches when filters change (data has changed)
     networkMetricsCache.clear();
@@ -1645,8 +1646,8 @@ function updateNetwork() {
       displayMetrics(networkMetrics);
 
       // Show full network stats
-      if (statElements.nodes) statElements.nodes.textContent = fullNetwork.nodes.length.toLocaleString();
-      if (statElements.edges) statElements.edges.textContent = fullNetwork.links.length.toLocaleString();
+      if (statElements.nodes) statElements.nodes.textContent = fullNetwork.nodes.length.toLocaleString('es');
+      if (statElements.edges) statElements.edges.textContent = fullNetwork.links.length.toLocaleString('es');
       if (statElements.density) statElements.density.textContent = networkMetrics ? networkMetrics.density : '0';
       if (statElements.communities) statElements.communities.textContent = '0';
       if (statElements.suspicious) statElements.suspicious.textContent = cibDetection ? fmtN(cibDetection.suspiciousUsers.size) : '0';
@@ -1654,10 +1655,10 @@ function updateNetwork() {
       // Check if network is empty
       if (fullNetwork.nodes.length === 0 || (fullNetwork.links.length === 0 && networkType !== 'hashtag')) { // hashtags on their own have no lines
         loading.classList.remove('active');
-        const what = { mention: 'mentions', coHashtag: 'hashtags used together', hashtag: 'hashtags', userHashtag: 'hashtags',
-          photoTag: 'photo tags', location: 'locations', urlCoshare: 'links shared by more than one account',
-          repost: 'retweets or quotes (these come only from X/Twitter)', coordinationNetwork: 'accounts that act together' }[networkType] || 'connections';
-        document.getElementById('net-sub').textContent = networkType === 'coordinationNetwork' && !cibDetection ? 'This network shows the result of the check. Choose “Look for coordination” first.' : `There are no ${what} in the posts in view. Choose another way to connect accounts.`;
+        const what = { mention: 'menciones', coHashtag: 'hashtags usados juntos', hashtag: 'hashtags', userHashtag: 'hashtags',
+          photoTag: 'etiquetas en fotos', location: 'lugares', urlCoshare: 'enlaces compartidos por más de una cuenta',
+          repost: 'retuits ni citas (solo vienen de X/Twitter)', coordinationNetwork: 'cuentas que actúen juntas' }[networkType] || 'conexiones';
+        document.getElementById('net-sub').textContent = networkType === 'coordinationNetwork' && !cibDetection ? 'Esta red muestra el resultado de la comprobación. Primero elige «Buscar coordinación».' : `En las publicaciones a la vista no hay ${what}. Elige otra forma de conectar las cuentas.`;
         vizManager.updateData({ nodes: [], links: [] }, null);
         renderLegend();
         renderHeadline();
@@ -1666,7 +1667,7 @@ function updateNetwork() {
         return;
       }
 
-      document.getElementById('net-sub').textContent = networkType === 'hashtag' ? 'Hashtags have no lines between them here. Choose “Table” to see how often each was used.' : 'Point at a dot for a summary; click it to read its posts.';
+      document.getElementById('net-sub').textContent = networkType === 'hashtag' ? 'Aquí no hay líneas entre los hashtags. Elige «Tabla» para ver cuántas veces se usó cada uno.' : 'Pasa el cursor sobre un punto para ver un resumen; haz clic para leer sus publicaciones.';
       // Build adjacency using rendered network (graphData)
       buildAdjacency(graphData);
       setIdToNode(new Map(graphData.nodes.map(n => [n.id, n])));
@@ -1713,7 +1714,7 @@ cibBtn.addEventListener('click', () => detectCIB().then(() => { refreshTimeline(
 detectBtn.addEventListener('click', async () => {
   if (!graphData || graphData.nodes.length === 0) return;
   loading.classList.add('active');
-  loadingText.textContent = 'Detecting communities...';
+  loadingText.textContent = 'Detectando comunidades...';
 
   const progressCallback = (msg) => {
     loadingText.textContent = msg;
@@ -1725,7 +1726,7 @@ detectBtn.addEventListener('click', async () => {
 
     // Calculate and display network metrics (including modularity)
     if (!networkMetrics) {
-      loadingText.textContent = 'Calculating network metrics...';
+      loadingText.textContent = 'Calculando las medidas de la red...';
       setNetworkMetrics(await calculateNetworkMetrics(graphData, progressCallback));
     }
     displayMetrics(networkMetrics);
@@ -1766,7 +1767,7 @@ nodeSizeBySelect.addEventListener('change', () => {
 });
 // 'input' only updates the label while dragging; the expensive network rebuild
 // happens once on release ('change') instead of dozens of times per drag.
-const showEngagement = () => { engagementValue.textContent = `${fmtN(engagementFilter.value)} or more`; };
+const showEngagement = () => { engagementValue.textContent = `${fmtN(engagementFilter.value)} o más`; };
 engagementFilter.addEventListener('input', showEngagement);
 engagementFilter.addEventListener('change', () => {
   updateNetwork();
@@ -1817,7 +1818,7 @@ exportBtn.addEventListener('click', () => {
 // Planted test posts would change every count, so nothing is exported while they are in the data.
 function plantedPresent() {
   if (!syntheticDataPresent()) return false;
-  toast('Remove the planted test posts before exporting.', { type: 'error' });
+  toast('Quita las publicaciones de prueba antes de exportar.', { type: 'error' });
   return true;
 }
 
@@ -1858,7 +1859,7 @@ const saveProjectBtn = document.getElementById('save-project-btn');
 if (saveProjectBtn) {
   saveProjectBtn.addEventListener('click', async () => {
     if (!rawData || rawData.length === 0) {
-      toast('No data loaded. Please load a dataset first.', { type: 'error' });
+      toast('No hay datos cargados. Carga primero un conjunto de datos.', { type: 'error' });
       return;
     }
     await saveProject();
@@ -2009,7 +2010,7 @@ async function loadReadme() {
     helpBody.innerHTML = html;
   } catch (error) {
     console.error('Failed to load README:', error);
-    helpBody.innerHTML = '<p>The guide could not be loaded. It is the README.md file in the surfer folder.</p>';
+    helpBody.innerHTML = '<p>No se pudo cargar la guía. Es el archivo README.md de la carpeta surfer.</p>';
   }
 }
 

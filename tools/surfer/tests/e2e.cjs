@@ -21,43 +21,43 @@ const csv = (texts) => ['post_id,author,created_at,text', ...texts.map((t, i) =>
     if (!ONLINE) { await ctx.route('**/transformers.min.js', r => { p.asked++; return r.fulfill({ contentType: 'text/javascript', body: MODEL }); }); await ctx.route('**/stand-in', async r => r.fulfill({ status: await model() ? 200 : 503 }).catch(() => {})); }
     await p.addInitScript(before);
     await p.goto(BASE + '/surfer/');
-    if (!file) await p.click('#sample-btn'); else { await p.setInputFiles('#file-input', file); if (/csv$/.test(file.name)) await p.getByRole('button', { name: 'Read the file' }).click(); }
-    if (!/gz$/.test(file?.name)) { await p.click('#open-explorer-btn'); await p.waitForFunction(() => !document.querySelector('#cib-btn').disabled); await p.click('#cib-btn'); await idle(p, 'Compare all posts by meaning'); }
+    if (!file) await p.click('#sample-btn'); else { await p.setInputFiles('#file-input', file); if (/csv$/.test(file.name)) await p.getByRole('button', { name: 'Leer el archivo' }).click(); }
+    if (!/gz$/.test(file?.name)) { await p.click('#open-explorer-btn'); await p.waitForFunction(() => !document.querySelector('#cib-btn').disabled); await p.click('#cib-btn'); await idle(p, 'Comparar por significado'); }
     return p;
   };
   const table = (texts) => ({ name: 'posts.csv', mimeType: 'text/csv', buffer: Buffer.from(csv(texts)) }), get = async (p, button) => { const [d] = await Promise.all([p.waitForEvent('download'), p.click(button)]); return fs.readFileSync(await d.path()); };
 
   const cases = {
     async 'posts are compared without any group, shown, exported and kept'() {
-      const p = await open(table([...BRIDGE, ...CATS, ...REST, ...LEFT])); assert.equal(p.asked, 0, 'nothing is fetched before it is asked for'); assert.match(await p.innerText('#headline'), /^No accounts/);
-      await p.click('#compare-now'); await idle(p, 'wrote nearly the same'); const text = await card(p);
-      assert.match(text, /^6 accounts wrote nearly the same as somebody else, in 2 sets of posts\. Surfer read 9 posts for this and left out 2, which/); assert.match(text, /4 accounts, 4 posts in 4 wordings/); assert.match(text, /2 accounts, 2 posts in 2 wordings/);
-      assert.ok(await p.isChecked('#compare-meaning')); assert.equal(await p.evaluate(() => document.activeElement.id), 'said-h'); assert.match(await p.innerText('#headline'), /^No accounts/, 'the check itself is not touched');
+      const p = await open(table([...BRIDGE, ...CATS, ...REST, ...LEFT])); assert.equal(p.asked, 0, 'nothing is fetched before it is asked for'); assert.match(await p.innerText('#headline'), /^Ninguna cuenta/);
+      await p.click('#compare-now'); await idle(p, 'escribieron casi lo mismo'); const text = await card(p);
+      assert.match(text, /^6 cuentas escribieron casi lo mismo que otra, en 2 conjuntos de publicaciones\. Surfer leyó 9 publicaciones para esto y dejó fuera 2, que/); assert.match(text, /4 cuentas, 4 publicaciones con 4 redacciones/); assert.match(text, /2 cuentas, 2 publicaciones con 2 redacciones/);
+      assert.ok(await p.isChecked('#compare-meaning')); assert.equal(await p.evaluate(() => document.activeElement.id), 'said-h'); assert.match(await p.innerText('#headline'), /^Ninguna cuenta/, 'the check itself is not touched');
       assert.deepEqual(await p.locator('#said-results li').first().locator('[data-account]').allInnerTexts(), ['@a0', '@a1', '@a2', '@a3'], 'in the order of time');
-      await p.evaluate(() => { document.querySelector('#section-export').open = true; }); const html = String(await get(p, '#export-report-btn')); assert.match(html, /<h2>Posts that say nearly the same/); assert.match(html, /4 posts<\/summary>/);
+      await p.evaluate(() => { document.querySelector('#section-export').open = true; }); const html = String(await get(p, '#export-report-btn')); assert.match(html, /<h2>Publicaciones que dicen casi lo mismo/); assert.match(html, /4 publicaciones<\/summary>/);
       const project = await get(p, '#save-project-btn'); await p.click('#said-results [data-account=a2]'); assert.equal(await p.textContent('#modal-title'), '@a2'); await p.click('#modal-close');
       await p.fill('#date-start', '2026-03-03'); await p.locator('#date-start').blur(); await p.waitForFunction(() => getComputedStyle(document.querySelector('#said-panel')).display === 'none'); // other posts in view, so the old answer goes
-      const q = await open({ name: 'project.json.gz', mimeType: 'application/gzip', buffer: project }); await idle(q, 'wrote nearly the same'); assert.equal(await card(q), text); assert.ok(await q.isChecked('#compare-meaning')); assert.equal(q.asked, 0);
+      const q = await open({ name: 'project.json.gz', mimeType: 'application/gzip', buffer: project }); await idle(q, 'escribieron casi lo mismo'); assert.equal(await card(q), text); assert.ok(await q.isChecked('#compare-meaning')); assert.equal(q.asked, 0);
     },
     async 'when nobody says the same, and when there is nothing to read, it says so'() {
       const [p, q] = await Promise.all([open(table(REST)), open(table(['Good morning #sunshine', 'so true', '#a #b #c #d #e #f']))]);
-      await Promise.all([p.click('#compare-now'), q.click('#compare-now')]); await idle(p, 'No two accounts wrote nearly the same. Surfer read 3 posts'); await idle(q, 'There was nothing to compare'); assert.equal(q.asked, 0, 'no download for nothing');
+      await Promise.all([p.click('#compare-now'), q.click('#compare-now')]); await idle(p, 'No hay dos cuentas que hayan escrito casi lo mismo. Surfer leyó 3 publicaciones'); await idle(q, 'No había nada que comparar'); assert.equal(q.asked, 0, 'no download for nothing');
     },
     async 'a group stays as it was, and gets a sentence about the meaning'() {
-      const p = await open(null), before = await p.innerText('#headline'); assert.match(before, /^12 accounts/); assert.doesNotMatch(await p.innerText('#cib-results'), /meaning/);
-      await p.click('#compare-now'); await idle(p, 'wrote nearly the same'); assert.equal(await p.innerText('#headline'), before); assert.match(await p.innerText('#cib-results'), /posted text with nearly the same meaning as another's/);
+      const p = await open(null), before = await p.innerText('#headline'); assert.match(before, /^12 cuentas/); assert.doesNotMatch(await p.innerText('#cib-results'), /significado/);
+      await p.click('#compare-now'); await idle(p, 'escribieron casi lo mismo'); assert.equal(await p.innerText('#headline'), before); assert.match(await p.innerText('#cib-results'), /textos con casi el mismo significado que los de otra/);
     },
     async 'a model that cannot be loaded is reported, and trying again works'() {
-      let up = false; const p = await open(table([...BRIDGE, ...REST]), () => up); await p.click('#compare-now'); await idle(p, 'The language model could not be loaded'); assert.match(await p.innerText('#headline'), /^No accounts/);
-      up = true; await p.click('#compare-now'); await idle(p, '4 accounts wrote nearly the same');
+      let up = false; const p = await open(table([...BRIDGE, ...REST]), () => up); await p.click('#compare-now'); await idle(p, 'No se pudo cargar el modelo de lenguaje'); assert.match(await p.innerText('#headline'), /^Ninguna cuenta/);
+      up = true; await p.click('#compare-now'); await idle(p, '4 cuentas escribieron casi lo mismo');
     },
     async 'cancelling leaves everything as it was'() {
-      let up = () => new Promise(() => {}); const p = await open(table([...BRIDGE, ...REST]), () => up()); await p.click('#compare-now'); await p.waitForFunction(() => document.querySelector('#loading-text').textContent === 'Loading the language model: 45 of 135 MB'); await p.click('#cancel-cib-btn');
-      await idle(p, 'Compare all posts by meaning'); await p.waitForFunction(() => !document.querySelector('#compare-meaning').checked); up = () => true; await p.click('#compare-now'); await idle(p, '4 accounts wrote nearly the same');
+      let up = () => new Promise(() => {}); const p = await open(table([...BRIDGE, ...REST]), () => up()); await p.click('#compare-now'); await p.waitForFunction(() => document.querySelector('#loading-text').textContent === 'Cargando el modelo de lenguaje: 45 de 135 MB'); await p.click('#cancel-cib-btn');
+      await idle(p, 'Comparar por significado'); await p.waitForFunction(() => !document.querySelector('#compare-meaning').checked); up = () => true; await p.click('#compare-now'); await idle(p, '4 cuentas escribieron casi lo mismo');
     },
     async 'a check that is running is not taken for one that was interrupted'() { // a second after opening, the page looks for one; here later, so that the check is surely running
       let go; const p = await open(table([...BRIDGE, ...REST]), () => new Promise(ok => { go = ok; }), () => { const later = window.setTimeout; window.looked = new Promise(ok => { window.setTimeout = (f, ms, ...a) => (ms === 1000 && !window.look ? (window.look = async () => { await f(); ok(); }, 0) : later(f, ms, ...a)); }); });
-      await p.click('#compare-now'); await p.waitForFunction(() => /45 of 135/.test(document.querySelector('#loading-text').textContent)); await p.evaluate(() => { look(); }); await p.waitForTimeout(700); assert.doesNotMatch(await p.innerText('header'), /last session/); go(true); await idle(p, '4 accounts wrote nearly the same');
+      await p.click('#compare-now'); await p.waitForFunction(() => /45 de 135/.test(document.querySelector('#loading-text').textContent)); await p.evaluate(() => { look(); }); await p.waitForTimeout(700); assert.doesNotMatch(await p.innerText('header'), /sesión anterior/); go(true); await idle(p, '4 cuentas escribieron casi lo mismo');
     }
   };
   await Promise.all(Object.entries(cases).slice(0, ONLINE ? 1 : 9).map(async ([name, run]) => { try { await run(); console.log('ok  ' + name); } catch (e) { errors.push(`${name}: ${e.message}`); } }));

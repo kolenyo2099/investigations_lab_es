@@ -19,7 +19,7 @@ const progress = (percent, message) => self.postMessage({ type: 'progress', perc
 
 self.onmessage = async ({ data: { file } }) => {
   try {
-    const loader = new ProgressiveFileLoader((pct) => { if (pct <= 50) progress(pct, `Reading the file: ${Math.round(pct * 2)}%`); }, null);
+    const loader = new ProgressiveFileLoader((pct) => { if (pct <= 50) progress(pct, `Leyendo el archivo: ${Math.round(pct * 2)} %`); }, null);
     let parsed = await loader.loadNDJSON(file);
     // A file that is one JSON array (not one post per line) parses as one item.
     if (parsed.length === 1 && Array.isArray(parsed[0])) parsed = parsed[0];
@@ -34,12 +34,12 @@ self.onmessage = async ({ data: { file } }) => {
         platformCounts[p] = (platformCounts[p] || 0) + 1;
       }
       self.postMessage({ type: 'posts', posts: batch });
-      progress(50 + 40 * Math.min(1, (i + BATCH) / parsed.length), `Reading posts: ${Math.min(i + BATCH, parsed.length).toLocaleString('en-US')} of ${parsed.length.toLocaleString('en-US')}`);
+      progress(50 + 40 * Math.min(1, (i + BATCH) / parsed.length), `Leyendo publicaciones: ${Math.min(i + BATCH, parsed.length).toLocaleString('es')} de ${parsed.length.toLocaleString('es')}`);
     }
     const repeats = parsed.length - posts.length;
     parsed = null;
 
-    progress(92, 'Indexing authors, hashtags and links');
+    progress(92, 'Indexando autores, hashtags y enlaces');
     const index = buildColumnarIndex(posts);
     const transfer = Object.values(index).filter(v => ArrayBuffer.isView(v)).map(v => v.buffer);
     self.postMessage({ type: 'done', index, platformCounts, repeats }, transfer);

@@ -31,7 +31,7 @@ const { chromium } = require('playwright'), QUESTIONS = JSON.parse(process.env.Q
     const t = Date.now(), key = await p.evaluate(async (q) => kitLearn.key(await kitLearn.prompt(q)), q); await p.evaluate((q) => { document.querySelector('[data-go=scr-ask]').click(); document.querySelector('#question').value = q; document.querySelector('#askBtn').click(); }, q);
     for (let last = ''; await p.evaluate(() => document.querySelector('#askBtn').disabled); await p.waitForTimeout(5000)) { const s = await p.textContent('#status'); if (s !== last) console.log(`${Math.round((Date.now() - t) / 1000)} s`, last = s); }
     const { text, who } = await p.evaluate(() => { const { text, who } = kitLearn.asked.at(-1); return { text, who }; }); console.log(`${Math.round((Date.now() - t) / 1000)} s\n${q}\n${text}\n${who}\n${await p.innerText('#check')}\n`);
-    const j = JSON.parse(fs.readFileSync(OUT)); j.answers[key] = { question: q, text, who: who.replace(/ It was given .*/, ''), on: new Date().toISOString().slice(0, 10) }; if (text && !process.env.TRY) fs.writeFileSync(OUT, JSON.stringify(j, null, 1));
+    const j = JSON.parse(fs.readFileSync(OUT)); j.answers[key] = { question: q, text, who: who.replace(/ Recibió .*/, ''), on: new Date().toISOString().slice(0, 10) }; if (text && !process.env.TRY) fs.writeFileSync(OUT, JSON.stringify(j, null, 1));
   }
   await ctx.close();
 })().catch((e) => { console.error(e); process.exit(1); });

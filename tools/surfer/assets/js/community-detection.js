@@ -72,7 +72,7 @@ function runGraphOp({ messageType, completeType, graph, extra = {}, onProgress, 
       }
       if (msg.type === 'error') {
         cleanup();
-        reject(new Error(msg.error || 'Graph worker error'));
+        reject(new Error(msg.error || 'Error del proceso de la red'));
       }
     };
 
@@ -80,7 +80,7 @@ function runGraphOp({ messageType, completeType, graph, extra = {}, onProgress, 
       // Worker crashed mid-computation — surface it rather than hang.
       manager.markUnhealthy();
       cleanup();
-      reject(new Error(`Graph worker crashed: ${err.message || 'unknown error'}`));
+      reject(new Error(`El proceso de la red se interrumpió: ${err.message || 'error desconocido'}`));
     };
 
     manager.ensureWorker()
@@ -104,7 +104,7 @@ function runGraphOp({ messageType, completeType, graph, extra = {}, onProgress, 
         timeoutId = setTimeout(() => {
           manager.terminate();
           cleanup();
-          reject(new Error('Graph operation timed out'));
+          reject(new Error('La operación sobre la red tardó demasiado'));
         }, GRAPH_OP_TIMEOUT_MS);
 
         const { payload, transfer } = serializeGraph(graph);
@@ -149,7 +149,7 @@ export async function detectCommunities(graph, onProgress) {
   if (!graph || graph.nodes.length === 0) return null;
 
   if (graph.nodes.length > 10000 && onProgress) {
-    onProgress(`Detecting communities in large graph (${graph.nodes.length} nodes)... This may take a while.`);
+    onProgress(`Detectando comunidades en una red grande (${graph.nodes.length} nodos)... Puede tardar un rato.`);
   }
 
   perfMonitor.start('communityDetection');

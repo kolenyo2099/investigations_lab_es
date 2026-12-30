@@ -122,7 +122,7 @@ export function computeNetworkMetrics(graph, onProgress) {
   const m = graph.links.length;
   if (n === 0) return null;
 
-  if (onProgress) onProgress('Calculating network metrics...');
+  if (onProgress) onProgress('Calculando las medidas de la red...');
 
   const maxEdges = (n * (n - 1)) / 2;
   const density = maxEdges > 0 ? (m / maxEdges).toFixed(3) : 0;
@@ -146,7 +146,7 @@ export function computeNetworkMetrics(graph, onProgress) {
   const avgDegree = (degreeValues.reduce((a, b) => a + b, 0) / n).toFixed(2);
   const maxDegree = degrees.size ? safeMax(degreeValues) : 0;
 
-  if (onProgress) onProgress(`Calculating clustering coefficient... (${n} nodes)`);
+  if (onProgress) onProgress(`Calculando el coeficiente de agrupamiento... (${n} nodos)`);
 
   let totalClustering = 0;
   let validNodes = 0;
@@ -172,7 +172,7 @@ export function computeNetworkMetrics(graph, onProgress) {
 
     if (onProgress && i > 0 && i % 2000 === 0) {
       const progress = Math.floor((i / graph.nodes.length) * 100);
-      onProgress(`Calculating clustering... ${progress}% (${i}/${n} nodes)`);
+      onProgress(`Calculando el agrupamiento... ${progress} % (${i}/${n} nodos)`);
     }
   }
 
@@ -216,7 +216,7 @@ export function runLouvain(graph, { onProgress, seed } = {}) {
 
   while (keepIterating && safety < 10) {
     if (onProgress) {
-      onProgress(`Community detection pass ${safety + 1}... (${currentState.nodeIds.length} nodes)`);
+      onProgress(`Detección de comunidades, pasada ${safety + 1}... (${currentState.nodeIds.length} nodos)`);
     }
 
     const { assignment, moved } = executeLouvainPhase(currentState, rng);
@@ -230,7 +230,7 @@ export function runLouvain(graph, { onProgress, seed } = {}) {
     if (currentState.nodeIds.length <= 1) break;
   }
 
-  if (onProgress) onProgress('Finalizing communities...');
+  if (onProgress) onProgress('Terminando las comunidades...');
 
   const flattenedAssignments = new Map();
   baseState.nodeIds.forEach(nodeId => {

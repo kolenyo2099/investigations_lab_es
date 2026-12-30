@@ -17,7 +17,7 @@ const EMBED = { id: 'hotchpotch/bekko-embedding-v1-a8m', rev: 'c721113d59a1d91b4
 const GRANITE = { id: 'onnx-community/granite-4.0-1b-ONNX-web', rev: 'd65b1a480bfab70bc828208d7903cf9de4bdfaa1', name: 'Granite 4.0 1B' };
 // Chrome's Prompt API asks pages to declare languages; it supports en, es, ja, de, fr.
 const LM_OPTS = { expectedInputs: [{ type: 'text', languages: ['en'] }], expectedOutputs: [{ type: 'text', languages: ['en'] }] };
-const DECLINE = 'The documents do not answer this question.';
+const DECLINE = 'Los documentos no responden a esta pregunta.';
 
 const $ = (s) => document.querySelector(s);
 const el = (tag, props, ...kids) => {
@@ -25,7 +25,7 @@ const el = (tag, props, ...kids) => {
   n.append(...kids.flat().filter((k) => k != null && k !== false));
   return n;
 };
-const fN = (n) => n.toLocaleString('en');
+const fN = (n) => n.toLocaleString('es');
 const pl = (n, one, many) => `${fN(n)} ${n === 1 ? one : many}`;
 function clampNum(v, min, max, fallback) {
   const n = Number(v);
@@ -99,8 +99,8 @@ async function refresh() {
   for (const b of document.querySelectorAll('#nav [data-go]')) if (b.dataset.go !== 'scr-import') b.disabled = !has;
   const u = usable(), nChunks = u.reduce((s, d) => s + d.numChunks, 0);
   $('#saved').hidden = !has;
-  $('#saved-n').textContent = `${pl(S.docs.length, 'document', 'documents')} and ${pl(nChunks, 'passage', 'passages')}`;
-  $('#lib-sum').textContent = u.length ? `${pl(u.length, 'document', 'documents')}, ${pl(nChunks, 'passage', 'passages')}` : 'No searchable documents yet.';
+  $('#saved-n').textContent = `${pl(S.docs.length, 'documento', 'documentos')} y ${pl(nChunks, 'pasaje', 'pasajes')}`;
+  $('#lib-sum').textContent = u.length ? `${pl(u.length, 'documento', 'documentos')}, ${pl(nChunks, 'pasaje', 'pasajes')}` : 'Todavía no hay documentos en los que buscar.';
   renderScope();
   renderReview();
 }
@@ -109,8 +109,8 @@ async function refresh() {
 function renderScope() {
   const u = usable(), n = inScope().length;
   $('#scope').hidden = u.length < 2;
-  $('#scope-n').textContent = n === u.length ? 'Searching all documents' : `Searching ${fN(n)} of ${pl(u.length, 'document', 'documents')}`;
-  $('#scope-all').textContent = n ? 'Leave all out' : 'Search all';
+  $('#scope-n').textContent = n === u.length ? 'Buscando en todos los documentos' : `Buscando en ${fN(n)} de ${pl(u.length, 'documento', 'documentos')}`;
+  $('#scope-all').textContent = n ? 'Excluir todos' : 'Buscar en todos';
   $('#scope-list').replaceChildren(...u.map((d) => el('label', null, el('input', { type: 'checkbox', checked: !S.skip.has(d.docId), onchange: (e) => { S.skip[e.target.checked ? 'delete' : 'add'](d.docId); const b = $('#scope-list'), y = b.scrollTop, i = [...b.querySelectorAll('input')].indexOf(e.target); renderScope(); b.scrollTop = y; b.querySelectorAll('input')[i]?.focus(); } }), el('span', { textContent: d.docName }))));
 }
 
@@ -174,13 +174,13 @@ async function extractBlocks(file) {
   }
   if (/\.html?$/.test(name)) return { blocks: textBlocks(htmlToText(await file.text()), { guess: false }), pages: null, emptyPages: [] };
   if (/\.(txt|md|markdown)$/.test(name)) return { blocks: textBlocks(await file.text()), pages: null, emptyPages: [] };
-  throw new Error('This file type is not supported. Use PDF, DOCX, TXT, Markdown or HTML.');
+  throw new Error('Este tipo de archivo no es compatible. Usa PDF, DOCX, TXT, Markdown o HTML.');
 }
 
 let mammothP = null;
 const loadMammoth = () => (mammothP ||= new Promise((resolve, reject) => {
   const s = Object.assign(document.createElement('script'), { src: MAMMOTH_URL, onload: () => resolve(window.mammoth) });
-  s.onerror = () => { mammothP = null; reject(new Error('The Word document reader could not be downloaded from jsDelivr.')); };
+  s.onerror = () => { mammothP = null; reject(new Error('No se pudo descargar desde jsDelivr el lector de documentos de Word.')); };
   document.head.append(s);
 }));
 
@@ -201,12 +201,12 @@ function compute(texts) {
     worker = new Worker('./embed-worker.js', { type: 'module' });
     const fail = (why) => { worker = null; for (const j of jobs.values()) j.no(new Error(why)); jobs.clear(); };
     worker.onmessage = ({ data }) => {
-      if (data.load != null) return setStatus(`Downloading the search model: ${Math.round(data.load * 100)}%. This happens once; the browser keeps a copy.`);
+      if (data.load != null) return setStatus(`Descargando el modelo de búsqueda: ${Math.round(data.load * 100)} %. Solo ocurre una vez; el navegador guarda una copia.`);
       const j = jobs.get(data.n); jobs.delete(data.n);
       if (data.error) j.no(new Error(data.error));
       else j.ok(texts0(data.data, data.dim));
     };
-    worker.onerror = (e) => fail(e.message || 'The search model could not start.');
+    worker.onerror = (e) => fail(e.message || 'No se pudo iniciar el modelo de búsqueda.');
   }
   return new Promise((ok, no) => { jobs.set(++jobN, { ok, no }); worker.postMessage({ n: jobN, url: TJS_URL, model: EMBED.id, rev: EMBED.rev, dtype: EMBED.dtype, texts }); });
 }
@@ -220,7 +220,7 @@ async function convertOld() {
   for (const d of old) {
     const rows = await tx('chunks', 'readonly', (t) => t.objectStore('chunks').index('docId').getAll(d.docId));
     for (let i = 0; i < rows.length; i += BATCH) {
-      setStatus(`Preparing your library for the new search model, once: passage ${fN(done)} of ${fN(total)}.`);
+      setStatus(`Preparando tu biblioteca para el nuevo modelo de búsqueda, una sola vez: pasaje ${fN(done)} de ${fN(total)}.`);
       const part = rows.slice(i, i + BATCH); (await embed(part.map((c) => contextual(c, c.docName)))).forEach((v, j) => { part[j].embedding = v.buffer; });
       done += part.length;
     }
@@ -249,7 +249,7 @@ async function indexFiles(files) {
       const r = { name: file.name, pages: 0, empty: [], chunks: 0, error: null };
       S.lastRun.push(r);
       try {
-        setStatus(`Reading ${file.name} (${fi + 1} of ${files.length}).`);
+        setStatus(`Leyendo ${file.name} (${fi + 1} de ${files.length}).`);
         const hash = await fileHash(file);
         const same = S.docs.find((d) => d.hash === hash);
         if (same) { r.dup = same.docName; continue; }
@@ -259,11 +259,11 @@ async function indexFiles(files) {
         r.empty = ex.emptyPages;
         const parts = chunkBlocks(ex.blocks, { size, overlap });
         if (!parts.length) throw new Error(r.isPdf
-          ? 'No text could be read. It is probably a scanned PDF without a text layer, which needs OCR before this tool can use it.'
-          : 'The file contains no text.');
+          ? 'No se pudo leer ningún texto. Probablemente sea un PDF escaneado sin capa de texto, que necesita OCR antes de que esta herramienta pueda usarlo.'
+          : 'El archivo no contiene texto.');
         const num = ++docNum, docId = `doc_${Date.now().toString(36)}_${num}`, rows = [];
         for (let i = 0; i < parts.length; i += BATCH) {
-          setStatus(`Preparing ${file.name}: passage ${fN(Math.min(i + BATCH, parts.length))} of ${fN(parts.length)}.`);
+          setStatus(`Preparando ${file.name}: pasaje ${fN(Math.min(i + BATCH, parts.length))} de ${fN(parts.length)}.`);
           bar((fi + i / parts.length) / files.length);
           const vecs = await embed(parts.slice(i, i + BATCH).map((p) => contextual(p, file.name)));
           vecs.forEach((v, j) => {
@@ -287,7 +287,7 @@ async function indexFiles(files) {
   } catch (err) {
     console.error(err);
     msg.classList.add('err');
-    setStatus(`Indexing stopped: ${err?.message || err}. Check your connection, because the search model downloads from Hugging Face the first time.`);
+    setStatus(`La indexación se detuvo: ${err?.message || err}. Comprueba tu conexión, porque la primera vez el modelo de búsqueda se descarga desde Hugging Face.`);
   } finally {
     S.busy = false; prog.hidden = true; bar(0);
     setStatus = setAskStatus;
@@ -300,7 +300,7 @@ function addFiles(list) {
   if (S.busy) {
     const msg = $('#imp-msg');
     msg.hidden = false; msg.classList.add('err');
-    msg.textContent = 'The tool is busy with another task. Add these files again when it has finished.';
+    msg.textContent = 'La herramienta está ocupada con otra tarea. Vuelve a añadir estos archivos cuando termine.';
     return;
   }
   S.sessionFiles.push(...files);
@@ -311,36 +311,36 @@ function addFiles(list) {
 function ck(state, text) {
   return el('li', { className: `ck ${state}` },
     el('span', { className: 'ic', ariaHidden: 'true', textContent: state === 'ok' ? '✓' : state === 'warn' ? '!' : '✕' }),
-    el('span', null, el('span', { className: 'sr', textContent: state === 'ok' ? 'Done: ' : state === 'warn' ? 'Check: ' : 'Problem: ' }), text));
+    el('span', null, el('span', { className: 'sr', textContent: state === 'ok' ? 'Hecho: ' : state === 'warn' ? 'Revisar: ' : 'Problema: ' }), text));
 }
 function renderReview() {
   const u = usable(), legacy = S.docs.length - u.length;
   const nChunks = u.reduce((s, d) => s + d.numChunks, 0);
   const pdfPages = u.reduce((s, d) => s + (d.pages || 0), 0), other = u.filter((d) => d.pages == null).length;
   $('#rev-h').textContent = u.length
-    ? `${pl(u.length, 'document is', 'documents are')} ready to search, in ${pl(nChunks, 'passage', 'passages')}`
-    : 'No document could be read yet';
+    ? `${pl(u.length, 'documento listo', 'documentos listos')} para buscar, en ${pl(nChunks, 'pasaje', 'pasajes')}`
+    : 'Todavía no se ha podido leer ningún documento';
   const items = [];
   const failed = S.lastRun.filter((r) => r.error);
   const dups = S.lastRun.filter((r) => r.dup);
   const okRun = S.lastRun.filter((r) => !r.error && !r.dup);
-  if (okRun.length) items.push(ck('ok', `${pl(okRun.length, 'file was', 'files were')} just read: ${okRun.map((r) => `${r.name} (${r.isPdf ? pl(r.pages, 'page', 'pages') + ', ' : ''}${pl(r.chunks, 'passage', 'passages')})`).join('; ')}.`));
-  if (u.length) items.push(ck('ok', `The library holds ${pl(u.length, 'document', 'documents')}${pdfPages ? `, with ${pl(pdfPages, 'PDF page', 'PDF pages')}${other ? ` and ${pl(other, 'file without pages', 'files without pages')}` : ''}` : ''}.`));
+  if (okRun.length) items.push(ck('ok', `${pl(okRun.length, 'archivo recién leído', 'archivos recién leídos')}: ${okRun.map((r) => `${r.name} (${r.isPdf ? pl(r.pages, 'página', 'páginas') + ', ' : ''}${pl(r.chunks, 'pasaje', 'pasajes')})`).join('; ')}.`));
+  if (u.length) items.push(ck('ok', `La biblioteca tiene ${pl(u.length, 'documento', 'documentos')}${pdfPages ? `, con ${pl(pdfPages, 'página de PDF', 'páginas de PDF')}${other ? ` y ${pl(other, 'archivo sin páginas', 'archivos sin páginas')}` : ''}` : ''}.`));
   for (const r of okRun.filter((r) => r.empty.length)) {
-    items.push(ck('warn', `${r.name}: ${fN(r.empty.length)} of ${pl(r.pages, 'page', 'pages')} had no text and ${r.empty.length === 1 ? 'was' : 'were'} skipped (${r.empty.length > 12 ? 'including ' : ''}page ${r.empty.slice(0, 12).join(', ')}). Scanned pages need OCR first.`));
+    items.push(ck('warn', `${r.name}: ${fN(r.empty.length)} de ${pl(r.pages, 'página', 'páginas')} no ${r.empty.length === 1 ? 'tenía texto y se omitió' : 'tenían texto y se omitieron'} (${r.empty.length > 12 ? 'entre ellas, ' : ''}${r.empty.length === 1 ? 'página' : 'páginas'} ${r.empty.slice(0, 12).join(', ')}). Las páginas escaneadas necesitan OCR antes.`));
   }
-  for (const r of failed) items.push(ck('bad', `${r.name} could not be used. ${r.error}`));
-  for (const r of dups) items.push(ck('warn', `${r.name} was skipped because the same file is already in the library${r.dup !== r.name ? ` as ${r.dup}` : ''}.`));
-  if (legacy) items.push(ck('bad', `${pl(legacy, 'document was', 'documents were')} indexed by an earlier version of this tool and cannot be searched. Delete ${legacy === 1 ? 'it' : 'them'} below and add the file${legacy === 1 ? '' : 's'} again.`));
+  for (const r of failed) items.push(ck('bad', `No se pudo usar ${r.name}. ${r.error}`));
+  for (const r of dups) items.push(ck('warn', `Se omitió ${r.name} porque el mismo archivo ya está en la biblioteca${r.dup !== r.name ? ` como ${r.dup}` : ''}.`));
+  if (legacy) items.push(ck('bad', `${pl(legacy, 'documento fue indexado', 'documentos fueron indexados')} por una versión anterior de esta herramienta y no se ${legacy === 1 ? 'puede' : 'pueden'} buscar. ${legacy === 1 ? 'Bórralo abajo y vuelve a añadir el archivo' : 'Bórralos abajo y vuelve a añadir los archivos'}.`));
   const old = u.filter((d) => d.prep !== 3).length;
-  if (old) items.push(ck('warn', `${pl(old, 'document was', 'documents were')} read by an earlier version of this tool. ${old === 1 ? 'It' : 'They'} can be searched, but counts of mentions may be off and column names of tables are missing. Delete and add ${old === 1 ? 'it' : 'them'} again to fix that.`));
+  if (old) items.push(ck('warn', `${pl(old, 'documento fue leído', 'documentos fueron leídos')} por una versión anterior de esta herramienta. ${old === 1 ? 'Se puede' : 'Se pueden'} buscar, pero el recuento de menciones puede fallar y faltan los nombres de columna de las tablas. Para corregirlo, ${old === 1 ? 'bórralo y vuelve a añadirlo' : 'bórralos y vuelve a añadirlos'}.`));
   $('#rev-checks').replaceChildren(...items);
   $('#to-ask').disabled = !u.length;
   $('#rebuild').disabled = !S.sessionFiles.length;
 
   $('#doc-list').replaceChildren(...S.docs.map((d) => {
     const list = el('ol', { hidden: true });
-    const toggle = el('button', { type: 'button', className: 'btn sm', textContent: 'Show passages' });
+    const toggle = el('button', { type: 'button', className: 'btn sm', textContent: 'Ver pasajes' });
     toggle.onclick = async () => {
       if (list.hidden && !list.childElementCount) {
         const rows = (await tx('chunks', 'readonly', (t) => t.objectStore('chunks').index('docId').getAll(d.docId))).sort((a, b) => a.id.localeCompare(b.id, 'en', { numeric: true }));
@@ -351,16 +351,16 @@ function renderReview() {
         }));
       }
       list.hidden = !list.hidden;
-      toggle.textContent = list.hidden ? 'Show passages' : 'Hide passages';
+      toggle.textContent = list.hidden ? 'Ver pasajes' : 'Ocultar pasajes';
     };
-    const del = el('button', { type: 'button', className: 'btn sm ghost', textContent: 'Delete' });
+    const del = el('button', { type: 'button', className: 'btn sm ghost', textContent: 'Borrar' });
     del.onclick = async () => {
-      if (!confirm(`Delete ${d.docName} and its passages from this browser?`)) return;
+      if (!confirm(`¿Borrar ${d.docName} y sus pasajes de este navegador?`)) return;
       await dbDeleteDoc(d.docId); S.sessionIds.delete(d.docId); S.skip.delete(d.docId); await refresh();
     };
     const meta = d.embedModel
-      ? `${d.pages != null ? pl(d.pages, 'page', 'pages') + ', ' : ''}${pl(d.numChunks, 'passage', 'passages')}, added ${new Date(d.addedAt).toLocaleDateString()}`
-      : 'Indexed by an earlier version; cannot be searched';
+      ? `${d.pages != null ? pl(d.pages, 'página', 'páginas') + ', ' : ''}${pl(d.numChunks, 'pasaje', 'pasajes')}, añadido el ${new Date(d.addedAt).toLocaleDateString('es')}`
+      : 'Indexado por una versión anterior; no se puede buscar';
     return el('div', { className: 'doc' },
       el('div', { className: 'doc-h' }, el('b', { textContent: d.docName }), el('span', { className: 'hint', textContent: meta }), el('span', { className: 'sp' }), toggle, del),
       list);
@@ -394,7 +394,7 @@ async function retrieve(question, minScore) {
     return [{ ...c, n, score: s, ...lex[n] }];
   }), { minScore });
 }
-const where = (p, name = true) => [name ? p.docName : null, p.page != null ? (p.pageEnd && p.pageEnd !== p.page ? `pages ${p.page}–${p.pageEnd}` : `page ${p.page}`) : null, p.section ? `“${p.section}”` : null].filter(Boolean).join(', ');
+const where = (p, name = true, [one, many] = ['página', 'páginas']) => [name ? p.docName : null, p.page != null ? (p.pageEnd && p.pageEnd !== p.page ? `${many} ${p.page}–${p.pageEnd}` : `${one} ${p.page}`) : null, p.section ? `“${p.section}”` : null].filter(Boolean).join(', ');
 
 // ---------- answer models ----------
 async function chromeAvailable() {
@@ -413,7 +413,7 @@ function progressTracker(label) {
     let l = 0, t = 0;
     for (const [a, b] of files.values()) { l += a; t += b; }
     prog.firstElementChild.style.width = `${Math.round((l / t) * 100)}%`;
-    setStatus(`Downloading ${label}: ${(l / 1e9).toFixed(2)} of ${(t / 1e9).toFixed(2)} GB. This happens once; the browser keeps a copy.`);
+    setStatus(`Descargando ${label}: ${(l / 1e9).toFixed(2)} de ${(t / 1e9).toFixed(2)} GB. Solo ocurre una vez; el navegador guarda una copia.`);
   };
 }
 
@@ -425,7 +425,7 @@ async function loadGranite() {
   const dtype = 'q4';
   let device = 'wasm';
   if (want === 'auto' && navigator.gpu && await navigator.gpu.requestAdapter().catch(() => null)) device = 'webgpu';
-  setStatus(`Loading ${GRANITE.name}.`);
+  setStatus(`Cargando ${GRANITE.name}.`);
   S.gen = await pipeline('text-generation', GRANITE.id, { revision: GRANITE.rev, device, dtype, progress_callback: progressTracker(GRANITE.name) });
   S.genInfo = { want, device, dtype };
   $('#ask-prog').hidden = true;
@@ -448,14 +448,15 @@ const SHOT = [
   { role: 'assistant', content: 'The board met on 4 May 2021 in Accra [D7-C2]. The budget was approved by seven votes to two [D7-C5].' },
 ];
 function userPrompt(question, passages) {
-  const src = passages.map((p) => `[${p.cid}] (${where(p)}${p.columns ? `, columns: ${p.columns}` : ''})\n${p.given ?? p.text}`).join('\n\n');
+  const src = passages.map((p) => `[${p.cid}] (${where(p, true, ['page', 'pages'])}${p.columns ? `, columns: ${p.columns}` : ''})\n${p.given ?? p.text}`).join('\n\n');
   // The reminder sits last because small models follow the end of the prompt best.
   return `Passages:\n\n${src}\n\nQuestion: ${question}\n\nAnswer from the passages. End every sentence with the ID of the passage it comes from, in square brackets.`;
 }
 
 async function generate(engine, question, passages, onText) {
   const user = userPrompt(question, passages), old = LEARN && engine === 'granite' && (await brought()).answers[await key(user)];
-  if (old) { onText(old.text); return old.who.replace('run in this page', `run in this page on ${new Date(old.on).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}. The example brings the answer along`); }
+  // The recorded line may be in English (samples/papers.json) or in Spanish (made again by tests/record.cjs).
+  if (old) { onText(old.text); return old.who.replace('Answered by', 'Respondió').replace(/ on (WASM|WebGPU)\)/, ' en $1)').replace(/(run in this|ejecutado en esta) (page|página)/, `ejecutado en esta página el ${new Date(old.on).toLocaleDateString('es', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}. El ejemplo trae la respuesta ya hecha`); }
   if (engine === 'chrome') {
     const ctrl = new AbortController();
     S.stop = () => ctrl.abort();
@@ -466,7 +467,7 @@ async function generate(engine, question, passages, onText) {
         m.addEventListener('downloadprogress', (e) => {
           $('#ask-prog').hidden = false;
           $('#ask-prog').firstElementChild.style.width = `${Math.round(e.loaded * 100)}%`;
-          setStatus(`Chrome is downloading its built-in model: ${Math.round(e.loaded * 100)}%.`);
+          setStatus(`Chrome está descargando su modelo integrado: ${Math.round(e.loaded * 100)} %.`);
         });
       },
     });
@@ -475,7 +476,7 @@ async function generate(engine, question, passages, onText) {
     try {
       for await (const piece of session.promptStreaming(user, { signal: ctrl.signal })) { out += piece; onText(out); }
     } finally { session.destroy?.(); }
-    return "Answered by Chrome's built-in model (Gemini Nano) through the Prompt API. Chrome chooses and updates this model, so its exact version is not known.";
+    return 'Respondió el modelo integrado de Chrome (Gemini Nano) a través de la Prompt API. Chrome elige y actualiza este modelo, así que no se conoce su versión exacta.';
   }
   await loadGranite();
   const { TextStreamer, InterruptableStoppingCriteria } = await tjs();
@@ -483,10 +484,10 @@ async function generate(engine, question, passages, onText) {
   S.stop = () => stopping.interrupt();
   let out = '';
   const streamer = new TextStreamer(S.gen.tokenizer, { skip_prompt: true, skip_special_tokens: true, callback_function: (t) => { out += t; onText(out); } });
-  setStatus(`Writing the answer with ${GRANITE.name}.`);
+  setStatus(`Redactando la respuesta con ${GRANITE.name}.`);
   await S.gen([{ role: 'system', content: SYSTEM }, ...SHOT, { role: 'user', content: user }], { max_new_tokens: 400, do_sample: false, streamer, stopping_criteria: stopping });
   const { device, dtype } = S.genInfo;
-  return `Answered by ${GRANITE.name} (${GRANITE.id}, revision ${GRANITE.rev.slice(0, 7)}, ${dtype} on ${device === 'webgpu' ? 'WebGPU' : 'WASM'}), run in this page.`;
+  return `Respondió ${GRANITE.name} (${GRANITE.id}, revisión ${GRANITE.rev.slice(0, 7)}, ${dtype} en ${device === 'webgpu' ? 'WebGPU' : 'WASM'}), ejecutado en esta página.`;
 }
 
 // ---------- ask ----------
@@ -506,9 +507,9 @@ function renderAnswer(text, passages) {
       const p = valid.get(id);
       if (p) {
         used.add(id);
-        nodes.push(el('button', { type: 'button', className: 'cite', textContent: id, title: `Open passage ${id} from ${p.docName}`, onclick: () => openPassage(p) }));
+        nodes.push(el('button', { type: 'button', className: 'cite', textContent: id, title: `Abrir el pasaje ${id} de ${p.docName}`, onclick: () => openPassage(p) }));
       } else {
-        nodes.push(el('span', { className: 'bad-cite', textContent: id, title: 'This ID is not one of the passages given to the model' }));
+        nodes.push(el('span', { className: 'bad-cite', textContent: id, title: 'Este ID no es de ninguno de los pasajes que recibió el modelo' }));
       }
     });
     last = m.index + m[0].length;
@@ -533,16 +534,16 @@ function excerpt(text, words, max = 340) {
 }
 function renderSources(passages, used, note, words, low = false) {
   $('#sources-card').hidden = !passages.length;
-  $('#sources-h').textContent = low ? 'No relevant passage found' : `${pl(passages.length, 'passage', 'passages')} found`;
+  $('#sources-h').textContent = low ? 'No se encontró ningún pasaje relevante' : pl(passages.length, 'pasaje encontrado', 'pasajes encontrados');
   $('#sources-sub').textContent = note;
   $('#sources').replaceChildren(...passages.map((p) => {
-    const t = excerpt(p.text, words), copy = el('button', { type: 'button', className: 'lnk', textContent: 'Copy with source' });
-    copy.onclick = async () => { try { await navigator.clipboard.writeText(`“${flat(p.text)}”\n${where(p)}`); copy.textContent = 'Copied'; } catch { copy.textContent = 'Copying was blocked'; } setTimeout(() => { copy.textContent = 'Copy with source'; }, 2500); };
+    const t = excerpt(p.text, words), copy = el('button', { type: 'button', className: 'lnk', textContent: 'Copiar con fuente' });
+    copy.onclick = async () => { try { await navigator.clipboard.writeText(`“${flat(p.text)}”\n${where(p)}`); copy.textContent = 'Copiado'; } catch { copy.textContent = 'Se bloqueó la copia'; } setTimeout(() => { copy.textContent = 'Copiar con fuente'; }, 2500); };
     return el('li', { className: `res${used?.has(p.cid) ? ' cited' : ''}${low ? ' low' : ''}` },
-      el('p', { className: 'res-h' }, el('b', { textContent: p.docName }), el('span', { textContent: where(p, false) }), used?.has(p.cid) ? el('span', { className: 'tag', textContent: 'Cited in the answer' }) : null),
+      el('p', { className: 'res-h' }, el('b', { textContent: p.docName }), el('span', { textContent: where(p, false) }), used?.has(p.cid) ? el('span', { className: 'tag', textContent: 'Citado en la respuesta' }) : null),
       el('p', { className: 'res-t', dir: 'auto' }, marked(t, mentions(t, words))),
-      el('p', { className: 'res-f' }, el('button', { type: 'button', className: 'lnk', textContent: 'Read in context', onclick: () => openPassage(p, mentions(p.text, words)) }), copy,
-        el('span', { className: 'cid', textContent: p.cid }), el('span', { className: 'hint', textContent: `relevance ${p.score.toFixed(2)}` })));
+      el('p', { className: 'res-f' }, el('button', { type: 'button', className: 'lnk', textContent: 'Leer en contexto', onclick: () => openPassage(p, mentions(p.text, words)) }), copy,
+        el('span', { className: 'cid', textContent: p.cid }), el('span', { className: 'hint', textContent: `relevancia ${p.score.toFixed(2)}` })));
   }));
 }
 
@@ -552,43 +553,43 @@ const now = () => new Date().toISOString().slice(0, 16).replace('T', ' ') + ' UT
 const flat = (t) => t.replace(/\s+/g, ' ').trim();
 const short = (t, n = 170) => (t.length > n ? `${t.slice(0, t.lastIndexOf(' ', n) + 1 || n)}…` : t);
 function logText() {
-  return [`Searches in B-RAG, ${new Date().toISOString().slice(0, 10)}`, 'Answers were written by a language model from the passages listed. Check each against the document.', '',
-    ...asked.flatMap((a, i) => [`${i + 1}. ${a.q}`, `${a.at}, ${a.scope}`, '', ...(a.text ? [a.text, '', a.who, ...a.notes.map((x) => `- ${x}`), ''] : []), ...a.passages.flatMap((p) => [`  ${p.cid}${a.used.has(p.cid) ? ' (cited)' : ''} ${where(p)}`, `      ${flat(p.text)}`]), '', ''])].join('\n');
+  return [`Búsquedas en B-RAG, ${new Date().toISOString().slice(0, 10)}`, 'Las respuestas las redactó un modelo de lenguaje a partir de los pasajes indicados. Comprueba cada una con el documento.', '',
+    ...asked.flatMap((a, i) => [`${i + 1}. ${a.q}`, `${a.at}, ${a.scope}`, '', ...(a.text ? [a.text, '', a.who, ...a.notes.map((x) => `- ${x}`), ''] : []), ...a.passages.flatMap((p) => [`  ${p.cid}${a.used.has(p.cid) ? ' (citado)' : ''} ${where(p)}`, `      ${flat(p.text)}`]), '', ''])].join('\n');
 }
-const scopeText = () => { const n = inScope().length, all = usable().length; return n === all ? `all ${pl(n, 'document', 'documents')}` : `${fN(n)} of ${pl(all, 'document', 'documents')}: ${inScope().map((d) => d.docName).join('; ')}`; };
+const scopeText = () => { const n = inScope().length, all = usable().length; return n === all ? (n === 1 ? 'el único documento' : `los ${fN(n)} documentos`) : `${fN(n)} de ${pl(all, 'documento', 'documentos')}: ${inScope().map((d) => d.docName).join('; ')}`; };
 
 // What the kit's "Save to case" button offers: passages, the answer, or places where a word stands.
 window.kitCase = {
   offer() {
     const src = (p) => { const d = S.docs.find((x) => x.docId === p.docId), sha = [d?.hash, d?.id].find((x) => /^[0-9a-f]{64}$/.test(x || '')); return sha ? { sha256: sha, name: p.docName, size: d.size } : { name: p.docName }; };
-    const row = (p, why, pick) => ({ key: `b-rag:${p.docName}:${p.page ?? ''}:${p.text.slice(0, 80)}`, title: `“${short(flat(p.text))}”`, text: `${p.text}\n\n${why}`, kind: 'passage', at: p.page != null ? { page: p.page } : null, source: src(p), made: { by: 'B-RAG search' }, pick });
+    const row = (p, why, pick) => ({ key: `b-rag:${p.docName}:${p.page ?? ''}:${p.text.slice(0, 80)}`, title: `“${short(flat(p.text))}”`, text: `${p.text}\n\n${why}`, kind: 'passage', at: p.page != null ? { page: p.page } : null, source: src(p), made: { by: 'Búsqueda de B-RAG' }, pick });
     if (!$('#find').hidden) {
       const seen = new Set(), list = (S.found?.hits || []).map((h) => h.c).filter((c) => !seen.has(c.id) && seen.add(c.id));
-      return list.slice(0, 50).map((c) => row(c, `Found by looking for the words: ${S.found.q}`, false));
+      return list.slice(0, 50).map((c) => row(c, `Encontrado al buscar las palabras: ${S.found.q}`, false));
     }
     const a = asked.at(-1); if (!a?.passages.length || $('#sources-card').hidden) return [];
     const list = a.used.size ? a.passages.filter((p) => a.used.has(p.cid)) : a.passages;
-    return [...list.map((p) => row(p, `${a.used.has(p.cid) ? 'Cited in answer to' : 'Found for'} the question: ${a.q}`, a.used.has(p.cid))),
-      ...(a.text ? [{ title: `Answer: ${a.q}`.slice(0, 200), text: `${a.text}\n\n${[a.who, ...a.notes].join('\n')}\nAn answer written by a language model is not evidence; the passages are.`, kind: 'answer', source: src(list[0]), made: { by: 'B-RAG answer' }, pick: false }] : [])];
+    return [...list.map((p) => row(p, `${a.used.has(p.cid) ? 'Citado en la respuesta a' : 'Encontrado para'} la pregunta: ${a.q}`, a.used.has(p.cid))),
+      ...(a.text ? [{ title: `Respuesta: ${a.q}`.slice(0, 200), text: `${a.text}\n\n${[a.who, ...a.notes].join('\n')}\nUna respuesta redactada por un modelo de lenguaje no es una prueba; los pasajes sí lo son.`, kind: 'answer', source: src(list[0]), made: { by: 'Respuesta de B-RAG' }, pick: false }] : [])];
   }
 };
 
 // What the comparison of the answer with its passages found, as counts and a list to look at.
-const KIND = { uncited: () => 'cites no passage', unknown: (w) => `cites ${w}, a passage the model was not given`, number: (w) => `the number ${w} is not in the passage cited`, name: (w) => `“${w}” is not in the passage cited`, quote: (w) => `the quote “${w}” is not in the passage cited word for word` };
+const KIND = { uncited: () => 'no cita ningún pasaje', unknown: (w) => `cita ${w}, un pasaje que el modelo no recibió`, number: (w) => `el número ${w} no está en el pasaje citado`, name: (w) => `“${w}” no está en el pasaje citado`, quote: (w) => `la cita “${w}” no aparece palabra por palabra en el pasaje citado` };
 function renderCheck(r) {
-  const notes = r.issues.map((i) => `${KIND[i.kind](i.what)}${i.other.length ? `, but it is in ${i.other.join(', ')}` : ''}: “${flat(i.sentence.replace(CITE, (m) => (idsIn(m).length ? '' : m))).replace(/ ([.,;:!?])/g, '$1')}”`);
-  const head = `${pl(r.sentences, 'sentence', 'sentences')}, ${fN(r.cited)} with a passage cited. ${pl(r.checked, 'name, number or quote', 'names, numbers and quotes')} compared, ${fN(r.issues.filter((i) => ['number', 'name', 'quote'].includes(i.kind)).length)} not found.`;
+  const notes = r.issues.map((i) => `${KIND[i.kind](i.what)}${i.other.length ? `, pero está en ${i.other.join(', ')}` : ''}: “${flat(i.sentence.replace(CITE, (m) => (idsIn(m).length ? '' : m))).replace(/ ([.,;:!?])/g, '$1')}”`);
+  const head = `${pl(r.sentences, 'oración', 'oraciones')}, ${fN(r.cited)} con un pasaje citado. ${pl(r.checked, 'nombre, número o cita comparado', 'nombres, números y citas comparados')}, ${fN(r.issues.filter((i) => ['number', 'name', 'quote'].includes(i.kind)).length)} sin encontrar.`;
   $('#check').hidden = !r.sentences; $('#check').classList.toggle('bad', !!notes.length);
   $('#check').replaceChildren(...[el('p', { textContent: head }), notes.length ? el('ul', null, notes.map((n) => el('li', { textContent: n[0].toUpperCase() + n.slice(1) }))) : null,
-    r.skippedNames ? el('p', { className: 'hint', textContent: `Names in ${pl(r.skippedNames, 'sentence', 'sentences')} were not compared, because the passage is in another script.` }) : null, el('p', { className: 'hint', textContent: 'This compares words. It cannot tell whether a sentence means what its passage says, or whether the document is right.' })].filter(Boolean));
+    r.skippedNames ? el('p', { className: 'hint', textContent: `No se compararon los nombres de ${pl(r.skippedNames, 'oración', 'oraciones')}, porque el pasaje está en otro sistema de escritura.` }) : null, el('p', { className: 'hint', textContent: 'Esto compara palabras. No puede saber si una oración significa lo mismo que su pasaje, ni si el documento tiene razón.' })].filter(Boolean));
   return [head, ...notes];
 }
 
 async function ask(write) {
   const q = $('#question').value.trim();
-  if (!q) { setStatus('Write a question first.'); $('#question').focus(); return; }
+  if (!q) { setStatus('Primero escribe una pregunta.'); $('#question').focus(); return; }
   if (S.busy) return;
-  if (!inScope().length) { setStatus('Every document is left out. Choose at least one to search.'); return; }
+  if (!inScope().length) { setStatus('Todos los documentos están excluidos. Elige al menos uno para buscar.'); return; }
   S.busy = true;
   $('#findBtn').disabled = $('#askBtn').disabled = true; $('#stopBtn').hidden = false;
   $('#answer-card').hidden = $('#sources-card').hidden = $('#check').hidden = true; $('#answered').textContent = '';
@@ -597,35 +598,35 @@ async function ask(write) {
   const min = clampNum(els.minScore.value, 0, 1, EMBED.minScore);
   const entry = { q, at: now(), scope: scopeText(), text: '', who: '', notes: [], passages: [], used: new Set() };
   try {
-    setStatus('Searching your documents.');
+    setStatus('Buscando en tus documentos.');
     const ranked = await retrieve(q, min);
     const words = keyWords(q), relevant = withContext(ranked.filter((p) => p.relevant).slice(0, k));
-    if (S.stopped) return setStatus('Stopped.');
+    if (S.stopped) return setStatus('Detenido.');
     asked.push(entry); $('#logBtn').hidden = false;
     if (!relevant.length) {
       const closest = [...ranked].sort((a, b) => b.score - a.score).slice(0, k);
-      entry.text = 'No relevant passage was found.';
-      renderSources(closest, null, `${write ? 'No answer was written. ' : ''}These are the closest, below the relevance score of ${min.toFixed(2)}. Try other words, or Find every mention.`, words, true);
+      entry.text = 'No se encontró ningún pasaje relevante.';
+      renderSources(closest, null, `${write ? 'No se redactó ninguna respuesta. ' : ''}Estos son los más cercanos, por debajo de la puntuación de relevancia de ${min.toFixed(2)}. Prueba con otras palabras o con Buscar cada mención.`, words, true);
       setStatus('');
       return;
     }
     entry.passages = relevant;
-    const note = `Best match first, from ${pl(new Set(relevant.map((p) => p.docId)).size, 'document', 'documents')}. Words of your question are marked.`;
+    const note = `Primero el más parecido, de ${pl(new Set(relevant.map((p) => p.docId)).size, 'documento', 'documentos')}. Las palabras de tu pregunta aparecen marcadas.`;
     renderSources(relevant, null, note, words);
     if (!write) return setStatus('');
     $('#answer').textContent = ''; $('#answer-card').hidden = false;
-    setStatus('Preparing the answer model.');
+    setStatus('Preparando el modelo de respuesta.');
     let text = '';
     const who = await generate(engine, q, relevant, (t) => { text = t; renderAnswer(t, relevant); });
     entry.text = text.trim(); entry.used = renderAnswer(entry.text, relevant);
     renderSources(relevant, entry.used, note, words);
-    entry.who = $('#answered').textContent = `${who} It was given ${pl(relevant.length, 'passage', 'passages')}.${S.stopped ? ' It was stopped before the end.' : ''}`;
+    entry.who = $('#answered').textContent = `${who} Recibió ${pl(relevant.length, 'pasaje', 'pasajes')}.${S.stopped ? ' Se detuvo antes de terminar.' : ''}`;
     entry.notes = renderCheck(checkAnswer(entry.text, relevant, DECLINE));
-    setStatus(S.stopped ? 'Stopped.' : '');
+    setStatus(S.stopped ? 'Detenido.' : '');
   } catch (err) {
     console.error(err);
-    if (S.stopped) setStatus('Stopped.');
-    else setStatus(`${write ? 'The answer' : 'The search'} failed: ${err?.message || err}`);
+    if (S.stopped) setStatus('Detenido.');
+    else setStatus(`${write ? 'Falló la respuesta' : 'Falló la búsqueda'}: ${err?.message || err}`);
   } finally {
     S.busy = false; S.stop = null; S.stopped = false;
     $('#findBtn').disabled = $('#askBtn').disabled = false; $('#stopBtn').hidden = true; $('#ask-prog').hidden = true;
@@ -643,14 +644,14 @@ async function findMentions(ev) {
   ev?.preventDefault();
   const q = $('#words').value.trim(), terms = q.split(/[,،;\n]/).map((t) => t.trim()).filter((t) => fold(t).text.trim());
   const out = $('#find-out');
-  if (!terms.length) { out.replaceChildren(el('p', { className: 'hint', textContent: 'Write a word, name or number first.' })); return; }
-  if (S.busy) { out.replaceChildren(el('p', { className: 'hint', textContent: 'Wait until the other task has finished.' })); return; }
+  if (!terms.length) { out.replaceChildren(el('p', { className: 'hint', textContent: 'Primero escribe una palabra, un nombre o un número.' })); return; }
+  if (S.busy) { out.replaceChildren(el('p', { className: 'hint', textContent: 'Espera a que termine la otra tarea.' })); return; }
   await loadChunks();
   const docs = inScope(), hits = allMentions(S.chunks.filter((c) => !S.skip.has(c.docId)), terms, { whole: $('#whole').checked });
   S.found = { q, hits };
   const per = docs.map((d) => { const h = hits.filter((x) => x.c.docId === d.docId); return { d, h, pages: [...new Set(h.map((x) => x.c.page).filter((x) => x != null))] }; }).sort((a, b) => b.h.length - a.h.length);
   const paged = docs.some((d) => d.pages != null), withAny = per.filter((x) => x.h.length).length;
-  const table = el('table', { className: 'tbl' }, el('thead', null, el('tr', null, el('th', { textContent: 'Document' }), el('th', { className: 'num', textContent: 'Mentions' }), paged && el('th', { textContent: 'Pages' }))),
+  const table = el('table', { className: 'tbl' }, el('thead', null, el('tr', null, el('th', { textContent: 'Documento' }), el('th', { className: 'num', textContent: 'Menciones' }), paged && el('th', { textContent: 'Páginas' }))),
     el('tbody', null, per.slice(0, 500).map((x) => el('tr', null, el('td', { textContent: x.d.docName }), el('td', { className: 'num', textContent: fN(x.h.length) }), paged && el('td', { textContent: x.pages.slice(0, 30).join(', ') + (x.pages.length > 30 ? ' …' : '') })))));
   const line = (h) => {
     let from = Math.max(0, h.start - 80), to = Math.min(h.text.length, h.end + 120);
@@ -659,15 +660,15 @@ async function findMentions(ev) {
     if (to < h.text.length) { const i = h.text.lastIndexOf(' ', to); if (i >= h.end) to = i; }
     const same = hits.filter((x) => x.c === h.c && !!x.heading === !!h.heading);
     return el('li', null, el('button', { type: 'button', className: 'src', onclick: () => openPassage(h.c, same.filter((x) => !x.heading)) },
-      el('span', { className: 'src-h' }, el('span', { className: 'cid', textContent: h.c.cid }), el('span', { textContent: where(h.c) + (h.heading ? ', in the heading' : '') })),
+      el('span', { className: 'src-h' }, el('span', { className: 'cid', textContent: h.c.cid }), el('span', { textContent: where(h.c) + (h.heading ? ', en el título' : '') })),
       el('span', { className: 'src-t', dir: 'auto' }, from ? '…' : '', ...marked(h.text.slice(from, to).replace(/\n\n/g, '\n '), [{ start: h.start - from, end: h.end - from }]), to < h.text.length ? '…' : '')));
   };
-  const save = el('button', { type: 'button', className: 'btn sm', textContent: 'Download as a spreadsheet', onclick: () => {
+  const save = el('button', { type: 'button', className: 'btn sm', textContent: 'Descargar como hoja de cálculo', onclick: () => {
     const cell = (v) => { v = String(v ?? ''); if (/^[=+\-@\t\r]/.test(v)) v = `'${v}`; return `"${v.replace(/"/g, '""')}"`; };
-    download([['document', 'page', 'passage', 'found', 'text'], ...hits.map((h) => [h.c.docName, h.c.page, h.c.cid, h.text.slice(h.start, h.end), flat(h.text.slice(Math.max(0, h.start - 80), h.end + 120))])].map((x) => x.map(cell).join(',')).join('\r\n'), 'mentions.csv', 'text/csv');
+    download([['documento', 'página', 'pasaje', 'encontrado', 'texto'], ...hits.map((h) => [h.c.docName, h.c.page, h.c.cid, h.text.slice(h.start, h.end), flat(h.text.slice(Math.max(0, h.start - 80), h.end + 120))])].map((x) => x.map(cell).join(',')).join('\r\n'), 'mentions.csv', 'text/csv');
   } });
-  out.replaceChildren(el('div', { className: 'find-h' }, el('p', null, el('b', { textContent: pl(hits.length, 'mention', 'mentions') }), ` in ${fN(withAny)} of ${pl(docs.length, 'document', 'documents')}`, terms.length > 1 ? `: ${terms.map((t) => `${t} ${fN(hits.filter((h) => h.term === t).length)}`).join(', ')}` : ''), hits.length ? save : null),
-    ...(docs.length ? [table] : []), ...(hits.length ? [el('ol', { className: 'sources' }, hits.slice(0, SHOW).map(line))] : []), ...(hits.length > SHOW ? [el('p', { className: 'hint', textContent: `The first ${SHOW} are shown. The spreadsheet has all ${fN(hits.length)}.` })] : []));
+  out.replaceChildren(el('div', { className: 'find-h' }, el('p', null, el('b', { textContent: pl(hits.length, 'mención', 'menciones') }), ` en ${fN(withAny)} de ${pl(docs.length, 'documento', 'documentos')}`, terms.length > 1 ? `: ${terms.map((t) => `${t} ${fN(hits.filter((h) => h.term === t).length)}`).join(', ')}` : ''), hits.length ? save : null),
+    ...(docs.length ? [table] : []), ...(hits.length ? [el('ol', { className: 'sources' }, hits.slice(0, SHOW).map(line))] : []), ...(hits.length > SHOW ? [el('p', { className: 'hint', textContent: `Se muestran las primeras ${SHOW}. La hoja de cálculo tiene las ${fN(hits.length)}.` })] : []));
 }
 function download(text, name, type) {
   const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(new Blob(['\ufeff' + text], { type: `${type};charset=utf-8` })), download: name });
@@ -683,7 +684,7 @@ async function openPassage(p, spans = []) {
   await loadChunks();
   const n = S.chunks.findIndex((c) => c.id === p.id), near = (c) => (c?.docId === p.docId ? c : null);
   $('#pg-t').textContent = `${p.cid}, ${p.docName}`;
-  $('#pg-meta').textContent = [where(p, false) || null, p.columns ? `columns: ${p.columns}` : null, p.score != null ? `relevance ${p.score.toFixed(2)}` : null].filter(Boolean).join(', ');
+  $('#pg-meta').textContent = [where(p, false) || null, p.columns ? `columnas: ${p.columns}` : null, p.score != null ? `relevancia ${p.score.toFixed(2)}` : null].filter(Boolean).join(', ');
   const side = (c, before) => { if (!c) return null; const t = around(p, before ? c : null, before ? null : c, 1e4); return el('p', { className: 'near', dir: 'auto', textContent: (before ? t.before : t.after) }); };
   $('#pg-text').replaceChildren(...[side(near(S.chunks[n - 1]), true), el('p', { className: 'this', dir: 'auto' }, marked(p.text, spans)), side(near(S.chunks[n + 1]), false)].filter((x) => x?.textContent));
   $('#passage').showModal();
@@ -718,7 +719,7 @@ $('#rebuild').onclick = async () => {
   indexFiles(S.sessionFiles);
 };
 $('#wipe').onclick = async () => {
-  if (!confirm('Delete every document, passage and embedding this tool has stored in this browser? This cannot be undone. Downloaded models stay in the browser cache.')) return;
+  if (!confirm('¿Borrar todos los documentos, pasajes y vectores que esta herramienta ha guardado en este navegador? No se puede deshacer. Los modelos descargados permanecen en la caché del navegador.')) return;
   await dbClearAll(); S.sessionIds.clear(); S.sessionFiles = []; S.lastRun = [];
   await refresh(); show('scr-import');
 };
@@ -731,7 +732,7 @@ $('#scope-all').onclick = () => { S.skip = new Set(inScope().length ? usable().m
 $('#stopBtn').onclick = () => { S.stopped = true; S.stop?.(); };
 $('#copyBtn').onclick = async () => {
   const t = `${$('#answer').textContent}\n\n${[$('#answered').textContent, ...asked.at(-1).notes].join('\n')}`;
-  try { await navigator.clipboard.writeText(t); setStatus('The answer was copied.'); } catch { setStatus('Copying was blocked by the browser.'); }
+  try { await navigator.clipboard.writeText(t); setStatus('Se copió la respuesta.'); } catch { setStatus('El navegador bloqueó la copia.'); }
 };
 $('#logBtn').onclick = () => download(logText(), `searches-${new Date().toISOString().slice(0, 10)}.txt`, 'text/plain');
 $('#pg-close').onclick = () => $('#passage').close();

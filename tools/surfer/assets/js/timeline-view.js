@@ -56,9 +56,9 @@ export class TimelineView {
 
   writeDates() {
     const { bins, min, max, binSize, count } = this.model, most = bins.indexOf(Math.max(...bins)), day = { day: 'numeric', month: 'short', year: 'numeric' };
-    const at = (t, how = {}) => new Date(t * 1000).toLocaleString('en-GB', { ...day, ...how, timeZone: 'UTC' }), clock = { hour: '2-digit', minute: '2-digit' }, from = min + most * binSize, to = from + binSize;
-    const until = at(from) === at(to) ? new Date(to * 1000).toLocaleTimeString('en-GB', { ...clock, timeZone: 'UTC' }) : at(to, clock);
-    this.dates.replaceChildren(...(count ? [at(min), `Most posts: ${bins[most].toLocaleString('en-US')}, ${at(from, clock)} to ${until} UTC`, at(max)] : []).map(t => Object.assign(document.createElement('span'), { textContent: t })));
+    const at = (t, how = {}) => new Date(t * 1000).toLocaleString('es', { ...day, ...how, timeZone: 'UTC' }), clock = { hour: '2-digit', minute: '2-digit' }, from = min + most * binSize, to = from + binSize;
+    const until = at(from) === at(to) ? new Date(to * 1000).toLocaleTimeString('es', { ...clock, timeZone: 'UTC' }) : at(to, clock);
+    this.dates.replaceChildren(...(count ? [at(min), `Máximo de publicaciones: ${bins[most].toLocaleString('es')}, ${at(from, clock)} – ${until} UTC`, at(max)] : []).map(t => Object.assign(document.createElement('span'), { textContent: t })));
   }
 
   // Reflect the date inputs onto the brush without firing onBrush.
@@ -102,7 +102,7 @@ export class TimelineView {
       ctx.fillStyle = '#9ca3af';
       ctx.font = '11px system-ui, sans-serif';
       ctx.textAlign = 'center';
-      ctx.fillText('No timestamps in this dataset', w / 2, h / 2);
+      ctx.fillText('No hay marcas de tiempo en estos datos', w / 2, h / 2);
       return;
     }
 

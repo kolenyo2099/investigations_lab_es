@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 
 <head>
   <meta charset="UTF-8" />
@@ -11,10 +11,10 @@
 </head>
 
 <body data-screen="scr-import">
-  <a class="skip" href="#main">Skip to the results</a>
+  <a class="skip" href="#main">Saltar a los resultados</a>
   <div class="app">
     <header class="bar">
-      <a class="brand" href="../index.html" title="Back to the toolkit">
+      <a class="brand" href="../index.html" title="Volver a la caja de herramientas">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <circle cx="5" cy="6" r="2.2"></circle><circle cx="19" cy="6" r="2.2"></circle><circle cx="12" cy="18" r="2.2"></circle>
           <path d="M7 7l3.5 9M17 7l-3.5 9M7.2 6h9.6"></path>
@@ -25,14 +25,14 @@
         <span class="ds-name" id="platform-indicator"></span>
         <span class="ds-name muted" id="rendering-indicator"></span>
       </div>
-      <div class="seg" id="screen-seg" role="group" aria-label="Screens" hidden>
-        <button type="button" data-screen="scr-import">Bring in</button>
-        <button type="button" data-screen="scr-check">Check</button>
-        <button type="button" data-screen="scr-work">Work</button>
+      <div class="seg" id="screen-seg" role="group" aria-label="Pantallas" hidden>
+        <button type="button" data-screen="scr-import">Cargar</button>
+        <button type="button" data-screen="scr-check">Revisar</button>
+        <button type="button" data-screen="scr-work">Explorar</button>
       </div>
       <span class="sp"></span>
-      <button type="button" class="btn sm ghost" id="help-btn" title="Open the user guide">Guide</button>
-      <label class="btn sm" id="open-file-btn" hidden>Open another file
+      <button type="button" class="btn sm ghost" id="help-btn" title="Abrir la guía de uso">Guía</button>
+      <label class="btn sm" id="open-file-btn" hidden>Abrir otro archivo
         <input type="file" accept=".ndjson,.json,.csv,.gz" class="sr" data-file-input>
       </label>
     </header>
@@ -42,50 +42,50 @@
       <div class="wrap">
         <div class="imp">
           <div>
-            <h1>Find accounts that act together</h1>
-            <p class="lede">Open a social media export to find groups of accounts that repeatedly post at the same time, post the same links or repost the same posts, more often than chance explains. The file stays in this browser.</p>
+            <h1>Encuentra cuentas que actúan juntas</h1>
+            <p class="lede">Abre una exportación de redes sociales para encontrar grupos de cuentas que publican repetidamente al mismo tiempo, publican los mismos enlaces o republican lo mismo, más a menudo de lo que explica el azar. El archivo no sale de este navegador.</p>
 
             <div class="drop" id="drop-zone">
-              <strong>Drop a file here</strong>
-              <p class="hint">or</p>
-              <label class="btn pri lg">Choose a file
+              <strong>Suelta un archivo aquí</strong>
+              <p class="hint">o</p>
+              <label class="btn pri lg">Elegir un archivo
                 <input type="file" accept=".ndjson,.json,.csv,.gz" id="file-input" class="sr" data-file-input>
               </label>
-              <p class="hint">A Zeeschuimer export (.ndjson or .json), a CSV with one post per row, or a saved Surfer project.</p>
+              <p class="hint">Una exportación de Zeeschuimer (.ndjson o .json), un CSV con una publicación por fila o un proyecto guardado de Surfer.</p>
             </div>
             <div id="import-msg" class="imp-msg" role="status" hidden></div>
 
             <dl class="formats">
-              <div><dt>Zeeschuimer exports</dt><dd>X/Twitter, TikTok and Instagram, as saved by the Zeeschuimer browser extension.</dd></div>
-              <div><dt>CSV</dt><dd>Any table with one post per row. You choose which column holds the author, time and text.</dd></div>
-              <div><dt>Saved projects</dt><dd>A .json.gz file saved from Surfer, with its results and settings.</dd></div>
-              <div><dt>Size</dt><dd>Tested with 50,000 posts. Larger files work but the network view gets slow.</dd></div>
+              <div><dt>Exportaciones de Zeeschuimer</dt><dd>X/Twitter, TikTok e Instagram, tal como las guarda la extensión de navegador Zeeschuimer.</dd></div>
+              <div><dt>CSV</dt><dd>Cualquier tabla con una publicación por fila. Tú eliges qué columna contiene el autor, la hora y el texto.</dd></div>
+              <div><dt>Proyectos guardados</dt><dd>Un archivo .json.gz guardado desde Surfer, con sus resultados y ajustes.</dd></div>
+              <div><dt>Tamaño</dt><dd>Probado con 50.000 publicaciones. Los archivos más grandes funcionan, pero la vista de red se vuelve lenta.</dd></div>
             </dl>
-            <details class="fmt-d"><summary>What gets downloaded, and what is kept</summary><p>Nothing, unless you ask Surfer to find posts that say nearly the same: that fetches a 135&nbsp;MB multilingual model from huggingface.co and the code that runs it from cdn.jsdelivr.net, once. No posts are sent to either.</p></details>
+            <details class="fmt-d"><summary>Qué se descarga y qué se conserva</summary><p>Nada, salvo que pidas a Surfer buscar publicaciones que digan casi lo mismo: entonces descarga, una sola vez, un modelo multilingüe de 135&nbsp;MB desde huggingface.co y el código que lo ejecuta desde cdn.jsdelivr.net. No se envían publicaciones a ninguno de los dos.</p></details>
       </div>
 
-          <aside class="imp-side" aria-label="Samples">
-            <p class="eyebrow">Try it without your own data</p>
+          <aside class="imp-side" aria-label="Ejemplos">
+            <p class="eyebrow">Pruébalo sin datos propios</p>
             <a class="sample" href="../learn/?surfer" target="_top">
-              <span class="badge">6,463 posts · Example</span>
-              <strong>Who spread the poisoned turkeys?</strong>
-              <span class="hint">On the evening of Thanksgiving 2015, dozens of Twitter accounts said that turkeys had poisoned
-                people in New York. Officials found no such case. Which accounts acted together?</span>
-              <span class="go">Learn it step by step</span>
+              <span class="badge">6463 publicaciones · Ejemplo</span>
+              <strong>¿Quién difundió lo de los pavos envenenados?</strong>
+              <span class="hint">La noche de Acción de Gracias de 2015, decenas de cuentas de Twitter dijeron que unos pavos habían envenenado
+                a personas en Nueva York. Las autoridades no encontraron ningún caso así. ¿Qué cuentas actuaron juntas?</span>
+              <span class="go">Apréndelo paso a paso</span>
             </a>
-            <p class="hint credit">Posts: <a href="https://github.com/fivethirtyeight/russian-troll-tweets" target="_blank" rel="noopener">FiveThirtyEight, 2018</a>,
-              collected by Darren Linvill and Patrick Warren, Clemson University, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>.
-              Shortened to one week, without insults and without the names of other people. The accounts are on the list that Twitter gave to the US Congress.
-              <a href="samples/thanksgiving-2015.csv" download>Download the file</a></p>
+            <p class="hint credit">Publicaciones: <a href="https://github.com/fivethirtyeight/russian-troll-tweets" target="_blank" rel="noopener">FiveThirtyEight, 2018</a>,
+              recopiladas por Darren Linvill y Patrick Warren, Clemson University, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>.
+              Reducidas a una semana, sin insultos y sin los nombres de otras personas. Las cuentas figuran en la lista que Twitter entregó al Congreso de Estados Unidos.
+              <a href="samples/thanksgiving-2015.csv" download>Descargar el archivo</a></p>
             <button type="button" class="sample" id="sample-btn">
-              <span class="badge">Sample</span>
-              <strong>An invented election dataset from X</strong>
-              <span class="hint">1,500 made-up posts in five languages from about 260 accounts. Twelve of them were
-                written to act together, so you can see what that looks like.</span>
-              <span class="go">Open the sample</span>
+              <span class="badge">Muestra</span>
+              <strong>Datos electorales inventados de X</strong>
+              <span class="hint">1500 publicaciones inventadas en cinco idiomas, de unas 260 cuentas. Doce de ellas se
+                escribieron para actuar juntas, para que veas cómo se ve.</span>
+              <span class="go">Abrir la muestra</span>
             </button>
-            <p class="note">Surfer finds accounts that act together. That is a reason to look closer, not proof of
-              coordination: fan communities, newsrooms and volunteer campaigns also act together.</p>
+            <p class="note">Surfer encuentra cuentas que actúan juntas. Es un motivo para mirar más de cerca, no una prueba de
+              coordinación: las comunidades de fans, las redacciones y las campañas de voluntarios también actúan juntas.</p>
           </aside>
         </div>
       </div>
@@ -99,16 +99,16 @@
             <p class="eyebrow" id="check-file"></p>
             <h2 id="check-title"></h2>
             <ul class="checks" id="check-list"></ul>
-            <p class="note">Accounts are grouped by what they do: when they post, which links they post and which posts they
-              repost. Similar names or similar wording never put an account in a group.</p>
+            <p class="note">Las cuentas se agrupan por lo que hacen: cuándo publican, qué enlaces publican y qué
+              republican. Un nombre o una redacción parecidos nunca incluyen una cuenta en un grupo.</p>
             <details class="mapping">
-              <summary>What was read</summary>
+              <summary>Qué se leyó</summary>
               <div id="check-detail" class="hint"></div>
             </details>
           </div>
           <div class="rev-side">
-            <button type="button" class="btn pri lg" id="open-explorer-btn">Open the explorer</button>
-            <button type="button" class="lnk" id="check-back-btn">Choose another file</button>
+            <button type="button" class="btn pri lg" id="open-explorer-btn">Abrir el explorador</button>
+            <button type="button" class="lnk" id="check-back-btn">Elegir otro archivo</button>
           </div>
         </div>
       </div>
@@ -116,124 +116,124 @@
 
     <!-- 3. Work -->
     <div class="screen exp" id="scr-work" hidden>
-      <aside id="side" data-phone="Settings and filters" aria-label="Settings and filters">
+      <aside id="side" data-phone="Ajustes y filtros" aria-label="Ajustes y filtros">
         <section class="fsec">
-          <h2 class="fsec-h">What counts as acting together</h2>
+          <h2 class="fsec-h">Qué cuenta como actuar juntas</h2>
           <label class="fld" style="margin-top:12px">
-            <span>Within how long of each other</span>
+            <span>Margen de tiempo entre sí</span>
             <select id="time-window">
-              <option value="10">10 seconds</option>
-              <option value="30">30 seconds</option>
-              <option value="60" selected>1 minute</option>
-              <option value="300">5 minutes</option>
-              <option value="900">15 minutes</option>
-              <option value="1800">30 minutes</option>
+              <option value="10">10 segundos</option>
+              <option value="30">30 segundos</option>
+              <option value="60" selected>1 minuto</option>
+              <option value="300">5 minutos</option>
+              <option value="900">15 minutos</option>
+              <option value="1800">30 minutos</option>
             </select>
           </label>
-          <p class="hint">Two accounts must do so repeatedly. Surfer measures how often that happens by chance in your data and asks for more than that. On busy days a shorter time tells more apart.</p>
-          <label class="chk" style="margin-top:10px"><input type="checkbox" id="compare-meaning"> Also find posts that say nearly the same</label>
-          <p class="hint">With every check, a language model then also reads all the posts in view, in about 50 languages. Your browser downloads it once, 135 MB. It does not change who is in a group.</p>
+          <p class="hint">Dos cuentas tienen que hacerlo varias veces. Surfer mide con qué frecuencia ocurre por azar en tus datos y exige más que eso. En días de mucha actividad, un tiempo más corto distingue mejor.</p>
+          <label class="chk" style="margin-top:10px"><input type="checkbox" id="compare-meaning"> Buscar también publicaciones que dicen casi lo mismo</label>
+          <p class="hint">En cada comprobación, un modelo de lenguaje lee además todas las publicaciones a la vista, en unos 50 idiomas. El navegador lo descarga una sola vez (135 MB). No cambia quién está en un grupo.</p>
         </section>
 
         <section class="fsec">
-          <h2 class="fsec-h">Network</h2>
+          <h2 class="fsec-h">Red</h2>
           <label class="fld">
-            <span>Connect accounts by</span>
+            <span>Conectar cuentas por</span>
             <select id="network-type">
-              <option value="mention">Mentions</option>
-              <option value="repost" title="X/Twitter: who retweets or quotes whom">Retweets and quotes (X/Twitter)</option>
-              <option value="urlCoshare" title="Accounts linked by the links they share">Shared links</option>
-              <option value="coHashtag">Hashtags used together</option>
-              <option value="userHashtag">Accounts and their hashtags</option>
-              <option value="hashtag">Hashtag use</option>
-              <option value="photoTag" title="Instagram only: users tagged in photos">Photo tags (Instagram)</option>
-              <option value="location" title="Instagram only: posts by location">Locations (Instagram)</option>
-              <option value="coordinationNetwork" disabled title="Run the coordination check first">Accounts that act together</option>
+              <option value="mention">Menciones</option>
+              <option value="repost" title="X/Twitter: quién retuitea o cita a quién">Retuits y citas (X/Twitter)</option>
+              <option value="urlCoshare" title="Cuentas unidas por los enlaces que comparten">Enlaces compartidos</option>
+              <option value="coHashtag">Hashtags usados juntos</option>
+              <option value="userHashtag">Cuentas y sus hashtags</option>
+              <option value="hashtag">Uso de hashtags</option>
+              <option value="photoTag" title="Solo Instagram: usuarios etiquetados en fotos">Etiquetas en fotos (Instagram)</option>
+              <option value="location" title="Solo Instagram: publicaciones por lugar">Lugares (Instagram)</option>
+              <option value="coordinationNetwork" disabled title="Primero haz la comprobación de coordinación">Cuentas que actúan juntas</option>
             </select>
           </label>
           <label class="fld" style="margin-top:8px">
-            <span>Colour by</span>
+            <span>Color según</span>
             <select id="viz-mode">
-              <option value="community">Community</option>
-              <option value="risk">Acting together</option>
+              <option value="community">Comunidad</option>
+              <option value="risk">Actuación conjunta</option>
             </select>
           </label>
           <label class="fld" style="margin-top:8px">
-            <span>Size by</span>
+            <span>Tamaño según</span>
             <select id="node-size-by">
-              <option value="degree">Number of connections</option>
-              <option value="followers">Followers or use count</option>
-              <option value="uniform">Same size</option>
+              <option value="degree">Número de conexiones</option>
+              <option value="followers">Seguidores o número de usos</option>
+              <option value="uniform">Mismo tamaño</option>
             </select>
           </label>
           <div class="side-row">
-            <button class="btn sm" id="detect-btn" disabled title="Load a dataset first">Find communities</button>
+            <button class="btn sm" id="detect-btn" disabled title="Primero carga datos">Buscar comunidades</button>
           </div>
         </section>
 
         <section class="fsec">
-          <h2 class="fsec-h">Filter</h2>
+          <h2 class="fsec-h">Filtrar</h2>
           <div class="range">
-            <label class="fld"><span>From</span><input type="date" id="date-start"></label>
-            <label class="fld"><span>To</span><input type="date" id="date-end"></label>
+            <label class="fld"><span>Desde</span><input type="date" id="date-start"></label>
+            <label class="fld"><span>Hasta</span><input type="date" id="date-end"></label>
           </div>
           <label class="fld" style="margin-top:8px">
-            <span>Minimum engagement <output class="val" id="engagement-value">0 or more</output></span>
-            <input type="range" id="engagement-filter" aria-label="Minimum engagement" min="0" max="10000" step="100" value="0">
+            <span>Interacciones mínimas <output class="val" id="engagement-value">0 o más</output></span>
+            <input type="range" id="engagement-filter" aria-label="Interacciones mínimas" min="0" max="10000" step="100" value="0">
           </label>
           <label class="fld" style="margin-top:8px">
-            <span>Find an account or hashtag</span>
-            <input type="search" id="search-input" placeholder="Name or #hashtag">
+            <span>Buscar una cuenta o hashtag</span>
+            <input type="search" id="search-input" placeholder="Nombre o #hashtag">
           </label>
         </section>
 
         <details class="fsec" id="section-export">
-          <summary class="fsec-h">Save and export</summary>
+          <summary class="fsec-h">Guardar y exportar</summary>
           <div class="side-stack">
-            <button class="btn sm" id="save-project-btn" disabled>Save the project</button>
-            <p class="hint">Saves the data, results and settings as one .json.gz file you can open again here.</p>
-            <button class="btn sm" id="export-report-btn" disabled title="Run the coordination check first">Download the report (HTML)</button>
-            <button class="btn sm" id="export-csv-btn" disabled title="Run the coordination check first">Download the accounts (CSV)</button>
-            <button class="btn sm" id="export-btn" disabled title="Load a dataset first">Download the network (JSON)</button>
-            <p class="hint">The report lists the counts and the posts behind them, in one file that opens offline.</p>
+            <button class="btn sm" id="save-project-btn" disabled>Guardar el proyecto</button>
+            <p class="hint">Guarda los datos, los resultados y los ajustes en un solo archivo .json.gz que puedes volver a abrir aquí.</p>
+            <button class="btn sm" id="export-report-btn" disabled title="Primero haz la comprobación de coordinación">Descargar el informe (HTML)</button>
+            <button class="btn sm" id="export-csv-btn" disabled title="Primero haz la comprobación de coordinación">Descargar las cuentas (CSV)</button>
+            <button class="btn sm" id="export-btn" disabled title="Primero carga datos">Descargar la red (JSON)</button>
+            <p class="hint">El informe recoge los recuentos y las publicaciones que hay detrás, en un solo archivo que se abre sin conexión.</p>
           </div>
         </details>
 
         <details class="fsec" id="synthetic-panel">
-          <summary class="fsec-h">Test the check</summary>
-          <p class="hint">Plant a made-up group of accounts that act together, run the check, and see whether it is
-            found. Planted posts are marked, and nothing can be exported until you remove them.</p>
-          <button type="button" class="lnk" id="synthetic-toggle-btn" hidden>Options</button>
+          <summary class="fsec-h">Probar la comprobación</summary>
+          <p class="hint">Siembra un grupo inventado de cuentas que actúan juntas, haz la comprobación y mira si
+            lo encuentra. Las publicaciones sembradas quedan marcadas y no se puede exportar nada hasta quitarlas.</p>
+          <button type="button" class="lnk" id="synthetic-toggle-btn" hidden>Opciones</button>
           <div id="synthetic-options" class="side-stack">
-            <label class="fld"><span>Accounts in the group</span><input type="number" id="syn-size" min="3" max="50" step="1" value="6"></label>
-            <label class="fld"><span>Posts per account</span><input type="number" id="syn-posts" min="3" max="30" step="1" value="8"></label>
-            <label class="fld"><span>How they write</span>
+            <label class="fld"><span>Cuentas del grupo</span><input type="number" id="syn-size" min="3" max="50" step="1" value="6"></label>
+            <label class="fld"><span>Publicaciones por cuenta</span><input type="number" id="syn-posts" min="3" max="30" step="1" value="8"></label>
+            <label class="fld"><span>Cómo escriben</span>
               <select id="syn-caption">
-                <option value="templated">From a template</option>
-                <option value="verbatim">Word for word</option>
-                <option value="paraphrase">Paraphrased</option>
+                <option value="templated">Con una plantilla</option>
+                <option value="verbatim">Palabra por palabra</option>
+                <option value="paraphrase">Parafraseando</option>
               </select>
             </label>
-            <button class="btn sm" id="syn-inject-btn" disabled title="Load a dataset first">Plant the group and run the check</button>
+            <button class="btn sm" id="syn-inject-btn" disabled title="Primero carga datos">Sembrar el grupo y comprobar</button>
           </div>
           <div id="synthetic-banner" class="note" style="display:none">
-            <span id="syn-count">0</span> planted test posts are in the data.
-            <button type="button" class="lnk" id="syn-remove-btn">Remove them</button>
+            Publicaciones de prueba sembradas en los datos: <span id="syn-count">0</span>.
+            <button type="button" class="lnk" id="syn-remove-btn">Quitarlas</button>
           </div>
           <div id="synthetic-report"></div>
         </details>
 
         <details class="fsec" id="section-edu">
-          <summary class="fsec-h">How to read the network</summary>
+          <summary class="fsec-h">Cómo leer la red</summary>
           <div id="edu-panel" class="hint">
             <div id="edu-basics">
-              <p>Each dot is an account, a hashtag or a place, and each line a connection between two of them, such as a
-                mention or a hashtag used in the same post.</p>
-              <p>Dots with many connections are hubs. A community is a group of dots more connected to each other than to
-                the rest.</p>
+              <p>Cada punto es una cuenta, un hashtag o un lugar, y cada línea una conexión entre dos de ellos, como una
+                mención o un hashtag usado en la misma publicación.</p>
+              <p>Los puntos con muchas conexiones son nodos centrales. Una comunidad es un grupo de puntos más conectados entre sí que con
+                el resto.</p>
             </div>
             <div id="edu-coach">
-              <p>Point at a dot for a summary and click it to read its posts.</p>
+              <p>Pasa el cursor sobre un punto para ver un resumen y haz clic para leer sus publicaciones.</p>
             </div>
           </div>
         </details>
@@ -241,28 +241,28 @@
 
       <main id="main">
         <div class="lead-row"><p class="headline" id="headline"></p>
-          <button class="btn pri lg" id="cib-btn" disabled title="Load a dataset first">Look for coordination</button></div>
+          <button class="btn pri lg" id="cib-btn" disabled title="Primero carga datos">Buscar coordinación</button></div>
 
         <div class="stats" id="stats">
-          <div class="stat"><div class="v" id="stat-posts">0</div><div class="s">posts</div></div>
-          <div class="stat"><div class="v" id="stat-users">0</div><div class="s">accounts</div></div>
-          <div class="stat"><div class="v" id="stat-suspicious">0</div><div class="s">acting together</div></div>
-          <div class="stat"><div class="v" id="stat-nodes">0</div><div class="s">dots in the network</div></div>
-          <div class="stat"><div class="v" id="stat-edges">0</div><div class="s">connections</div></div>
-          <div class="stat"><div class="v" id="stat-communities">0</div><div class="s">communities</div></div>
-          <details class="more-stats"><summary>More figures</summary><div class="stats">
+          <div class="stat"><div class="v" id="stat-posts">0</div><div class="s">publicaciones</div></div>
+          <div class="stat"><div class="v" id="stat-users">0</div><div class="s">cuentas</div></div>
+          <div class="stat"><div class="v" id="stat-suspicious">0</div><div class="s">actúan juntas</div></div>
+          <div class="stat"><div class="v" id="stat-nodes">0</div><div class="s">puntos en la red</div></div>
+          <div class="stat"><div class="v" id="stat-edges">0</div><div class="s">conexiones</div></div>
+          <div class="stat"><div class="v" id="stat-communities">0</div><div class="s">comunidades</div></div>
+          <details class="more-stats"><summary>Más cifras</summary><div class="stats">
           <div class="stat more-stat"><div class="v" id="stat-hashtags">0</div><div class="s">hashtags</div></div>
-          <div class="stat more-stat"><div class="v" id="stat-engagement">0</div><div class="s">average engagement</div></div>
-          <div class="stat more-stat"><div class="v" id="stat-density">0</div><div class="s">network density</div></div>
+          <div class="stat more-stat"><div class="v" id="stat-engagement">0</div><div class="s">interacciones medias</div></div>
+          <div class="stat more-stat"><div class="v" id="stat-density">0</div><div class="s">densidad de la red</div></div>
           </div></details>
         </div>
 
         <section class="card" id="cib-panel" style="display:none" aria-labelledby="cib-h">
           <div class="card-h">
             <div>
-              <h3 id="cib-h">Accounts acting together</h3>
-              <p class="sub">Something to investigate, not proof of coordination. Fan communities, newsrooms and volunteer
-                campaigns also act together, so read the posts before drawing conclusions.</p>
+              <h3 id="cib-h">Cuentas que actúan juntas</h3>
+              <p class="sub">Algo que investigar, no una prueba de coordinación. Las comunidades de fans, las redacciones y las campañas
+                de voluntarios también actúan juntas, así que lee las publicaciones antes de sacar conclusiones.</p>
             </div>
           </div>
           <div id="cib-results"></div>
@@ -271,9 +271,9 @@
         <section class="card" id="said-panel" style="display:none" aria-labelledby="said-h">
           <div class="card-h">
             <div>
-              <h3 id="said-h" tabindex="-1">Posts that say nearly the same</h3>
-              <p class="sub">In the same words, in other words, or in another language. People who react to the same news
-                say the same things too, so nobody is put in a group because of this.</p>
+              <h3 id="said-h" tabindex="-1">Publicaciones que dicen casi lo mismo</h3>
+              <p class="sub">Con las mismas palabras, con otras o en otro idioma. La gente que reacciona a la misma noticia
+                también dice lo mismo, así que esto no incluye a nadie en un grupo.</p>
             </div>
           </div>
           <div id="said-results"></div>
@@ -282,10 +282,10 @@
         <section class="card" id="timeline-strip" aria-labelledby="tl-h">
           <div class="card-h">
             <div>
-              <h3 id="tl-h">Posts over time</h3>
-              <p class="sub">Drag across the chart to keep only those dates. Click once to clear.</p>
+              <h3 id="tl-h">Publicaciones a lo largo del tiempo</h3>
+              <p class="sub">Arrastra sobre el gráfico para quedarte solo con esas fechas. Haz un clic para quitar el filtro.</p>
             </div>
-            <button type="button" id="timeline-collapse" class="btn sm ghost" aria-expanded="true">Hide</button>
+            <button type="button" id="timeline-collapse" class="btn sm ghost" aria-expanded="true">Ocultar</button>
           </div>
           <div id="timeline-body" class="timeline-body"></div>
         </section>
@@ -293,36 +293,36 @@
         <section class="card" aria-labelledby="net-h">
           <div class="card-h">
             <div>
-              <h3 id="net-h">Network</h3>
-              <p class="sub" id="net-sub">Point at a dot for a summary; click it to read its posts.</p>
+              <h3 id="net-h">Red</h3>
+              <p class="sub" id="net-sub">Pasa el cursor sobre un punto para ver un resumen; haz clic para leer sus publicaciones.</p>
             </div>
-            <div class="seg view-toggle" role="group" aria-label="Show the network as">
-              <button type="button" id="view-graph-btn" class="on" aria-pressed="true">Graph</button>
-              <button type="button" id="view-table-btn" aria-pressed="false">Table</button>
+            <div class="seg view-toggle" role="group" aria-label="Mostrar la red como">
+              <button type="button" id="view-graph-btn" class="on" aria-pressed="true">Gráfico</button>
+              <button type="button" id="view-table-btn" aria-pressed="false">Tabla</button>
             </div>
           </div>
           <div class="graph-area">
             <div id="network-canvas" class="cosmos-host"></div>
             <div id="table-view" class="table-view" hidden></div>
             <div id="node-tooltip" class="node-tooltip"></div>
-            <div class="empty-state" id="empty-state">Open the explorer after loading a file to see the network here.</div>
+            <div class="empty-state" id="empty-state">Carga un archivo y abre el explorador para ver aquí la red.</div>
             <div class="legend" id="community-legend">
-              <div class="lg-t">Key</div>
+              <div class="lg-t">Leyenda</div>
               <div id="legend-content"></div>
-              <p class="hint legend-note">You can rename a community by clicking its name.</p>
+              <p class="hint legend-note">Puedes cambiar el nombre de una comunidad haciendo clic en él.</p>
             </div>
           </div>
         </section>
 
         <div class="duo">
           <section class="card" id="metrics-panel" style="display:none" aria-labelledby="met-h">
-            <div class="card-h"><h3 id="met-h">Network measures</h3></div>
+            <div class="card-h"><h3 id="met-h">Medidas de la red</h3></div>
             <ul class="metrics-list" id="metrics-list"></ul>
           </section>
           <section class="card" id="node-info" style="display:none" aria-labelledby="ni-h">
             <div class="card-h">
-              <h3 id="ni-h">Selected</h3>
-              <button type="button" class="btn sm ghost" id="close-info">Close</button>
+              <h3 id="ni-h">Seleccionado</h3>
+              <button type="button" class="btn sm ghost" id="close-info">Cerrar</button>
             </div>
             <div id="node-details" class="pad"></div>
           </section>
@@ -335,8 +335,8 @@
   <div class="loading" id="loading" role="status" aria-live="polite">
     <div class="loading-card">
       <div class="spinner" aria-hidden="true"></div>
-      <div class="loading-text" id="loading-text">Working</div>
-      <button type="button" class="btn sm" id="cancel-cib-btn" style="display:none">Cancel</button>
+      <div class="loading-text" id="loading-text">Trabajando</div>
+      <button type="button" class="btn sm" id="cancel-cib-btn" style="display:none">Cancelar</button>
     </div>
   </div>
 
@@ -344,8 +344,8 @@
   <div id="node-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
     <div id="modal-content-wrapper" class="modal-card">
       <div class="modal-h">
-        <h2 id="modal-title">Node</h2>
-        <button type="button" class="btn sm" id="modal-close">Close</button>
+        <h2 id="modal-title">Nodo</h2>
+        <button type="button" class="btn sm" id="modal-close">Cerrar</button>
       </div>
       <div id="modal-body" class="modal-b"></div>
     </div>
@@ -355,33 +355,33 @@
   <div id="csv-mapper-modal" class="help-modal" role="dialog" aria-modal="true" aria-labelledby="csv-h">
     <div class="help-content wide" onclick="event.stopPropagation()">
       <div class="modal-h">
-        <h2 id="csv-h">Which column holds what?</h2>
-        <button type="button" class="btn sm ghost" id="csv-mapper-close">Close</button>
+        <h2 id="csv-h">¿Qué contiene cada columna?</h2>
+        <button type="button" class="btn sm ghost" id="csv-mapper-close">Cerrar</button>
       </div>
       <div class="modal-b">
-        <p class="hint">Surfer guessed the columns below. Check them against the first rows of your file. The fields marked
-          with an asterisk are required.</p>
+        <p class="hint">Surfer ha deducido las columnas de abajo. Compruébalas con las primeras filas de tu archivo. Los campos marcados
+          con un asterisco son obligatorios.</p>
         <div id="csv-preview" class="csv-preview"></div>
         <div id="csv-mapping-grid" class="csv-grid"></div>
         <div class="csv-row">
-          <span class="hint">Guess again for</span>
-          <button type="button" class="btn sm" id="preset-auto">Any file</button>
+          <span class="hint">Volver a deducir para</span>
+          <button type="button" class="btn sm" id="preset-auto">Cualquiera</button>
           <button type="button" class="btn sm" id="preset-twitter">X/Twitter</button>
           <button type="button" class="btn sm" id="preset-instagram">Instagram</button>
           <button type="button" class="btn sm" id="preset-tiktok">TikTok</button>
         </div>
-        <label class="fld"><span>Date and time format</span>
+        <label class="fld"><span>Formato de fecha y hora</span>
           <select id="csv-date-format">
             <option value="iso">ISO 8601 (2024-03-15T10:30:00Z)</option>
-            <option value="unix">Unix seconds (1710502200)</option>
-            <option value="unix-ms">Unix milliseconds (1710502200000)</option>
-            <option value="us">US (MM/DD/YYYY HH:mm:ss)</option>
-            <option value="eu">European (DD/MM/YYYY HH:mm:ss)</option>
+            <option value="unix">Segundos Unix (1710502200)</option>
+            <option value="unix-ms">Milisegundos Unix (1710502200000)</option>
+            <option value="us">EE. UU. (MM/DD/AAAA HH:mm:ss)</option>
+            <option value="eu">Europeo (DD/MM/AAAA HH:mm:ss)</option>
           </select>
         </label>
         <div class="csv-actions">
-          <button type="button" class="btn" id="csv-cancel">Cancel</button>
-          <button type="button" class="btn pri" id="csv-import">Read the file</button>
+          <button type="button" class="btn" id="csv-cancel">Cancelar</button>
+          <button type="button" class="btn pri" id="csv-import">Leer el archivo</button>
         </div>
       </div>
     </div>
@@ -391,10 +391,10 @@
   <div id="help-modal" class="help-modal" role="dialog" aria-modal="true" aria-labelledby="help-h">
     <div class="help-content" onclick="event.stopPropagation()">
       <div class="modal-h">
-        <h2 id="help-h">User guide</h2>
-        <button type="button" class="btn sm ghost" id="help-close">Close</button>
+        <h2 id="help-h">Guía de uso</h2>
+        <button type="button" class="btn sm ghost" id="help-close">Cerrar</button>
       </div>
-      <div class="help-body" id="help-body"><p class="hint">Loading the guide.</p></div>
+      <div class="help-body" id="help-body"><p class="hint">Cargando la guía.</p></div>
     </div>
   </div>
 

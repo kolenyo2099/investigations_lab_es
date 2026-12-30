@@ -7,14 +7,14 @@
  */
 
 export const TABLE_COLUMNS = [
-  { key: 'label', label: 'Account', type: 'text' },
-  { key: 'type', label: 'Type', type: 'text' },
-  { key: 'degree', label: 'Connections', type: 'number' },
-  { key: 'community', label: 'Community', type: 'text' },
-  { key: 'followers', label: 'Followers', type: 'number' },
-  { key: 'posts', label: 'Posts', type: 'number' },
-  { key: 'together', label: 'Times together', type: 'number' },
-  { key: 'shared', label: 'Links and reposts shared', type: 'number' },
+  { key: 'label', label: 'Cuenta', type: 'text' },
+  { key: 'type', label: 'Tipo', type: 'text' },
+  { key: 'degree', label: 'Conexiones', type: 'number' },
+  { key: 'community', label: 'Comunidad', type: 'text' },
+  { key: 'followers', label: 'Seguidores', type: 'number' },
+  { key: 'posts', label: 'Publicaciones', type: 'number' },
+  { key: 'together', label: 'Veces juntas', type: 'number' },
+  { key: 'shared', label: 'Enlaces y republicaciones en común', type: 'number' },
 ];
 
 export function buildTableRow(node, communityName, own) {
@@ -25,8 +25,8 @@ export function buildTableRow(node, communityName, own) {
     id: node.id,
     label: String(node.label ?? node.id ?? ''),
     type: node.type === 'user'
-      ? (node.verified ? 'account (verified)' : 'account')
-      : node.type === 'location' ? 'place' : String(node.type ?? 'dot'),
+      ? (node.verified ? 'cuenta (verificada)' : 'cuenta')
+      : node.type === 'location' ? 'lugar' : node.type === 'link' ? 'enlace' : String(node.type ?? 'punto'),
     degree: Number.isFinite(node.degree) ? node.degree : 0,
     community: communityName ?? '—',
     followers,

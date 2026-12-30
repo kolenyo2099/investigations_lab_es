@@ -40,7 +40,7 @@ export class TableView {
     if (this._built) return;
     this.container.innerHTML = '';
     this.container.setAttribute('role', 'table');
-    this.container.setAttribute('aria-label', 'The network as a table');
+    this.container.setAttribute('aria-label', 'La red en forma de tabla');
 
     // Toolbar: filter + flagged-only + live row count
     const toolbar = document.createElement('div');
@@ -49,8 +49,8 @@ export class TableView {
     this.filterInput = document.createElement('input');
     this.filterInput.type = 'search';
     this.filterInput.className = 'table-filter';
-    this.filterInput.placeholder = 'Filter by account, type, or community…';
-    this.filterInput.setAttribute('aria-label', 'Filter table rows');
+    this.filterInput.placeholder = 'Filtrar por cuenta, tipo o comunidad…';
+    this.filterInput.setAttribute('aria-label', 'Filtrar las filas de la tabla');
     this.filterInput.addEventListener('input', () => {
       this.filterText = this.filterInput.value;
       this.applyFilterSort();
@@ -64,7 +64,7 @@ export class TableView {
       this.flaggedOnly = this.flaggedCheckbox.checked;
       this.applyFilterSort();
     });
-    flaggedLabel.append(this.flaggedCheckbox, document.createTextNode(' Acting together only'));
+    flaggedLabel.append(this.flaggedCheckbox, document.createTextNode(' Solo las que actúan juntas'));
 
     this.countEl = document.createElement('span');
     this.countEl.className = 'table-count';
@@ -93,7 +93,7 @@ export class TableView {
     this.scrollEl.className = 'table-scroll';
     this.scrollEl.setAttribute('role', 'rowgroup');
     this.scrollEl.tabIndex = 0;
-    this.scrollEl.setAttribute('aria-label', 'Table rows. Use arrow keys to move, Enter to open an account.');
+    this.scrollEl.setAttribute('aria-label', 'Filas de la tabla. Usa las flechas para moverte y Enter para abrir una cuenta.');
     this.spacerEl = document.createElement('div');
     this.spacerEl.className = 'table-spacer';
     this.rowsEl = document.createElement('div');
@@ -109,7 +109,7 @@ export class TableView {
 
     this.emptyEl = document.createElement('div');
     this.emptyEl.className = 'table-empty';
-    this.emptyEl.textContent = 'There is nothing to show. Choose another way to connect accounts.';
+    this.emptyEl.textContent = 'No hay nada que mostrar. Elige otra forma de conectar las cuentas.';
 
     this.container.append(toolbar, this.headerEl, this.scrollEl, this.emptyEl);
     this._built = true;
@@ -131,7 +131,7 @@ export class TableView {
 
     const n = this.viewRows.length;
     this.spacerEl.style.height = (n * ROW_HEIGHT) + 'px';
-    this.countEl.textContent = `${n.toLocaleString()} of ${this.allRows.length.toLocaleString()} row${this.allRows.length === 1 ? '' : 's'}`;
+    this.countEl.textContent = `${n.toLocaleString('es')} de ${this.allRows.length.toLocaleString('es')} fila${this.allRows.length === 1 ? '' : 's'}`;
     this.emptyEl.style.display = this.allRows.length === 0 ? 'block' : 'none';
 
     if (this.activeIndex >= n) this.activeIndex = n - 1;
@@ -175,10 +175,10 @@ export class TableView {
   }
 
   rowHtml(row, i) {
-    const num = v => (v == null ? '<span class="muted">—</span>' : v.toLocaleString());
+    const num = v => (v == null ? '<span class="muted">—</span>' : v.toLocaleString('es'));
     const activeCls = i === this.activeIndex ? ' active' : '';
     const flagCls = row.flagged ? ' flagged' : '';
-    const flagDot = row.flagged ? '<span class="flag-dot" title="Acts together with others" aria-label="acts together with others"></span>' : '';
+    const flagDot = row.flagged ? '<span class="flag-dot" title="Actúa junto con otras" aria-label="actúa junto con otras"></span>' : '';
     return `<div class="table-row${activeCls}${flagCls}" role="row" data-index="${i}" style="height:${ROW_HEIGHT}px">`
       + `<span class="cell col-text" role="cell">${flagDot}${escapeHtml(row.label)}</span>`
       + `<span class="cell col-text" role="cell">${escapeHtml(row.type)}</span>`

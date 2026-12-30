@@ -55,7 +55,7 @@ class PairCounts {
     const key = a * USER + b;
     let s = this.at.get(key);
     if (s === undefined) {
-      if (this.at.size >= MAX_PAIRS) throw new Error('Too many posts fall within this time window to compare. Choose a shorter window or fewer dates.');
+      if (this.at.size >= MAX_PAIRS) throw new Error('Hay demasiadas publicaciones dentro de este margen de tiempo para compararlas. Elige un margen más corto o menos fechas.');
       s = this.n.length; this.at.set(key, s); this.n.push(0); this.last.push(-Infinity);
     }
     return s;
@@ -115,7 +115,7 @@ export async function findCoAction(posts, { window, seed = 1, yieldFn = null, on
     for (const l of new Set(p.links || [])) add(events.links, l, e);
     if (p.repost) add(events.reposts, p.repost, e);
   }
-  if (names.length >= USER) throw new Error('Too many accounts to compare.');
+  if (names.length >= USER) throw new Error('Hay demasiadas cuentas para compararlas.');
 
   // Only an item posted more than once can be shared by two accounts.
   const itemsOf = { links: [], reposts: [] }, itemNames = { links: [], reposts: [] };
