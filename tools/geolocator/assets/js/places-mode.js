@@ -1,31 +1,31 @@
 /* ========== PLACES MODE FUNCTIONALITY ========== */
 const osmCategories = {
-  'Services & Amenities': [
+  'Servicios y equipamiento': [
     'amenity', 'shop', 'office', 'craft', 'emergency', 'healthcare', 
     'public_transport', 'religion', 'education', 'social_facility'
   ],
-  'Tourism & Leisure': [
+  'Turismo y ocio': [
     'tourism', 'leisure', 'sport', 'attraction', 'accommodation'
   ],
-  'Transportation': [
+  'Transporte': [
     'highway', 'railway', 'aeroway', 'waterway', 'route', 'public_transport'
   ],
-  'Physical Features': [
+  'Elementos físicos': [
     'natural', 'landuse', 'waterway', 'coastline', 'seamark'
   ],
-  'Built Environment': [
+  'Entorno construido': [
     'building', 'man_made', 'barrier', 'power', 'telecom'
   ],
-  'Administrative': [
+  'Administrativo': [
     'place', 'boundary', 'admin_level', 'postal_code'
   ],
-  'Historical & Cultural': [
+  'Historia y cultura': [
     'historic', 'archaeological_site', 'memorial', 'monument'
   ],
-  'Military & Security': [
+  'Militar y seguridad': [
     'military', 'security', 'defence'
   ],
-  'Other': [
+  'Otros': [
     'entrance', 'access', 'fee', 'opening_hours', 'website', 'phone', 'email'
   ]
 };
@@ -36,7 +36,7 @@ const allOsmCategories = [...new Set(Object.values(osmCategories).flat())];
 const DETAIL_KEYS = new Set(['admin_level', 'postal_code', 'access', 'fee', 'opening_hours', 'website', 'phone', 'email']);
 const KINDS_LISTED = 15; // as long as nothing is typed into the field above the list
 const PLACES_OPENED = 30; // so few results are listed at once, without a click on +
-const WINDS = ['north', 'north-east', 'east', 'south-east', 'south', 'south-west', 'west', 'north-west'];
+const WINDS = ['al N', 'al NE', 'al E', 'al SE', 'al S', 'al SO', 'al O', 'al NO'];
 
 let activeFilters = new Set(allOsmCategories);
 let allPlaces = []; // as OpenStreetMap sent them
@@ -72,7 +72,7 @@ function initFilters() {
         <label><input type="checkbox" id="category_${categoryName}" checked onchange="toggleCategorySelection('${categoryName}')" class="category-checkbox">
         <span class="category-name">${categoryName}</span></label>
         <span class="category-count">${uniqueCategories.length}</span>
-        <button type="button" class="toggle-icon category-toggle" aria-expanded="false" aria-label="Show the keys in ${categoryName}" onclick="toggleCategory('${categoryName}')">+</button>
+        <button type="button" class="toggle-icon category-toggle" aria-expanded="false" aria-label="Mostrar las claves de ${categoryName}" onclick="toggleCategory('${categoryName}')">+</button>
       </div>
       <div class="category-items" id="items_${categoryName}" hidden>
         ${uniqueCategories.map(cat => `
@@ -208,7 +208,7 @@ function deselectAllFilters() {
 
 function updateFilterCount() {
   const countSpan = document.getElementById('filterCount');
-  if (countSpan) countSpan.textContent = `${activeFilters.size} of the ${allOsmCategories.length}`;
+  if (countSpan) countSpan.textContent = `${activeFilters.size} de las ${allOsmCategories.length}`;
 }
 
 // 'map' is the neutral start: clicking the map only moves it, so nothing is queried by accident.
@@ -356,12 +356,12 @@ function restoreModeResources(mode) {
 
 const MAP_MODES = {
   map: { button: 'mapModeBtn', panel: 'mapControls', status: '' },
-  places: { button: 'placesMode', panel: 'placesControls', status: 'Click the map to search around a point.' },
-  ground: { button: 'groundMode', panel: 'groundControls', status: 'Click the map to look for street-level photos.' },
-  draw: { button: 'drawMode', panel: 'drawControls', status: 'Pick a tool under the photo, then draw on the map.' },
-  sun: { button: 'sunMode', panel: 'sunControls', status: 'Click the map to place the point for the sun.' },
+  places: { button: 'placesMode', panel: 'placesControls', status: 'Haz clic en el mapa para buscar alrededor de un punto.' },
+  ground: { button: 'groundMode', panel: 'groundControls', status: 'Haz clic en el mapa para buscar fotos a pie de calle.' },
+  draw: { button: 'drawMode', panel: 'drawControls', status: 'Elige una herramienta bajo la foto y dibuja en el mapa.' },
+  sun: { button: 'sunMode', panel: 'sunControls', status: 'Haz clic en el mapa para colocar el punto para el sol.' },
   los: { button: 'losMode', panel: 'losControls', status: '' },
-  angles: { button: 'anglesMode', panel: 'anglesControls', status: 'Draw an area with the box or the polygon button on the map.' }
+  angles: { button: 'anglesMode', panel: 'anglesControls', status: 'Dibuja una zona con el botón de rectángulo o de polígono del mapa.' }
 };
 
 const PANEL_MODES = ['places', 'ground', 'sun', 'los', 'angles'];
@@ -375,7 +375,7 @@ function setSidePanel(open) {
   work.classList.toggle('side-collapsed', !open);
   const toggle = document.getElementById('panelToggle');
   toggle.setAttribute('aria-expanded', String(open));
-  document.getElementById('panelToggleLabel').textContent = open ? 'Hide panel' : 'Show panel';
+  document.getElementById('panelToggleLabel').textContent = open ? 'Ocultar panel' : 'Mostrar panel';
   document.getElementById('panelToggleIcon').setAttribute('d', open ? 'M10 3L5 8l5 5' : 'M6 3l5 5-5 5');
   document.getElementById('panelRail').hidden = open;
   if (!LEARN) try { localStorage.setItem(SIDE_PANEL_KEY, open ? '0' : '1'); } catch (e) { /* storage blocked: the choice lasts this visit */ }
@@ -598,23 +598,23 @@ async function overpassFetch(query, outerSignal) {
       }
       const data = await res.json();
       if (!data || !Array.isArray(data.elements)) {
-        failures.push(`${host} sent an unreadable answer`);
+        failures.push(`${host} envió una respuesta ilegible`);
         continue;
       }
       if (data.remark && /runtime error|timed out|out of memory/i.test(data.remark)) {
-        failures.push(`${host} stopped the query early (${data.remark.slice(0, 120)})`);
+        failures.push(`${host} detuvo la consulta antes de tiempo (${data.remark.slice(0, 120)})`);
         continue;
       }
       return data;
     } catch (error) {
       if (outerSignal && outerSignal.aborted) throw new DOMException('Superseded', 'AbortError');
-      failures.push(error.name === 'AbortError' ? `${host} did not answer within ${OVERPASS_MIRROR_TIMEOUT_MS / 1000} seconds` : `${host} could not be reached`);
+      failures.push(error.name === 'AbortError' ? `${host} no respondió en ${OVERPASS_MIRROR_TIMEOUT_MS / 1000} segundos` : `no se pudo contactar con ${host}`);
     } finally {
       clearTimeout(timer);
       if (outerSignal) outerSignal.removeEventListener('abort', onOuterAbort);
     }
   }
-  throw new Error(`No Overpass server gave a full answer: ${failures.join('; ')}. These public servers are often busy, so wait a minute and try again.`);
+  throw new Error(`Ningún servidor Overpass dio una respuesta completa: ${failures.join('; ')}. Estos servidores públicos suelen estar saturados; espera un minuto y vuelve a intentarlo.`);
 }
 
 async function queryOverpass() {
@@ -630,14 +630,14 @@ async function queryOverpass() {
 
   const {lat, lng} = pin.getLatLng();
   const radius = rSlider.value;
-  status.textContent = 'Asking OpenStreetMap through Overpass. This can take up to a minute when the servers are busy.';
+  status.textContent = 'Consultando OpenStreetMap a través de Overpass. Puede tardar hasta un minuto si los servidores están saturados.';
   summaryPanel.hidden = true;
 
   try {
     const data = await overpassFetch(buildQuery(lat.toFixed(6), lng.toFixed(6), radius), requestController.signal);
     if (requestId !== overpassRequestCounter) return;
     allPlaces = data.elements;
-    status.textContent = `OpenStreetMap has ${allPlaces.length} tagged features within ${radius} m of the point.`;
+    status.textContent = `OpenStreetMap tiene ${allPlaces.length} ${allPlaces.length === 1 ? 'elemento etiquetado' : 'elementos etiquetados'} a menos de ${radius} m del punto.`;
     filterAndDrawPlaces();
   } catch (err) {
     if (requestId !== overpassRequestCounter || err.name === 'AbortError') return;
@@ -671,7 +671,7 @@ function describePlace(el, from) {
     tags,
     spot,
     kinds: keys.filter(key => rank(key) === best).map(key => `${key}: ${tags[key]}`),
-    name: tags.name || tags['name:en'] || tags.ref || '(Unnamed)',
+    name: tags.name || tags['name:en'] || tags.ref || '(Sin nombre)',
     words: plainWords(Object.keys(tags).filter(key => /^(alt_|old_|official_)?name(:|$)/.test(key)).map(key => tags[key]).join(' | ')),
     away: spot ? map.distance(from, spot) : Infinity,
     marker: null
@@ -695,7 +695,7 @@ function placeMarker(place) {
     <div class="popup-category">${escapeHtml(place.kinds.join(', '))}</div>
     ${tagList ? `<div class="popup-tags">${tagList}</div>` : ''}
     <a href="https://www.google.com/maps?q=${spot.lat},${spot.lng}" target="_blank" rel="noopener noreferrer" class="popup-link">
-      Open in Google Maps
+      Abrir en Google Maps
     </a>
   `;
   return L.marker(spot, { icon: LeafletIconAssets.createIcon(getMarkerColorKey(place.kinds[0])) }).bindPopup(popupHtml, {
@@ -741,11 +741,11 @@ function updateSummary() {
   const rows = [...listed].sort((a, b) => b[1].length - a[1].length).slice(0, word ? undefined : KINDS_LISTED);
   const categoryList = document.getElementById('categoryList');
   categoryList.replaceChildren(...rows.map(([kind, places], index) => kindRow(kind, places, `cat-${index}`, word && matches <= PLACES_OPENED)));
-  if (!foundPlaces.length) categoryList.innerHTML = '<p class="hint">No features of the selected kinds are mapped here. OpenStreetMap is often thin outside cities, so an empty result does not mean the place is empty.</p>';
+  if (!foundPlaces.length) categoryList.innerHTML = '<p class="hint">Aquí no hay elementos cartografiados de los tipos seleccionados. OpenStreetMap suele ser escaso fuera de las ciudades, así que un resultado vacío no significa que el lugar esté vacío.</p>';
 
   document.getElementById('placesFound').textContent = word
-    ? matches ? `${matches} ${matches === 1 ? 'place fits' : 'places fit'} “${typed}”.` : `Nothing here fits “${typed}”. The names of the kinds are English, such as place_of_worship for a mosque or a church.`
-    : kinds.size > rows.length ? `The ${rows.length} most frequent of ${kinds.size} kinds are listed. Type a word to find the others.` : '';
+    ? matches ? `${matches} ${matches === 1 ? 'lugar coincide' : 'lugares coinciden'} con «${typed}».` : `Aquí nada coincide con «${typed}». Los nombres de los tipos están en inglés; por ejemplo, place_of_worship para una mezquita o una iglesia.`
+    : kinds.size > rows.length ? `Se muestran los ${rows.length} tipos más frecuentes de ${kinds.size}. Escribe una palabra para encontrar los demás.` : '';
   drawPlaces();
 }
 
@@ -765,7 +765,7 @@ function kindRow(kind, places, categoryId, open) {
   header.className = 'category-header';
 
   const label = document.createElement('label');
-  label.title = 'Show or hide the pins of this kind';
+  label.title = 'Mostrar u ocultar las marcas de este tipo';
 
   const checkbox = document.createElement('input');
   checkbox.type = 'checkbox';
@@ -791,7 +791,7 @@ function kindRow(kind, places, categoryId, open) {
   toggleIcon.type = 'button';
   toggleIcon.className = 'toggle-icon';
   toggleIcon.id = `icon-${categoryId}`;
-  toggleIcon.setAttribute('aria-label', `List the places of kind ${kind}`);
+  toggleIcon.setAttribute('aria-label', `Listar los lugares de tipo ${kind}`);
   header.appendChild(toggleIcon);
   div.appendChild(header);
 
@@ -840,5 +840,5 @@ function centerMapOnPlace({ spot, marker }) {
 function placesNote() {
   const typed = document.getElementById('placesFind').value.trim();
   const hidden = [...hiddenSummaryCategories].filter(kind => foundPlaces.some(place => place.listed.includes(kind)));
-  return `${typed ? ` The map shows only those that fit “${typed}”: ${foundPlaces.filter(place => place.listed.length).length}.` : ''}${hidden.length ? ` Left out of the map: ${hidden.join(', ')}.` : ''}`;
+  return `${typed ? ` El mapa muestra solo los que coinciden con «${typed}»: ${foundPlaces.filter(place => place.listed.length).length}.` : ''}${hidden.length ? ` Fuera del mapa: ${hidden.join(', ')}.` : ''}`;
 }

@@ -37,7 +37,7 @@ const MAX_TOTAL_IMAGE_PIXELS = 60000000;
 function canReadImageFile(file) {
   if (!/^image\/(?:png|jpeg|webp|gif|bmp|avif|heic|heif)$/i.test(file.type)) return false;
   if (file.size > MAX_IMAGE_FILE_BYTES) {
-    showToast(`"${file.name}" is larger than the 25 MB upload limit.`, { type: 'error' });
+    showToast(`«${file.name}» supera el límite de carga de 25 MB.`, { type: 'error' });
     return false;
   }
   return true;
@@ -45,7 +45,7 @@ function canReadImageFile(file) {
 
 function hasSafeImageDimensions(image, fileName) {
   if (image.naturalWidth * image.naturalHeight > MAX_IMAGE_PIXELS) {
-    showToast(`"${fileName}" is too large to render safely. Use an image under ${MAX_IMAGE_PIXELS / 1000000} megapixels.`, { type: 'error' });
+    showToast(`«${fileName}» es demasiado grande para mostrarla con seguridad. Usa una imagen de menos de ${MAX_IMAGE_PIXELS / 1000000} megapíxeles.`, { type: 'error' });
     return false;
   }
   return true;
@@ -61,12 +61,12 @@ function loadedImagePixels() {
 
 function canAddImageBatch(files) {
   if (imageLayers.length + files.length > MAX_IMAGE_LAYER_COUNT) {
-    showToast(`You can keep up to ${MAX_IMAGE_LAYER_COUNT} image layers in one project.`, { type: 'error' });
+    showToast(`Puedes tener hasta ${MAX_IMAGE_LAYER_COUNT} capas de imagen en un proyecto.`, { type: 'error' });
     return false;
   }
   const totalBytes = loadedImageBytes() + files.reduce((total, file) => total + file.size, 0);
   if (totalBytes > MAX_TOTAL_IMAGE_FILE_BYTES) {
-    showToast('Image layers are limited to 45 MB in total to keep the app responsive.', { type: 'error' });
+    showToast('Las capas de imagen están limitadas a 45 MB en total para que la aplicación responda bien.', { type: 'error' });
     return false;
   }
   return true;
@@ -78,10 +78,10 @@ function readImageFile(file) {
     reader.onload = () => {
       const image = new Image();
       image.onload = () => resolve(image);
-      image.onerror = () => reject(new Error(`Failed to load image "${file.name}". It may be corrupted or unsupported.`));
+      image.onerror = () => reject(new Error(`No se pudo cargar la imagen «${file.name}». Puede estar dañada o no ser compatible.`));
       image.src = reader.result;
     };
-    reader.onerror = () => reject(new Error(`Failed to read file "${file.name}".`));
+    reader.onerror = () => reject(new Error(`No se pudo leer el archivo «${file.name}».`));
     reader.readAsDataURL(file);
   });
 }
@@ -125,7 +125,7 @@ function addFittedLayer(name, image) {
 async function addImageFiles(files) {
   const imageFiles = files.filter(canReadImageFile);
   if (imageFiles.length === 0) {
-    showToast('Only supported image files can be added.', { type: 'error' });
+    showToast('Solo se pueden añadir imágenes en formatos compatibles.', { type: 'error' });
     return;
   }
   if (!canAddImageBatch(imageFiles)) return;
@@ -134,7 +134,7 @@ async function addImageFiles(files) {
       const img = await readImageFile(file);
       if (!hasSafeImageDimensions(img, file.name)) continue;
       if (loadedImagePixels() + img.naturalWidth * img.naturalHeight > MAX_TOTAL_IMAGE_PIXELS) {
-        showToast('Image layers are limited to 60 megapixels in total to keep the app responsive.', { type: 'error' });
+        showToast('Las capas de imagen están limitadas a 60 megapíxeles en total para que la aplicación responda bien.', { type: 'error' });
         break;
       }
       addFittedLayer(file.name, img);
@@ -149,38 +149,39 @@ const drawingLayerRegistry = (() => {
   const counters = new Map();
 
   const PANEL_LABELS = {
-    image: 'On the photo',
-    'map-overlay': 'On the map',
-    map: 'Map',
-    view3d: '3D View'
+    image: 'En la foto',
+    'map-overlay': 'En el mapa',
+    map: 'Mapa',
+    view3d: 'Vista 3D'
   };
 
   const SHAPE_LABELS = {
-    rect: 'Rectangle',
-    rectangle: 'Rectangle',
-    ellipse: 'Ellipse',
-    circle: 'Circle',
-    line: 'Line',
-    polyline: 'Polyline',
-    polygon: 'Polygon',
-    arrow: 'Arrow',
-    freehand: 'Freehand',
-    text: 'Text',
-    marker: 'Marker'
+    rect: 'Rectángulo',
+    rectangle: 'Rectángulo',
+    ellipse: 'Elipse',
+    circle: 'Círculo',
+    line: 'Línea',
+    polyline: 'Polilínea',
+    polygon: 'Polígono',
+    arrow: 'Flecha',
+    freehand: 'Mano alzada',
+    text: 'Texto',
+    marker: 'Marcador',
+    drawing: 'Dibujo'
   };
 
   const SHAPE_ICONS = {
     rect: 'Rect',
     rectangle: 'Rect',
-    ellipse: 'Ell',
-    circle: 'Circ',
-    line: 'Line',
-    polyline: 'Line',
-    polygon: 'Poly',
-    arrow: 'Arr',
-    freehand: 'Free',
-    text: 'Text',
-    marker: 'Pin'
+    ellipse: 'Elip',
+    circle: 'Círc',
+    line: 'Lín',
+    polyline: 'Lín',
+    polygon: 'Pol',
+    arrow: 'Flec',
+    freehand: 'Mano',
+    text: 'Txt',
+    marker: 'Marca'
   };
 
   function toTitleCase(value) {
@@ -193,19 +194,19 @@ const drawingLayerRegistry = (() => {
   }
 
   function describePanel(panelKey) {
-    return PANEL_LABELS[panelKey] || toTitleCase(panelKey) || 'Canvas';
+    return PANEL_LABELS[panelKey] || toTitleCase(panelKey) || 'Lienzo';
   }
 
   function describeShape(shapeType) {
-    if (!shapeType) return 'Drawing';
+    if (!shapeType) return 'Dibujo';
     const normalized = shapeType.toString().toLowerCase();
-    return SHAPE_LABELS[normalized] || toTitleCase(shapeType) || 'Drawing';
+    return SHAPE_LABELS[normalized] || toTitleCase(shapeType) || 'Dibujo';
   }
 
   function iconForShape(shapeType, panelKey) {
     const normalized = shapeType ? shapeType.toString().toLowerCase() : '';
     if (SHAPE_ICONS[normalized]) return SHAPE_ICONS[normalized];
-    return 'Draw';
+    return 'Dib';
   }
 
   function nextCounter(panelKey, shapeType) {
@@ -284,13 +285,13 @@ const drawingLayerRegistry = (() => {
   }
 
   function resolveLeafletShapeType(layer) {
-    if (!layer) return 'Drawing';
+    if (!layer) return 'Dibujo';
     if (layer.pm && typeof layer.pm.getShape === 'function') {
       return layer.pm.getShape();
     }
     if (typeof layer.getLatLng === 'function') return 'Marker';
     if (typeof layer.getLatLngs === 'function') return 'Polygon';
-    return 'Drawing';
+    return 'Dibujo';
   }
 
   function registerKonvaShape(shape, panelKey) {
@@ -350,7 +351,7 @@ const drawingLayerRegistry = (() => {
         shapeType,
         layer,
         name: metadata.name,
-        origin: 'Map',
+        origin: 'Mapa',
         icon: iconForShape(shapeType, 'map'),
         createdAt: metadata.createdAt
       };
@@ -644,9 +645,9 @@ imageUpload.addEventListener('change', (e) => {
 
 function addProtractorImage() {
   const img = new Image();
-  img.onload = () => addFittedLayer('Protractor', img);
+  img.onload = () => addFittedLayer('Transportador', img);
   img.onerror = () => {
-    showToast('The protractor image could not be loaded.', { type: 'error' });
+    showToast('No se pudo cargar la imagen del transportador.', { type: 'error' });
   };
   img.src = 'protractor.png';
 }
@@ -741,7 +742,7 @@ function updateLayersList() {
   const hasDrawings = drawingLayers.length > 0;
 
   if (!hasImages && !hasDrawings) {
-    list.innerHTML = '<p class="no-layers hint">Photos and drawings will be listed here.</p>';
+    list.innerHTML = '<p class="no-layers hint">Aquí aparecerán las fotos y los dibujos.</p>';
     return;
   }
 
@@ -784,8 +785,8 @@ function updateLayersList() {
     const removeBtn = document.createElement('button');
     removeBtn.className = 'layer-btn';
     removeBtn.type = 'button';
-    removeBtn.textContent = 'Remove';
-    removeBtn.setAttribute('aria-label', `Remove ${layer.name}`);
+    removeBtn.textContent = 'Quitar';
+    removeBtn.setAttribute('aria-label', `Quitar ${layer.name}`);
     removeBtn.onclick = (event) => removeDrawingLayer(layer.id, event);
     controls.appendChild(removeBtn);
 
@@ -817,39 +818,39 @@ function updateLayersList() {
       <img class="layer-preview" src="${canvas.toDataURL()}" alt=""/>
       <div class="layer-info">
         <div class="layer-name" title="${escapeLayerHtml(layer.name)}">${escapeLayerHtml(layer.name)}</div>
-        ${selected ? '' : `<div class="layer-meta">${layer.locked ? 'Locked in place' : 'Select to adjust opacity, size and rotation'}</div>`}
+        ${selected ? '' : `<div class="layer-meta">${layer.locked ? 'Bloqueada' : 'Selecciónala para ajustar opacidad, tamaño y rotación'}</div>`}
       </div>
-      <button class="layer-btn" type="button" onclick="toggleLayerVisibility(${layer.id}, event)">${layer.visible ? 'Hide' : 'Show'}</button>
-      <button class="layer-btn" type="button" aria-pressed="${layer.locked ? 'true' : 'false'}" title="A locked photo cannot be moved or resized by accident; dragging on it moves the view instead" onclick="toggleLayerLock(${layer.id}, event)">${layer.locked ? 'Unlock' : 'Lock'}</button>
-      <button class="layer-btn" type="button" onclick="removeLayer(${layer.id}, event)" aria-label="Remove ${escapeLayerHtml(layer.name)}">Remove</button>
+      <button class="layer-btn" type="button" onclick="toggleLayerVisibility(${layer.id}, event)">${layer.visible ? 'Ocultar' : 'Mostrar'}</button>
+      <button class="layer-btn" type="button" aria-pressed="${layer.locked ? 'true' : 'false'}" title="Una foto bloqueada no se puede mover ni redimensionar sin querer; al arrastrar sobre ella se mueve la vista" onclick="toggleLayerLock(${layer.id}, event)">${layer.locked ? 'Desbloquear' : 'Bloquear'}</button>
+      <button class="layer-btn" type="button" onclick="removeLayer(${layer.id}, event)" aria-label="Quitar ${escapeLayerHtml(layer.name)}">Quitar</button>
       ${selected ? `<div class="layer-controls">
         <div class="layer-control-row">
-          <span class="control-label">Opacity</span>
+          <span class="control-label">Opacidad</span>
           <input type="range" min="0" max="100" value="${layer.opacity * 100}"
                  onchange="updateLayerOpacity(${layer.id}, this.value)"
                  oninput="updateLayerOpacity(${layer.id}, this.value)"
                  onclick="event.stopPropagation()"
-                 title="Opacity: ${Math.round(layer.opacity * 100)}%"/>
+                 title="Opacidad: ${Math.round(layer.opacity * 100)}%"/>
         </div>
         <div class="layer-control-row">
-          <span class="control-label">Scale</span>
+          <span class="control-label">Escala</span>
           <input type="range" min="${MIN_PHOTO_SCALE * 100}" max="300" value="${layer.scale * 100}"
                  onchange="updateLayerScale(${layer.id}, this.value)"
                  oninput="updateLayerScale(${layer.id}, this.value)"
                  onclick="event.stopPropagation()"
-                 title="Scale: ${Math.round(layer.scale * 100)}%"/>
+                 title="Escala: ${Math.round(layer.scale * 100)}%"/>
         </div>
         <div class="layer-control-row">
-          <span class="control-label">Rotate</span>
-          <button class="layer-btn" type="button" onclick="rotateLayerLeft(${layer.id}, event)" aria-label="Rotate 5 degrees anticlockwise">-5°</button>
-          <button class="layer-btn" type="button" onclick="rotateLayerFineLeft(${layer.id}, event)" aria-label="Rotate 1 degree anticlockwise">-1°</button>
-          <button class="layer-btn" type="button" onclick="rotateLayerFineRight(${layer.id}, event)" aria-label="Rotate 1 degree clockwise">+1°</button>
-          <button class="layer-btn" type="button" onclick="rotateLayerRight(${layer.id}, event)" aria-label="Rotate 5 degrees clockwise">+5°</button>
-          <button class="layer-btn" type="button" onclick="resetLayerRotation(${layer.id}, event)">Reset</button>
+          <span class="control-label">Girar</span>
+          <button class="layer-btn" type="button" onclick="rotateLayerLeft(${layer.id}, event)" aria-label="Girar 5 grados a la izquierda">-5°</button>
+          <button class="layer-btn" type="button" onclick="rotateLayerFineLeft(${layer.id}, event)" aria-label="Girar 1 grado a la izquierda">-1°</button>
+          <button class="layer-btn" type="button" onclick="rotateLayerFineRight(${layer.id}, event)" aria-label="Girar 1 grado a la derecha">+1°</button>
+          <button class="layer-btn" type="button" onclick="rotateLayerRight(${layer.id}, event)" aria-label="Girar 5 grados a la derecha">+5°</button>
+          <button class="layer-btn" type="button" onclick="resetLayerRotation(${layer.id}, event)">Restablecer</button>
         </div>
         <div class="layer-control-row">
-          <button class="layer-btn" type="button" onclick="moveLayerUp(${layer.id}, event)">Move up</button>
-          <button class="layer-btn" type="button" onclick="moveLayerDown(${layer.id}, event)">Move down</button>
+          <button class="layer-btn" type="button" onclick="moveLayerUp(${layer.id}, event)">Subir</button>
+          <button class="layer-btn" type="button" onclick="moveLayerDown(${layer.id}, event)">Bajar</button>
         </div>
       </div>` : ''}
     `;
@@ -1019,7 +1020,7 @@ async function removeLayer(layerId, event) {
   if (event) event.stopPropagation();
   const target = imageLayers.find((l) => l.id === layerId);
   if (!target) return;
-  const ok = await confirmAction(`Remove "${target.name}" with the drawings and notes attached to it? This cannot be undone.`, 'Remove');
+  const ok = await confirmAction(`¿Quitar «${target.name}» con sus dibujos y notas? No se puede deshacer.`, 'Quitar');
   if (!ok) return;
   if (typeof markProjectDirty === 'function') markProjectDirty();
   const removedShapes = new Set();

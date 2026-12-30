@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="en">
+<html lang="es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self' https:; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; media-src blob:; font-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Keepsake | Investigations Lab</title>
-<meta name="description" content="Keep a web page as evidence, from your own browser: its picture, its code, its files, their fingerprints and an independent time stamp in one archive.">
+<meta name="description" content="Conserva una página web como evidencia desde tu propio navegador: su imagen, su código, sus archivos, sus huellas y un sello de tiempo independiente en un solo archivo.">
 <script src="../shared/case-core.js" defer></script>
 <script src="../shared/kit-context.js" data-tool="keepsake" defer></script>
 <link rel="stylesheet" href="../shared/toolkit.css">
@@ -36,57 +36,57 @@ kbd{font:600 13px var(--mono);border:1px solid var(--line-2);border-radius:3px;p
 </head>
 <body>
 <div class="app">
-  <a class="skip" href="#main">Skip to the tool</a>
+  <a class="skip" href="#main">Saltar a la herramienta</a>
   <header class="bar">
     <a class="brand" href="./"><span class="labmark" aria-hidden="true"></span><b>Investigations Lab</b><span>Keepsake</span></a>
     <div class="sp"></div>
-    <button class="btn sm ghost" type="button" id="again" hidden>Keep another page</button>
+    <button class="btn sm ghost" type="button" id="again" hidden>Conservar otra página</button>
   </header>
   <main class="screen wrap" id="main" tabindex="-1">
     <p class="imp-msg" id="say" role="status"></p>
     <section class="imp" id="start">
       <div>
-        <h1>Keep a web page as evidence</h1>
-        <p class="lede">Pages disappear, and archiving sites are often turned away. Keepsake works from your own browser instead, so it can keep the page exactly as you see it: a picture from top to bottom, its text and code, its photos and videos. It then writes down how and when that was done and seals everything, so that anyone can check later that nothing was changed.</p>
-        <p class="imp-msg phone">The button needs a browser on a computer. On a phone you can still check an archive here, or seal a screenshot that you made yourself.</p>
+        <h1>Conserva una página web como evidencia</h1>
+        <p class="lede">Las páginas desaparecen, y los servicios de archivado a menudo no logran entrar. Keepsake trabaja desde tu propio navegador, así que puede conservar la página tal como la ves: una imagen de arriba abajo, su texto y su código, sus fotos y videos. Después anota cómo y cuándo se hizo y lo sella todo, para que cualquiera pueda comprobar más tarde que nada se cambió.</p>
+        <p class="imp-msg phone">El botón necesita un navegador de computadora. En un teléfono puedes comprobar aquí un archivo o sellar una captura de pantalla que hayas hecho.</p>
         <ol class="steps">
           <li><div>
-            <h2>Put the button in your bookmarks bar</h2>
-            <p>Drag this button to the bar at the top of your browser. You only have to do this once.</p>
+            <h2>Pon el botón en la barra de marcadores</h2>
+            <p>Arrastra este botón a la barra de la parte superior de tu navegador. Solo hay que hacerlo una vez.</p>
             <a class="btn pri lg" id="button" href="#">Keepsake</a>
-            <p class="hint">If you do not see a bookmarks bar, press <span id="keys"></span> and it will appear.</p>
-            <details><summary>Dragging does not work for me</summary><p class="hint">You can also do it by hand. Press the button below and bookmark any page. Then choose to edit that bookmark, call it Keepsake, and paste what you copied where its address stands.</p><p><button class="btn" type="button" id="copy">Copy the button</button></p></details>
+            <p class="hint">Si no ves la barra de marcadores, pulsa <span id="keys"></span> y aparecerá.</p>
+            <details><summary>No me funciona arrastrar</summary><p class="hint">También puedes hacerlo a mano. Pulsa el botón de abajo y guarda cualquier página como marcador. Luego edita ese marcador, llámalo Keepsake y pega lo que copiaste en el lugar de la dirección.</p><p><button class="btn" type="button" id="copy">Copiar el botón</button></p></details>
           </div></li>
           <li><div>
-            <h2>Go to the page you want to keep</h2>
-            <form class="go" id="go"><label class="sr" for="url">Address of the page</label><input type="url" id="url" placeholder="https://" autocomplete="off" spellcheck="false"><button class="btn">Open it in a new tab</button></form>
-            <p class="hint">You can also go there yourself. If the page needs an account, please sign in with a research account and not with your own.</p>
+            <h2>Ve a la página que quieres conservar</h2>
+            <form class="go" id="go"><label class="sr" for="url">Dirección de la página</label><input type="url" id="url" placeholder="https://" autocomplete="off" spellcheck="false"><button class="btn">Abrir en otra pestaña</button></form>
+            <p class="hint">También puedes ir por tu cuenta. Si la página pide una cuenta, inicia sesión con una cuenta de investigación y no con la tuya.</p>
           </div></li>
           <li><div>
-            <h2>Press the button there</h2>
-            <p>Press Keepsake in your bookmarks bar and follow the box that appears on the page. When it is done, the copy opens here, and you can look at it before you save it.</p>
+            <h2>Pulsa allí el botón</h2>
+            <p>Pulsa Keepsake en la barra de marcadores y sigue el recuadro que aparece en la página. Cuando termine, la copia se abre aquí y puedes revisarla antes de guardarla.</p>
           </div></li>
         </ol>
       </div>
       <aside class="imp-side">
         <div class="drop" id="drop" style="margin-top:10px">
-          <strong>Do you already have a file?</strong>
-          <span class="muted">Drop it here to continue with a saved copy, to check a Keepsake archive, or to seal a page, picture or PDF that you saved yourself.</span>
-          <button class="btn" type="button" id="pick">Choose files</button>
+          <strong>¿Ya tienes un archivo?</strong>
+          <span class="muted">Arrástralo aquí para continuar con una copia guardada, comprobar un archivo de Keepsake o sellar una página, imagen o PDF que hayas guardado.</span>
+          <button class="btn" type="button" id="pick">Elegir archivos</button>
           <input type="file" id="file" multiple hidden>
         </div>
-        <button class="sample" type="button" id="sample"><span class="badge">Sample</span><strong>A notice about a closed bridge</strong><span class="muted">See what a copy looks like before you put the button in your browser. The page is invented.</span><span class="go-on lnk">Open the sample</span></button>
-        <details class="fmt-d"><summary>What it keeps, and for whom</summary>
-          <p>Keepsake follows the list in the <a href="https://www.ohchr.org/en/publications/policy-and-methodological-publications/berkeley-protocol-digital-open-source" target="_blank" rel="noopener">Berkeley Protocol</a> of what to collect from a web page: the address, the HTML, a picture of the whole page with its date and time, the media in it, what the page says about itself, who collected it and how, and a fingerprint of every file. The report fills in the protocol’s own collection form.</p>
-          <p>The <a href="https://leiden-guidelines.com" target="_blank" rel="noopener">Leiden Guidelines</a> describe what international courts have asked of photos, videos and other digital evidence. They say nothing yet about web pages or posts. Courts want to know when, where and by whom something was made, and only you can find that out, so there is room for it in the record.</p>
-          <p>No tool can promise that a court will accept a page. It can make sure that nobody has to doubt how it was kept.</p></details>
-        <details class="fmt-d"><summary>Where it goes wrong</summary>
-          <p>It works best in Chrome, Edge and Brave on a computer. In Firefox and Safari, Keepsake cannot take the picture or record a video, but it keeps everything else and shows you how to add a picture yourself. Phones have no bookmarks bar.</p>
-          <p>Some sites do not allow their pictures to be copied. If you then save the page with your browser as “Webpage, Single File” and drop that file on the copy, Keepsake takes the missing pictures out of it. For a video, Keepsake looks for the whole file first, which takes a few seconds. If the site does not offer one, as on YouTube, the video is recorded while it plays. Video with copy protection cannot be kept at all.</p>
-          <p>A page without an end is kept up to 60 screens. Anything that you have not unfolded or opened is not in the picture.</p></details>
-        <details class="fmt-d"><summary>Who can see what you do</summary>
-          <p>The copy stays on your computer. The site sees one ordinary visitor, who loads the page and may load its files a second time.</p>
-          <p>When you save, and only if you leave the boxes ticked, Keepsake asks outside services for the time, your internet address and who runs the site. Next to each box you can read what that service gets to see.</p></details>
+        <button class="sample" type="button" id="sample"><span class="badge">Muestra</span><strong>Un aviso sobre un puente cerrado</strong><span class="muted">Mira cómo es una copia antes de poner el botón en tu navegador. La página es inventada y está en inglés.</span><span class="go-on lnk">Abrir la muestra</span></button>
+        <details class="fmt-d"><summary>Qué conserva y para quién</summary>
+          <p>Keepsake sigue la lista del <a href="https://www.ohchr.org/en/publications/policy-and-methodological-publications/berkeley-protocol-digital-open-source" target="_blank" rel="noopener">Protocolo de Berkeley</a> sobre qué recopilar de una página web: la dirección, el HTML, una imagen de la página completa con fecha y hora, sus contenidos multimedia, lo que la página dice de sí misma, quién la recopiló y cómo, y una huella de cada archivo. El informe rellena el formulario de recopilación del propio protocolo.</p>
+          <p>Las <a href="https://leiden-guidelines.com" target="_blank" rel="noopener">Directrices de Leiden</a> describen qué han exigido los tribunales internacionales a fotos, videos y otras pruebas digitales. Todavía no dicen nada sobre páginas web ni publicaciones. Los tribunales quieren saber cuándo, dónde y quién creó algo, y eso solo puedes averiguarlo tú, así que el registro tiene espacio para ello.</p>
+          <p>Ninguna herramienta puede prometer que un tribunal acepte una página. Sí puede lograr que nadie tenga que dudar de cómo se conservó.</p></details>
+        <details class="fmt-d"><summary>Dónde puede fallar</summary>
+          <p>Funciona mejor en Chrome, Edge y Brave en una computadora. En Firefox y Safari, Keepsake no puede tomar la imagen ni grabar un video, pero conserva todo lo demás y te explica cómo añadir una imagen. Los teléfonos no tienen barra de marcadores.</p>
+          <p>Algunos sitios no permiten copiar sus imágenes. En ese caso, si guardas la página con tu navegador como «Página web, un solo archivo» y arrastras ese archivo sobre la copia, Keepsake saca de él las imágenes que faltan. Con un video, Keepsake busca primero el archivo completo, lo que tarda unos segundos. Si el sitio no lo ofrece, como en YouTube, el video se graba mientras se reproduce. Un video con protección anticopia no se puede conservar.</p>
+          <p>De una página sin final se conservan hasta 60 pantallas. Lo que no hayas desplegado o abierto no aparece en la imagen.</p></details>
+        <details class="fmt-d"><summary>Quién puede ver lo que haces</summary>
+          <p>La copia se queda en tu computadora. El sitio ve una visita normal, que carga la página y quizá carga sus archivos por segunda vez.</p>
+          <p>Al guardar, y solo si dejas las casillas marcadas, Keepsake pide a servicios externos la hora, tu dirección de internet y quién administra el sitio. Junto a cada casilla puedes leer qué llega a ver ese servicio.</p></details>
       </aside>
     </section>
     <section class="rev" id="copy-of" hidden></section>

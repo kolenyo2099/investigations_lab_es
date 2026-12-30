@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -45,12 +45,12 @@
 <body>
 <div class="app">
   <header class="bar">
-    <button class="brand" id="brand" type="button" title="Start over">
+    <button class="brand" id="brand" type="button" title="Empezar de nuevo">
       <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 1v5M10 14v5M1 10h5M14 10h5" stroke="currentColor" stroke-width="1.6"/><circle cx="10" cy="10" r="1.8" fill="currentColor"/></svg>
       <b>Investigations Lab</b><span>HRC Share</span>
     </button>
     <div class="sp"></div>
-    <button class="btn" id="openHow" type="button">How it works</button>
+    <button class="btn" id="openHow" type="button">Cómo funciona</button>
   </header>
   <div class="statusline" id="status" role="status" aria-live="polite"></div>
 
@@ -58,21 +58,21 @@
   <main class="screen wrap" id="scrLock">
     <div class="imp">
       <div>
-        <h1>Send a file straight to another browser</h1>
-        <p class="lede">HRC Share opens with a password. You get it from the person you work with at the Investigations Lab. Whoever you send a file to needs one as well.</p>
+        <h1>Envía un archivo directamente a otro navegador</h1>
+        <p class="lede">HRC Share se abre con una contraseña. Te la da la persona con la que trabajas en el Investigations Lab. Quien reciba tu archivo también necesita una.</p>
         <p class="note" id="waits" hidden></p>
         <form class="door" id="lock">
           <!-- no field has a name, so that a browser without scripts cannot put the password into the address -->
           <input value="HRC Share" autocomplete="username" aria-hidden="true" style="display:none" tabindex="-1">
-          <label class="fld" for="password"><span>Password</span></label>
-          <div class="row"><input type="password" id="password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" required><button class="btn" type="button" id="peek" aria-pressed="false">Show</button></div>
-          <div><button class="btn pri lg" id="unlock">Open HRC Share</button></div>
-          <p class="hint">The password is checked in this browser and is not sent anywhere. Capitals, hyphens and extra spaces do not matter.</p>
+          <label class="fld" for="password"><span>Contraseña</span></label>
+          <div class="row"><input type="password" id="password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" required><button class="btn" type="button" id="peek" aria-pressed="false">Mostrar</button></div>
+          <div><button class="btn pri lg" id="unlock">Abrir HRC Share</button></div>
+          <p class="hint">La contraseña se comprueba en este navegador y no se envía a ningún sitio. Las mayúsculas, los guiones y los espacios de más no importan.</p>
         </form>
       </div>
       <aside class="imp-side">
-        <a class="sample" href="../learn/?hrcshare" target="_top"><span class="badge">No password needed · Example</span><strong>A photo to a colleague, and a file back</strong><span class="muted">See how it works first. The example plays the other person, and nothing in it leaves your device.</span><span class="go">Learn it step by step</span></a>
-        <div class="note"><strong>Why a password?</strong> So that strangers cannot use this page to pass on files under the name of the Investigations Lab. Nobody records who uses it.</div>
+        <a class="sample" href="../learn/?hrcshare" target="_top"><span class="badge">Sin contraseña · Ejemplo</span><strong>Una foto para un colega y un archivo de vuelta</strong><span class="muted">Mira primero cómo funciona. El ejemplo hace el papel de la otra persona y nada sale de tu dispositivo.</span><span class="go">Aprender paso a paso</span></a>
+        <div class="note"><strong>¿Por qué una contraseña?</strong> Para que personas desconocidas no puedan usar esta página para pasar archivos en nombre del Investigations Lab. Nadie registra quién la usa.</div>
       </aside>
     </div>
   </main>
@@ -81,51 +81,51 @@
   <main class="screen wrap" id="scrStart" hidden>
     <div class="imp">
       <div>
-        <h1>Send a file straight to another browser</h1>
-        <p class="lede">Choose a file and send the other person the invite code this page writes. They paste it here, send you a reply code, and the file goes directly from your browser to theirs.</p>
+        <h1>Envía un archivo directamente a otro navegador</h1>
+        <p class="lede">Elige un archivo y envía a la otra persona el código de invitación que genera esta página. La otra persona lo pega aquí, te envía un código de respuesta y el archivo va directo de tu navegador al suyo.</p>
         <div class="drop" id="dropZone">
           <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><path d="M8 4h12l6 6v20H8z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M20 4v6h6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M17 26V15m-4.5 4.5L17 15l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
-          <strong>Drop the file you want to send</strong>
-          <span class="muted">or</span>
-          <button class="btn pri lg" type="button" id="pick">Choose a file to send</button>
-          <input type="file" id="fileInput" hidden aria-label="File to send">
+          <strong>Arrastra aquí el archivo que quieres enviar</strong>
+          <span class="muted">o</span>
+          <button class="btn pri lg" type="button" id="pick">Elegir archivo para enviar</button>
+          <input type="file" id="fileInput" hidden aria-label="Archivo para enviar">
         </div>
 
         <details class="fsec" id="moreOpts">
-          <summary class="fsec-h">More options: network and verification</summary>
+          <summary class="fsec-h">Más opciones: red y verificación</summary>
           <fieldset>
-            <legend>Network</legend>
-            <label class="mode"><input type="radio" name="net" value="lan" checked><strong>Same network only</strong><span>Both devices are on the same Wi-Fi, office network or VPN. No outside server is involved.</span></label>
-            <label class="mode"><input type="radio" name="net" value="stun"><strong>Across networks</strong><span>The devices are on different networks, for example two homes. A Google server helps them find each other.</span></label>
-            <p class="hint">Same network means no outside server ever sees either address, while across networks asks a public Google STUN server to help the two browsers find each other, which reveals both IP addresses to Google.</p>
+            <legend>Red</legend>
+            <label class="mode"><input type="radio" name="net" value="lan" checked><strong>Solo la misma red</strong><span>Los dos dispositivos están en la misma wifi, red de oficina o VPN. No interviene ningún servidor externo.</span></label>
+            <label class="mode"><input type="radio" name="net" value="stun"><strong>Entre redes distintas</strong><span>Los dispositivos están en redes diferentes, por ejemplo dos casas. Un servidor de Google los ayuda a encontrarse.</span></label>
+            <p class="hint">Con la misma red, ningún servidor externo ve ninguna de las direcciones. Entre redes distintas, se pide a un servidor STUN público de Google que ayude a los dos navegadores a encontrarse, lo que revela a Google ambas direcciones IP.</p>
             <div class="row" id="netCheck">
-              <button class="btn sm" type="button" id="checkNetworkBtn">Test this network</button>
-              <span class="hint">The test asks Google's STUN server for this device's public address, to see whether a direct connection is likely to work.</span>
+              <button class="btn sm" type="button" id="checkNetworkBtn">Probar esta red</button>
+              <span class="hint">La prueba pide al servidor STUN de Google la dirección pública de este dispositivo, para ver si es probable que funcione una conexión directa.</span>
             </div>
           </fieldset>
           <fieldset>
-            <legend>Verification</legend>
-            <label class="mode"><input type="radio" name="lane" value="classic" checked><strong>Trust the codes as exchanged</strong><span>The transfer starts as soon as the two browsers connect.</span></label>
-            <label class="mode"><input type="radio" name="lane" value="hardened"><strong>Compare a verification code first</strong><span>Both screens show a six-digit code that you compare by voice or a second chat before anything is sent. If someone altered the codes in transit, the two numbers will differ.</span></label>
+            <legend>Verificación</legend>
+            <label class="mode"><input type="radio" name="lane" value="classic" checked><strong>Confiar en los códigos intercambiados</strong><span>La transferencia empieza en cuanto se conectan los dos navegadores.</span></label>
+            <label class="mode"><input type="radio" name="lane" value="hardened"><strong>Comparar antes un código de verificación</strong><span>Las dos pantallas muestran un código de seis dígitos que comparan de viva voz o en otro chat antes de enviar nada. Si alguien alteró los códigos por el camino, los dos números serán distintos.</span></label>
           </fieldset>
-          <p class="hint">The receiver's page follows whatever you choose here, because the choice travels inside the invite code.</p>
+          <p class="hint">La página de quien recibe sigue lo que elijas aquí, porque la elección viaja dentro del código de invitación.</p>
         </details>
-        <details class="fmt-d"><summary>What gets contacted</summary><p>The file is encrypted on its way and never uploaded or stored anywhere else. On the same network, the page contacts no server once it has loaded. The across-networks option under More options asks a public Google server to help the two browsers find each other.</p></details>
-        <a class="sample" href="../learn/?hrcshare" target="_top" style="margin-top:22px"><span class="badge">2 transfers · Example</span><strong>A photo to a colleague, and a file back</strong><span class="muted">The example plays the other person, so you can try sending and receiving on your own.</span><span class="go">Learn it step by step</span></a>
+        <details class="fmt-d"><summary>Con qué se comunica</summary><p>El archivo viaja cifrado y nunca se sube ni se almacena en ningún otro lugar. En la misma red, la página no contacta con ningún servidor una vez cargada. La opción entre redes distintas, en Más opciones, pide a un servidor público de Google que ayude a los dos navegadores a encontrarse.</p></details>
+        <a class="sample" href="../learn/?hrcshare" target="_top" style="margin-top:22px"><span class="badge">2 transferencias · Ejemplo</span><strong>Una foto para un colega y un archivo de vuelta</strong><span class="muted">El ejemplo hace el papel de la otra persona, para que pruebes a enviar y recibir por tu cuenta.</span><span class="go">Aprender paso a paso</span></a>
       </div>
 
       <aside class="imp-side">
         <div class="join">
-          <p class="eyebrow">Receiving a file</p>
-          <strong>Join a transfer</strong>
-          <label class="fld" for="offerIn"><span>Invite code from the sender</span></label>
-          <textarea id="offerIn" placeholder="Paste the whole invite code here"></textarea>
-          <div><button class="btn" type="button" id="readOffer">Read the invite</button></div>
-          <p class="hint">The invite code is read in this browser; nothing is contacted until you accept.</p>
+          <p class="eyebrow">Recibir un archivo</p>
+          <strong>Unirse a una transferencia</strong>
+          <label class="fld" for="offerIn"><span>Código de invitación de quien envía</span></label>
+          <textarea id="offerIn" placeholder="Pega aquí el código de invitación completo"></textarea>
+          <div><button class="btn" type="button" id="readOffer">Leer la invitación</button></div>
+          <p class="hint">El código de invitación se lee en este navegador; no se contacta con nada hasta que aceptes.</p>
         </div>
         <div class="note">
-          <p style="margin:0 0 6px"><strong>What this does not protect.</strong> The two devices learn each other's IP address, so the transfer is private but not anonymous; if you must hide your location, use OnionShare, which runs over Tor. Someone who has a password too and can alter both codes on their way could sit in the middle of the transfer, so send them over a channel you trust or turn on the verification code. Once the file arrives it is an ordinary, unencrypted file on the other device.</p>
-          <button class="lnk" type="button" id="openSecurity">Read the full security explanation</button>
+          <p style="margin:0 0 6px"><strong>Lo que esto no protege.</strong> Cada dispositivo conoce la dirección IP del otro, así que la transferencia es privada pero no anónima; si necesitas ocultar tu ubicación, usa OnionShare, que funciona sobre Tor. Alguien que también tenga una contraseña y pueda alterar los dos códigos por el camino podría colocarse en medio de la transferencia, así que envíalos por un canal de confianza o activa el código de verificación. Cuando el archivo llega, es un archivo normal y sin cifrar en el otro dispositivo.</p>
+          <button class="lnk" type="button" id="openSecurity">Leer toda la explicación de seguridad</button>
         </div>
       </aside>
     </div>
@@ -135,28 +135,28 @@
   <main class="screen wrap" id="scrSend" hidden>
     <div class="rev">
       <div>
-        <p class="eyebrow">Sending · step 2 of 3</p>
+        <p class="eyebrow">Envío · paso 2 de 3</p>
         <h2 id="sendName"></h2>
         <ul class="checks" id="sendChecks"></ul>
         <div class="stack">
-          <label class="fld" for="offerOut"><span>Your invite code</span></label>
-          <textarea id="offerOut" readonly placeholder="Building the invite code. This can take a few seconds."></textarea>
-          <p class="hint">Send the whole code to the receiver over a channel you trust, such as an encrypted messenger. They need a password for HRC Share too.</p>
-          <div><button class="btn" type="button" id="copyOffer" disabled>Copy invite code</button></div>
+          <label class="fld" for="offerOut"><span>Tu código de invitación</span></label>
+          <textarea id="offerOut" readonly placeholder="Generando el código de invitación. Puede tardar unos segundos."></textarea>
+          <p class="hint">Envía el código completo a quien va a recibir por un canal de confianza, como una mensajería cifrada. Esa persona también necesita una contraseña de HRC Share.</p>
+          <div><button class="btn" type="button" id="copyOffer" disabled>Copiar código de invitación</button></div>
         </div>
         <div class="stack">
-          <label class="fld" for="answerIn"><span>Reply code from the receiver</span></label>
-          <textarea id="answerIn" placeholder="Paste the receiver's reply code here"></textarea>
-          <div><button class="btn pri lg" type="button" id="acceptAnswer" disabled>Connect and send</button></div>
+          <label class="fld" for="answerIn"><span>Código de respuesta de quien recibe</span></label>
+          <textarea id="answerIn" placeholder="Pega aquí el código de respuesta"></textarea>
+          <div><button class="btn pri lg" type="button" id="acceptAnswer" disabled>Conectar y enviar</button></div>
         </div>
         <div class="verify" id="senderVerify" hidden>
-          <p class="hint">Confirm over a second channel, such as a phone call, that the receiver sees exactly this code. Nothing is sent until you confirm.</p>
-          <div class="vcode" id="senderAuthCode" aria-label="Verification code">------</div>
-          <div><button class="btn pri" type="button" id="confirmSenderAuth">The codes match, send the file</button></div>
+          <p class="hint">Confirma por un segundo canal, como una llamada, que quien recibe ve exactamente este código. No se envía nada hasta que confirmes.</p>
+          <div class="vcode" id="senderAuthCode" aria-label="Código de verificación">------</div>
+          <div><button class="btn pri" type="button" id="confirmSenderAuth">Los códigos coinciden, enviar el archivo</button></div>
         </div>
       </div>
       <aside class="rev-side">
-        <p class="note">Keep this tab open until the transfer finishes. If the connection drops partway there is no resume, and you will need to start over with new codes.</p>
+        <p class="note">Deja esta pestaña abierta hasta que termine la transferencia. Si la conexión se corta a medias, no se puede reanudar y habrá que empezar de nuevo con códigos nuevos.</p>
       </aside>
     </div>
   </main>
@@ -165,27 +165,27 @@
   <main class="screen wrap" id="scrRecv" hidden>
     <div class="rev">
       <div>
-        <p class="eyebrow">Receiving · step 2 of 3</p>
+        <p class="eyebrow">Recepción · paso 2 de 3</p>
         <h2 id="recvName"></h2>
         <ul class="checks" id="recvChecks"></ul>
         <div class="stack">
-          <div><button class="btn pri lg" type="button" id="acceptOffer">Create a reply code</button></div>
+          <div><button class="btn pri lg" type="button" id="acceptOffer">Crear un código de respuesta</button></div>
           <p class="hint" id="acceptHint"></p>
         </div>
         <div class="stack" id="replyBlock" hidden>
-          <label class="fld" for="answerOut"><span>Your reply code</span></label>
+          <label class="fld" for="answerOut"><span>Tu código de respuesta</span></label>
           <textarea id="answerOut" readonly></textarea>
-          <p class="hint" id="replyHint">Send this whole code back to the sender. The transfer starts once they paste it and connect.</p>
-          <div><button class="btn" type="button" id="copyAnswer">Copy reply code</button></div>
+          <p class="hint" id="replyHint">Envía este código completo a quien te manda el archivo. La transferencia empieza cuando lo pegue y conecte.</p>
+          <div><button class="btn" type="button" id="copyAnswer">Copiar código de respuesta</button></div>
         </div>
         <div class="verify" id="receiverVerify" hidden>
-          <p class="hint">Confirm over a second channel that the sender sees exactly this code. If it differs, stop and start over with new codes.</p>
-          <div class="vcode" id="receiverAuthCode" aria-label="Verification code">------</div>
-          <div><button class="btn pri" type="button" id="confirmReceiverAuth">The codes match, accept the file</button></div>
+          <p class="hint">Confirma por un segundo canal que quien envía ve exactamente este código. Si es distinto, detente y empieza de nuevo con códigos nuevos.</p>
+          <div class="vcode" id="receiverAuthCode" aria-label="Código de verificación">------</div>
+          <div><button class="btn pri" type="button" id="confirmReceiverAuth">Los códigos coinciden, aceptar el archivo</button></div>
         </div>
       </div>
       <aside class="rev-side">
-        <p class="note">Only accept files from someone you were expecting. The file arrives unchecked, so open it with the same care as any download.</p>
+        <p class="note">Acepta archivos solo de alguien de quien los esperabas. El archivo llega sin comprobar, así que ábrelo con el mismo cuidado que cualquier descarga.</p>
       </aside>
     </div>
   </main>
@@ -193,43 +193,43 @@
   <!-- Screen 3: the transfer -->
   <main class="screen wrap" id="scrXfer" hidden>
     <div class="xfer">
-      <p class="eyebrow" id="xferRole">Transfer · step 3 of 3</p>
+      <p class="eyebrow" id="xferRole">Transferencia · paso 3 de 3</p>
       <h2 id="fileName"></h2>
       <p class="hint" id="fileMeta"></p>
-      <progress id="progress" value="0" max="100" aria-label="Transfer progress"></progress>
+      <progress id="progress" value="0" max="100" aria-label="Progreso de la transferencia"></progress>
       <p class="hint" id="progressLabel" aria-live="polite"></p>
       <div class="row" style="margin-top:18px">
         <a class="btn pri lg" id="downloadLink" hidden></a>
-        <button class="btn" type="button" id="again">Start another transfer</button>
+        <button class="btn" type="button" id="again">Iniciar otra transferencia</button>
       </div>
     </div>
   </main>
 </div>
 
 <dialog id="howDlg" aria-labelledby="howTitle">
-  <div class="dlg-h"><h2 id="howTitle">How the file transfer works</h2><button class="btn" type="button" id="closeHow">Close</button></div>
+  <div class="dlg-h"><h2 id="howTitle">Cómo funciona la transferencia de archivos</h2><button class="btn" type="button" id="closeHow">Cerrar</button></div>
   <div class="dlg-b">
-    <h3>The short version</h3>
-    <p>Most file-sharing services upload your file to a company's server, where it sits until the other person downloads it. This page does not. The file goes directly from your browser to the other person's browser over an encrypted connection the two browsers build between themselves, so there is no central copy for anyone to subpoena, leak or scan. The protection also ends at those two devices.</p>
-    <h3>How the connection gets made</h3>
-    <p>Two browsers usually need a matchmaking server to find each other. This page leaves it out and has the two people make the introduction by hand. The sender's browser writes an invite code describing how to reach it, along with the file's name and size; the receiver pastes it in, and their browser writes a reply code describing how to reach them. Once the sender pastes the reply, the browsers connect directly and the file streams across. Both codes are sealed, so they can only be read on a page that was opened with a current password.</p>
-    <h3>Why it needs a password</h3>
-    <p>So that strangers cannot use this page to pass on files under the name of the Investigations Lab. The part of the page that connects two browsers is stored encrypted, and the password decrypts it in your browser. The password is not sent anywhere, and nobody records who uses it. It says nothing about the person at the other end, because everyone who was given one can open the page.</p>
-    <h3>Same network or across networks</h3>
-    <p>In the default same-network mode the browsers only offer their local addresses, so no outside server is involved, and the connection works when both devices share a Wi-Fi, office network or VPN. Across networks, each browser asks Google's public STUN server (stun.l.google.com) for its public address, which lets devices in different places connect but reveals both IP addresses to Google. Neither mode sends the file through a relay, so some strict corporate or institutional networks will not connect at all.</p>
-    <h3 id="securitySection">Security caveats</h3>
-    <p>The tool gives two real protections: the file is never placed on a third party's server, and the connection is encrypted in transit by WebRTC, the browser standard it uses. These are the limits of what it does.</p>
-    <p><strong>The codes are the trust anchor.</strong> The encryption keys travel inside the invite and reply codes. The codes are sealed, but someone who also has a password and can intercept and alter both could substitute their own, and read the file while each side believes it is talking to the other. The verification code option catches this, as long as you compare the numbers over a channel the attacker cannot silently edit.</p>
-    <p><strong>This is private, not anonymous.</strong> Each side learns the other's IP address, and in across-networks mode Google sees both. Someone watching the network, such as an internet provider or a network administrator, can generally see that the two devices connected and roughly how much data moved. If hiding who communicated or where you are matters for your safety, use a tool built for anonymity, such as OnionShare, which runs over Tor.</p>
-    <p><strong>Nothing checks who is at the other end.</strong> You are trusting that the person who sent you a code is who you believe them to be.</p>
-    <p><strong>The received file is unprotected once it lands.</strong> It is an ordinary file on the other device, which may be backed up, shared, infected or seized. If the file is sensitive, encrypt it yourself before sending, for example in a password-protected archive, and share the password separately.</p>
-    <p><strong>Both devices must be trustworthy.</strong> Malware, a malicious browser extension or screen recording on either end defeats every protection described here.</p>
-    <h3>Other limits</h3>
-    <p>The page sends one file to one person per session, and a dropped connection cannot be resumed. Chrome and Edge write the incoming file straight to disk. Firefox and Safari cannot, so they hold the whole file in memory until it is complete, and files over about 500 MB can crash the receiving tab there.</p>
-    <h3>The complete source code</h3>
-    <p>Everything that runs on this page is shown below, so that you can read it or have someone you trust review it. The part that connects two browsers is encrypted on the web and is shown here once the password has opened it.</p>
-    <div class="row" style="margin-bottom:8px"><button class="btn sm" type="button" id="copySrc">Copy source</button></div>
-    <pre class="source" id="sourceView" tabindex="0" aria-label="Page source">Loading the source.</pre>
+    <h3>En pocas palabras</h3>
+    <p>La mayoría de los servicios para compartir archivos suben tu archivo al servidor de una empresa, donde permanece hasta que la otra persona lo descarga. Esta página no. El archivo va directo de tu navegador al de la otra persona por una conexión cifrada que los dos navegadores crean entre sí, así que no hay una copia central que alguien pueda exigir por vía judicial, filtrar o escanear. La protección también termina en esos dos dispositivos.</p>
+    <h3>Cómo se establece la conexión</h3>
+    <p>Normalmente dos navegadores necesitan un servidor intermediario para encontrarse. Esta página prescinde de él y deja que las dos personas hagan la presentación a mano. El navegador de quien envía genera un código de invitación que describe cómo llegar a él, junto con el nombre y el tamaño del archivo; quien recibe lo pega, y su navegador genera un código de respuesta que describe cómo llegar a él. Cuando quien envía pega la respuesta, los navegadores se conectan directamente y el archivo pasa de uno a otro. Los dos códigos van sellados, así que solo se pueden leer en una página abierta con una contraseña vigente.</p>
+    <h3>Por qué pide una contraseña</h3>
+    <p>Para que personas desconocidas no puedan usar esta página para pasar archivos en nombre del Investigations Lab. La parte de la página que conecta dos navegadores se guarda cifrada, y la contraseña la descifra en tu navegador. La contraseña no se envía a ningún sitio y nadie registra quién la usa. No dice nada sobre la persona que está al otro lado, porque cualquiera que haya recibido una puede abrir la página.</p>
+    <h3>Misma red o redes distintas</h3>
+    <p>En el modo predeterminado, de misma red, los navegadores solo ofrecen sus direcciones locales, así que no interviene ningún servidor externo, y la conexión funciona cuando los dos dispositivos comparten wifi, red de oficina o VPN. Entre redes distintas, cada navegador pide al servidor STUN público de Google (stun.l.google.com) su dirección pública, lo que permite conectar dispositivos en lugares diferentes, pero revela a Google ambas direcciones IP. Ningún modo envía el archivo a través de un repetidor, así que algunas redes corporativas o institucionales estrictas no podrán conectarse.</p>
+    <h3 id="securitySection">Advertencias de seguridad</h3>
+    <p>La herramienta ofrece dos protecciones reales: el archivo nunca se coloca en el servidor de un tercero, y la conexión va cifrada en tránsito con WebRTC, el estándar del navegador que utiliza. Estos son los límites de lo que hace.</p>
+    <p><strong>Los códigos son la base de la confianza.</strong> Las claves de cifrado viajan dentro de los códigos de invitación y de respuesta. Los códigos van sellados, pero alguien que también tenga una contraseña y pueda interceptar y alterar ambos podría sustituirlos por los suyos y leer el archivo mientras cada parte cree hablar con la otra. La opción del código de verificación lo detecta, siempre que comparen los números por un canal que quien ataca no pueda modificar sin que se note.</p>
+    <p><strong>Es privado, no anónimo.</strong> Cada parte conoce la dirección IP de la otra y, en el modo entre redes distintas, Google ve ambas. Quien observe la red, como un proveedor de internet o quien la administra, normalmente puede ver que los dos dispositivos se conectaron y aproximadamente cuántos datos se movieron. Si ocultar quién se comunicó o dónde estás es importante para tu seguridad, usa una herramienta pensada para el anonimato, como OnionShare, que funciona sobre Tor.</p>
+    <p><strong>Nada comprueba quién está al otro lado.</strong> Confías en que la persona que te envió un código es quien crees que es.</p>
+    <p><strong>El archivo recibido queda sin protección al llegar.</strong> Es un archivo normal en el otro dispositivo, que puede copiarse en respaldos, compartirse, infectarse o ser incautado. Si el archivo es sensible, cífralo antes de enviarlo, por ejemplo en un archivo comprimido con contraseña, y comparte la contraseña por separado.</p>
+    <p><strong>Los dos dispositivos deben ser de confianza.</strong> Un programa malicioso, una extensión dañina del navegador o una grabación de pantalla en cualquiera de los extremos anula todas las protecciones descritas aquí.</p>
+    <h3>Otros límites</h3>
+    <p>La página envía un archivo a una persona por sesión, y una conexión cortada no se puede reanudar. Chrome y Edge escriben el archivo entrante directamente en el disco. Firefox y Safari no pueden, así que mantienen todo el archivo en la memoria hasta que está completo, y con archivos de más de unos 500 MB la pestaña receptora puede bloquearse.</p>
+    <h3>El código fuente completo</h3>
+    <p>Todo lo que se ejecuta en esta página aparece abajo, para que puedas leerlo o pedir a alguien de confianza que lo revise. La parte que conecta dos navegadores está cifrada en la web y se muestra aquí una vez que la contraseña la ha abierto.</p>
+    <div class="row" style="margin-bottom:8px"><button class="btn sm" type="button" id="copySrc">Copiar código fuente</button></div>
+    <pre class="source" id="sourceView" tabindex="0" aria-label="Código fuente de la página">Cargando el código fuente.</pre>
   </div>
 </dialog>
 
@@ -257,17 +257,18 @@
   let mine = "", settled = "", agreed = false; // for the verification code
 
   const setStatus = (t, cls) => { $("status").textContent = t; $("status").className = "statusline " + (cls || ""); };
+  const dec = (x, d) => x.toLocaleString("es", { minimumFractionDigits: d, maximumFractionDigits: d });
   const fmtBytes = (n) => n < 1024 ? n + " B"
-    : n < 1024 ** 2 ? (n / 1024).toFixed(1) + " KB"
-    : n < 1024 ** 3 ? (n / 1024 ** 2).toFixed(1) + " MB"
-    : (n / 1024 ** 3).toFixed(2) + " GB";
+    : n < 1024 ** 2 ? dec(n / 1024, 1) + " KB"
+    : n < 1024 ** 3 ? dec(n / 1024 ** 2, 1) + " MB"
+    : dec(n / 1024 ** 3, 2) + " GB";
   let lastStep = -1;
   const setProgress = (s, t) => {
     const pct = t ? Math.floor((s / t) * 100) : 100;
     $("progress").value = pct;
     // Update the live text in 5% steps so screen readers are not flooded.
     const step = Math.floor(pct / 5);
-    if (step !== lastStep) { lastStep = step; $("progressLabel").textContent = `${fmtBytes(s)} of ${fmtBytes(t)} (${pct}%)`; }
+    if (step !== lastStep) { lastStep = step; $("progressLabel").textContent = `${fmtBytes(s)} de ${fmtBytes(t)} (${pct} %)`; }
   };
   const checks = (ul, items) => {
     $(ul).innerHTML = "";
@@ -280,11 +281,11 @@
     }
   };
   const netText = (n) => n === "lan"
-    ? "Same network only: no outside server is contacted, so both devices must share a network or VPN."
-    : "Across networks: Google's STUN server helps the browsers connect and sees both IP addresses.";
+    ? "Solo la misma red: no se contacta con ningún servidor externo, así que los dos dispositivos deben compartir red o VPN."
+    : "Entre redes distintas: el servidor STUN de Google ayuda a conectar los navegadores y ve ambas direcciones IP.";
   const laneText = (l) => l === "hardened"
-    ? "You will compare a six-digit verification code before the file moves."
-    : "The transfer starts as soon as the browsers connect, without a verification code.";
+    ? "Compararán un código de verificación de seis dígitos antes de que se mueva el archivo."
+    : "La transferencia empieza en cuanto se conectan los navegadores, sin código de verificación.";
 
   // The verification code. Once they are connected, each side adds a random number, and the receiver has to settle on its own before it sees the
   // sender's. So somebody in the middle, who has one connection to each side, gets a single guess at making both codes equal: one in a million.
@@ -303,7 +304,7 @@
     } else if (msg.kind === "number" && role === "sender" && settled) {
       agreed = true;
       if (hex(await sha(String(msg.number))) === settled) return showDigits(mine, String(msg.number));
-      link.close(); setStatus("The two browsers could not agree on a verification code, so nothing is sent. Start over with new codes.", "warn");
+      link.close(); setStatus("Los dos navegadores no pudieron acordar un código de verificación, así que no se envía nada. Empiecen de nuevo con códigos nuevos.", "warn");
     }
   }
   async function showDigits(sender, receiver) {
@@ -312,7 +313,7 @@
     $(role + "AuthCode").textContent = code.slice(0, 3) + " " + code.slice(3);
     $(role + "Verify").hidden = false;
     $(role + "Verify").scrollIntoView({ block: "nearest" });
-    setStatus("Connected. Compare the verification code with the other person. Nothing is sent before you both confirm it.");
+    setStatus("Conectado. Compara el código de verificación con la otra persona. No se envía nada hasta que ambas partes lo confirmen.");
   }
 
   function resetSession() {
@@ -336,7 +337,7 @@
     if (role !== "sender" || !pendingFile || !channelOpen) return;
     if (lane === "hardened" && !peerConfirmed) return;
     // The receiver says "ready" once it has confirmed the code too, and takes nothing before that.
-    if (lane === "hardened" && !remoteReady) { setStatus("Verification confirmed. Waiting for the receiver to confirm the code as well.", "ok"); return; }
+    if (lane === "hardened" && !remoteReady) { setStatus("Verificación confirmada. Esperando a que quien recibe confirme también el código.", "ok"); return; }
     sendFile(pendingFile);
   }
 
@@ -345,8 +346,8 @@
       channel(c) { if (!channel) { channel = c; setupChannel(); } }, // one only
       state(s) {
         if (s === "failed") setStatus(n === "lan"
-          ? "The browsers could not reach each other. If the two devices are on different networks, start over and choose Across networks under More options."
-          : "The connection failed. This network probably needs a relay server, which this tool deliberately does not use.", "warn");
+          ? "Los navegadores no pudieron comunicarse. Si los dos dispositivos están en redes distintas, empiecen de nuevo y elijan «Entre redes distintas» en Más opciones."
+          : "La conexión falló. Es probable que esta red necesite un servidor repetidor, que esta herramienta no usa a propósito.", "warn");
       }
     });
   }
@@ -356,8 +357,8 @@
     channel.bufferedAmountLowThreshold = BUFFER_LOW;
     const onOpen = () => {
       channelOpen = true;
-      if (lane === "hardened") { setStatus("Connected. Working out the verification code."); agree(); return; }
-      setStatus("Connected directly to the other browser.", "ok");
+      if (lane === "hardened") { setStatus("Conectado. Calculando el código de verificación."); agree(); return; }
+      setStatus("Conectado directamente con el otro navegador.", "ok");
       maybeSend();
     };
     if (role === "sender") channel.addEventListener("message", (ev) => {
@@ -370,17 +371,17 @@
   }
 
   function showTransfer(name, size, verb) {
-    $("xferRole").textContent = verb + " · step 3 of 3";
+    $("xferRole").textContent = verb + " · paso 3 de 3";
     $("fileName").textContent = name;
-    $("fileMeta").textContent = fmtBytes(size) + (role === "receiver" ? (writer ? ", written straight to disk" : ", held in memory until complete") : "");
+    $("fileMeta").textContent = fmtBytes(size) + (role === "receiver" ? (writer ? ", se escribe directamente en el disco" : ", se mantiene en la memoria hasta completarse") : "");
     show("scrXfer");
   }
 
   async function sendFile(file) {
     if (transferStarted) return;
     transferStarted = true;
-    showTransfer(file.name, file.size, "Sending");
-    setStatus("Sending.");
+    showTransfer(file.name, file.size, "Envío");
+    setStatus("Enviando.");
     channel.send(JSON.stringify({ kind: "meta", name: file.name, size: file.size, mime: file.type || "application/octet-stream" }));
     let offset = 0;
     const waitBelow = (limit) => new Promise((res) => {
@@ -397,7 +398,7 @@
       setProgress(offset, file.size);
     }
     channel.send(JSON.stringify({ kind: "done" }));
-    setStatus("All of the file has been handed to the connection. Keep this tab open until the receiver confirms it arrived.", "ok");
+    setStatus("Todo el archivo se ha entregado a la conexión. Deja esta pestaña abierta hasta que quien recibe confirme que llegó.", "ok");
   }
 
   function setupReceiver() {
@@ -413,17 +414,17 @@
         if (msg.kind === "meta") {
           transferStarted = true;
           meta = msg;
-          showTransfer(meta.name, meta.size, "Receiving");
+          showTransfer(meta.name, meta.size, "Recepción");
           setProgress(0, meta.size);
-          setStatus("Receiving.");
+          setStatus("Recibiendo.");
         } else if (msg.kind === "done") {
-          if (writer) { await writer.close(); writer = null; setStatus(`Saved ${meta.name} (${fmtBytes(received)}) to disk. The transfer is complete.`, "ok"); }
+          if (writer) { await writer.close(); writer = null; setStatus(`${meta.name} (${fmtBytes(received)}) se guardó en el disco. La transferencia ha terminado.`, "ok"); }
           else {
             const url = URL.createObjectURL(new Blob(chunks, { type: meta.mime }));
             chunks.length = 0;
             const a = $("downloadLink");
-            a.href = url; a.download = meta.name; a.textContent = "Save " + meta.name; a.hidden = false;
-            setStatus(`Received ${fmtBytes(received)}. Use the Save button to keep the file.`, "ok");
+            a.href = url; a.download = meta.name; a.textContent = "Guardar " + meta.name; a.hidden = false;
+            setStatus(`Se recibieron ${fmtBytes(received)}. Usa el botón Guardar para conservar el archivo.`, "ok");
             a.focus();
           }
           setProgress(received, meta.size);
@@ -440,7 +441,7 @@
   async function startSender(file) {
     if (!connect) { // handed over by the case file while the page is still closed
       waiting = file;
-      $("waits").textContent = `${file.name} (${fmtBytes(file.size)}) is ready to be sent. Enter the password to go on.`; $("waits").hidden = false;
+      $("waits").textContent = `${file.name} (${fmtBytes(file.size)}) está listo para enviarse. Escribe la contraseña para continuar.`; $("waits").hidden = false;
       return;
     }
     resetSession();
@@ -448,15 +449,15 @@
     lane = document.querySelector("input[name=lane]:checked").value;
     net = document.querySelector("input[name=net]:checked").value;
     $("sendName").textContent = file.name;
-    const items = [["ok", `${fmtBytes(file.size)} will be sent directly to the receiver's browser.`], ["ok", netText(net)], ["ok", laneText(lane)]];
-    if (file.size > MEM_LIMIT) items.push(["warn", `If the receiver uses Firefox or Safari, their browser holds the whole file in memory, and files over about 500 MB can crash the tab. Ask them to use Chrome or Edge.`]);
+    const items = [["ok", `Se enviarán ${fmtBytes(file.size)} directamente al navegador de quien recibe.`], ["ok", netText(net)], ["ok", laneText(lane)]];
+    if (file.size > MEM_LIMIT) items.push(["warn", `Si quien recibe usa Firefox o Safari, su navegador mantiene todo el archivo en la memoria, y con archivos de más de unos 500 MB la pestaña puede bloquearse. Pídele que use Chrome o Edge.`]);
     checks("sendChecks", items);
     show("scrSend");
-    setStatus("Building your invite code.");
+    setStatus("Generando tu código de invitación.");
     startLink(net);
     $("offerOut").value = await link.invite({ lane, name: file.name, size: file.size });
     $("copyOffer").disabled = $("acceptAnswer").disabled = false;
-    setStatus("Your invite code is ready. Send it to the receiver, then paste their reply code below.");
+    setStatus("Tu código de invitación está listo. Envíalo a quien va a recibir y luego pega abajo su código de respuesta.");
   }
 
   $("pick").addEventListener("click", () => $("fileInput").click());
@@ -470,8 +471,8 @@
     try {
       await link.join($("answerIn").value);
       $("acceptAnswer").disabled = true;
-      if (!channelOpen) setStatus(lane === "hardened" ? "Reply accepted. Once the browsers are connected, a verification code appears here." : "Reply accepted. Connecting to the other browser.");
-    } catch { setStatus(unread("reply"), "warn"); }
+      if (!channelOpen) setStatus(lane === "hardened" ? "Respuesta aceptada. Cuando los navegadores estén conectados, aquí aparecerá un código de verificación." : "Respuesta aceptada. Conectando con el otro navegador.");
+    } catch { setStatus(unread("de respuesta"), "warn"); }
   });
 
   $("confirmSenderAuth").addEventListener("click", () => {
@@ -479,32 +480,32 @@
     maybeSend();
   });
 
-  const unread = (which) => `That ${which} code could not be read. Check that you copied all of it. If it still does not work, both of you load this page again, because the password may have changed.`;
+  const unread = (which) => `No se pudo leer ese código ${which}. Comprueba que lo copiaste entero. Si sigue sin funcionar, vuelvan a cargar esta página en los dos dispositivos, porque puede que la contraseña haya cambiado.`;
 
   // ---- Receiver ----
   $("readOffer").addEventListener("click", async () => {
     let inv;
-    try { inv = await connect.read($("offerIn").value); } catch { setStatus(unread("invite"), "warn"); return; }
+    try { inv = await connect.read($("offerIn").value); } catch { setStatus(unread("de invitación"), "warn"); return; }
     resetSession();
     role = "receiver"; invite = inv;
     net = inv.net === "stun" ? "stun" : "lan";
     lane = inv.lane === "hardened" ? "hardened" : "classic";
     const size = Number(inv.size) || 0;
-    $("recvName").textContent = inv.name || "Incoming file";
-    const items = [["ok", `The sender is offering ${fmtBytes(size)}.`], ["ok", netText(net) + " The sender chose this."], ["ok", laneText(lane)]];
-    if (canStream) items.push(["ok", "This browser can write the file straight to disk, so its size is not limited by memory."]);
-    else if (size > MEM_LIMIT) items.push(["bad", `This browser cannot write straight to disk, so it would hold all ${fmtBytes(size)} in memory, and files over about 500 MB often crash the tab. Open this page in Chrome or Edge to receive it, or ask the sender to split the file.`]);
-    else items.push(["warn", `This browser holds the file in memory until it is complete, which is fine at this size but becomes unreliable above about 500 MB.`]);
+    $("recvName").textContent = inv.name || "Archivo entrante";
+    const items = [["ok", `Quien envía ofrece ${fmtBytes(size)}.`], ["ok", netText(net) + " Así lo eligió quien envía."], ["ok", laneText(lane)]];
+    if (canStream) items.push(["ok", "Este navegador puede escribir el archivo directamente en el disco, así que la memoria no limita su tamaño."]);
+    else if (size > MEM_LIMIT) items.push(["bad", `Este navegador no puede escribir directamente en el disco, así que mantendría los ${fmtBytes(size)} en la memoria, y con archivos de más de unos 500 MB la pestaña suele bloquearse. Abre esta página en Chrome o Edge para recibirlo, o pide a quien envía que divida el archivo.`]);
+    else items.push(["warn", `Este navegador mantiene el archivo en la memoria hasta que está completo. Con este tamaño no hay problema, pero por encima de unos 500 MB deja de ser fiable.`]);
     checks("recvChecks", items);
-    $("acceptOffer").textContent = canStream ? "Choose where to save, then create a reply" : "Create a reply code";
+    $("acceptOffer").textContent = canStream ? "Elegir dónde guardar y crear la respuesta" : "Crear un código de respuesta";
     $("acceptHint").textContent = canStream
-      ? "Your browser asks where to save the file first, so it can be written to disk as it arrives."
-      : "After you send the reply code back, the file arrives on this page and you save it at the end.";
+      ? "Tu navegador pregunta primero dónde guardar el archivo, para escribirlo en el disco según llega."
+      : "Cuando envíes el código de respuesta, el archivo llegará a esta página y lo guardarás al final.";
     $("replyHint").textContent = lane === "hardened"
-      ? "Send this whole code back to the sender. Once they paste it and connect, a verification code appears here for you to compare."
-      : "Send this whole code back to the sender. The transfer starts once they paste it and connect.";
+      ? "Envía este código completo a quien te manda el archivo. Cuando lo pegue y conecte, aquí aparecerá un código de verificación para comparar."
+      : "Envía este código completo a quien te manda el archivo. La transferencia empieza cuando lo pegue y conecte.";
     show("scrRecv");
-    setStatus("Check the details, then create your reply code.");
+    setStatus("Revisa los datos y luego crea tu código de respuesta.");
   });
 
   $("acceptOffer").addEventListener("click", async () => {
@@ -512,28 +513,28 @@
     if (canStream) {
       // Must run first, inside the click, because the picker needs a user gesture.
       try { writer = await (await window.showSaveFilePicker({ suggestedName: invite.name || "received-file" })).createWritable(); }
-      catch { writer = null; setStatus("No save location was chosen, so the file will be held in memory and saved at the end.", "warn"); }
+      catch { writer = null; setStatus("No se eligió dónde guardar, así que el archivo se mantendrá en la memoria y se guardará al final.", "warn"); }
     }
     try {
       startLink(net);
       $("answerOut").value = await link.reply(invite);
       $("replyBlock").hidden = false;
-      setStatus("Your reply code is ready. Send it back to the sender.");
+      setStatus("Tu código de respuesta está listo. Envíaselo a quien te manda el archivo.");
     } catch (e) {
       $("acceptOffer").disabled = false;
-      setStatus("The connection could not be prepared: " + (e && e.message ? e.message : "the invite code may be damaged."), "warn");
+      setStatus("No se pudo preparar la conexión: " + (e && e.message ? e.message : "puede que el código de invitación esté dañado."), "warn");
     }
   });
 
   $("confirmReceiverAuth").addEventListener("click", () => {
     peerConfirmed = true; $("confirmReceiverAuth").disabled = true;
-    setStatus("Verification confirmed. Waiting for the sender to start.", "ok");
+    setStatus("Verificación confirmada. Esperando a que quien envía empiece.", "ok");
     tell({ kind: "ready" });
   });
 
   async function copy(text, btn) {
-    try { await navigator.clipboard.writeText(text); const o = btn.textContent; btn.textContent = "Copied"; setTimeout(() => { btn.textContent = o; }, 1500); }
-    catch { setStatus("The browser blocked copying. Select the code and copy it by hand.", "warn"); }
+    try { await navigator.clipboard.writeText(text); const o = btn.textContent; btn.textContent = "Copiado"; setTimeout(() => { btn.textContent = o; }, 1500); }
+    catch { setStatus("El navegador bloqueó la copia. Selecciona el código y cópialo a mano.", "warn"); }
   }
   $("copyOffer").addEventListener("click", () => copy($("offerOut").value, $("copyOffer")));
   $("copyAnswer").addEventListener("click", () => copy($("answerOut").value, $("copyAnswer")));
@@ -544,15 +545,15 @@
   $("checkNetworkBtn").addEventListener("click", async () => {
     const btn = $("checkNetworkBtn");
     btn.disabled = true;
-    setStatus("Asking Google's STUN server for this device's public address.");
+    setStatus("Pidiendo al servidor STUN de Google la dirección pública de este dispositivo.");
     try {
       const found = await connect.probe();
-      if (found === "practice") setStatus("This is the example, so no network is tested. In HRC Share itself, this button asks Google's STUN server.");
-      else if (found === "public") setStatus("This network found a public address, so a direct connection across networks should work unless the other side is very restricted.", "ok");
-      else if (found === "local") setStatus("This network only found local addresses. Use Same network only, or try another network.", "warn");
-      else setStatus("No connection paths were found, so a direct transfer probably will not work on this network.", "warn");
+      if (found === "practice") setStatus("Esto es el ejemplo, así que no se prueba ninguna red. En HRC Share, este botón consulta al servidor STUN de Google.");
+      else if (found === "public") setStatus("En esta red se encontró una dirección pública, así que una conexión directa entre redes debería funcionar salvo que la otra parte esté muy restringida.", "ok");
+      else if (found === "local") setStatus("En esta red solo se encontraron direcciones locales. Usa «Solo la misma red» o prueba con otra red.", "warn");
+      else setStatus("No se encontró ninguna vía de conexión, así que probablemente una transferencia directa no funcione en esta red.", "warn");
     } catch (err) {
-      setStatus("The network test failed: " + (err && err.message ? err.message : "the browser blocked it."), "warn");
+      setStatus("La prueba de red falló: " + (err && err.message ? err.message : "el navegador la bloqueó."), "warn");
     } finally { btn.disabled = false; }
   });
 
@@ -564,9 +565,9 @@
     const text = (url) => fetch(url).then((r) => r.text()), title = (t) => `\n\n/* ---------------- ${t} ---------------- */\n`;
     try {
       $("sourceView").textContent = await text(location.href) + (PRACTICE
-        ? title("practice.js: stands in for the part that connects two browsers in this example") + await text("practice.js")
-        : title("lock.js: opens the part that connects two browsers") + await text("lock.js") + title("The part that connects two browsers") + (part || "Still encrypted. Open HRC Share with the password to read it here."));
-    } catch { $("sourceView").textContent = "The source could not be loaded here. Use your browser's View Source instead."; }
+        ? title("practice.js: sustituye en este ejemplo a la parte que conecta dos navegadores") + await text("practice.js")
+        : title("lock.js: abre la parte que conecta dos navegadores") + await text("lock.js") + title("La parte que conecta dos navegadores") + (part || "Sigue cifrada. Abre HRC Share con la contraseña para leerla aquí."));
+    } catch { $("sourceView").textContent = "No se pudo cargar el código fuente. Usa la opción de ver código fuente de tu navegador."; }
   }
   $("openHow").addEventListener("click", () => openHow(false));
   $("openSecurity").addEventListener("click", () => openHow(true));
@@ -581,20 +582,20 @@
   }
   $("peek").addEventListener("click", () => {
     const shown = $("password").type === "text";
-    $("password").type = shown ? "password" : "text"; $("peek").textContent = shown ? "Show" : "Hide"; $("peek").setAttribute("aria-pressed", !shown);
+    $("password").type = shown ? "password" : "text"; $("peek").textContent = shown ? "Mostrar" : "Ocultar"; $("peek").setAttribute("aria-pressed", !shown);
   });
   $("lock").addEventListener("submit", async (e) => {
     e.preventDefault();
     const field = $("password"), btn = $("unlock");
-    btn.disabled = true; setStatus("Checking the password.");
+    btn.disabled = true; setStatus("Comprobando la contraseña.");
     try {
       const file = fetch("locked.json", { cache: "no-cache" }).then((r) => { if (!r.ok) throw new Error("locked.json: " + r.status); return r.json(); });
       const { open, start } = await import("./lock.js"), found = await open(await file, field.value);
-      if (!found) { setStatus("This password does not open HRC Share. Check the spelling, or ask whether it has changed.", "warn"); field.select(); return; }
+      if (!found) { setStatus("Esta contraseña no abre HRC Share. Revisa cómo está escrita o pregunta si ha cambiado.", "warn"); field.select(); return; }
       part = found.code; enter(await start(found)); field.value = ""; $("pick").focus({ preventScroll: true });
     } catch (err) {
       console.warn(err);
-      setStatus(window.isSecureContext ? "HRC Share could not be loaded. Check your connection and try again." : "HRC Share only works at an address that begins with https.", "warn");
+      setStatus(window.isSecureContext ? "No se pudo cargar HRC Share. Revisa tu conexión e inténtalo de nuevo." : "HRC Share solo funciona en una dirección que empiece por https.", "warn");
     } finally { btn.disabled = false; }
   });
   if (PRACTICE) { show(""); import("./practice.js").then((m) => enter(m.default())); }

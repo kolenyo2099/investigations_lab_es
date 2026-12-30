@@ -1,116 +1,116 @@
 # Keepsake
 
-Keepsake keeps a web page as evidence. A button in the bookmarks bar runs inside the page that you are looking at, so it sees what you see, also on sites that turn archiving services away. It takes a picture of the whole page, copies its text, code, pictures and videos, writes down who kept it, when and how, and seals everything with fingerprints and two independent time stamps.
+Keepsake conserva una página web como evidencia. Un botón en la barra de marcadores se ejecuta dentro de la página que estás mirando, así que ve lo mismo que tú, también en sitios que rechazan a los servicios de archivado. Toma una imagen de la página completa, copia su texto, código, imágenes y videos, anota quién la conservó, cuándo y cómo, y lo sella todo con huellas y dos sellos de tiempo independientes.
 
-There is nothing to install, and the copy stays on your computer.
+No hay nada que instalar, y la copia se queda en tu computadora.
 
-## Using it
+## Cómo se usa
 
-1. Drag the **Keepsake** button to your bookmarks bar. You only do this once.
-2. Open the page and make it look the way you want to keep it: close cookie notices and login windows, open the comments, unfold text that was cut off. For a video, open its own post or page and start it.
-3. Press the button. Choose the whole page or only what is on the screen, and allow the browser to see the tab. Keepsake then scrolls through the page, photographs it and copies its files. If a video cannot be copied, it offers to record it.
-4. Press **Open it in Keepsake**, look at the copy, and add your name, why the page matters, and what you know about when, where and by whom the content was made.
-5. Press **Seal and save the archive**. With a [case](../case/README.md) open, you can save it to your case as well.
+1. Arrastra el botón **Keepsake** a la barra de marcadores. Solo se hace una vez.
+2. Abre la página y déjala como quieres conservarla: cierra los avisos de cookies y las ventanas de inicio de sesión, abre los comentarios, despliega el texto cortado. Si es un video, abre su propia publicación o página y ponlo en marcha.
+3. Pulsa el botón. Elige la página entera o solo lo que está en pantalla, y permite que el navegador vea la pestaña. Keepsake recorre entonces la página, la fotografía y copia sus archivos. Si un video no se puede copiar, ofrece grabarlo.
+4. Pulsa **Abrir en Keepsake**, revisa la copia y añade tu nombre, por qué importa la página y lo que sepas sobre cuándo, dónde y quién creó el contenido.
+5. Pulsa **Sellar y guardar el archivo**. Si tienes un [caso](../case/README.md) abierto, también puedes guardarlo en el caso.
 
-Drop an archive on the tool to check it later. A PDF, a screenshot or a page that you saved yourself can be sealed in the same way, also from a phone.
+Arrastra un archivo a la herramienta para comprobarlo más adelante. Un PDF, una captura de pantalla o una página que hayas guardado se pueden sellar del mismo modo, también desde un teléfono.
 
-## What is in an archive
+## Qué contiene un archivo
 
-| File | What it is |
+| Fichero | Qué es |
 |---|---|
-| `report.html` | The collection form of the Berkeley Protocol (annex IV), filled in |
-| `screenshot-1.png`, … | The page from top to bottom, with its address and the time above it |
-| `original/source.html.txt` | The HTML as the site sent it |
-| `original/dom.html.txt` | The HTML as the browser had it, untouched |
-| `original/scrolled.html.txt` | Parts of a long list that the page took out again while it was scrolled |
-| `files/` | Pictures, videos, sound and style sheets, exactly as the site sent them, and recordings of streamed video |
-| `added/` | What you added yourself |
-| `text.txt` | The words on the page |
-| `page.html` | A copy to look at, without scripts and without a connection to the internet |
-| `record.json` | Everything that the report says, for programs |
-| `hashes.txt` | The SHA-256 fingerprint of every file above except the report, which shows the fingerprint of this list |
-| `seal/` | The time stamps (RFC 3161) and how to check the archive by hand |
+| `report.html` | El formulario de recopilación del Protocolo de Berkeley (anexo IV), rellenado |
+| `screenshot-1.png`, … | La página de arriba abajo, con su dirección y la hora encima |
+| `original/source.html.txt` | El HTML tal como lo envió el sitio |
+| `original/dom.html.txt` | El HTML tal como lo tenía el navegador, sin tocar |
+| `original/scrolled.html.txt` | Partes de una lista larga que la página volvió a quitar al desplazarse |
+| `files/` | Imágenes, videos, sonido y hojas de estilo, exactamente como los envió el sitio, y grabaciones de video en streaming |
+| `added/` | Lo que añadiste tú |
+| `text.txt` | Las palabras de la página |
+| `page.html` | Una copia para consultar, sin scripts y sin conexión a internet |
+| `record.json` | Todo lo que dice el informe, para programas |
+| `hashes.txt` | La huella SHA-256 de cada fichero anterior salvo el informe, que muestra la huella de esta lista |
+| `seal/` | Los sellos de tiempo (RFC 3161) y cómo comprobar el archivo a mano |
 
-## What the standards ask for
+## Qué piden las normas
 
-The [Berkeley Protocol](https://www.ohchr.org/en/publications/policy-and-methodological-publications/berkeley-protocol-digital-open-source) (2022) lists in paragraph 155 what to collect from a web page. Keepsake covers each point: the address, the HTML source, a picture of the full page with date and time, embedded media, embedded metadata, contextual data such as comments that are open, data about the collection (collector, account, internet addresses, times, a check of the clock), and a hash value made at the moment of collection.
+El [Protocolo de Berkeley](https://www.ohchr.org/en/publications/policy-and-methodological-publications/berkeley-protocol-digital-open-source) (2022) enumera en el párrafo 155 qué hay que recopilar de una página web. Keepsake cubre cada punto: la dirección, el código fuente HTML, una imagen de la página completa con fecha y hora, los contenidos multimedia incrustados, los metadatos incrustados, datos de contexto como los comentarios abiertos, datos sobre la recopilación (quién recopiló, cuenta, direcciones de internet, horas, comprobación del reloj) y un valor hash calculado en el momento de la recopilación.
 
-The [Leiden Guidelines](https://leiden-guidelines.com) (2022) describe how international courts have weighed photos, videos, audio and other digital evidence. They do not cover web pages or social media posts. They show that courts want to know the date, the place, the author and the chain of custody. Only an investigator can find out the first three, so the record has room for them.
+Las [Directrices de Leiden](https://leiden-guidelines.com) (2022) describen cómo han valorado los tribunales internacionales fotos, videos, audio y otras pruebas digitales. No tratan las páginas web ni las publicaciones en redes sociales. Muestran que los tribunales quieren conocer la fecha, el lugar, la autoría y la cadena de custodia. Las tres primeras solo puede averiguarlas quien investiga, así que el registro tiene espacio para ellas.
 
-Neither standard certifies tools, and no tool can promise that a court will accept a page. Storage is up to you as well: the protocol advises to keep several copies in different places and to check the fingerprints regularly.
+Ninguna de las dos normas certifica herramientas, y ninguna herramienta puede prometer que un tribunal acepte una página. El almacenamiento también depende de ti: el protocolo aconseja conservar varias copias en lugares distintos y comprobar las huellas con regularidad.
 
-## How it works
+## Cómo funciona
 
-- **The button** is a bookmark that carries all of `capture.js`, so sites with strict rules cannot block it as an outside script. It takes the browser functions it needs from an empty frame of its own, because a page can replace its own.
-- **The picture** is put together from the tab as the browser shows it. Pictures of a busy tab can arrive late or get lost, so a small mark in the corner has to be seen, and then seen gone, before a screen counts. Each screen is lined up by things that were on the one before.
-- **Long lists**, such as the posts of an account, take out what is off the screen. Keepsake keeps every part that is taken out, and the copy to look at puts it back in its place.
-- **Files** are fetched again with the visitor's own access, mostly from the browser's store. If a site refuses this, the browser's own “Webpage, Single File” can fill the gaps: drop it on the copy, and Keepsake takes the missing pictures out of it. Those are the original files. Style sheets in it were written anew by the browser.
-- **Video** mostly reaches the player in small parts, but many sites also tell the player, or write in the code of the page, where the whole file is. Keepsake keeps such a file only if it is as long as the video on the page and shows the same picture at two or more of three moments. If the site has a sharper version without sound, Keepsake keeps that as well.
-- **Recording** is for sites that offer no whole file, such as YouTube. The video is recorded from the player while it plays, with its sound. A recording is not the original file, and the report says so.
-- **The hand-over** goes from the page straight to the tool. If a site cuts that connection, the button saves a `.keepsake` file, which you open in the tool.
-- **The seal** sends only the fingerprint of `hashes.txt` to two time services, DigiCert (through `rfc3161.ai.moda`) and Sigstore. If you leave the boxes ticked, Cloudflare is asked for the internet addresses of your computer and the site, and `rdap.org` for the holder of the domain.
+- **El botón** es un marcador que lleva todo `capture.js`, así que los sitios con reglas estrictas no pueden bloquearlo como script externo. Toma las funciones del navegador que necesita de un marco vacío propio, porque una página puede sustituir las suyas.
+- **La imagen** se compone a partir de la pestaña tal como la muestra el navegador. Las imágenes de una pestaña muy cargada pueden llegar tarde o perderse, así que una pequeña marca en la esquina tiene que verse, y luego dejar de verse, antes de dar por buena una pantalla. Cada pantalla se alinea con elementos que estaban en la anterior.
+- **Las listas largas**, como las publicaciones de una cuenta, quitan lo que queda fuera de la pantalla. Keepsake conserva cada parte que se quita, y la copia para consultar la devuelve a su sitio.
+- **Los archivos** se vuelven a pedir con el acceso de quien visita la página, sobre todo desde la caché del navegador. Si un sitio lo rechaza, la opción «Página web, un solo archivo» del navegador puede cubrir los huecos: arrástrala sobre la copia y Keepsake saca de ella las imágenes que faltan. Esos son los archivos originales. Las hojas de estilo que contiene las ha vuelto a escribir el navegador.
+- **El video** suele llegar al reproductor en partes pequeñas, pero muchos sitios también le dicen al reproductor, o escriben en el código de la página, dónde está el archivo completo. Keepsake conserva ese archivo solo si dura lo mismo que el video de la página y muestra la misma imagen en dos o más de tres momentos. Si el sitio tiene una versión más nítida sin sonido, Keepsake también la conserva.
+- **La grabación** es para sitios que no ofrecen el archivo completo, como YouTube. El video se graba desde el reproductor mientras se reproduce, con su sonido. Una grabación no es el archivo original, y el informe lo dice.
+- **La entrega** va de la página directamente a la herramienta. Si un sitio corta esa conexión, el botón guarda un fichero `.keepsake`, que abres en la herramienta.
+- **El sello** envía solo la huella de `hashes.txt` a dos servicios de hora, DigiCert (a través de `rfc3161.ai.moda`) y Sigstore. Si dejas las casillas marcadas, se pregunta a Cloudflare por las direcciones de internet de tu computadora y del sitio, y a `rdap.org` por el titular del dominio.
 
-## What it was tested on
+## En qué se ha probado
 
-Public pages of NASA and NASASpaceflight.com on 28 December 2026, in Chrome 159. “Signed in” means that the test used an account.
+Páginas públicas de NASA y NASASpaceflight.com el 28 de diciembre de 2026, en Chrome 159. «Con sesión» significa que la prueba usó una cuenta.
 
-| Page | Posts kept | Pictures copied |
+| Página | Publicaciones conservadas | Imágenes copiadas |
 |---|---|---|
-| X, profile, signed in | 98, on 60 screens | 135 of 136 |
-| X, one post and its replies, signed in | 15 of 15 | 25 of 25 |
-| Instagram, profile, signed in | 120 of 120 | 140 of 140 |
-| Instagram, one video, signed in | | 29 of 29 |
-| Facebook, page, signed in | 35 of 36 | 215 of 215 |
-| LinkedIn, page, signed in | not counted | 43 of 43 |
-| YouTube, one video, signed in | | 269 of 269 |
-| TikTok, profile | 78 of 78 | 104 of 104 |
-| TikTok, one video | | 12 of 12 |
-| Threads, profile | 19 of 19 | 34 of 34 |
-| Bluesky, profile | 116 of 116 | 57 of 112 |
+| X, perfil, con sesión | 98, en 60 pantallas | 135 de 136 |
+| X, una publicación y sus respuestas, con sesión | 15 de 15 | 25 de 25 |
+| Instagram, perfil, con sesión | 120 de 120 | 140 de 140 |
+| Instagram, un video, con sesión | | 29 de 29 |
+| Facebook, página, con sesión | 35 de 36 | 215 de 215 |
+| LinkedIn, página, con sesión | sin contar | 43 de 43 |
+| YouTube, un video, con sesión | | 269 de 269 |
+| TikTok, perfil | 78 de 78 | 104 de 104 |
+| TikTok, un video | | 12 de 12 |
+| Threads, perfil | 19 de 19 | 34 de 34 |
+| Bluesky, perfil | 116 de 116 | 57 de 112 |
 
-Bluesky does not let a page read its pictures. In another run, the button copied 44 of 82, and 79 of 82 with the browser's single file.
+Bluesky no deja que una página lea sus imágenes. En otra ejecución, el botón copió 44 de 82, y 79 de 82 con el archivo único del navegador.
 
-One video on each of these sites, without an account:
+Un video en cada uno de estos sitios, sin cuenta:
 
-| Site | Length | Time it took | What was kept |
+| Sitio | Duración | Tiempo que tardó | Qué se conservó |
 |---|---|---|---|
-| TikTok | 144 seconds | 3.7 seconds | The file, 1280 × 720, and a sharper one without sound, 1920 × 1080 |
-| Facebook | 143 seconds | 2.6 seconds | The file, 1280 × 720, and a sharper one without sound, 1920 × 1080 |
-| X, a post shown on another site | 48 seconds | 2.4 seconds | The file, 3840 × 2160 |
-| Instagram | 40 seconds | 1.0 second | The file, 720 × 1280 |
-| YouTube | 19 seconds | 19.5 seconds | A recording, 320 × 240 |
+| TikTok | 144 segundos | 3,7 segundos | El archivo, 1280 × 720, y uno más nítido sin sonido, 1920 × 1080 |
+| Facebook | 143 segundos | 2,6 segundos | El archivo, 1280 × 720, y uno más nítido sin sonido, 1920 × 1080 |
+| X, una publicación mostrada en otro sitio | 48 segundos | 2,4 segundos | El archivo, 3840 × 2160 |
+| Instagram | 40 segundos | 1,0 segundo | El archivo, 720 × 1280 |
+| YouTube | 19 segundos | 19,5 segundos | Una grabación, 320 × 240 |
 
-Recording was also tested on videos of 144 seconds (TikTok), 61 (YouTube), 48 (X) and 40 (Instagram), and all of them were complete. On X itself, signed in, the search for the file was tested, but not yet the whole button. Threads gives its videos as ordinary files, and the one on the page was copied. No video on Bluesky or LinkedIn was tested.
+La grabación también se probó con videos de 144 segundos (TikTok), 61 (YouTube), 48 (X) y 40 (Instagram), y todas salieron completas. En X, con sesión, se probó la búsqueda del archivo, pero todavía no el botón completo. Threads ofrece sus videos como archivos normales, y el de la página se copió. No se probó ningún video de Bluesky ni de LinkedIn.
 
-The photograph was tested without an account, in a Chrome that allows it by itself: X, Instagram, Facebook, Threads, YouTube, Bluesky, Mastodon, Wikipedia, BBC News and GitHub. The tests in `tests/` compare 3,069 spots of a page whose screens arrive late or get lost, and the sound and picture of a recording that stalls (less than 0.15 seconds apart). They also check that a copied video is the site's own file to the last byte, and not another video of the same length.
+La fotografía se probó sin cuenta, en un Chrome que la permite por sí solo: X, Instagram, Facebook, Threads, YouTube, Bluesky, Mastodon, Wikipedia, BBC News y GitHub. Las pruebas de `tests/` comparan 3069 puntos de una página cuyas pantallas llegan tarde o se pierden, y el sonido y la imagen de una grabación que se atasca (menos de 0,15 segundos de desfase). También comprueban que un video copiado es el archivo del sitio hasta el último byte, y no otro video de la misma duración.
 
-In Safari's engine everything works except recording a video and taking the photograph, which you add as a PDF. Reddit, Firefox and Edge have not been tested.
+En el motor de Safari funciona todo salvo grabar un video y tomar la fotografía, que añades como PDF. No se han probado Reddit, Firefox ni Edge.
 
-## Limits
+## Límites
 
-- The photograph and the recording of a video need Chrome, Edge or Brave on a computer.
-- A page without an end is kept up to 60 screens, and a file of more than 1 GB is not copied.
-- What is not open is not kept: folded text, further comments, the next picture of a series.
-- Video with copy protection cannot be kept. Of other videos, up to five that you have started are kept from one page.
-- On a page that you visit with an account, the archive shows that account, and the code can hold keys to your visit. Use a research account, and sign out before you share the archive.
-- The site can see that the page is loaded, that some of its files are loaded again, and that the versions of a video are looked at before one is copied.
-- The time stamps prove that the archive already existed at that moment. They do not prove that the page was genuine: somebody could change a page in their own browser before keeping it. That is why the report names a person who can explain how it was done.
+- La fotografía y la grabación de un video necesitan Chrome, Edge o Brave en una computadora.
+- De una página sin final se conservan hasta 60 pantallas, y no se copia un archivo de más de 1 GB.
+- Lo que no está abierto no se conserva: texto plegado, más comentarios, la siguiente imagen de una serie.
+- No se puede conservar un video con protección anticopia. De los demás, se conservan hasta cinco videos de una página que hayas puesto en marcha.
+- En una página que visitas con una cuenta, el archivo muestra esa cuenta, y el código puede contener claves de tu visita. Usa una cuenta de investigación y cierra la sesión antes de compartir el archivo.
+- El sitio puede ver que se carga la página, que algunos de sus archivos se vuelven a cargar y que se miran las versiones de un video antes de copiar una.
+- Los sellos de tiempo demuestran que el archivo ya existía en ese momento. No demuestran que la página fuera auténtica: alguien podría cambiar una página en su propio navegador antes de conservarla. Por eso el informe nombra a una persona que puede explicar cómo se hizo.
 
-## The example
+## El ejemplo
 
-“Learn it step by step” and the sample use an invented notice about a closed footbridge (`samples/bridge.html`), kept with the button itself. The dates, the place and the people in it are not real, but the time stamps are.
+«Aprender paso a paso» y la muestra usan un aviso inventado, en inglés, sobre un puente peatonal cerrado (`samples/bridge.html`), conservado con el propio botón. Las fechas, el lugar y las personas no son reales, pero los sellos de tiempo sí.
 
-## Files
+## Archivos
 
-- `capture.js` is the button. It runs inside other people's pages, so it uses no `innerHTML`, no outside scripts and no style attributes. Comments must stand on lines of their own, because `app.js` removes those lines when it makes the bookmark.
-- `core.js` reads the copy, makes and reads ZIP files and time stamps, and makes the copy to look at, the report and the check. `app.js` is the page.
+- `capture.js` es el botón. Se ejecuta dentro de páginas ajenas, así que no usa `innerHTML`, ni scripts externos, ni atributos de estilo. Los comentarios deben ir en líneas propias, porque `app.js` quita esas líneas al crear el marcador.
+- `core.js` lee la copia, crea y lee archivos ZIP y sellos de tiempo, y genera la copia para consultar, el informe y la comprobación. `app.js` es la página.
 
-## Tests
+## Pruebas
 
     node --test tools/keepsake/tests/core.test.mjs
-    cd tools && python3 -m http.server 8790      # then, in another terminal, with Playwright installed
+    cd tools && python3 -m http.server 8790      # después, en otra terminal, con Playwright instalado
     BASE=http://localhost:8790 node keepsake/tests/e2e.cjs
     BASE=http://localhost:8790 node keepsake/tests/picture.cjs
     BASE=http://localhost:8790 node keepsake/tests/video.cjs
 
-`ONLINE=1` lets the first one ask the real time services, and `SAMPLE=1` makes the sample again. People who put the button in their bookmarks keep the version they had, so change the number of the format in `capture.js` and `core.js` when an old copy can no longer be read.
+`ONLINE=1` permite que la primera consulte los servicios de hora reales, y `SAMPLE=1` vuelve a crear la muestra. Quien puso el botón en sus marcadores conserva la versión que tenía, así que cambia el número del formato en `capture.js` y `core.js` cuando una copia antigua ya no se pueda leer.

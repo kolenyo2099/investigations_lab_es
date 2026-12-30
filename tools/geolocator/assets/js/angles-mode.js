@@ -22,7 +22,7 @@ const anglesIntersectionsLayer = L.geoJSON(null, {
   }),
   onEachFeature: (f, layer) => {
     const angle = f.properties?.angle?.toFixed(1);
-    layer.bindPopup(`<div class="popup-title">Roads meet here at</div><div style="font-size:1.2rem;font-weight:700;color:#9D2235;text-align:center;margin-top:.5rem">${angle}°</div>`, {
+    layer.bindPopup(`<div class="popup-title">Aquí las calles se unen a</div><div style="font-size:1.2rem;font-weight:700;color:#9D2235;text-align:center;margin-top:.5rem">${angle}°</div>`, {
       className: 'popup-small', autoPanPaddingTopLeft: [50, 95], autoPanPaddingBottomRight: [50, 10] // clear of the buttons on the map
     });
   }
@@ -87,7 +87,7 @@ map.on('pm:create', e => {
   if (mapMode === 'angles') {
     if (anglesAOILayer) map.removeLayer(anglesAOILayer);
     anglesAOILayer = e.layer.addTo(map);
-    document.getElementById('status').textContent = 'The area is set. Choose the angle range and search.';
+    document.getElementById('status').textContent = 'Zona fijada. Elige el rango de ángulos y busca.';
   }
 });
 
@@ -104,7 +104,7 @@ function updateAngleMode() {
   const minAngle = document.getElementById('minAngle');
   const maxAngle = document.getElementById('maxAngle');
   
-  rangeHint.textContent = `Angles run from 0 to ${maxAllowed} degrees.`;
+  rangeHint.textContent = `Los ángulos van de 0 a ${maxAllowed} grados.`;
   
   if (+minAngle.value > maxAllowed) minAngle.value = maxAllowed;
   if (+maxAngle.value > maxAllowed) maxAngle.value = maxAllowed;
@@ -228,13 +228,13 @@ function extractLeafletRing(layer) {
 async function fetchAnglesData() {
   try {
     if (typeof turf === 'undefined') {
-      showToast('The geometry library failed to load. Refresh the page and try again.', { type: 'error' });
-      document.getElementById('status').textContent = 'The geometry library did not load.';
+      showToast('No se pudo cargar la biblioteca de geometría. Actualiza la página e inténtalo de nuevo.', { type: 'error' });
+      document.getElementById('status').textContent = 'La biblioteca de geometría no se cargó.';
       return;
     }
 
     if (!anglesAOILayer || !anglesAOILayer.getLatLngs) {
-      document.getElementById('status').textContent = 'Draw the search area first, with the box or the polygon button at the top right of the map.';
+      document.getElementById('status').textContent = 'Primero dibuja la zona de búsqueda con el botón de rectángulo o de polígono arriba a la derecha del mapa.';
       return;
     }
 
@@ -244,23 +244,23 @@ async function fetchAnglesData() {
     
     // Enhanced validation for angle ranges
     if (!Number.isFinite(minA) || !Number.isFinite(maxA) || isNaN(minA) || isNaN(maxA)) {
-      showToast('Enter valid numeric values for the angle range.', { type: 'error' });
+      showToast('Escribe valores numéricos válidos para el rango de ángulos.', { type: 'error' });
       return;
     }
     
     if (minA < 0 || maxA > maxAllowed || minA > maxA) {
-      showToast(`The range must run from a lower to a higher angle between 0 and ${maxAllowed} degrees.`, { type: 'error' });
+      showToast(`El rango debe ir de un ángulo menor a uno mayor, entre 0 y ${maxAllowed} grados.`, { type: 'error' });
       return;
     }
     
     if (minA === maxA) {
-      showToast('The two ends of the range are the same. Widen it by at least one degree.', { type: 'error' });
+      showToast('Los dos extremos del rango son iguales. Amplíalo al menos un grado.', { type: 'error' });
       return;
     }
 
     const hwys = Array.from(document.querySelectorAll('.hwy:checked')).map(cb => cb.value);
     
-    document.getElementById('status').textContent = 'Asking OpenStreetMap for the roads in the area. This can take up to a minute when the servers are busy.';
+    document.getElementById('status').textContent = 'Pidiendo a OpenStreetMap las calles de la zona. Puede tardar hasta un minuto si los servidores están saturados.';
     
     // Don't clear the AOI layer, only the results
     anglesAllRoadsLayer.clearLayers();
@@ -269,7 +269,7 @@ async function fetchAnglesData() {
 
     const ring = extractLeafletRing(anglesAOILayer);
     if (!ring || ring.length < 3) {
-      document.getElementById('status').textContent = 'The area needs at least three corners.';
+      document.getElementById('status').textContent = 'La zona necesita al menos tres esquinas.';
       return;
     }
     
@@ -280,7 +280,7 @@ async function fetchAnglesData() {
       anglesAllRoadsLayer.addData(fc);
     }
 
-    document.getElementById('status').textContent = `Received ${fc.features.length} roads. Measuring the junctions.`;
+    document.getElementById('status').textContent = `Calles recibidas: ${fc.features.length}. Midiendo los cruces.`;
     
     const modeMax = maxAllowed;
     const result = computeMatchesAsPointsAndSegments(fc, minA, maxA, modeMax);
@@ -290,7 +290,7 @@ async function fetchAnglesData() {
 
     const nPts = result.points.features.length;
     const nSegs = result.segments.features.length;
-    document.getElementById('status').textContent = `${nPts} ${nPts === 1 ? 'junction' : 'junctions'} and ${nSegs} road pieces meet at ${minA} to ${maxA} degrees in this area.`;
+    document.getElementById('status').textContent = `En esta zona hay ${nPts} ${nPts === 1 ? 'cruce' : 'cruces'} y ${nSegs} ${nSegs === 1 ? 'tramo' : 'tramos'} con ángulos de ${minA} a ${maxA} grados.`;
     
     if (nPts || nSegs) {
       const group = L.featureGroup([anglesSegmentsLayer, anglesIntersectionsLayer]);
@@ -305,7 +305,7 @@ async function fetchAnglesData() {
 function downloadIntersections() {
   const fc = anglesIntersectionsLayer.toGeoJSON();
   if (!fc.features.length) {
-    showToast('There are no junctions to download yet.', { type: 'error' });
+    showToast('Todavía no hay cruces que descargar.', { type: 'error' });
     return;
   }
   const blob = new Blob([JSON.stringify(fc, null, 2)], { type: 'application/json' });
@@ -318,7 +318,7 @@ function downloadIntersections() {
 function downloadSegments() {
   const fc = anglesSegmentsLayer.toGeoJSON();
   if (!fc.features.length) {
-    showToast('There are no road pieces to download yet.', { type: 'error' });
+    showToast('Todavía no hay tramos que descargar.', { type: 'error' });
     return;
   }
   const blob = new Blob([JSON.stringify(fc, null, 2)], { type: 'application/json' });

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width,initial-scale=1"/>
@@ -31,187 +31,187 @@
 <body>
   <div class="app">
     <header class="bar">
-      <a class="brand" href="../" title="Back to the toolkit">
+      <a class="brand" href="../" title="Volver a la caja de herramientas">
         <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 1v5M10 14v5M1 10h5M14 10h5" stroke="currentColor" stroke-width="1.6"/><circle cx="10" cy="10" r="1.8" fill="currentColor"/></svg>
         <b>Investigations Lab</b><span>Geolocator</span>
       </a>
       <button class="btn sm panel-toggle" id="panelToggle" type="button" aria-controls="sidebar" aria-expanded="true" onclick="toggleSidePanel()">
         <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path id="panelToggleIcon" d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
-        <span id="panelToggleLabel">Hide panel</span>
+        <span id="panelToggleLabel">Ocultar panel</span>
       </button>
-      <nav class="seg modes" aria-label="Map mode">
-        <button type="button" class="on" id="mapModeBtn" onclick="setMapMode('map')" aria-pressed="true">Map</button>
-        <button type="button" id="placesMode" onclick="setMapMode('places')" aria-pressed="false">Places</button>
-        <button type="button" id="groundMode" onclick="setMapMode('ground')" aria-pressed="false">Street level</button>
-        <button type="button" id="drawMode" onclick="setMapMode('draw')" aria-pressed="false">Draw</button>
-        <button type="button" id="sunMode" onclick="setMapMode('sun')" aria-pressed="false">Sun</button>
-        <button type="button" id="losMode" onclick="setMapMode('los')" aria-pressed="false">Line of sight</button>
-        <button type="button" id="anglesMode" onclick="setMapMode('angles')" aria-pressed="false">Road angles</button>
+      <nav class="seg modes" aria-label="Modo del mapa">
+        <button type="button" class="on" id="mapModeBtn" onclick="setMapMode('map')" aria-pressed="true">Mapa</button>
+        <button type="button" id="placesMode" onclick="setMapMode('places')" aria-pressed="false">Lugares</button>
+        <button type="button" id="groundMode" onclick="setMapMode('ground')" aria-pressed="false">Nivel de calle</button>
+        <button type="button" id="drawMode" onclick="setMapMode('draw')" aria-pressed="false">Dibujar</button>
+        <button type="button" id="sunMode" onclick="setMapMode('sun')" aria-pressed="false">Sol</button>
+        <button type="button" id="losMode" onclick="setMapMode('los')" aria-pressed="false">Línea de visión</button>
+        <button type="button" id="anglesMode" onclick="setMapMode('angles')" aria-pressed="false">Ángulos de calles</button>
       </nav>
       <div class="sp"></div>
-      <details class="menu" id="projectMenu"><summary class="btn sm">Project</summary><div>
-        <button type="button" onclick="newProject()">New project</button>
-        <button type="button" onclick="document.getElementById('projectUpload').click()">Open a project file</button>
-        <button type="button" onclick="downloadProject()">Save the project to a file</button>
+      <details class="menu" id="projectMenu"><summary class="btn sm">Proyecto</summary><div>
+        <button type="button" onclick="newProject()">Nuevo proyecto</button>
+        <button type="button" onclick="document.getElementById('projectUpload').click()">Abrir un proyecto</button>
+        <button type="button" onclick="downloadProject()">Guardar el proyecto en un archivo</button>
       </div></details>
       <input id="projectUpload" type="file" accept="application/json,.json" hidden onchange="loadProjectFile(this)"/>
-      <button class="btn sm" type="button" onclick="openReport()">Report</button>
-      <button class="btn sm ghost" type="button" onclick="showHelp()">Help</button>
+      <button class="btn sm" type="button" onclick="openReport()">Informe</button>
+      <button class="btn sm ghost" type="button" onclick="showHelp()">Ayuda</button>
     </header>
 
     <div class="work">
-      <aside class="side" id="sidebar" aria-label="Mode controls">
+      <aside class="side" id="sidebar" aria-label="Controles del modo">
         <section class="mode-panel" id="mapControls">
-          <h2>Where was this taken?</h2>
-          <p class="hint">Add the photo you want to locate on the right, then search for the area you suspect and switch the map to satellite with the buttons under the search box. When a place looks promising, test it with one of these tools.</p>
+          <h2>¿Dónde se tomó?</h2>
+          <p class="hint">Añade a la derecha la foto que quieres localizar; después busca la zona que sospechas y cambia el mapa a satélite con los botones bajo el buscador. Cuando un lugar parezca prometedor, ponlo a prueba con una de estas herramientas.</p>
           <ol class="tasks">
-            <li><button type="button" class="lnk" onclick="startTask('places')">Places</button><span class="hint">Lists every shop, mosque, school or tower that OpenStreetMap knows around a point you click.</span></li>
-            <li><button type="button" class="lnk" onclick="startTask('ground')">Street level</button><span class="hint">Shows open street-level photos taken near a point, to compare with yours.</span></li>
-            <li><button type="button" class="lnk" onclick="startTask('sun')">Sun</button><span class="hint">Works out the times of day when a shadow would point the way it does in your photo.</span></li>
-            <li><button type="button" class="lnk" onclick="startTask('los')">Line of sight</button><span class="hint">Checks whether the terrain between the camera and what it shows would hide the view.</span></li>
-            <li><button type="button" class="lnk" onclick="startTask('angles')">Road angles</button><span class="hint">Finds junctions where roads meet at the angle you see in the photo.</span></li>
-            <li><button type="button" class="lnk" onclick="startTask('draw')">Draw</button><span class="hint">Marks areas, sight lines and notes on the map, using the same tools as on the photo.</span></li>
+            <li><button type="button" class="lnk" onclick="startTask('places')">Lugares</button><span class="hint">Enumera cada tienda, mezquita, escuela o torre que OpenStreetMap conoce alrededor del punto donde hagas clic.</span></li>
+            <li><button type="button" class="lnk" onclick="startTask('ground')">Nivel de calle</button><span class="hint">Muestra fotos abiertas a pie de calle tomadas cerca de un punto, para compararlas con la tuya.</span></li>
+            <li><button type="button" class="lnk" onclick="startTask('sun')">Sol</button><span class="hint">Calcula a qué horas del día una sombra apuntaría como en tu foto.</span></li>
+            <li><button type="button" class="lnk" onclick="startTask('los')">Línea de visión</button><span class="hint">Comprueba si el terreno entre la cámara y lo que muestra taparía la vista.</span></li>
+            <li><button type="button" class="lnk" onclick="startTask('angles')">Ángulos de calles</button><span class="hint">Encuentra cruces donde las calles se unen con el ángulo que ves en la foto.</span></li>
+            <li><button type="button" class="lnk" onclick="startTask('draw')">Dibujar</button><span class="hint">Marca zonas, líneas de visión y notas en el mapa, con las mismas herramientas que en la foto.</span></li>
           </ol>
-          <p class="hint">Your photos and drawings stay in this browser, which keeps them between visits. Save a project to keep a copy in a file. The map fetches tiles and search results from public servers, which Help lists. You can hide this panel with the button at the top left to give the map more room.</p>
+          <p class="hint">Tus fotos y dibujos se quedan en este navegador, que los conserva entre visitas. Guarda un proyecto para tener una copia en un archivo. El mapa pide teselas y resultados de búsqueda a servidores públicos, que se enumeran en Ayuda. Puedes ocultar este panel con el botón de arriba a la izquierda para dar más espacio al mapa.</p>
         </section>
 
         <section class="mode-panel" id="placesControls" hidden>
-          <h2>Find what is around a point</h2>
-          <p class="hint">Click the map. The tool asks OpenStreetMap, through the public Overpass service, for everything tagged within the radius and lists it below.</p>
-          <label class="fld" for="radiusSlider"><span>Radius <span class="val"><span id="radiusLabel">500</span> m</span></span>
+          <h2>Qué hay alrededor de un punto</h2>
+          <p class="hint">Haz clic en el mapa. La herramienta pide a OpenStreetMap, mediante el servicio público Overpass, todo lo etiquetado dentro del radio y lo enumera abajo.</p>
+          <label class="fld" for="radiusSlider"><span>Radio <span class="val"><span id="radiusLabel">500</span> m</span></span>
             <input id="radiusSlider" type="range" min="100" max="5000" step="100" value="500"/>
           </label>
           <div class="results" id="summaryPanel" hidden>
-            <p class="headline"><b id="totalPlaces">0</b> places in <b id="totalCategories">0</b> kinds</p>
-            <button class="btn sm" type="button" onclick="addExhibit('map')" title="Adds the map with the pins that are shown, and these counts, to the report, as a figure">Add this search to the report</button>
-            <label class="fld" for="placesFind"><span>Find a kind or a name</span>
-              <input id="placesFind" type="search" placeholder="for example monument" autocomplete="off" spellcheck="false"/>
+            <p class="headline"><b id="totalPlaces">0</b> lugares de <b id="totalCategories">0</b> tipos</p>
+            <button class="btn sm" type="button" onclick="addExhibit('map')" title="Añade al informe, como figura, el mapa con las marcas visibles y estos recuentos">Añadir esta búsqueda al informe</button>
+            <label class="fld" for="placesFind"><span>Buscar un tipo o un nombre</span>
+              <input id="placesFind" type="search" placeholder="por ejemplo, monument" autocomplete="off" spellcheck="false"/>
             </label>
             <p class="hint" id="placesFound" aria-live="polite"></p>
-            <p class="hint">Untick a kind to hide its pins. Open a kind to list its places and click one to zoom to it.</p>
+            <p class="hint">Desmarca un tipo para ocultar sus marcas. Abre un tipo para ver sus lugares y haz clic en uno para acercarte.</p>
             <div id="categoryList"></div>
           </div>
           <details class="fsec">
-            <summary class="fsec-h">More options: which kinds of feature to ask for</summary>
-            <p class="hint">The search asks for <span id="filterCount">all</span> OpenStreetMap keys. Fewer keys make the query lighter for busy servers.</p>
+            <summary class="fsec-h">Más opciones: qué tipos de elementos pedir</summary>
+            <p class="hint">La búsqueda pide <span id="filterCount">todas las</span> claves de OpenStreetMap. Con menos claves, la consulta pesa menos para los servidores saturados.</p>
             <div class="row">
-              <button class="lnk" type="button" onclick="selectAllFilters()">Select all</button>
-              <button class="lnk" type="button" onclick="deselectAllFilters()">Select none</button>
+              <button class="lnk" type="button" onclick="selectAllFilters()">Seleccionar todas</button>
+              <button class="lnk" type="button" onclick="deselectAllFilters()">No seleccionar ninguna</button>
             </div>
             <div class="filter-grid" id="filterGrid"></div>
           </details>
         </section>
 
         <section class="mode-panel" id="groundControls" hidden>
-          <h2>Street level</h2>
-          <p class="hint">Click the map where you want to stand. Google Street View opens in the map panel, facing north; drag the view to look around, and use Back to the map to choose another point. Open street-level photos from Panoramax taken nearby are listed below.</p>
+          <h2>Nivel de calle</h2>
+          <p class="hint">Haz clic en el mapa donde quieras situarte. Google Street View se abre en el panel del mapa, mirando al norte; arrastra la vista para mirar alrededor y usa Volver al mapa para elegir otro punto. Abajo aparecen las fotos abiertas a pie de calle de Panoramax tomadas cerca.</p>
           <div class="sv-actions" id="groundLinks" hidden>
-            <button class="btn pri" type="button" id="streetViewOpen" onclick="showStreetView()">Show Street View here</button>
-            <a class="lnk" id="googleMapsLink" href="#" target="_blank" rel="noopener noreferrer">Open in Google Maps</a>
+            <button class="btn pri" type="button" id="streetViewOpen" onclick="showStreetView()">Ver Street View aquí</button>
+            <a class="lnk" id="googleMapsLink" href="#" target="_blank" rel="noopener noreferrer">Abrir en Google Maps</a>
           </div>
           <div id="groundResults" class="ground-results"></div>
           <details class="fsec" id="streetViewKeyBox">
-            <summary class="fsec-h">Google Street View key</summary>
-            <p class="hint">Google shows Street View inside other pages only with a Maps Embed API key. Create one in a Google Cloud project, enable the Maps Embed API (Google does not charge for it), and paste it here. It is kept only in this browser. Without a key, use Open in Google Maps.</p>
-            <label class="fld" for="googleStreetViewApiKey"><span>Maps Embed API key</span>
+            <summary class="fsec-h">Clave de Google Street View</summary>
+            <p class="hint">Google muestra Street View dentro de otras páginas solo con una clave de la Maps Embed API. Crea una en un proyecto de Google Cloud, activa la Maps Embed API (Google no cobra por ella) y pégala aquí. Se guarda solo en este navegador. Sin clave, usa Abrir en Google Maps.</p>
+            <label class="fld" for="googleStreetViewApiKey"><span>Clave de la Maps Embed API</span>
               <input type="password" id="googleStreetViewApiKey" placeholder="AIza..." autocomplete="off" spellcheck="false"/>
             </label>
           </details>
           <details class="fsec">
-            <summary class="fsec-h">More options: also search Mapillary</summary>
-            <p class="hint">Mapillary needs a free client token from your Mapillary developer account. The token is kept only in this browser, and searches are then sent to Mapillary as well.</p>
-            <label class="fld" for="mapillaryToken"><span>Mapillary client token</span>
+            <summary class="fsec-h">Más opciones: buscar también en Mapillary</summary>
+            <p class="hint">Mapillary requiere un token de cliente gratuito de tu cuenta de desarrollo de Mapillary. El token se guarda solo en este navegador y, a partir de entonces, las búsquedas se envían también a Mapillary.</p>
+            <label class="fld" for="mapillaryToken"><span>Token de cliente de Mapillary</span>
               <input type="password" id="mapillaryToken" placeholder="MLY|..." autocomplete="off" spellcheck="false"/>
             </label>
           </details>
         </section>
 
         <section class="mode-panel" id="drawControls" hidden>
-          <h2>Draw on the map</h2>
-          <p class="hint">While this mode is on, the map is a canvas: the tools under the photo draw shapes, lines, arrows, freehand strokes, text and notes on it, wherever you use them.</p>
-          <p class="hint">Everything you put on the map is pinned to its place on the ground. It stays there as you pan, zoom and switch modes, and it is still there when you open this page again.</p>
-          <p class="hint">With the Select tool, click an item to select it, drag it to move it, and use its handles to resize or turn it. Shift-click selects several. The colour and line controls change what is selected, Delete removes it, and Ctrl or Cmd+D duplicates it.</p>
-          <p class="hint">The grid button on the map draws square cells of a chosen size on the ground.</p>
+          <h2>Dibujar en el mapa</h2>
+          <p class="hint">Mientras este modo está activo, el mapa es un lienzo: las herramientas bajo la foto dibujan en él formas, líneas, flechas, trazos a mano alzada, texto y notas, donde las uses.</p>
+          <p class="hint">Todo lo que pones en el mapa queda fijado a su lugar sobre el terreno. Sigue allí al desplazarte, hacer zoom y cambiar de modo, y también cuando vuelvas a abrir la página.</p>
+          <p class="hint">Con la herramienta Seleccionar, haz clic en un elemento para seleccionarlo, arrástralo para moverlo y usa sus manejadores para cambiar su tamaño o girarlo. Mayús+clic selecciona varios. Los controles de color y línea cambian lo seleccionado, Suprimir lo borra y Ctrl o Cmd+D lo duplica.</p>
+          <p class="hint">El botón de cuadrícula del mapa dibuja celdas cuadradas del tamaño que elijas sobre el terreno.</p>
         </section>
 
         <section class="mode-panel" id="sunControls" hidden>
-          <h2>Check the sun</h2>
-          <p class="hint">Click the map to set the place, then choose the date and the local clock time. The orange line points toward the sun and the dark line shows the direction shadows fall. Everything here is computed in this browser.</p>
+          <h2>Comprobar el sol</h2>
+          <p class="hint">Haz clic en el mapa para fijar el lugar y elige la fecha y la hora local. La línea naranja apunta hacia el sol y la oscura muestra hacia dónde caen las sombras. Todo se calcula en este navegador.</p>
           <div class="grid2">
-            <label class="fld" for="sunDate"><span>Date</span><input type="date" id="sunDate"/></label>
-            <label class="fld" for="sunTime"><span>Local time</span><input type="time" id="sunTime" step="60"/></label>
+            <label class="fld" for="sunDate"><span>Fecha</span><input type="date" id="sunDate"/></label>
+            <label class="fld" for="sunTime"><span>Hora local</span><input type="time" id="sunTime" step="60"/></label>
           </div>
-          <label class="fld" for="sunUtcOffset"><span>Hours ahead of UTC</span><input type="number" id="sunUtcOffset" step="0.25" min="-12" max="14"/></label>
-          <p class="hint" id="sunOffsetHint">This is guessed from the longitude. Check the real offset for the place and date, including daylight saving time.</p>
-          <p class="headline" id="sunReadout">Click the map to place the point.</p>
-          <button class="btn sm" type="button" onclick="addExhibit('map')" title="Adds the map with the sun and shadow lines, the numbers above and the matching times found below to the report, as a figure">Add this check to the report</button>
+          <label class="fld" for="sunUtcOffset"><span>Horas de diferencia con UTC</span><input type="number" id="sunUtcOffset" step="0.25" min="-12" max="14"/></label>
+          <p class="hint" id="sunOffsetHint">Se estima a partir de la longitud. Comprueba la diferencia real para el lugar y la fecha, incluido el horario de verano.</p>
+          <p class="headline" id="sunReadout">Haz clic en el mapa para colocar el punto.</p>
+          <button class="btn sm" type="button" onclick="addExhibit('map')" title="Añade al informe, como figura, el mapa con las líneas del sol y la sombra, los números de arriba y las horas coincidentes de abajo">Añadir esta comprobación al informe</button>
 
           <div class="fsec">
-            <h3 class="fsec-h">Times that match a shadow</h3>
-            <p class="hint">Enter the compass bearing a shadow points to, measured from the base of the object toward the tip of its shadow, on the satellite layer or from a known street direction. An arrow drawn on the map in Draw shows its bearing.</p>
+            <h3 class="fsec-h">Horas que coinciden con una sombra</h3>
+            <p class="hint">Escribe el rumbo hacia el que apunta una sombra, medido desde la base del objeto hacia la punta de su sombra, sobre la capa satelital o a partir de la orientación conocida de una calle. Una flecha dibujada en el mapa en Dibujar muestra su rumbo.</p>
             <div class="grid2 end">
-              <label class="fld" for="shadowBearing"><span>Shadow bearing (degrees)</span><input type="number" id="shadowBearing" min="0" max="360" step="1"/></label>
-              <button class="btn" type="button" onclick="findSunCandidates()">Find times</button>
+              <label class="fld" for="shadowBearing"><span>Rumbo de la sombra (grados)</span><input type="number" id="shadowBearing" min="0" max="360" step="1"/></label>
+              <button class="btn" type="button" onclick="findSunCandidates()">Buscar horas</button>
             </div>
             <div id="sunCandidates" class="candidates" aria-live="polite"></div>
           </div>
 
           <details class="fsec" id="sunToolsPanel">
-            <summary class="fsec-h">More options: tolerance, the whole year, and the sun's height in the photo</summary>
+            <summary class="fsec-h">Más opciones: tolerancia, todo el año y altura del sol en la foto</summary>
             <div class="grid2">
-              <label class="fld" for="sunTolerance"><span>Tolerance (degrees)</span><input type="number" id="sunTolerance" min="0.5" max="20" step="0.5" value="3"/></label>
-              <label class="fld" for="sunElevationTarget"><span>Sun height (degrees)</span><input type="number" id="sunElevationTarget" min="0" max="90" step="0.5" placeholder="optional"/></label>
+              <label class="fld" for="sunTolerance"><span>Tolerancia (grados)</span><input type="number" id="sunTolerance" min="0.5" max="20" step="0.5" value="3"/></label>
+              <label class="fld" for="sunElevationTarget"><span>Altura del sol (grados)</span><input type="number" id="sunElevationTarget" min="0" max="90" step="0.5" placeholder="opcional"/></label>
             </div>
-            <label class="ck-line"><input type="checkbox" id="sunWholeYear"/> Search every day of the chosen year, not only the chosen date</label>
-            <p class="hint">A sun height narrows the year search to the dates where both the bearing and the height fit. You can estimate it from the photo below.</p>
-            <h3 class="fsec-h sub">Estimate the sun's height from the photo</h3>
-            <p class="hint">Draw two arrows on the photo with the Arrow tool: one up a vertical object from its base, and one along its shadow from the same base. Then assign them here.</p>
+            <label class="ck-line"><input type="checkbox" id="sunWholeYear"/> Buscar en todos los días del año elegido, no solo en la fecha elegida</label>
+            <p class="hint">La altura del sol limita la búsqueda anual a las fechas en que coinciden el rumbo y la altura. Puedes estimarla abajo a partir de la foto.</p>
+            <h3 class="fsec-h sub">Estimar la altura del sol a partir de la foto</h3>
+            <p class="hint">Dibuja dos flechas en la foto con la herramienta Flecha: una que suba por un objeto vertical desde su base y otra a lo largo de su sombra desde la misma base. Después asígnalas aquí.</p>
             <div class="row">
-              <button type="button" class="btn sm" onclick="setSunMeasurementRole('height')">Use an arrow as the height</button>
-              <button type="button" class="btn sm" onclick="setSunMeasurementRole('shadow')">Use an arrow as the shadow</button>
+              <button type="button" class="btn sm" onclick="setSunMeasurementRole('height')">Usar una flecha como altura</button>
+              <button type="button" class="btn sm" onclick="setSunMeasurementRole('shadow')">Usar una flecha como sombra</button>
             </div>
             <div class="readouts">
-              <div id="sunHeightAssignment">Height arrow: none yet</div>
-              <div id="sunShadowAssignment">Shadow arrow: none yet</div>
+              <div id="sunHeightAssignment">Flecha de altura: ninguna todavía</div>
+              <div id="sunShadowAssignment">Flecha de sombra: ninguna todavía</div>
             </div>
-            <p class="headline">Sun height about <b id="sunAngleValue">–</b></p>
-            <p class="note">This is only a rough check. It assumes the camera looks at the object and its shadow from the side and from far away, so that both lengths shrink by the same amount. Photos taken from above or at a steep angle give a wrong number.</p>
+            <p class="headline">Altura del sol: aprox. <b id="sunAngleValue">–</b></p>
+            <p class="note">Es solo una comprobación aproximada. Supone que la cámara ve el objeto y su sombra de lado y desde lejos, de modo que ambas longitudes se reducen por igual. Las fotos tomadas desde arriba o con un ángulo pronunciado dan un número erróneo.</p>
             <div class="row">
-              <button type="button" class="btn sm" onclick="useMeasuredElevation()">Use this height in the search</button>
-              <button type="button" class="lnk" onclick="clearSunMeasurements()">Clear the arrows</button>
+              <button type="button" class="btn sm" onclick="useMeasuredElevation()">Usar esta altura en la búsqueda</button>
+              <button type="button" class="lnk" onclick="clearSunMeasurements()">Quitar las flechas</button>
             </div>
             <ul id="sunWarnings" class="warnings"></ul>
           </details>
         </section>
 
         <section class="mode-panel" id="losControls" hidden>
-          <h2>Line of sight between two points</h2>
-          <p class="hint">Click where the camera stood, then what it was looking at. The tool gives the distance and compass bearing, the terrain between the two points, and whether the terrain hides the target.</p>
-          <p class="headline" id="losStatus">Click the observer's position.</p>
-          <button class="btn sm" type="button" onclick="clearLineOfSight()">Clear the points</button>
+          <h2>Línea de visión entre dos puntos</h2>
+          <p class="hint">Haz clic donde estaba la cámara y luego en lo que miraba. La herramienta da la distancia y el rumbo, el terreno entre ambos puntos y si el terreno oculta el objetivo.</p>
+          <p class="headline" id="losStatus">Haz clic en la posición del observador.</p>
+          <button class="btn sm" type="button" onclick="clearLineOfSight()">Quitar los puntos</button>
           <div class="grid2">
-            <label class="fld" for="losObserverHeight"><span>Eye height (m)</span><input id="losObserverHeight" type="number" value="1.6" step="0.1" min="0" onchange="updateTerrainProfile()"/></label>
-            <label class="fld" for="losTargetHeight"><span>Target height (m)</span><input id="losTargetHeight" type="number" value="0" step="1" min="0" onchange="updateTerrainProfile()"/></label>
+            <label class="fld" for="losObserverHeight"><span>Altura de los ojos (m)</span><input id="losObserverHeight" type="number" value="1.6" step="0.1" min="0" onchange="updateTerrainProfile()"/></label>
+            <label class="fld" for="losTargetHeight"><span>Altura del objetivo (m)</span><input id="losTargetHeight" type="number" value="0" step="1" min="0" onchange="updateTerrainProfile()"/></label>
           </div>
           <div id="losProfile" hidden>
-            <svg id="losProfileChart" class="los-chart" viewBox="0 0 320 140" preserveAspectRatio="none" role="img" aria-label="Terrain profile from the observer, on the left, to the target, on the right, with the sightline dashed and the closest point marked"></svg>
+            <svg id="losProfileChart" class="los-chart" viewBox="0 0 320 140" preserveAspectRatio="none" role="img" aria-label="Perfil del terreno desde el observador, a la izquierda, hasta el objetivo, a la derecha, con la línea de visión discontinua y el punto más cercano marcado"></svg>
             <p class="headline" id="losVerdict" aria-live="polite"></p>
             <p class="hint" id="losGround"></p>
-            <button class="btn sm" type="button" onclick="addExhibit('map')" title="Adds the 2D map with the sightline, this profile and these numbers to the report, as a figure">Add this check to the report</button>
-            <p class="note">The verdict and the 3D view use the open Mapterhorn elevation model at about 20 m per pixel. It smooths small ridges, and it does not reliably include buildings or trees, so a visible result means only that the bare terrain does not block the view, and differences of a few metres are within the model's error. The Earth's curve and normal refraction are taken into account. A target on a peak or a ridge is sensitive to where you click: a few metres short of the top, the top itself hides it, so check the spot or give the target a height.</p>
+            <button class="btn sm" type="button" onclick="addExhibit('map')" title="Añade al informe, como figura, el mapa 2D con la línea de visión, este perfil y estos números">Añadir esta comprobación al informe</button>
+            <p class="note">El veredicto y la vista 3D usan el modelo de elevación abierto Mapterhorn, de unos 20 m por píxel. Suaviza las crestas pequeñas y no incluye de forma fiable edificios ni árboles, así que un resultado visible solo significa que el terreno desnudo no tapa la vista, y las diferencias de pocos metros están dentro del error del modelo. Se tienen en cuenta la curvatura de la Tierra y la refracción normal. Un objetivo en una cima o una cresta es sensible al punto donde hagas clic: unos metros antes de la cima, la propia cima lo oculta, así que revisa el punto o dale al objetivo una altura.</p>
           </div>
           <details class="fsec">
-            <summary class="fsec-h">More options: shaded relief on the 2D map</summary>
-            <p class="hint">The 3D view opens by itself once both points are placed, with terrain from Mapterhorn and buildings from OpenFreeMap where OpenStreetMap has them. It uses the same map background as the 2D map. You can also lay Esri's shaded relief over the 2D map.</p>
-            <button class="btn sm" type="button" id="elevationToggle" onclick="toggleElevationOverlay()">Show shaded relief on the 2D map</button>
+            <summary class="fsec-h">Más opciones: relieve sombreado en el mapa 2D</summary>
+            <p class="hint">La vista 3D se abre sola cuando colocas los dos puntos, con el terreno de Mapterhorn y los edificios de OpenFreeMap donde OpenStreetMap los tenga. Usa el mismo fondo que el mapa 2D. También puedes superponer al mapa 2D el relieve sombreado de Esri.</p>
+            <button class="btn sm" type="button" id="elevationToggle" onclick="toggleElevationOverlay()">Mostrar relieve sombreado en el mapa 2D</button>
             <div id="elevationOpacityControl" hidden>
-              <label class="fld" for="elevationOpacity"><span>Relief opacity</span><input id="elevationOpacity" type="range" min="0" max="100" value="60" oninput="setElevationOpacity(this.value)"/></label>
-              <label class="fld" for="elevationEnhance"><span>Contrast</span><input id="elevationEnhance" type="range" min="100" max="220" value="135" oninput="setElevationEnhance(this.value)"/></label>
-              <label class="fld" for="elevationBlend"><span>Blend</span>
+              <label class="fld" for="elevationOpacity"><span>Opacidad del relieve</span><input id="elevationOpacity" type="range" min="0" max="100" value="60" oninput="setElevationOpacity(this.value)"/></label>
+              <label class="fld" for="elevationEnhance"><span>Contraste</span><input id="elevationEnhance" type="range" min="100" max="220" value="135" oninput="setElevationEnhance(this.value)"/></label>
+              <label class="fld" for="elevationBlend"><span>Fusión</span>
                 <select id="elevationBlend" onchange="setElevationBlend(this.value)">
-                  <option value="multiply">Multiply, best on the street map</option>
-                  <option value="screen">Screen, best on satellite</option>
-                  <option value="overlay">Overlay</option>
+                  <option value="multiply">Multiplicar, mejor en el mapa de calles</option>
+                  <option value="screen">Trama, mejor en satélite</option>
+                  <option value="overlay">Superponer</option>
                   <option value="normal">Normal</option>
                 </select>
               </label>
@@ -220,24 +220,24 @@
         </section>
 
         <section class="mode-panel" id="anglesControls" hidden>
-          <h2>Find road junctions by angle</h2>
-          <p class="hint">If a photo shows two roads meeting at a distinctive angle, this finds every junction with that angle inside an area. Draw the area with the box or the polygon button at the top right of the map, then search.</p>
+          <h2>Buscar cruces por su ángulo</h2>
+          <p class="hint">Si una foto muestra dos calles que se cruzan en un ángulo característico, aquí encuentras todos los cruces con ese ángulo dentro de una zona. Dibuja la zona con el botón de rectángulo o de polígono arriba a la derecha del mapa y busca.</p>
           <div class="grid2">
-            <label class="fld" for="minAngle"><span>From (degrees)</span><input id="minAngle" type="number" value="80" step="1" min="0"/></label>
-            <label class="fld" for="maxAngle"><span>To (degrees)</span><input id="maxAngle" type="number" value="90" step="1" min="0"/></label>
+            <label class="fld" for="minAngle"><span>Desde (grados)</span><input id="minAngle" type="number" value="80" step="1" min="0"/></label>
+            <label class="fld" for="maxAngle"><span>Hasta (grados)</span><input id="maxAngle" type="number" value="90" step="1" min="0"/></label>
           </div>
-          <p class="hint" id="rangeHint">Angles run from 0 to 90 degrees.</p>
-          <button class="btn" type="button" onclick="fetchAnglesData()">Find junctions in the area</button>
-          <p class="hint">Matching road pieces are drawn in red and junctions as blue dots. Road data comes from OpenStreetMap through Overpass.</p>
+          <p class="hint" id="rangeHint">Los ángulos van de 0 a 90 grados.</p>
+          <button class="btn" type="button" onclick="fetchAnglesData()">Buscar cruces en la zona</button>
+          <p class="hint">Los tramos que coinciden se dibujan en rojo y los cruces como puntos azules. Los datos de calles provienen de OpenStreetMap a través de Overpass.</p>
           <details class="fsec">
-            <summary class="fsec-h">More options: angle type, road types and downloads</summary>
+            <summary class="fsec-h">Más opciones: tipo de ángulo, tipos de vía y descargas</summary>
             <fieldset class="plain">
-              <legend>How angles are measured</legend>
-              <label class="ck-line"><input type="radio" name="angleMode" value="90" checked onchange="updateAngleMode()"/> The sharper of the two angles, 0 to 90 degrees</label>
-              <label class="ck-line"><input type="radio" name="angleMode" value="180" onchange="updateAngleMode()"/> The full angle, 0 to 180 degrees</label>
+              <legend>Cómo se miden los ángulos</legend>
+              <label class="ck-line"><input type="radio" name="angleMode" value="90" checked onchange="updateAngleMode()"/> El más agudo de los dos ángulos, de 0 a 90 grados</label>
+              <label class="ck-line"><input type="radio" name="angleMode" value="180" onchange="updateAngleMode()"/> El ángulo completo, de 0 a 180 grados</label>
             </fieldset>
             <fieldset class="plain">
-              <legend>Road types to include</legend>
+              <legend>Tipos de vía que incluir</legend>
               <div class="hwy-grid">
                 <label class="ck-line"><input type="checkbox" class="hwy" value="motorway" checked/> motorway</label>
                 <label class="ck-line"><input type="checkbox" class="hwy" value="trunk" checked/> trunk</label>
@@ -249,10 +249,10 @@
                 <label class="ck-line"><input type="checkbox" class="hwy" value="service" checked/> service</label>
               </div>
             </fieldset>
-            <label class="ck-line"><input id="showAllRoads" type="checkbox"/> Also draw every road in the area for context</label>
+            <label class="ck-line"><input id="showAllRoads" type="checkbox"/> Dibujar también todas las calles de la zona como contexto</label>
             <div class="row">
-              <button class="lnk" type="button" onclick="downloadIntersections()">Download junctions (GeoJSON)</button>
-              <button class="lnk" type="button" onclick="downloadSegments()">Download road pieces (GeoJSON)</button>
+              <button class="lnk" type="button" onclick="downloadIntersections()">Descargar cruces (GeoJSON)</button>
+              <button class="lnk" type="button" onclick="downloadSegments()">Descargar tramos (GeoJSON)</button>
             </div>
           </details>
         </section>
@@ -260,7 +260,7 @@
       </aside>
       <button type="button" class="panel-rail" id="panelRail" aria-controls="sidebar" onclick="setSidePanel(true)" hidden>
         <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
-        <span>Show panel</span>
+        <span>Mostrar panel</span>
       </button>
 
       <div class="content-container">
@@ -279,128 +279,128 @@
           <div id="streetViewPanel" class="photo-view" hidden>
             <div class="photo-view__bar">
               <span id="streetViewCaption">Google Street View</span>
-              <button class="btn sm" type="button" onclick="closeStreetView()">Back to the map</button>
+              <button class="btn sm" type="button" onclick="closeStreetView()">Volver al mapa</button>
             </div>
-            <iframe id="streetViewPano" title="Google Street View at the chosen point" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+            <iframe id="streetViewPano" title="Google Street View en el punto elegido" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
           </div>
 
           <div id="photoView" class="photo-view" hidden>
             <div class="photo-view__bar">
               <span id="photoViewCaption"></span>
-              <button class="btn sm" type="button" onclick="addExhibit('street')" title="Adds this photo, with its credit and link, to the report, as a figure">Add to report</button>
-              <button class="btn sm" type="button" onclick="closePhotoView()">Back to the map</button>
+              <button class="btn sm" type="button" onclick="addExhibit('street')" title="Añade esta foto al informe como figura, con su crédito y su enlace">Añadir al informe</button>
+              <button class="btn sm" type="button" onclick="closePhotoView()">Volver al mapa</button>
             </div>
-            <img id="photoViewImage" alt="Street-level photo near the selected point"/>
+            <img id="photoViewImage" alt="Foto a pie de calle cerca del punto elegido"/>
           </div>
 
-          <button class="btn sm view-toggle-btn" id="viewToggleBtn" type="button" onclick="toggleMapView()" hidden>Back to the 2D map</button>
-          <button class="btn sm view-toggle-btn view-eye-btn" id="viewEyeBtn" type="button" onclick="toggleObserverView()" aria-pressed="false" title="Puts you at the first point, at eye height, looking at the second one. Drag to look around. + and − work like the lens of a camera, so that the mountains can be made as large as in your photo">See it from the observer</button>
+          <button class="btn sm view-toggle-btn" id="viewToggleBtn" type="button" onclick="toggleMapView()" hidden>Volver al mapa 2D</button>
+          <button class="btn sm view-toggle-btn view-eye-btn" id="viewEyeBtn" type="button" onclick="toggleObserverView()" aria-pressed="false" title="Te coloca en el primer punto, a la altura de los ojos, mirando al segundo. Arrastra para mirar alrededor. + y − funcionan como el objetivo de una cámara, para que puedas ver las montañas del mismo tamaño que en tu foto">Ver desde el observador</button>
           <div class="view-info-bar" id="viewInfoBar">
             <span id="view3DDistance">0 km</span> <span id="view3DBearing">0°</span>
           </div>
 
-          <button class="btn sm map-report-btn" type="button" onclick="addExhibit('map')" title="Add the map as it is shown now, with its drawings, to the report, as a figure">Add map to report</button>
+          <button class="btn sm map-report-btn" type="button" onclick="addExhibit('map')" title="Añade al informe, como figura, el mapa tal como se ve ahora, con sus dibujos">Añadir mapa al informe</button>
 
           <div class="map-grid-menu" id="mapGridMenu" hidden tabindex="-1" aria-hidden="true">
-            <div class="map-grid-menu__title">Ground grid</div>
+            <div class="map-grid-menu__title">Cuadrícula del terreno</div>
             <div class="map-grid-control" id="mapGridControls">
-              <button class="btn sm map-grid-toggle" id="mapGridToggle" type="button" aria-pressed="false">Show the grid</button>
-              <label class="fld" for="mapGridSize"><span>Cell size on the ground (km)</span>
+              <button class="btn sm map-grid-toggle" id="mapGridToggle" type="button" aria-pressed="false">Mostrar cuadrícula</button>
+              <label class="fld" for="mapGridSize"><span>Tamaño de celda en el terreno (km)</span>
                 <input id="mapGridSize" type="number" min="0.1" step="0.1" value="1" inputmode="decimal"/>
               </label>
-              <label class="fld" for="mapGridThickness"><span>Line width (px)</span>
+              <label class="fld" for="mapGridThickness"><span>Grosor de línea (px)</span>
                 <input id="mapGridThickness" type="range" min="1" max="5" step="1" value="1"/>
               </label>
-              <p class="hint" id="mapGridHint">Cells are true size at the centre of the map and drift slightly toward the top and bottom edges.</p>
+              <p class="hint" id="mapGridHint">Las celdas tienen su tamaño real en el centro del mapa y varían un poco hacia los bordes superior e inferior.</p>
             </div>
           </div>
         </div>
 
-        <div class="resizer" id="resizer" role="separator" tabindex="0" aria-label="Resize the map and photo panels" aria-orientation="vertical" aria-valuenow="50"></div>
+        <div class="resizer" id="resizer" role="separator" tabindex="0" aria-label="Cambiar el tamaño de los paneles de mapa y foto" aria-orientation="vertical" aria-valuenow="50"></div>
 
         <div class="image-panel" id="imagePanel">
           <input type="file" id="imageUpload" accept="image/*" multiple hidden/>
           <div class="image-viewer" id="imageViewer">
             <div class="no-image drop">
-              <strong>Add the photo you want to locate</strong>
-              <p class="hint">Drop one or more images here. They are read in this browser and never uploaded.</p>
-              <button class="btn pri" type="button" onclick="document.getElementById('imageUpload').click()">Choose photos</button>
-              <a class="sample" href="../learn/?geolocator" target="_top"><span class="badge">1 photo, 4 film frames · Example</span><strong>Above the Plaza de Mayo</strong><span class="muted">Find the spot in Buenos Aires where the photo was taken, then check its hour by a shadow. Then try the other ways to search, and join frames of an old film.</span><span class="go">Learn it step by step</span></a>
-              <span class="hint">Photo: <a href="https://commons.wikimedia.org/wiki/File:Plaza_de_Mayo,_Buenos_Aires_20181103_154644.jpg" target="_blank" rel="noopener">Josefito123, Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>, made smaller. Film: <a href="https://commons.wikimedia.org/wiki/File:1956-05-21_France_Digs_in_For_Total_War_in_Algeria.ogv" target="_blank" rel="noopener">Universal Newsreel, 1956, Wikimedia Commons</a>, public domain</span>
+              <strong>Añade la foto que quieres localizar</strong>
+              <p class="hint">Arrastra aquí una o más imágenes. Se leen en este navegador y nunca se suben.</p>
+              <button class="btn pri" type="button" onclick="document.getElementById('imageUpload').click()">Elegir fotos</button>
+              <a class="sample" href="../learn/?geolocator" target="_top"><span class="badge">1 foto, 4 fotogramas · Ejemplo</span><strong>Sobre la Plaza de Mayo</strong><span class="muted">Encuentra el punto de Buenos Aires desde donde se tomó la foto y comprueba la hora con una sombra. Después prueba las otras formas de buscar y une fotogramas de una película antigua.</span><span class="go">Aprender paso a paso</span></a>
+              <span class="hint">Foto: <a href="https://commons.wikimedia.org/wiki/File:Plaza_de_Mayo,_Buenos_Aires_20181103_154644.jpg" target="_blank" rel="noopener">Josefito123, Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>, reducida. Película: <a href="https://commons.wikimedia.org/wiki/File:1956-05-21_France_Digs_in_For_Total_War_in_Algeria.ogv" target="_blank" rel="noopener">Universal Newsreel, 1956, Wikimedia Commons</a>, dominio público</span>
             </div>
             <div class="image-canvas-container">
               <canvas id="imageCanvas"></canvas>
             </div>
-            <div class="photo-zoom" role="group" aria-label="Size of the photo on the screen">
-              <button class="btn sm" type="button" onclick="zoomPhoto(1.5)" aria-label="Zoom in on the photo">+</button>
-              <button class="btn sm" type="button" onclick="zoomPhoto(1 / 1.5)" aria-label="Zoom out of the photo">−</button>
-              <button class="btn sm" type="button" onclick="resetImageZoom()">Whole photo</button>
+            <div class="photo-zoom" role="group" aria-label="Tamaño de la foto en pantalla">
+              <button class="btn sm" type="button" onclick="zoomPhoto(1.5)" aria-label="Acercar la foto">+</button>
+              <button class="btn sm" type="button" onclick="zoomPhoto(1 / 1.5)" aria-label="Alejar la foto">−</button>
+              <button class="btn sm" type="button" onclick="resetImageZoom()">Foto entera</button>
             </div>
           </div>
 
-          <div class="toolbar" role="toolbar" aria-label="Drawing tools">
+          <div class="toolbar" role="toolbar" aria-label="Herramientas de dibujo">
             <div class="seg tools">
-              <button class="tool-btn" type="button" data-tool="pan" onclick="selectTool('pan')" title="Select: click an item to select it, drag it to move it, drag empty space to move the view (V)" aria-label="Select and move"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2v14M2 9h14M9 2 7 4m2-2 2 2M9 16l-2-2m2 2 2-2M2 9l2-2M2 9l2 2m12-2-2-2m2 2-2 2"/></svg></button>
-              <button class="tool-btn" type="button" data-tool="rect" onclick="selectTool('rect')" title="Rectangle (R)" aria-label="Rectangle"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="12" height="9" rx="0.5"/></svg></button>
-              <button class="tool-btn" type="button" data-tool="circle" onclick="selectTool('circle')" title="Circle (C)" aria-label="Circle"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="9" r="6"/></svg></button>
-              <button class="tool-btn" type="button" data-tool="ellipse" onclick="selectTool('ellipse')" title="Ellipse (E)" aria-label="Ellipse"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="9" cy="9" rx="7" ry="4.5"/></svg></button>
-              <button class="tool-btn" type="button" data-tool="line" onclick="selectTool('line')" title="Line (L)" aria-label="Line"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 15 15 3"/></svg></button>
-              <button class="tool-btn" type="button" data-tool="arrow" onclick="selectTool('arrow')" title="Arrow (A)" aria-label="Arrow"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 15 15 3m0 0H9m6 0v6"/></svg></button>
-              <button class="tool-btn" type="button" data-tool="polygon" onclick="selectTool('polygon')" title="Polygon: click each corner, double-click to finish (G)" aria-label="Polygon"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2.5 15.5 7 13 15H5L2.5 7z"/></svg></button>
-              <button class="tool-btn" type="button" data-tool="freehand" onclick="selectTool('freehand')" title="Freehand (P)" aria-label="Freehand"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12c2-5 4-6 5-3s2.5 4 4 1 2-5 4-4"/></svg></button>
-              <button class="tool-btn" type="button" data-tool="text" onclick="selectTool('text')" title="Text: click where the text should go and type (T)" aria-label="Text"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5V3.5h10V5M9 3.5v11M7 14.5h4"/></svg></button>
-              <button class="tool-btn" type="button" data-tool="note" onclick="selectTool('note')" title="Note: click to place a sticky note (N)" aria-label="Note"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 3h11v8l-4 4h-7z"/><path d="M10.5 15v-4h4"/></svg></button>
-              <button class="tool-btn" type="button" data-tool="match" onclick="selectTool('match')" title="Match: mark one feature everywhere it appears, on each photo and on the map (in Draw mode). Every pin gets the number shown next to the tools until you choose Next feature or press M again. Click a pin to go back to its feature (M)" aria-label="Match pin"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="9" r="6.5"/><path d="M7.5 7 9.3 5.8v6.4"/></svg></button>
+              <button class="tool-btn" type="button" data-tool="pan" onclick="selectTool('pan')" title="Seleccionar: haz clic en un elemento para seleccionarlo, arrástralo para moverlo, arrastra un espacio vacío para mover la vista (V)" aria-label="Seleccionar y mover"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2v14M2 9h14M9 2 7 4m2-2 2 2M9 16l-2-2m2 2 2-2M2 9l2-2M2 9l2 2m12-2-2-2m2 2-2 2"/></svg></button>
+              <button class="tool-btn" type="button" data-tool="rect" onclick="selectTool('rect')" title="Rectángulo (R)" aria-label="Rectángulo"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="12" height="9" rx="0.5"/></svg></button>
+              <button class="tool-btn" type="button" data-tool="circle" onclick="selectTool('circle')" title="Círculo (C)" aria-label="Círculo"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="9" r="6"/></svg></button>
+              <button class="tool-btn" type="button" data-tool="ellipse" onclick="selectTool('ellipse')" title="Elipse (E)" aria-label="Elipse"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="9" cy="9" rx="7" ry="4.5"/></svg></button>
+              <button class="tool-btn" type="button" data-tool="line" onclick="selectTool('line')" title="Línea (L)" aria-label="Línea"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 15 15 3"/></svg></button>
+              <button class="tool-btn" type="button" data-tool="arrow" onclick="selectTool('arrow')" title="Flecha (A)" aria-label="Flecha"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 15 15 3m0 0H9m6 0v6"/></svg></button>
+              <button class="tool-btn" type="button" data-tool="polygon" onclick="selectTool('polygon')" title="Polígono: haz clic en cada esquina y doble clic para terminar (G)" aria-label="Polígono"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2.5 15.5 7 13 15H5L2.5 7z"/></svg></button>
+              <button class="tool-btn" type="button" data-tool="freehand" onclick="selectTool('freehand')" title="Mano alzada (P)" aria-label="Mano alzada"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12c2-5 4-6 5-3s2.5 4 4 1 2-5 4-4"/></svg></button>
+              <button class="tool-btn" type="button" data-tool="text" onclick="selectTool('text')" title="Texto: haz clic donde quieras el texto y escribe (T)" aria-label="Texto"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5V3.5h10V5M9 3.5v11M7 14.5h4"/></svg></button>
+              <button class="tool-btn" type="button" data-tool="note" onclick="selectTool('note')" title="Nota: haz clic para poner una nota adhesiva (N)" aria-label="Nota"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 3h11v8l-4 4h-7z"/><path d="M10.5 15v-4h4"/></svg></button>
+              <button class="tool-btn" type="button" data-tool="match" onclick="selectTool('match')" title="Coincidencia: marca un mismo elemento en todos los sitios donde aparece, en cada foto y en el mapa (en modo Dibujar). Cada marca recibe el número que se muestra junto a las herramientas hasta que elijas Siguiente elemento o pulses M otra vez. Haz clic en una marca para volver a su elemento (M)" aria-label="Marca de coincidencia"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="9" r="6.5"/><path d="M7.5 7 9.3 5.8v6.4"/></svg></button>
             </div>
-            <span class="match-current" id="matchCurrent" hidden>Marking <span class="pin-badge" id="matchBadge"></span>
-              <button class="btn sm" type="button" onclick="nextMatchFeature()" title="Start marking another feature (M)">Next feature</button>
-              <button class="btn sm" type="button" id="matchCamera" aria-pressed="false" onclick="setMatchFeature(CAMERA_PIN.label, CAMERA_PIN.colour)" title="Then click the map where the camera stood. This pin is called C, and the report gives its coordinates as the camera position">Camera</button>
+            <span class="match-current" id="matchCurrent" hidden>Marcando <span class="pin-badge" id="matchBadge"></span>
+              <button class="btn sm" type="button" onclick="nextMatchFeature()" title="Empezar a marcar otro elemento (M)">Siguiente elemento</button>
+              <button class="btn sm" type="button" id="matchCamera" aria-pressed="false" onclick="setMatchFeature(CAMERA_PIN.label, CAMERA_PIN.colour)" title="Después haz clic en el mapa donde estaba la cámara. Esta marca se llama C y el informe da sus coordenadas como posición de la cámara">Cámara</button>
             </span>
-            <span class="draw-target" id="drawTarget" aria-live="polite">Draws on the photo</span>
+            <span class="draw-target" id="drawTarget" aria-live="polite">Dibuja en la foto</span>
             <div class="tb-group">
-              <input type="color" id="colorPicker" value="#FF4444" onchange="selectColor(this.value)" aria-label="Drawing colour"/>
-              <button class="btn sm" type="button" onclick="undoLast()">Undo</button>
-              <button class="btn sm" type="button" onclick="redoLast()">Redo</button>
-              <button class="btn sm" type="button" onclick="clearAll()">Clear drawings</button>
+              <input type="color" id="colorPicker" value="#FF4444" onchange="selectColor(this.value)" aria-label="Color del dibujo"/>
+              <button class="btn sm" type="button" onclick="undoLast()">Deshacer</button>
+              <button class="btn sm" type="button" onclick="redoLast()">Rehacer</button>
+              <button class="btn sm" type="button" onclick="clearAll()">Borrar dibujos</button>
             </div>
             <div class="tb-group">
-              <button class="btn sm" type="button" id="photoFigureBtn" onclick="addExhibit('photo')" title="Adds every photo shown, with the drawings, as framed now, to the report as one figure. Select a photo first, and Shift-click others, to add only those.">Add photo view to report</button>
+              <button class="btn sm" type="button" id="photoFigureBtn" onclick="addExhibit('photo')" title="Añade al informe, en una sola figura, todas las fotos visibles con sus dibujos, con el encuadre actual. Para añadir solo algunas, selecciona una y haz Mayús+clic en otras.">Añadir vista de foto al informe</button>
             </div>
-            <div class="tb-group" id="selectionTools" role="group" aria-label="Selected drawings">
-              <button class="btn sm" type="button" disabled onclick="duplicateSelection()" title="Duplicate what is selected (Ctrl or Cmd+D)">Duplicate</button>
-              <button class="btn sm" type="button" disabled onclick="reorderSelection(true)" title="Bring what is selected in front of the other drawings">To front</button>
-              <button class="btn sm" type="button" disabled onclick="reorderSelection(false)" title="Send what is selected behind the other drawings">To back</button>
-              <button class="btn sm" type="button" disabled onclick="deleteSelection()" title="Delete what is selected (Delete or Backspace)">Delete</button>
+            <div class="tb-group" id="selectionTools" role="group" aria-label="Dibujos seleccionados">
+              <button class="btn sm" type="button" disabled onclick="duplicateSelection()" title="Duplicar lo seleccionado (Ctrl o Cmd+D)">Duplicar</button>
+              <button class="btn sm" type="button" disabled onclick="reorderSelection(true)" title="Poner lo seleccionado delante de los demás dibujos">Al frente</button>
+              <button class="btn sm" type="button" disabled onclick="reorderSelection(false)" title="Enviar lo seleccionado detrás de los demás dibujos">Al fondo</button>
+              <button class="btn sm" type="button" disabled onclick="deleteSelection()" title="Borrar lo seleccionado (Suprimir o Retroceso)">Borrar</button>
             </div>
             <details class="tb-more">
-              <summary class="lnk">More options</summary>
+              <summary class="lnk">Más opciones</summary>
               <div class="tb-group">
-                <button class="btn sm style-toggle" type="button" id="solidToggle" onclick="toggleLineStyle()">Solid</button>
-                <button class="btn sm style-toggle" type="button" id="fillToggle" onclick="toggleFill()">Fill</button>
-                <label class="inline">Fill opacity
+                <button class="btn sm style-toggle" type="button" id="solidToggle" onclick="toggleLineStyle()">Continua</button>
+                <button class="btn sm style-toggle" type="button" id="fillToggle" onclick="toggleFill()">Relleno</button>
+                <label class="inline">Opacidad del relleno
                   <input type="range" id="opacitySlider" min="0" max="100" value="20" oninput="updateFillOpacity(this.value)" onchange="updateFillOpacity(this.value, true)"/>
                   <span id="opacityLabel">20%</span>
                 </label>
-                <span class="inline">Line width</span>
+                <span class="inline">Grosor de línea</span>
                 <div class="seg">
                   <button class="style-toggle" type="button" data-width="1" onclick="selectLineWidth(1)">1</button>
                   <button class="style-toggle" type="button" data-width="2" onclick="selectLineWidth(2)">2</button>
                   <button class="style-toggle" type="button" data-width="3" onclick="selectLineWidth(3)">3</button>
                   <button class="style-toggle" type="button" data-width="5" onclick="selectLineWidth(5)">5</button>
                 </div>
-                <button class="btn sm" type="button" onclick="addProtractorImage()">Add a protractor</button>
+                <button class="btn sm" type="button" onclick="addProtractorImage()">Añadir un transportador</button>
               </div>
             </details>
           </div>
 
           <details class="layers-panel" id="layersPanel" open>
-            <summary class="lnk">Layers</summary>
+            <summary class="lnk">Capas</summary>
             <span class="layers-add">
-              <button class="btn sm" type="button" onclick="openStitch()" title="Join overlapping photos taken from one spot into a panorama">Stitch photos</button>
-              <button class="btn sm" type="button" onclick="document.getElementById('imageUpload').click()">Add photos</button>
+              <button class="btn sm" type="button" onclick="openStitch()" title="Unir en un panorama fotos superpuestas tomadas desde un mismo punto">Unir fotos</button>
+              <button class="btn sm" type="button" onclick="document.getElementById('imageUpload').click()">Añadir fotos</button>
             </span>
             <div class="layers-list" id="layersList">
-              <p class="no-layers hint">Photos and drawings will be listed here.</p>
+              <p class="no-layers hint">Aquí aparecerán las fotos y los dibujos.</p>
             </div>
           </details>
         </div>
@@ -408,88 +408,88 @@
     </div>
   </div>
 
-  <section class="report" id="reportView" aria-label="Geolocation report" hidden>
+  <section class="report" id="reportView" aria-label="Informe de geolocalización" hidden>
     <div class="report-bar">
-      <button class="btn sm" type="button" onclick="closeReport()">Back to the workbench</button>
+      <button class="btn sm" type="button" onclick="closeReport()">Volver a la mesa de trabajo</button>
       <div class="sp"></div>
-      <button class="btn sm pri" type="button" onclick="window.print()">Print or save as PDF</button>
+      <button class="btn sm pri" type="button" onclick="window.print()">Imprimir o guardar como PDF</button>
     </div>
-    <p class="hint report-hint no-print">Click any text to edit it. Figures come from the Add to report buttons on the map and under the photo; the feature key comes from the Match pins.</p>
+    <p class="hint report-hint no-print">Haz clic en cualquier texto para editarlo. Las figuras vienen de los botones Añadir al informe del mapa y de debajo de la foto; la leyenda de elementos, de las marcas de coincidencia.</p>
     <article class="report-page" id="reportPage"></article>
   </section>
 
   <dialog class="help" id="helpOverlay" aria-labelledby="helpTitle">
     <div class="help-head">
-      <h2 id="helpTitle">How the geolocator works</h2>
-      <button class="btn sm" type="button" onclick="hideHelp()">Close</button>
+      <h2 id="helpTitle">Cómo funciona Geolocator</h2>
+      <button class="btn sm" type="button" onclick="hideHelp()">Cerrar</button>
     </div>
 
-    <h3>What it is for</h3>
-    <p>The geolocator helps you test whether a photo or video frame was taken where someone claims. The map sits on the left and your photo on the right. Start in the Map mode: add your photo, search for the area with the box at the top left of the map, and switch to satellite imagery with the buttons under it. The compass turns the map: type 90 beside Top and the east is at the top. The other modes in the top bar each answer one question about the place, and their settings and results open in the side panel, which the button next to the logo hides and shows again. It suggests places to check; it never proves a location by itself.</p>
+    <h3>Para qué sirve</h3>
+    <p>Geolocator te ayuda a comprobar si una foto o un fotograma se tomó donde alguien afirma. El mapa está a la izquierda y tu foto a la derecha. Empieza en el modo Mapa: añade tu foto, busca la zona con el cuadro de arriba a la izquierda del mapa y cambia a imágenes satelitales con los botones de debajo. La brújula gira el mapa: escribe 90 junto a Arriba y el este quedará arriba. Cada uno de los otros modos de la barra superior responde a una pregunta sobre el lugar, y sus ajustes y resultados se abren en el panel lateral, que el botón junto al logotipo oculta y vuelve a mostrar. Sugiere lugares que comprobar; por sí solo nunca demuestra una ubicación.</p>
 
-    <h3>What this page contacts</h3>
-    <p>Your photos, drawings and notes stay in this browser. They leave it only when you save a project file, and that file goes wherever you put it. The map itself has to fetch data, and each request tells the server which area you are looking at:</p>
+    <h3>Con qué se comunica esta página</h3>
+    <p>Tus fotos, dibujos y notas se quedan en este navegador. Solo salen cuando guardas un archivo de proyecto, y ese archivo va donde tú lo pongas. El mapa sí tiene que pedir datos, y cada petición indica al servidor qué zona estás mirando:</p>
     <ul>
-      <li><b>OpenStreetMap</b> serves the street map tiles, and <b>Nominatim</b> (also run by OpenStreetMap) answers the place search box.</li>
-      <li><b>Esri</b> serves the satellite imagery and <b>CARTO</b> the labels drawn on top of it.</li>
-            <li><b>Google</b> serves the tiles when you turn on the Google button under the place search, in 2D or 3D, and Street View when you open it, and so sees the area or point you are viewing.</li>
-      <li><b>Overpass</b> servers (overpass-api.de, overpass.private.coffee and overpass.kumi.systems) answer Places and Road angles searches. The tool tries them in that order.</li>
-      <li><b>Panoramax</b> answers Street level searches: the tool asks api.panoramax.xyz, panoramax.openstreetmap.fr and panoramax.ign.fr together, and each photo loads from the server that holds it.</li>
-      <li><b>Mapterhorn</b> serves the elevation data for the Line of sight profile and 3D view, and <b>OpenFreeMap</b> serves the building shapes and heights in the 3D view. Both are contacted only once you place two points in Line of sight.</li>
-      <li><b>Mapillary</b> is contacted only if you enter your own token for it under More options.</li>
+      <li><b>OpenStreetMap</b> sirve las teselas del mapa de calles, y <b>Nominatim</b> (también de OpenStreetMap) responde al buscador de lugares.</li>
+      <li><b>Esri</b> sirve las imágenes satelitales y <b>CARTO</b> las etiquetas dibujadas encima.</li>
+            <li><b>Google</b> sirve las teselas cuando activas el botón Google bajo el buscador, en 2D o 3D, y Street View cuando lo abres, así que ve la zona o el punto que estás mirando.</li>
+      <li>Los servidores <b>Overpass</b> (overpass-api.de, overpass.private.coffee y overpass.kumi.systems) responden a las búsquedas de Lugares y Ángulos de calles. La herramienta los prueba en ese orden.</li>
+      <li><b>Panoramax</b> responde a las búsquedas de Nivel de calle: la herramienta consulta a la vez api.panoramax.xyz, panoramax.openstreetmap.fr y panoramax.ign.fr, y cada foto se carga desde el servidor que la guarda.</li>
+      <li><b>Mapterhorn</b> sirve los datos de elevación del perfil y la vista 3D de Línea de visión, y <b>OpenFreeMap</b> las formas y alturas de los edificios en la vista 3D. Solo se contacta con ambos cuando colocas dos puntos en Línea de visión.</li>
+      <li>Con <b>Mapillary</b> solo se contacta si escribes tu propio token en Más opciones.</li>
     </ul>
-    <p>The Sun mode, the drawing tools and project files work without any server.</p>
+    <p>El modo Sol, las herramientas de dibujo y los archivos de proyecto funcionan sin ningún servidor.</p>
 
-    <h3>The modes</h3>
-    <p><b>Places</b> lists every feature OpenStreetMap has tagged around a point, the most frequent kinds first. Type a word, such as monument, to see only the kinds and names that contain it. The list is only as complete as the local mapping, which is thin in many places investigators care about.</p>
-    <p><b>Street level</b> opens Google Street View at the point you click, inside the map panel, once you add a Maps Embed API key, and lists open Panoramax photos taken nearby. Without a key, it links to the same point in Google Maps.</p>
-    <p><b>Draw</b> turns the map into a canvas for the drawing tools under the photo, so you can mark sight lines, areas, text and notes over the terrain. Each tool draws wherever you use it, on the map or on the photo. An arrow on the map shows its length and its compass bearing. Everything on the map is pinned to its place on the ground and stays visible in the other modes.</p>
-    <p><b>Sun</b> computes where the sun was for a place, date and time, and works backwards from a shadow bearing to the times that fit. The time zone offset is a guess from longitude until you correct it.</p>
-    <p><b>Line of sight</b> gives the distance and bearing between two points, draws the terrain profile between them, says whether the bare terrain blocks the view at the eye height you set, and opens a 3D view with terrain and buildings. See it from the observer shows the hills as they look from the first point, to compare with your photo. There, dragging turns the view, and + and − work like the lens of a camera. The elevation model is coarse, so treat the verdict as a first check.</p>
-    <p><b>Road angles</b> finds junctions where roads meet at a chosen angle inside an area you draw. A bend inside one road does not count as a junction.</p>
+    <h3>Los modos</h3>
+    <p><b>Lugares</b> enumera todos los elementos que OpenStreetMap tiene etiquetados alrededor de un punto, empezando por los tipos más frecuentes. Escribe una palabra, como monument (los tipos están en inglés), para ver solo los tipos y nombres que la contienen. La lista solo es tan completa como la cartografía local, que es escasa en muchos lugares que interesan a quienes investigan.</p>
+    <p><b>Nivel de calle</b> abre Google Street View en el punto donde hagas clic, dentro del panel del mapa, cuando añades una clave de la Maps Embed API, y enumera fotos abiertas de Panoramax tomadas cerca. Sin clave, enlaza al mismo punto en Google Maps.</p>
+    <p><b>Dibujar</b> convierte el mapa en un lienzo para las herramientas de dibujo de debajo de la foto, de modo que puedas marcar líneas de visión, zonas, texto y notas sobre el terreno. Cada herramienta dibuja donde la uses, en el mapa o en la foto. Una flecha en el mapa muestra su longitud y su rumbo. Todo lo del mapa queda fijado a su lugar sobre el terreno y sigue visible en los demás modos.</p>
+    <p><b>Sol</b> calcula dónde estaba el sol para un lugar, fecha y hora, y a partir del rumbo de una sombra deduce las horas que encajan. La diferencia horaria se estima por la longitud hasta que la corrijas.</p>
+    <p><b>Línea de visión</b> da la distancia y el rumbo entre dos puntos, dibuja el perfil del terreno entre ellos, indica si el terreno desnudo tapa la vista a la altura de los ojos que fijes y abre una vista 3D con terreno y edificios. Ver desde el observador muestra los cerros tal como se ven desde el primer punto, para compararlos con tu foto. Allí, arrastrar gira la vista, y + y − funcionan como el objetivo de una cámara. El modelo de elevación es poco detallado, así que toma el veredicto como una primera comprobación.</p>
+    <p><b>Ángulos de calles</b> encuentra cruces donde las calles se unen en un ángulo elegido dentro de una zona que dibujas. Una curva de una misma calle no cuenta como cruce.</p>
 
-    <h3>Working with the photo</h3>
-    <p>Add photos with the button or by dropping them on the right-hand panel. Each new photo is scaled to fit the panel. Scroll or use + and − to zoom, hold Shift and scroll or drag an empty spot with the Select tool to move, and double-click or press Whole photo to see all of it again. Select a photo in the Layers list, or click it on the canvas, to set its opacity, scale and rotation, which is useful for laying a protractor or one photo over another. Drag the round handle above a selected photo to turn it, and lock a photo in the Layers list so it cannot be moved by accident. You can also paste an image from the clipboard. Stitch photos, next to Add photos, joins photos taken from one spot while turning the camera into one panorama whose width is bearing, shows how well each pair lined up and how exact the angles are before you add it, lets you mark matching points by hand where the photos have too little detail to match on their own (sky, haze), and can download a record of how it was made; it is a derived image, so keep the originals. Clear drawings and removing a photo both ask first, because neither can be undone.</p>
+    <h3>Trabajar con la foto</h3>
+    <p>Añade fotos con el botón o arrastrándolas al panel derecho. Cada foto nueva se ajusta al panel. Desplaza la rueda o usa + y − para hacer zoom; para moverte, mantén Mayús y usa la rueda o arrastra un espacio vacío con la herramienta Seleccionar; haz doble clic o pulsa Foto entera para verla completa otra vez. Selecciona una foto en la lista Capas, o haz clic en ella en el lienzo, para ajustar su opacidad, escala y rotación, útil para superponer un transportador u otra foto. Arrastra el manejador redondo sobre una foto seleccionada para girarla, y bloquéala en la lista Capas para no moverla sin querer. También puedes pegar una imagen del portapapeles. Unir fotos, junto a Añadir fotos, une fotos tomadas desde un mismo punto girando la cámara en un panorama cuyo ancho es el rumbo; antes de añadirlo muestra cómo encajó cada par y lo exactos que son los ángulos, permite marcar puntos coincidentes a mano donde las fotos tienen muy poco detalle para hacerlo solas (cielo, neblina) y puede descargar un registro de cómo se hizo; es una imagen derivada, así que conserva los originales. Borrar dibujos y quitar una foto piden confirmación, porque ninguna de las dos cosas se puede deshacer.</p>
 
-    <h3>Drawing and writing</h3>
-    <p>The tools under the photo draw shapes, lines, arrows, freehand strokes, text and sticky notes. With the Select tool, click an item to select it, drag it to move it, and use its handles to resize or turn it; Shift-click selects several. While something is selected, the colour, line and fill controls change it, and Duplicate, To front, To back and Delete act on it. Double-click a text to edit it. Keyboard: Delete removes the selection, Ctrl or Cmd+Z undoes, Ctrl or Cmd+D duplicates, Ctrl or Cmd+C and V copy and paste, the arrow keys nudge, Escape goes back to Select, and each tool has a letter shown when you hover over it.</p>
+    <h3>Dibujar y escribir</h3>
+    <p>Las herramientas bajo la foto dibujan formas, líneas, flechas, trazos a mano alzada, texto y notas adhesivas. Con la herramienta Seleccionar, haz clic en un elemento para seleccionarlo, arrástralo para moverlo y usa sus manejadores para cambiar su tamaño o girarlo; Mayús+clic selecciona varios. Con algo seleccionado, los controles de color, línea y relleno lo cambian, y Duplicar, Al frente, Al fondo y Borrar actúan sobre ello. Haz doble clic en un texto para editarlo. Teclado: Suprimir borra la selección, Ctrl o Cmd+Z deshace, Ctrl o Cmd+D duplica, Ctrl o Cmd+C y V copian y pegan, las flechas desplazan poco a poco, Escape vuelve a Seleccionar, y cada herramienta tiene una letra que aparece al pasar el cursor.</p>
 
-    <h3>Writing a report</h3>
-    <p>The Match tool, the numbered circle at the end of the drawing tools, marks one feature everywhere it appears. The number it is marking shows next to the tools: click the feature on each photo, then switch to Draw and click it on the map, and every pin gets that number and colour. Next feature, or pressing M again, moves to a new number; clicking a pin with the tool goes back to its feature. A feature has one pin on each photo and one on the map, so clicking again moves that pin. Camera, next to Next feature, marks on the map where the camera stood, with a pin called C. With the Select tool, double-click a pin to change its number. Add map to report and Add photo view to report each keep the view as it is shown, with its drawings, as a figure. With a photo selected (or a drawing or pin on it), the photo button names it and adds only that photo with its own marks, so each view can be its own figure. Shift-click more photos, on the canvas or in the Layers list, to put several in one figure, and select text or drawings beside the photos to take them in as well (with nothing selected, everything in the panel goes in); zoom the panel first to show a detail. The report's Methodology section can be drafted from the figures and pins with Draft from this project, then edited. Report, in the top bar, opens a page with the figures, a key of the matched features, and fields for the claim, the conclusion and its limits, which you print or save as a PDF. Figures are pictures taken when you add them and do not change afterwards. A map figure shows what the map shows, so one added in Line of sight, Sun or Places (each has its own Add to the report button) carries that check: the sightline with the terrain profile and verdict, the sun and shadow lines with the matching times, or the place pins with their counts. An open Panoramax photo has Add to report next to Back to the map. Sticky notes, Google Street View and the 3D view are not in figures. The Line of sight points and the Sun settings are saved with the project. The report is saved with the project.</p>
+    <h3>Escribir un informe</h3>
+    <p>La herramienta Coincidencia, el círculo numerado al final de las herramientas de dibujo, marca un mismo elemento en todos los sitios donde aparece. El número que está marcando se muestra junto a las herramientas: haz clic en el elemento en cada foto, pasa a Dibujar y haz clic en él en el mapa, y cada marca recibe ese número y color. Siguiente elemento, o pulsar M otra vez, pasa a un número nuevo; hacer clic en una marca con la herramienta vuelve a su elemento. Un elemento tiene una marca en cada foto y una en el mapa, así que otro clic mueve la marca. Cámara, junto a Siguiente elemento, marca en el mapa dónde estaba la cámara, con una marca llamada C. Con la herramienta Seleccionar, haz doble clic en una marca para cambiar su número. Añadir mapa al informe y Añadir vista de foto al informe guardan como figura la vista tal como se ve, con sus dibujos. Con una foto seleccionada (o un dibujo o marca sobre ella), el botón de foto la nombra y añade solo esa foto con sus marcas, así cada punto de vista puede ser una figura. Haz Mayús+clic en más fotos, en el lienzo o en la lista Capas, para poner varias en una figura, y selecciona texto o dibujos junto a las fotos para incluirlos (sin nada seleccionado entra todo el panel); haz zoom antes para mostrar un detalle. La sección de metodología del informe se puede redactar a partir de las figuras y marcas con Redactar desde este proyecto, y luego editar. Informe, en la barra superior, abre una página con las figuras, una leyenda de los elementos coincidentes y campos para la afirmación, la conclusión y sus límites, que imprimes o guardas como PDF. Las figuras son imágenes tomadas al añadirlas y no cambian después. Una figura de mapa muestra lo que muestra el mapa, así que la que se añade en Línea de visión, Sol o Lugares (cada uno con su propio botón) lleva esa comprobación: la línea de visión con el perfil y el veredicto, las líneas del sol y la sombra con las horas coincidentes, o las marcas de lugares con sus recuentos. Una foto de Panoramax abierta tiene Añadir al informe junto a Volver al mapa. Las notas adhesivas, Google Street View y la vista 3D no aparecen en las figuras. Los puntos de Línea de visión y los ajustes de Sol se guardan con el proyecto. El informe se guarda con el proyecto.</p>
 
-    <h3>Saving</h3>
-    <p>Your work is kept in this browser as you go, so it is still here when you open the page again on this computer. The Project menu holds the rest. New project clears it. Save the project to a file writes one file with your photos, drawings, notes and map position, to keep a copy or move it to another computer, and Open a project file restores it. Before opening another project, the tool downloads a backup of the current one.</p>
+    <h3>Guardar</h3>
+    <p>Tu trabajo se conserva en este navegador a medida que avanzas, así que seguirá aquí cuando vuelvas a abrir la página en esta computadora. El menú Proyecto tiene lo demás. Nuevo proyecto lo borra. Guardar el proyecto en un archivo crea un solo archivo con tus fotos, dibujos, notas y posición del mapa, para tener una copia o llevarlo a otra computadora, y Abrir un proyecto lo restaura. Antes de abrir otro proyecto, la herramienta descarga una copia de seguridad del actual.</p>
 
-    <h3>Known limits</h3>
-    <p>Public Overpass servers are often busy; if all of them fail, wait a minute and try again. Panoramax coverage is uneven. The sun estimate from the photo is rough. Firefox works, but the 3D view runs best in Chrome, Edge or Safari.</p>
-    <p>Report problems at <a class="lnk" href="https://github.com/kolenyo2099/geolocator" target="_blank" rel="noopener">github.com/kolenyo2099/geolocator</a>.</p>
+    <h3>Límites conocidos</h3>
+    <p>Los servidores públicos de Overpass suelen estar saturados; si todos fallan, espera un minuto y vuelve a intentarlo. La cobertura de Panoramax es irregular. La estimación del sol a partir de la foto es aproximada. Firefox funciona, pero la vista 3D va mejor en Chrome, Edge o Safari.</p>
+    <p>Informa de problemas en <a class="lnk" href="https://github.com/kolenyo2099/geolocator" target="_blank" rel="noopener">github.com/kolenyo2099/geolocator</a>.</p>
   </dialog>
 
   <dialog class="help stitch" id="stitchDialog" aria-labelledby="stitchTitle">
     <div class="help-head">
-      <h2 id="stitchTitle">Stitch a panorama</h2>
-      <button class="btn sm" type="button" onclick="closeStitch()">Close</button>
+      <h2 id="stitchTitle">Unir en un panorama</h2>
+      <button class="btn sm" type="button" onclick="closeStitch()">Cerrar</button>
     </div>
-    <p>Tick two to six photos taken from one spot while turning the camera, or frames of a video in which it turns, in order from left to right. Neighbouring photos should overlap by about a third, small frames by half. The tool finds matching points between neighbours, and where it cannot, for example across sky or haze, you can mark them by hand. Everything runs in this browser; the first stitch loads a 10 MB image library from this site.</p>
+    <p>Marca de dos a seis fotos tomadas desde un mismo punto girando la cámara, o fotogramas de un video en el que gira, en orden de izquierda a derecha. Las fotos vecinas deben solaparse aproximadamente un tercio; los fotogramas pequeños, la mitad. La herramienta busca puntos coincidentes entre vecinas y, donde no puede, por ejemplo en el cielo o la neblina, puedes marcarlos a mano. Todo se ejecuta en este navegador; la primera unión carga desde este sitio una biblioteca de imágenes de 10 MB.</p>
     <ol class="stitch-list" id="stitchList"></ol>
     <p class="hint stitch-status" id="stitchStatus" aria-live="polite"></p>
     <div id="stitchPairs" hidden></div>
     <div class="stitch-editor" id="stitchEditor" hidden></div>
     <div class="stitch-result" id="stitchResult" hidden></div>
     <div class="row end">
-      <button class="btn" type="button" id="stitchRestart" hidden>Choose other photos</button>
-      <button class="btn" type="button" id="stitchRecord" hidden>Download the record</button>
-      <button class="btn pri" type="button" id="stitchAdd" hidden>Add to layers</button>
-      <button class="btn pri" type="button" id="stitchBuild" hidden disabled>Build the panorama</button>
-      <button class="btn pri" type="button" id="stitchRun" disabled>Find matching points</button>
+      <button class="btn" type="button" id="stitchRestart" hidden>Elegir otras fotos</button>
+      <button class="btn" type="button" id="stitchRecord" hidden>Descargar el registro</button>
+      <button class="btn pri" type="button" id="stitchAdd" hidden>Añadir a capas</button>
+      <button class="btn pri" type="button" id="stitchBuild" hidden disabled>Crear el panorama</button>
+      <button class="btn pri" type="button" id="stitchRun" disabled>Buscar coincidencias</button>
     </div>
   </dialog>
 
   <dialog class="confirm" id="confirmDialog" aria-labelledby="confirmText">
     <p id="confirmText"></p>
     <div class="row end">
-      <button class="btn" type="button" value="cancel" id="confirmCancel">Cancel</button>
-      <button class="btn pri" type="button" value="ok" id="confirmOk">Continue</button>
+      <button class="btn" type="button" value="cancel" id="confirmCancel">Cancelar</button>
+      <button class="btn pri" type="button" value="ok" id="confirmOk">Continuar</button>
     </div>
   </dialog>
 

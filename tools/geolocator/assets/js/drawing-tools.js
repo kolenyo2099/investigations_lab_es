@@ -33,7 +33,7 @@ function hexToRgba(hex, opacity) {
 // Draw mode, where the map takes drawings too.
 function updateDrawTarget() {
   const label = document.getElementById('drawTarget');
-  if (label) label.textContent = mapMode === 'draw' ? 'Draws on the map and the photo' : 'Draws on the photo. Switch to Draw to use the map too.';
+  if (label) label.textContent = mapMode === 'draw' ? 'Dibuja en el mapa y la foto' : 'Dibuja en la foto. Cambia a Dibujar para usar también el mapa.';
   // The hint on the map is needed until a tool is chosen. After that it only covers the map.
   if (mapMode === 'draw') document.getElementById('status').textContent = drawingRouter.isDrawingTool() || drawingRouter.state.tool === 'note' ? '' : MAP_MODES.draw.status;
 }
@@ -920,7 +920,7 @@ class KonvaPanel {
     const area = document.createElement('textarea');
     area.className = 'canvas-text-editor';
     area.value = shape.text();
-    area.setAttribute('aria-label', 'Text on the canvas');
+    area.setAttribute('aria-label', 'Texto en el lienzo');
     area.style.left = `${position.x}px`;
     area.style.top = `${position.y}px`;
     area.style.fontSize = `${shape.fontSize() * shape.getAbsoluteScale().x}px`;
@@ -2782,8 +2782,8 @@ class DrawingRouter {
     }
 
     if (!shape || !Array.isArray(this.sunMeasurement.warnings) || this.sunMeasurement.warnings.length === 0) {
-      const label = role === 'height' ? 'height' : 'shadow';
-      this.sunMeasurement.warnings = [`Click an arrow to assign it as the ${label} measurement.`];
+      const label = role === 'height' ? 'altura' : 'sombra';
+      this.sunMeasurement.warnings = [`Haz clic en una flecha para asignarla como medida de ${label}.`];
       this.updateSunMeasurementUI();
     }
 
@@ -2826,8 +2826,8 @@ class DrawingRouter {
     const { suppressConflicts = false } = options;
 
     if (shape.getAttr('shapeType') !== 'arrow') {
-      const label = role === 'height' ? 'height' : 'shadow';
-      this.sunMeasurement.warnings = [`Only arrow measurements can be marked as the ${label} measurement.`];
+      const label = role === 'height' ? 'altura' : 'sombra';
+      this.sunMeasurement.warnings = [`Solo las flechas pueden marcarse como medida de ${label}.`];
       this.updateSunMeasurementUI();
       return 'invalid';
     }
@@ -2850,9 +2850,9 @@ class DrawingRouter {
     const otherEntry = this.sunMeasurement[otherRole];
     if (otherEntry && otherEntry.shape && !isShapeDestroyed(otherEntry.shape) && shapesMatch(otherEntry.shape, shape)) {
       if (!suppressConflicts) {
-        const label = role === 'height' ? 'height' : 'shadow';
-        const otherLabel = otherRole === 'height' ? 'height' : 'shadow';
-        this.sunMeasurement.warnings = [`This arrow is already assigned as the ${otherLabel} measurement. Select a different arrow for the ${label} measurement.`];
+        const label = role === 'height' ? 'altura' : 'sombra';
+        const otherLabel = otherRole === 'height' ? 'altura' : 'sombra';
+        this.sunMeasurement.warnings = [`Esta flecha ya está asignada como medida de ${otherLabel}. Elige otra flecha para la medida de ${label}.`];
         this.updateSunMeasurementUI();
       }
       return 'conflict';
@@ -2861,9 +2861,9 @@ class DrawingRouter {
     const currentAssignment = shape.getAttr('sunAssignmentRole');
     if (currentAssignment && currentAssignment !== role) {
       if (!suppressConflicts) {
-        const currentLabel = currentAssignment === 'height' ? 'height' : 'shadow';
-        const desiredLabel = role === 'height' ? 'height' : 'shadow';
-        this.sunMeasurement.warnings = [`This arrow is already assigned as the ${currentLabel} measurement. Select a different arrow for the ${desiredLabel} measurement.`];
+        const currentLabel = currentAssignment === 'height' ? 'altura' : 'sombra';
+        const desiredLabel = role === 'height' ? 'altura' : 'sombra';
+        this.sunMeasurement.warnings = [`Esta flecha ya está asignada como medida de ${currentLabel}. Elige otra flecha para la medida de ${desiredLabel}.`];
         this.updateSunMeasurementUI();
       }
       return 'conflict';
@@ -2984,7 +2984,7 @@ class DrawingRouter {
     const warnings = [];
 
     if (!heightEntry || !heightEntry.shape || isShapeDestroyed(heightEntry.shape)) {
-      if (!auto) warnings.push('Assign a height arrow before computing the sun elevation.');
+      if (!auto) warnings.push('Asigna una flecha de altura antes de calcular la elevación del sol.');
       this.sunMeasurement.lastAngle = null;
       this.sunMeasurement.lastComputation = null;
       this.sunMeasurement.warnings = warnings;
@@ -2993,7 +2993,7 @@ class DrawingRouter {
     }
 
     if (!shadowEntry || !shadowEntry.shape || isShapeDestroyed(shadowEntry.shape)) {
-      if (!auto) warnings.push('Assign a shadow arrow before computing the sun elevation.');
+      if (!auto) warnings.push('Asigna una flecha de sombra antes de calcular la elevación del sol.');
       this.sunMeasurement.lastAngle = null;
       this.sunMeasurement.lastComputation = null;
       this.sunMeasurement.warnings = warnings;
@@ -3007,10 +3007,10 @@ class DrawingRouter {
     const shadowLength = this.getArrowLength(shadowShape);
 
     if (!heightLength || !Number.isFinite(heightLength)) {
-      warnings.push('Height arrow has no measurable length. Adjust the arrow points.');
+      warnings.push('La flecha de altura no tiene una longitud medible. Ajusta sus puntos.');
     }
     if (!shadowLength || !Number.isFinite(shadowLength)) {
-      warnings.push('Shadow arrow has no measurable length. Adjust the arrow points.');
+      warnings.push('La flecha de sombra no tiene una longitud medible. Ajusta sus puntos.');
     }
 
     if (warnings.length && !auto) {
@@ -3051,13 +3051,13 @@ class DrawingRouter {
       const entry = this.sunMeasurement[role];
       const pending = this.sunMeasurement.pendingRole === role;
       if (entry && entry.shape && !isShapeDestroyed(entry.shape)) {
-        el.textContent = `${label} arrow: ${formatNumber(this.getArrowLength(entry.shape))} units long`;
+        el.textContent = `Flecha de ${label}: ${formatNumber(this.getArrowLength(entry.shape))} unidades de largo`;
       } else {
-        el.textContent = pending ? `${label} arrow: click an arrow on the photo` : `${label} arrow: none yet`;
+        el.textContent = pending ? `Flecha de ${label}: haz clic en una flecha de la foto` : `Flecha de ${label}: ninguna todavía`;
       }
     };
-    describe('height', 'Height');
-    describe('shadow', 'Shadow');
+    describe('height', 'altura');
+    describe('shadow', 'sombra');
 
     const warningEl = document.getElementById('sunWarnings');
     if (warningEl) {
@@ -3106,7 +3106,7 @@ class DrawingRouter {
 
     const solidToggle = document.getElementById('solidToggle');
     if (solidToggle) {
-      solidToggle.textContent = this.state.dashed ? 'Dashed' : 'Solid';
+      solidToggle.textContent = this.state.dashed ? 'Discontinua' : 'Continua';
       solidToggle.classList.toggle('active', !this.state.dashed);
     }
 
@@ -3246,7 +3246,7 @@ function selectTool(tool) {
   const dynamicView = typeof currentView !== 'undefined' && ['3d', 'streetview'].includes(currentView);
   const imageActive = drawingRouter.konvaManager && drawingRouter.konvaManager.activePanel === 'image';
   if (dynamicView && !imageActive && drawingRouter.isDrawingTool(tool)) {
-    showToast('Drawings work on the 2D map and on photos. Go back to the map or click the photo panel first.', { type: 'error' });
+    showToast('Los dibujos funcionan en el mapa 2D y en las fotos. Vuelve al mapa o haz clic primero en el panel de fotos.', { type: 'error' });
     return;
   }
   drawingRouter.selectTool(tool);
@@ -3305,7 +3305,7 @@ function redoLast() {
 async function clearAll() {
   const count = drawingRouter.geomanLayers.size + [...drawingRouter.konvaManager.panels.values()].reduce((n, panel) => n + panel.shapes.size, 0) + stickyNotes.length;
   if (!count) return;
-  const ok = await confirmAction(`Delete all ${count} drawings and notes on the map and the photos? This cannot be undone. Photos stay in place.`, 'Delete drawings');
+  const ok = await confirmAction(`¿Borrar todos los dibujos y notas (${count}) del mapa y las fotos? No se puede deshacer. Las fotos se quedan.`, 'Borrar dibujos');
   if (!ok) return;
   if (Array.isArray(stickyNotes)) {
     const notes = [...stickyNotes];

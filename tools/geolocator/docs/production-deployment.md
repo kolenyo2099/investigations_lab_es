@@ -1,19 +1,19 @@
-# Production deployment
+# Despliegue en producción
 
-Release only a clean, reviewed Git commit. From the project directory, run:
+Publica solo un commit de Git limpio y revisado. Desde el directorio del proyecto, ejecuta:
 
 ```bash
 npm run check
 npm run release:check
 ```
 
-Deploy only `index.html`, `protractor.png`, and `assets/`. Leave out `docs/` and `scripts/`. Do not publish local
-archives, editor files, development scripts, or project backups. Set long-lived,
-immutable cache headers only for versioned assets; keep `index.html` short-lived or
-no-cache so it can point browsers at the current asset versions.
+Despliega solo `index.html`, `protractor.png` y `assets/`. Deja fuera `docs/` y `scripts/`. No publiques
+archivos comprimidos locales, archivos del editor, scripts de desarrollo ni copias de proyectos. Define
+cabeceras de caché largas e inmutables solo para recursos versionados; mantén `index.html` con caché corta o
+sin caché para que dirija a los navegadores a las versiones actuales de los recursos.
 
-The document includes a browser CSP and referrer policy. The hosting layer must also
-send these headers on every response:
+El documento incluye una CSP de navegador y una política de referente. La capa de alojamiento debe enviar
+además estas cabeceras en cada respuesta:
 
 ```text
 Strict-Transport-Security: max-age=31536000; includeSubDomains
@@ -23,19 +23,18 @@ Permissions-Policy: geolocation=(), camera=(), microphone=()
 Content-Security-Policy: frame-ancestors 'self'; upgrade-insecure-requests
 ```
 
-Merge the host CSP directives with the CSP in `index.html`; do not replace it with a
-stricter policy without testing the map tiles, place search (Nominatim), Overpass,
-Panoramax search and images, the Line of sight terrain and building tiles (Mapterhorn and
-OpenFreeMap), and the optional Mapillary requests.
-`frame-ancestors` must be supplied as an HTTP header because browsers ignore it in a
-meta CSP. The page links `../shared/toolkit.css` and the shared fonts, so deploy it
-inside the toolkit with the `shared/` folder beside it.
+Combina las directivas CSP del host con la CSP de `index.html`; no la sustituyas por una política más
+estricta sin probar las teselas del mapa, el buscador de lugares (Nominatim), Overpass, la búsqueda e
+imágenes de Panoramax, las teselas de terreno y edificios de Línea de visión (Mapterhorn y OpenFreeMap) y
+las peticiones opcionales a Mapillary. `frame-ancestors` debe enviarse como cabecera HTTP porque los
+navegadores la ignoran en una CSP de metaetiqueta. La página enlaza `../shared/toolkit.css` y las fuentes
+compartidas, así que despliégala dentro de la caja de herramientas con la carpeta `shared/` al lado.
 
-The bundled Turf build requires `unsafe-eval`, and the inline UI handlers require
-`unsafe-inline`. Remove those exceptions only as part of a refactor that replaces the
-Turf build and the inline handlers.
+La compilación incluida de Turf requiere `unsafe-eval`, y los manejadores en línea de la interfaz requieren
+`unsafe-inline`. Elimina esas excepciones solo como parte de una refactorización que sustituya la
+compilación de Turf y los manejadores en línea.
 
-Before publishing publicly, provide an operator-owned privacy policy and a support
-contact. It should state that selected locations are sent to map, search and imagery
-providers, that those providers receive the user's IP address, that images remain local
-unless saved in a project file, and how to clear locally stored tokens.
+Antes de publicar de forma abierta, proporciona una política de privacidad propia del operador y un contacto
+de soporte. Debe indicar que las ubicaciones seleccionadas se envían a proveedores de mapas, búsqueda e
+imágenes, que esos proveedores reciben la dirección IP de quien usa la página, que las imágenes se quedan en
+local salvo que se guarden en un archivo de proyecto, y cómo borrar los tokens guardados localmente.

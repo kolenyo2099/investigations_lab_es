@@ -17,7 +17,7 @@ function groundBox(latlng) {
 
 async function searchPanoramaxHost(host, latlng) {
   const res = await fetch(`${host}/api/search?bbox=${groundBox(latlng).join(',')}&limit=40`, { signal: AbortSignal.timeout(12000) });
-  if (!res.ok) throw new Error(`Panoramax answered ${res.status}`);
+  if (!res.ok) throw new Error(`Panoramax respondió ${res.status}`);
   const data = await res.json();
   return (data.features || []).filter((f) => f.geometry && f.assets && f.assets.thumb).map((f) => ({
     source: 'Panoramax',
@@ -27,7 +27,7 @@ async function searchPanoramaxHost(host, latlng) {
     date: f.properties.datetimetz || f.properties.datetime,
     azimuth: f.properties['view:azimuth'],
     author: (f.providers || []).map((p) => p.name).join(', ') || f.properties['geovisio:producer'] || 'unknown',
-    license: f.properties.license || 'see source',
+    license: f.properties.license || 'ver la fuente',
     thumb: f.assets.thumb.href,
     large: (f.assets.sd || f.assets.thumb).href,
     link: `${host}/#focus=pic&pic=${encodeURIComponent(f.id)}`
@@ -40,8 +40,8 @@ async function searchPanoramax(latlng) {
   const ok = results.filter((r) => r.status === 'fulfilled');
   if (!ok.length) {
     const reason = results[0].reason;
-    if (reason && reason.name === 'TypeError') throw new Error('no Panoramax server could be reached'); // every browser words a lost connection differently
-    throw new Error(reason && reason.name === 'TimeoutError' ? 'no Panoramax server answered in 12 seconds' : (reason && reason.message) || 'no Panoramax server answered');
+    if (reason && reason.name === 'TypeError') throw new Error('no se pudo contactar con ningún servidor de Panoramax'); // every browser words a lost connection differently
+    throw new Error(reason && reason.name === 'TimeoutError' ? 'ningún servidor de Panoramax respondió en 12 segundos' : (reason && reason.message) || 'ningún servidor de Panoramax respondió');
   }
   const seen = new Set();
   return ok.flatMap((r) => r.value).filter((shot) => !seen.has(shot.id) && seen.add(shot.id));
@@ -53,7 +53,7 @@ async function searchMapillary(latlng, token) {
     headers: { Authorization: `OAuth ${token}` },
     signal: AbortSignal.timeout(20000)
   });
-  if (!res.ok) throw new Error(`Mapillary answered ${res.status}, which usually means the token is wrong or expired`);
+  if (!res.ok) throw new Error(`Mapillary respondió ${res.status}, lo que suele indicar que el token es incorrecto o ha caducado`);
   const data = await res.json();
   return (data.data || []).filter((img) => img.geometry && img.thumb_256_url).map((img) => ({
     source: 'Mapillary',
@@ -72,9 +72,9 @@ async function searchMapillary(latlng, token) {
 
 function describeShot(shot, from) {
   const metres = Math.round(from.distanceTo([shot.lat, shot.lng]));
-  const when = shot.date ? String(shot.date).slice(0, 10) : 'an unknown date';
+  const when = shot.date ? String(shot.date).slice(0, 10) : 'fecha desconocida';
   const facing = Number.isFinite(shot.azimuth) ? `, facing ${Math.round(shot.azimuth)}°` : '';
-  return { title: `${metres} m away, ${when}${facing}`, credit: `${shot.source} photo by ${shot.author}, ${shot.license}` };
+  return { title: `${metres} m away, ${when}${facing}`, credit: `foto de ${shot.source} de ${shot.author}, ${shot.license}` };
 }
 
 function renderGroundResults(shots, notes, failed) {
@@ -85,10 +85,10 @@ function renderGroundResults(shots, notes, failed) {
   const summary = document.createElement('p');
   summary.className = 'headline';
   summary.textContent = shots.length
-    ? `${shots.length === 1 ? '1 photo was' : `${shots.length} photos were`} taken within about 150 m.`
+    ? `${shots.length === 1 ? 'Se tomó 1 foto' : `Se tomaron ${shots.length} fotos`} a menos de unos 150 m.`
     : failed // a search that failed is not an empty result
-      ? 'The search failed, so there may still be photos here. Wait a minute and click the spot again.'
-      : 'No open street-level photos were found within about 150 m. Street View or a nearby street may have more.';
+      ? 'La búsqueda falló, así que puede que sí haya fotos aquí. Espera un minuto y vuelve a hacer clic en el punto.'
+      : 'No se encontraron fotos abiertas a pie de calle a menos de unos 150 m. Street View o una calle cercana pueden tener más.';
   list.appendChild(summary);
   notes.forEach((text) => {
     const p = document.createElement('p');
@@ -137,7 +137,7 @@ async function handleGroundClick(latlng) {
 
   const request = ++groundRequest;
   const token = (document.getElementById('mapillaryToken').value || '').trim();
-  document.getElementById('status').textContent = token ? 'Searching Panoramax and Mapillary.' : 'Searching Panoramax.';
+  document.getElementById('status').textContent = token ? 'Buscando en Panoramax y Mapillary.' : 'Buscando en Panoramax.';
   const searches = [searchPanoramax(latlng)];
   if (token) searches.push(searchMapillary(latlng, token));
   const results = await Promise.allSettled(searches);
@@ -147,7 +147,7 @@ async function handleGroundClick(latlng) {
   results.forEach((result, index) => {
     const name = index === 0 ? 'Panoramax' : 'Mapillary';
     if (result.status === 'fulfilled') shots = shots.concat(result.value);
-    else notes.push(`${name} could not be searched: ${result.reason.name === 'TimeoutError' ? 'it did not answer in 20 seconds' : result.reason.name === 'TypeError' ? 'it could not be reached' : result.reason.message}.`);
+    else notes.push(`No se pudo buscar en ${name}: ${result.reason.name === 'TimeoutError' ? 'no respondió en 20 segundos' : result.reason.name === 'TypeError' ? 'no se pudo contactar' : result.reason.message}.`);
   });
   shots.sort((a, b) => latlng.distanceTo([a.lat, a.lng]) - latlng.distanceTo([b.lat, b.lng]));
   renderGroundResults(shots, notes, notes.length === searches.length);
@@ -167,7 +167,7 @@ function openPhotoView(shot, info) {
   link.href = shot.link;
   link.target = '_blank';
   link.rel = 'noopener noreferrer';
-  link.textContent = `Open in ${shot.source}`;
+  link.textContent = `Abrir en ${shot.source}`;
   caption.appendChild(link);
   view.hidden = false;
   currentView = 'streetview';
@@ -194,7 +194,7 @@ function showStreetView() {
   closePhotoView();
   const pano = document.getElementById('streetViewPano');
   pano.src = `https://www.google.com/maps/embed/v1/streetview?key=${encodeURIComponent(key)}&location=${lat.toFixed(6)},${lng.toFixed(6)}&heading=0&pitch=0&fov=90`;
-  document.getElementById('streetViewCaption').textContent = `Google Street View near ${lat.toFixed(5)}, ${lng.toFixed(5)}. If it stays grey, Google has no panorama within about 50 m.`;
+  document.getElementById('streetViewCaption').textContent = `Google Street View cerca de ${lat.toFixed(5)}, ${lng.toFixed(5)}. Si se queda en gris, Google no tiene ningún panorama a menos de unos 50 m.`;
   document.getElementById('streetViewPanel').hidden = false;
   currentView = 'streetview';
   if (typeof syncDrawingPanel === 'function') syncDrawingPanel();

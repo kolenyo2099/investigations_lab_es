@@ -1,31 +1,30 @@
-# Security notes — credential storage
+# Notas de seguridad: almacenamiento de credenciales
 
-This app is **100% client-side** and stores the user-supplied API credentials below
-in the browser's `localStorage`, scoped to the origin (domain) where the app is
-hosted. They never leave the browser except as direct calls to the respective APIs.
+Esta aplicación funciona **100 % en el cliente** y guarda las credenciales de API que indiques (las de abajo)
+en el `localStorage` del navegador, limitado al origen (dominio) donde se aloja. Nunca salen del navegador
+salvo en llamadas directas a las API correspondientes.
 
-## Keys stored
+## Claves guardadas
 
-| Provider | localStorage key(s) | Purpose |
+| Proveedor | Clave(s) de localStorage | Uso |
 |----------|---------------------|---------|
-| Mapillary | `geolocator_mapillaryToken` | Optional extra street-level search; sent as an `Authorization` header, never in the URL |
+| Mapillary | `geolocator_mapillaryToken` | Búsqueda adicional opcional a pie de calle; se envía como cabecera `Authorization`, nunca en la URL |
 
-## Risk model
-- Anyone with **access to the browser profile** (or a backup of it) on this origin
-  can read these values from DevTools → Application → Local Storage. Treat them as
-  **not secret from a profile owner**.
+## Modelo de riesgo
+- Cualquiera con **acceso al perfil del navegador** (o a una copia de seguridad) en este origen puede leer
+  estos valores en DevTools → Application → Local Storage. Considera que **no son secretos para quien
+  controla el perfil**.
 
-## Recommendations
-- Do not enter credentials on **shared/public** machines.
-- Use **domain-restricted** keys where the provider supports it.
-- To clear everything: in DevTools → Application → Local Storage, right-click the
-  origin and choose Clear.
+## Recomendaciones
+- No escribas credenciales en equipos **compartidos o públicos**.
+- Usa claves **restringidas por dominio** cuando el proveedor lo permita.
+- Para borrar todo: en DevTools → Application → Local Storage, haz clic derecho en el origen y elige Clear.
 
-Older Google Street View keys, Mapbox tokens and Mapillary OAuth credentials are deleted automatically
-when the app starts. Google Street View is now only a link that opens Google Maps in a
-new tab, so no Google key is needed.
+Las claves antiguas de Google Street View, los tokens de Mapbox y las credenciales OAuth de Mapillary se
+eliminan automáticamente al iniciar la aplicación. Google Street View es ahora solo un enlace que abre
+Google Maps en una pestaña nueva, así que no hace falta ninguna clave de Google.
 
-The page also stores `geolocator_seenIntro` to remember that the introduction was hidden.
+La página también guarda `geolocator_seenIntro` para recordar que se ocultó la introducción.
 
-This is intentional for a no-backend static tool; the trade-off is documented here
-rather than silently made.
+Esto es intencional en una herramienta estática sin servidor; la contrapartida se documenta aquí en lugar de
+asumirse en silencio.

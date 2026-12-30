@@ -32,7 +32,7 @@ const LEARN = new URLSearchParams(location.search).has('learn');
     const close = document.createElement('button');
     close.type = 'button';
     close.className = 'toast__close';
-    close.setAttribute('aria-label', 'Dismiss notification');
+    close.setAttribute('aria-label', 'Cerrar aviso');
     close.textContent = '×';
     toast.appendChild(close);
 
@@ -49,7 +49,7 @@ const LEARN = new URLSearchParams(location.search).has('learn');
   }
 
   // Resolves true when the person presses the confirm button, false otherwise.
-  function confirmAction(message, okLabel = 'Continue') {
+  function confirmAction(message, okLabel = 'Continuar') {
     const dialog = document.getElementById('confirmDialog');
     if (!dialog || typeof dialog.showModal !== 'function') return Promise.resolve(window.confirm(message));
     document.getElementById('confirmText').textContent = message;

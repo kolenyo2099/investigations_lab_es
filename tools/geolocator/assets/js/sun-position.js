@@ -112,23 +112,23 @@ if (typeof document !== 'undefined') (function() {
       if (wordsAt) l.getCenter = () => L.latLng(wordsAt);
       l.bindTooltip(words, { permanent: true, direction: 'center', className: 'sun-label' });
     };
-    line(destination(latlng, sun.azimuth, length), 'Toward the sun', { color: '#f0a03c', weight: 4, opacity: sun.altitude > 0 ? 0.95 : 0.35 });
+    line(destination(latlng, sun.azimuth, length), 'Hacia el sol', { color: '#f0a03c', weight: 4, opacity: sun.altitude > 0 ? 0.95 : 0.35 });
     if (sun.altitude > 0) {
       // The words stand at its far end, so that the line can be compared with an arrow or a shadow at the point.
       const end = destination(latlng, (sun.azimuth + 180) % 360, length * 0.6);
-      line(end, 'Shadows fall this way', { color: '#0b1f3a', weight: 3, dashArray: '8,6' }, end);
+      line(end, 'Las sombras caen hacia aquí', { color: '#0b1f3a', weight: 3, dashArray: '8,6' }, end);
     }
 
     const zone = SunMath.formatOffset(offset);
-    const local = (d) => (d && !Number.isNaN(d.getTime()) ? SunMath.localParts(d, offset).time : 'none');
+    const local = (d) => (d && !Number.isNaN(d.getTime()) ? SunMath.localParts(d, offset).time : 'ninguna');
     const readout = $('sunReadout');
     readout.replaceChildren();
     if (sun.altitude > 0) {
       const ratio = 1 / Math.tan(sun.altitude * Math.PI / 180);
-      readout.append(`At ${time} (${zone}) on ${day} the sun stood `, bold(`${sun.altitude.toFixed(1)}°`), ' above the horizon at a bearing of ', bold(`${Math.round(sun.azimuth)}°`),
-        `. Shadows pointed toward ${Math.round((sun.azimuth + 180) % 360)}°, and a 10 m pole cast a shadow about ${(10 * ratio).toFixed(1)} m long. Sunrise was at ${local(times.sunrise)} and sunset at ${local(times.sunset)}.`);
+      readout.append(`A las ${time} (${zone}) del ${day} el sol estaba a `, bold(`${sun.altitude.toFixed(1)}°`), ' sobre el horizonte, con un rumbo de ', bold(`${Math.round(sun.azimuth)}°`),
+        `. Las sombras apuntaban hacia ${Math.round((sun.azimuth + 180) % 360)}°, y un poste de 10 m proyectaba una sombra de unos ${(10 * ratio).toFixed(1)} m. Amanecer: ${local(times.sunrise)}; atardecer: ${local(times.sunset)}.`);
     } else {
-      readout.append(`At ${time} (${zone}) on ${day} the sun was below the horizon (${sun.altitude.toFixed(1)}°), so nothing cast a sun shadow. Sunrise was at ${local(times.sunrise)} and sunset at ${local(times.sunset)}.`);
+      readout.append(`A las ${time} (${zone}) del ${day} el sol estaba bajo el horizonte (${sun.altitude.toFixed(1)}°), así que nada proyectaba sombra solar. Amanecer: ${local(times.sunrise)}; atardecer: ${local(times.sunset)}.`);
     }
   }
 
@@ -155,7 +155,7 @@ if (typeof document !== 'undefined') (function() {
       sunPoint = state ? L.latLng(state.point) : null;
       sunLayer.clearLayers();
       $('sunCandidates').replaceChildren();
-      $('sunReadout').textContent = 'Click the map to place the point.';
+      $('sunReadout').textContent = 'Haz clic en el mapa para colocar el punto.';
       if (!state) return;
       $('sunDate').value = state.date;
       $('sunTime').value = state.time;
@@ -171,11 +171,11 @@ if (typeof document !== 'undefined') (function() {
     out.replaceChildren();
     const bearing = Number($('shadowBearing').value);
     if (!sunPoint) {
-      out.append(para('Click the map first to set the place.'));
+      out.append(para('Primero haz clic en el mapa para fijar el lugar.'));
       return;
     }
     if ($('shadowBearing').value === '' || !Number.isFinite(bearing) || bearing < 0 || bearing > 360) {
-      out.append(para('Enter a shadow bearing between 0 and 360 degrees.'));
+      out.append(para('Escribe un rumbo de sombra entre 0 y 360 grados.'));
       return;
     }
     const tolerance = Math.max(0.5, Math.min(20, Number($('sunTolerance').value) || 3));
@@ -186,13 +186,13 @@ if (typeof document !== 'undefined') (function() {
     const day = $('sunDate').value || today();
     const windows = SunMath.findCandidates({ lat: sunPoint.lat, lng: sunPoint.lng, day, offset, shadowBearing: bearing, tolerance, elevation, wholeYear });
     const zone = SunMath.formatOffset(offset);
-    const scope = wholeYear ? `during ${day.slice(0, 4)}` : `on ${day}`;
-    const height = elevation == null ? '' : ` with the sun ${elevation}° high`;
+    const scope = wholeYear ? `durante ${day.slice(0, 4)}` : `el ${day}`;
+    const height = elevation == null ? '' : ` con el sol a ${elevation}° de altura`;
     if (!windows.length) {
-      out.append(para(`No time ${scope} puts shadows at ${bearing}°${height}, within ${tolerance}°. Check the bearing, widen the tolerance, or search the whole year under More options.`));
+      out.append(para(`Ninguna hora ${scope} pone las sombras a ${bearing}°${height}, con un margen de ${tolerance}°. Revisa el rumbo, amplía la tolerancia o busca en todo el año en Más opciones.`));
       return;
     }
-    out.append(para(`${windows.length} ${windows.length === 1 ? 'window' : 'windows'} ${scope} put shadows at ${bearing}°${height}, within ${tolerance}°. Times are local clock time at ${zone}. Click one to show it on the map.`));
+    out.append(para(`${windows.length} ${windows.length === 1 ? 'intervalo' : 'intervalos'} ${scope} con las sombras a ${bearing}°${height}, con un margen de ${tolerance}°. Las horas son locales, en ${zone}. Haz clic en uno para verlo en el mapa.`));
     const list = document.createElement('ol');
     windows.slice(0, 60).forEach((w) => {
       const li = document.createElement('li');
@@ -202,7 +202,7 @@ if (typeof document !== 'undefined') (function() {
       const button = document.createElement('button');
       button.type = 'button';
       button.className = 'lnk';
-      button.textContent = `${wholeYear ? best.day + ', ' : ''}${start === end ? start : `${start} to ${end}`}, best at ${best.time} (sun ${w.best.altitude.toFixed(1)}° high)`;
+      button.textContent = `${wholeYear ? best.day + ', ' : ''}${start === end ? start : `${start} a ${end}`}, mejor a las ${best.time} (sol a ${w.best.altitude.toFixed(1)}°)`;
       button.addEventListener('click', () => {
         $('sunDate').value = best.day;
         $('sunTime').value = best.time;
@@ -212,7 +212,7 @@ if (typeof document !== 'undefined') (function() {
       list.append(li);
     });
     out.append(list);
-    if (windows.length > 60) out.append(para(`Only the first 60 of ${windows.length} are listed. Add a sun height under More options to narrow them.`));
+    if (windows.length > 60) out.append(para(`Solo se muestran los primeros 60 de ${windows.length}. Añade la altura del sol en Más opciones para acotarlos.`));
   }
 
   function para(text) {
@@ -224,7 +224,7 @@ if (typeof document !== 'undefined') (function() {
   function useMeasuredElevation() {
     const angle = drawingRouter.sunMeasurement.lastAngle;
     if (!Number.isFinite(angle)) {
-      showToast('Assign a height arrow and a shadow arrow on the photo first.', { type: 'error' });
+      showToast('Primero asigna en la foto una flecha de altura y una de sombra.', { type: 'error' });
       return;
     }
     $('sunElevationTarget').value = angle.toFixed(1);

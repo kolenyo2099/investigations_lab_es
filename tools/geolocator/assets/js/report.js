@@ -8,6 +8,7 @@
   const MAX_FIGURES = 40;
   const TEXT_FIELDS = ['title', 'claim', 'conclusion', 'confidence', 'methodology', 'limits', 'author'];
   const CONFIDENCE = ['Confirmed', 'Probable', 'Possible', 'Not established'];
+  const CONFIDENCE_ES = { Confirmed: 'Confirmada', Probable: 'Probable', Possible: 'Posible', 'Not established': 'No establecida' };
   const blank = () => ({ title: '', claim: '', conclusion: '', confidence: '', methodology: '', limits: '', author: '', exhibits: [], features: Object.create(null) });
   let report = blank();
 
@@ -41,18 +42,18 @@
 
   window.kitCase = {
     offer() {
-      const photos = imageLayers.filter((layer) => !/protractor/i.test(layer.name));
+      const photos = imageLayers.filter((layer) => !/protractor|transportador/i.test(layer.name));
       const source = photos.length ? { name: photos[0].name } : null;
       const placed = pins().filter((pin) => pin.latlng);
       const camera = placed.find((pin) => pin.label.toUpperCase() === 'C');
       const spot = (latlng) => { const w = latlng.wrap(); return { lat: +w.lat.toFixed(6), lng: +w.lng.toFixed(6) }; };
       const features = placed.filter((pin) => pin !== camera);
-      const text = [report.conclusion || report.claim, report.confidence && `Confidence in the report: ${report.confidence}.`, features.length && `${features.length} matched ${features.length === 1 ? 'feature' : 'features'} marked.`].filter(Boolean).join(' ');
-      const name = photos.length ? `Where ${photos[0].name} was taken` : 'Place on the map';
+      const text = [report.conclusion || report.claim, report.confidence && `Confianza según el informe: ${(CONFIDENCE_ES[report.confidence] || report.confidence).toLowerCase()}.`, features.length && `${features.length} ${features.length === 1 ? 'elemento coincidente marcado' : 'elementos coincidentes marcados'}.`].filter(Boolean).join(' ');
+      const name = photos.length ? `Dónde se tomó ${photos[0].name}` : 'Lugar en el mapa';
       return [
         camera && { key: `geolocator:camera:${photos[0]?.name || ''}`, title: name, text, kind: 'place', place: spot(camera.latlng), source },
-        { title: camera ? 'Centre of the map as shown' : name, text: camera ? '' : [text, 'The place is the centre of the map as it was shown.'].filter(Boolean).join(' '), kind: 'place', place: spot(map.getCenter()), source, pick: !camera },
-        ...features.map((pin) => ({ title: `Matched feature ${pin.label}`, text: [report.features[pin.label]?.name, report.features[pin.label]?.text, pin.photos.length && `Also marked in ${pin.photos.join(', ')}.`].filter((part) => typeof part === 'string' && part).join(' '), kind: 'place', place: spot(pin.latlng), source, pick: false }))
+        { title: camera ? 'Centro del mapa tal como se veía' : name, text: camera ? '' : [text, 'El lugar es el centro del mapa tal como se veía.'].filter(Boolean).join(' '), kind: 'place', place: spot(map.getCenter()), source, pick: !camera },
+        ...features.map((pin) => ({ title: `Elemento coincidente ${pin.label}`, text: [report.features[pin.label]?.name, report.features[pin.label]?.text, pin.photos.length && `También marcado en ${pin.photos.join(', ')}.`].filter((part) => typeof part === 'string' && part).join(' '), kind: 'place', place: spot(pin.latlng), source, pick: false }))
       ].filter(Boolean);
     }
   };
@@ -69,7 +70,7 @@
         const pin = found.get(label) || { label, colour: shape.fill(), photos: [], latlng: null };
         if (where === 'photo') {
           const layer = imageLayers.find((candidate) => candidate.id === shape.getAttr('anchorLayerId'));
-          pin.photos.push(layer ? layer.name : 'outside the photos');
+          pin.photos.push(layer ? layer.name : 'fuera de las fotos');
         }
         // The feature is under the middle of the pin (older project files hold only its corner).
         else {
@@ -168,33 +169,33 @@
   async function checkFacts(day) {
     const said = (id) => $(id).textContent.trim();
     if (mapMode === 'los' && losPointA && losPointB) {
-      if (!said('losVerdict') || /^Reading/.test(said('losVerdict'))) throw new Error('The terrain is still being read. Try again in a moment.');
+      if (!said('losVerdict') || /^Reading/.test(said('losVerdict'))) throw new Error('El terreno aún se está leyendo. Inténtalo en un momento.');
       const svg = $('losProfileChart').cloneNode(true);
       svg.setAttribute('width', 960);
       svg.setAttribute('height', 300);
       const styles = getComputedStyle(document.documentElement);
       const markup = new XMLSerializer().serializeToString(svg).replace(/var\((--[\w-]+)\)/g, (match, name) => styles.getPropertyValue(name).trim() || '#888');
       return {
-        caption: 'Line of sight from the observer (green) to the target (blue), with the terrain between them',
-        detail: `Observer ${degrees(losPointA)}; target ${degrees(losPointB)}. ${said('losStatus')} Eye height ${$('losObserverHeight').value} m, target height ${$('losTargetHeight').value} m. ${said('losVerdict')} ${said('losGround')} The profile runs from the observer, on the left, to the target; the dashed line is the sightline. It uses the Mapterhorn elevation model at about 20 m per pixel, without buildings or trees, and allows for the Earth's curve and normal refraction.`,
-        source: `Mapterhorn elevation model (tiles.mapterhorn.com), fetched ${day}`,
+        caption: 'Línea de visión del observador (verde) al objetivo (azul), con el terreno entre ambos',
+        detail: `Observador ${degrees(losPointA)}; objetivo ${degrees(losPointB)}. ${said('losStatus')} Altura de los ojos: ${$('losObserverHeight').value} m; altura del objetivo: ${$('losTargetHeight').value} m. ${said('losVerdict')} ${said('losGround')} El perfil va del observador, a la izquierda, al objetivo; la línea discontinua es la línea de visión. Usa el modelo de elevación Mapterhorn, de unos 20 m por píxel, sin edificios ni árboles, y tiene en cuenta la curvatura de la Tierra y la refracción normal.`,
+        source: `Modelo de elevación Mapterhorn (tiles.mapterhorn.com), consultado el ${day}`,
         chart: await loadTile(`data:image/svg+xml;charset=utf-8,${encodeURIComponent(markup)}`)
       };
     }
     const sun = mapMode === 'sun' && window.SunState && SunState.get();
     if (sun) {
-      const times = [...$('sunCandidates').querySelectorAll('p, li')].slice(0, 13).map((node) => node.textContent.replace(' Click one to show it on the map.', '').trim());
+      const times = [...$('sunCandidates').querySelectorAll('p, li')].slice(0, 13).map((node) => node.textContent.replace(' Haz clic en uno para verlo en el mapa.', '').trim());
       return {
-        caption: 'Sun direction (orange) and shadow direction (dark, dashed) at the point',
-        detail: [`Point ${degrees(L.latLng(sun.point))}. ${said('sunReadout')} Check that the offset from UTC is right for the place and date, including daylight saving time.`, ...times].join('\n'),
-        source: 'Sun position computed in the browser with SunCalc'
+        caption: 'Dirección del sol (naranja) y de la sombra (oscura, discontinua) en el punto',
+        detail: [`Punto ${degrees(L.latLng(sun.point))}. ${said('sunReadout')} Comprueba que la diferencia con UTC sea correcta para el lugar y la fecha, incluido el horario de verano.`, ...times].join('\n'),
+        source: 'Posición del sol calculada en el navegador con SunCalc'
       };
     }
     if (mapMode === 'places' && pin && !$('summaryPanel').hidden) {
       return {
-        caption: 'Features OpenStreetMap has around the point',
-        detail: `${said('totalPlaces')} places in ${said('totalCategories')} kinds within ${$('radiusSlider').value} m of ${degrees(pin.getLatLng())}.${placesNote()} Numbered discs stand for that many places close together. OpenStreetMap is only as complete as the local mapping.`,
-        source: `OpenStreetMap contributors, through the Overpass API, fetched ${day}`
+        caption: 'Elementos que OpenStreetMap tiene alrededor del punto',
+        detail: `Lugares: ${said('totalPlaces')}, de ${said('totalCategories')} tipos, a menos de ${$('radiusSlider').value} m de ${degrees(pin.getLatLng())}.${placesNote()} Los discos numerados representan ese número de lugares muy próximos. OpenStreetMap solo es tan completo como la cartografía local.`,
+        source: `Colaboradores de OpenStreetMap, mediante la API Overpass, consultado el ${day}`
       };
     }
     return null;
@@ -202,14 +203,14 @@
 
   // A street-level photo open in the map panel (Panoramax or Mapillary), copied with its credit.
   async function captureStreet() {
-    if ($('photoView').hidden) throw new Error('Open a street-level photo first.');
+    if ($('photoView').hidden) throw new Error('Primero abre una foto a pie de calle.');
     const image = await loadTile($('photoViewImage').src);
-    if (!image) throw new Error('The server holding this photo does not let it be copied into the report. Take a screenshot of it and paste it into the photo panel instead.');
+    if (!image) throw new Error('El servidor que guarda esta foto no permite copiarla en el informe. Haz una captura de pantalla y pégala en el panel de fotos.');
     const k = Math.min(1, 2400 / image.naturalWidth);
     const canvas = el('canvas', { width: Math.round(image.naturalWidth * k), height: Math.round(image.naturalHeight * k) });
     canvas.getContext('2d').drawImage(image, 0, 0, canvas.width, canvas.height);
     const credit = `${$('photoViewCaption').firstChild.textContent.trim()} ${$('photoViewCaption').querySelector('a').href}`;
-    return { src: canvas.toDataURL('image/jpeg', 0.9), caption: 'Street-level photo taken nearby', detail: credit, source: credit };
+    return { src: canvas.toDataURL('image/jpeg', 0.9), caption: 'Foto a pie de calle tomada cerca', detail: credit, source: credit };
   }
 
   // Draws the tiles again from the map's own maths instead of copying the page, so it works when
@@ -223,10 +224,10 @@
     c.fillRect(0, 0, canvas.width, canvas.height);
 
     const [label, layers] = {
-      street: ['OpenStreetMap street map', [streetLayer]],
+      street: ['Mapa de calles de OpenStreetMap', [streetLayer]],
       satellite: ['Esri World Imagery', [satelliteLayer, labelsOverlay]],
-      google: ['Google satellite imagery', [googleSatelliteLayer]],
-      googlemap: ['Google Maps road map', [googleMapLayer]]
+      google: ['Imágenes satelitales de Google', [googleSatelliteLayer]],
+      googlemap: ['Mapa de carreteras de Google Maps', [googleMapLayer]]
     }[currentLayer];
     let drawn = 0;
     for (const layer of layers) {
@@ -254,7 +255,7 @@
         drawn++;
       });
     }
-    if (!drawn) throw new Error('The map tiles could not be read, so no figure was added. Check the connection and try again.');
+    if (!drawn) throw new Error('No se pudieron leer las teselas del mapa, así que no se añadió la figura. Revisa la conexión e inténtalo de nuevo.');
     c.globalAlpha = 1;
     c.setTransform(k, 0, 0, k, 0, 0);
     drawLeafletLayers(c);
@@ -310,14 +311,14 @@
       f.fillStyle = '#111';
       f.font = `bold ${11 * k}px Inter, Arial, sans-serif`;
       f.textBaseline = 'middle';
-      f.fillText('Observer', 6 * k, canvas.height + 12 * k);
+      f.fillText('Observador', 6 * k, canvas.height + 12 * k);
       f.textAlign = 'right';
-      f.fillText('Target', canvas.width - 6 * k, canvas.height + 12 * k);
+      f.fillText('Objetivo', canvas.width - 6 * k, canvas.height + 12 * k);
     }
     return {
       src: figure.toDataURL('image/jpeg', 0.9),
       caption: check ? check.caption : '',
-      detail: `${check ? `${check.detail}\n` : ''}${label}. Centre ${degrees(mapCentre)}, zoom ${map.getZoom()}${bearing ? `, ${(360 - Math.round(bearing)) % 360}° at the top` : ', north up'}. Tiles fetched ${day}; the imagery itself may be older.`,
+      detail: `${check ? `${check.detail}\n` : ''}${label}. Centro ${degrees(mapCentre)}, zoom ${map.getZoom()}${bearing ? `, ${(360 - Math.round(bearing)) % 360}° arriba` : ', norte arriba'}. Teselas consultadas el ${day}; las imágenes pueden ser anteriores.`,
       source: `${label} (${credit}), fetched ${day}${check ? `\n${check.source}` : ''}`
     };
   }
@@ -351,17 +352,17 @@
     // The label stays short: a long name is cut in the middle (keeping its end, often a number or
     // extension) and given in full in the tooltip; several photos are counted.
     const short = (name) => (name.length > 24 ? `${name.slice(0, 14)}…${name.slice(-8)}` : name);
-    button.textContent = !chosen ? 'Add photo view to report'
-      : loose.length ? 'Add selection to report'
-      : photos.length > 1 ? `Add ${photos.length} photos to report` : `Add ${short(photos[0].name)} to report`;
-    const parts = [...photos.map((layer) => layer.name), ...(loose.length ? [`${loose.length} ${loose.length > 1 ? 'drawings' : 'drawing'} beside the photos`] : [])];
+    button.textContent = !chosen ? 'Añadir vista de foto al informe'
+      : loose.length ? 'Añadir selección al informe'
+      : photos.length > 1 ? `Añadir ${photos.length} fotos al informe` : `Añadir ${short(photos[0].name)} al informe`;
+    const parts = [...photos.map((layer) => layer.name), ...(loose.length ? [`${loose.length} ${loose.length > 1 ? 'dibujos' : 'dibujo'} junto a las fotos`] : [])];
     button.title = chosen
-      ? `Adds ${parts.join(', ')}, with the drawings and pins on the photos, as framed now, to the report as one figure. Shift-click photos or drawings to add or take out more; click an empty part of the panel to add everything.`
-      : 'Adds every photo shown and every drawing, as framed now, to the report as one figure. Select photos or drawings first, Shift-clicking for more, to add only those.';
+      ? `Añade al informe, en una sola figura, ${parts.join(', ')}, con los dibujos y marcas de las fotos, con el encuadre actual. Haz Mayús+clic en fotos o dibujos para añadir o quitar más; haz clic en una parte vacía del panel para añadirlo todo.`
+      : 'Añade al informe, en una sola figura, todas las fotos visibles y todos los dibujos, con el encuadre actual. Para añadir solo algunos, selecciónalos antes (Mayús+clic para varios).';
   }
 
   async function capturePhoto({ photos: shown, loose } = figureSelection()) {
-    if (!shown.length && !loose.length) throw new Error('There is nothing to add. Add a photo on the right first.');
+    if (!shown.length && !loose.length) throw new Error('No hay nada que añadir. Primero añade una foto a la derecha.');
     const box = { x0: Infinity, y0: Infinity, x1: -Infinity, y1: -Infinity };
     const grow = (x, y) => {
       box.x0 = Math.min(box.x0, x); box.x1 = Math.max(box.x1, x);
@@ -386,7 +387,7 @@
     const x0 = Math.max(0, Math.floor(box.x0)), y0 = Math.max(0, Math.floor(box.y0));
     const width = Math.min(imageCanvas.width, Math.ceil(box.x1)) - x0;
     const height = Math.min(imageCanvas.height, Math.ceil(box.y1)) - y0;
-    if (width < 2 || height < 2) throw new Error('What you chose is outside the view. Double-click the photo panel to bring it back, then try again.');
+    if (width < 2 || height < 2) throw new Error('Lo que elegiste está fuera de la vista. Haz doble clic en el panel de fotos para recuperarlo e inténtalo de nuevo.');
 
     const k = Math.max(1, Math.min(4, 2400 / width));
     const canvas = el('canvas', { width: Math.round(width * k), height: Math.round(height * k) });
@@ -430,8 +431,8 @@
       src: canvas.toDataURL('image/jpeg', 0.9),
       caption: '',
       detail: [
-        shown.length ? `${shown.length > 1 ? 'Photos' : 'Photo'}: ${shown.map((layer) => layer.name).join(', ')}.` : '',
-        loose.length ? (shown.length ? 'With drawings or text added beside the photos in Geolocator.' : 'Drawings or text made in Geolocator, without a photo.') : ''
+        shown.length ? `${shown.length > 1 ? 'Fotos' : 'Foto'}: ${shown.map((layer) => layer.name).join(', ')}.` : '',
+        loose.length ? (shown.length ? 'Con dibujos o texto añadidos junto a las fotos en Geolocator.' : 'Dibujos o texto creados en Geolocator, sin foto.') : ''
       ].filter(Boolean).join(' '),
       source: files.join('; ')
     };
@@ -441,17 +442,17 @@
 
   async function addExhibit(kind) {
     try {
-      if (report.exhibits.length >= MAX_FIGURES) throw new Error(`A report holds at most ${MAX_FIGURES} figures. Remove one first.`);
+      if (report.exhibits.length >= MAX_FIGURES) throw new Error(`Un informe admite como máximo ${MAX_FIGURES} figuras. Quita una primero.`);
       // The 3D view opens by itself in Line of sight; the figure is of the 2D map under it.
       if (kind === 'map' && mapMode === 'los' && currentView === '3d') {
         toggleMapView();
         await new Promise((resolve) => setTimeout(resolve, 400));
       }
-      if (kind === 'map' && currentView !== '2d') throw new Error('Figures are taken from the 2D map. Go back to the map first.');
+      if (kind === 'map' && currentView !== '2d') throw new Error('Las figuras se toman del mapa 2D. Vuelve primero al mapa.');
       report.exhibits.push(await { map: captureMap, photo: capturePhoto, street: captureStreet }[kind]());
       changed();
       render();
-      told.push(showToast(`Added to the report as figure ${report.exhibits.length}. Open Report, in the top bar, to caption it.`, { type: 'success' }));
+      told.push(showToast(`Añadida al informe como figura ${report.exhibits.length}. Abre Informe, en la barra superior, para ponerle un pie.`, { type: 'success' }));
     } catch (error) {
       console.error('Report figure failed:', error);
       showToast(error.message, { type: 'error', duration: 8000 });
@@ -469,20 +470,20 @@
       render();
     };
     const remove = async () => {
-      if (!await confirmAction(`Remove figure ${index + 1} from the report? It cannot be brought back.`, 'Remove')) return;
+      if (!await confirmAction(`¿Quitar la figura ${index + 1} del informe? No se podrá recuperar.`, 'Quitar')) return;
       report.exhibits.splice(index, 1);
       changed();
       render();
     };
     const button = (text, onclick, disabled = false) => el('button', { className: 'btn sm', type: 'button', textContent: text, onclick, disabled });
     return el('figure', {},
-      el('img', { src: exhibit.src, alt: exhibit.caption || `Figure ${index + 1}` }),
-      el('figcaption', {}, el('b', { textContent: `Figure ${index + 1}. ` }), editable('span', exhibit, 'caption', 'Say what this figure shows')),
+      el('img', { src: exhibit.src, alt: exhibit.caption || `Figura ${index + 1}` }),
+      el('figcaption', {}, el('b', { textContent: `Figure ${index + 1}. ` }), editable('span', exhibit, 'caption', 'Di qué muestra esta figura')),
       el('p', { className: 'meta', textContent: exhibit.detail }),
       el('div', { className: 'row no-print' },
-        button('Move up', () => move(-1), index === 0),
-        button('Move down', () => move(1), index === report.exhibits.length - 1),
-        button('Remove', remove)));
+        button('Subir', () => move(-1), index === 0),
+        button('Bajar', () => move(1), index === report.exhibits.length - 1),
+        button('Quitar', remove)));
   }
 
   function keyRow(pin) {
@@ -492,8 +493,8 @@
     const where = [...pin.photos, ...(pin.latlng ? ['map'] : [])].join(', ');
     return el('tr', {},
       el('td', {}, badge),
-      el('td', {}, editable('div', feature, 'name', 'Name of the feature')),
-      el('td', {}, editable('div', feature, 'text', 'What is seen in the photo and how it matches the map')),
+      el('td', {}, editable('div', feature, 'name', 'Nombre del elemento')),
+      el('td', {}, editable('div', feature, 'text', 'Qué se ve en la foto y cómo coincide con el mapa')),
       el('td', { className: 'meta' }, where, pin.latlng ? el('div', { textContent: degrees(map.wrapLatLng(pin.latlng)) }) : null));
   }
 
@@ -504,75 +505,75 @@
     const camera = pins().find((pin) => pin.label.toUpperCase() === 'C' && pin.latlng);
 
     const confidence = el('select', { className: 'confidence', onchange: () => { report.confidence = confidence.value; confidence.dataset.set = confidence.value; changed(); } },
-      el('option', { value: '', textContent: 'Confidence: choose' }),
-      ...CONFIDENCE.map((value) => el('option', { value, textContent: `Confidence: ${value.toLowerCase()}` })));
+      el('option', { value: '', textContent: 'Confianza: elige' }),
+      ...CONFIDENCE.map((value) => el('option', { value, textContent: `Confianza: ${CONFIDENCE_ES[value].toLowerCase()}` })));
     confidence.value = CONFIDENCE.includes(report.confidence) ? report.confidence : '';
     confidence.dataset.set = confidence.value;
-    confidence.setAttribute('aria-label', 'Confidence in the conclusion');
+    confidence.setAttribute('aria-label', 'Confianza en la conclusión');
 
-    const draft = el('button', { className: 'btn sm no-print', type: 'button', textContent: 'Draft from this project', title: 'Writes a first version from the figures, photos and Match pins, for you to edit', onclick: draftMethodology });
+    const draft = el('button', { className: 'btn sm no-print', type: 'button', textContent: 'Redactar desde este proyecto', title: 'Escribe una primera versión a partir de las figuras, fotos y marcas de coincidencia, para que la edites', onclick: draftMethodology });
     const sources = [...new Set(report.exhibits.flatMap((exhibit) => exhibit.source.split('\n')).filter(Boolean))];
     page.replaceChildren(
-      editable('h1', report, 'title', 'Title of the report'),
-      editable('p', report, 'claim', 'What is being checked: the photo or video, where it came from, and what is claimed about where it was taken', 'lead'),
+      editable('h1', report, 'title', 'Título del informe'),
+      editable('p', report, 'claim', 'Qué se verifica: la foto o el video, de dónde salió y qué se afirma sobre dónde se tomó', 'lead'),
       el('section', { className: 'report-verdict' },
-        el('h2', { textContent: 'Conclusion' }),
+        el('h2', { textContent: 'Conclusión' }),
         confidence,
-        editable('p', report, 'conclusion', 'Where it was taken, and the main reasons'),
+        editable('p', report, 'conclusion', 'Dónde se tomó y las razones principales'),
         camera
-          ? el('p', {}, el('b', { textContent: 'Camera position: ' }), `${degrees(map.wrapLatLng(camera.latlng))} (latitude, longitude, WGS 84)`)
-          : el('p', { className: 'hint no-print', textContent: 'To give the camera position here, choose the Match tool, click Camera beside it, and in Draw mode click the map where the camera stood.' })),
+          ? el('p', {}, el('b', { textContent: 'Posición de la cámara: ' }), `${degrees(map.wrapLatLng(camera.latlng))} (latitud, longitud, WGS 84)`)
+          : el('p', { className: 'hint no-print', textContent: 'Para indicar aquí la posición de la cámara, elige la herramienta Coincidencia, pulsa Cámara a su lado y, en modo Dibujar, haz clic en el mapa donde estaba la cámara.' })),
       el('section', {},
-        el('h2', { textContent: 'Methodology' }),
-        editable('p', report, 'methodology', 'How the location was tested: what was compared, with which imagery and data, and which checks were made'),
+        el('h2', { textContent: 'Metodología' }),
+        editable('p', report, 'methodology', 'Cómo se puso a prueba la ubicación: qué se comparó, con qué imágenes y datos, y qué comprobaciones se hicieron'),
         draft),
       el('section', { className: 'report-figures' },
         ...(report.exhibits.length
           ? report.exhibits.map(figure)
-          : [el('p', { className: 'hint no-print', textContent: 'No figures yet. Go back to the workbench, set up the map or the photo the way the figure should look, and use Add map to report or Add photo view to report.' })])),
+          : [el('p', { className: 'hint no-print', textContent: 'Todavía no hay figuras. Vuelve a la mesa de trabajo, prepara el mapa o la foto como deba verse la figura y usa Añadir mapa al informe o Añadir vista de foto al informe.' })])),
       el('section', {},
-        el('h2', { textContent: 'Matched features' }),
+        el('h2', { textContent: 'Elementos coincidentes' }),
         list.length
           ? el('table', { className: 'report-key' },
-            el('thead', {}, el('tr', {}, ...['', 'Feature', 'What matches', 'Marked on'].map((text) => el('th', { textContent: text })))),
+            el('thead', {}, el('tr', {}, ...['', 'Elemento', 'Qué coincide', 'Marcado en'].map((text) => el('th', { textContent: text })))),
             el('tbody', {}, ...list.map(keyRow)))
-          : el('p', { className: 'hint no-print', textContent: 'No Match pins yet. With the Match tool, the numbered circle at the end of the drawing tools, click a feature in each photo where it appears and on the map (in Draw mode). Each feature is listed here.' })),
+          : el('p', { className: 'hint no-print', textContent: 'Todavía no hay marcas de coincidencia. Con la herramienta Coincidencia, el círculo numerado al final de las herramientas de dibujo, haz clic en un elemento en cada foto donde aparezca y en el mapa (en modo Dibujar). Aquí se listará cada elemento.' })),
       el('section', {},
-        el('h2', { textContent: 'Limits' }),
-        editable('p', report, 'limits', 'What this does not establish, and what could change the conclusion')),
+        el('h2', { textContent: 'Límites' }),
+        editable('p', report, 'limits', 'Lo que esto no establece y qué podría cambiar la conclusión')),
       el('section', {},
-        el('h2', { textContent: 'Sources' }),
+        el('h2', { textContent: 'Fuentes' }),
         sources.length ? el('ul', {}, ...sources.map((text) => el('li', { textContent: text }))) : null,
-        editable('p', report, 'author', 'Prepared by'),
-        el('p', { className: 'meta', textContent: `Prepared with Geolocator (Investigations Lab). Printed ${new Date().toISOString().slice(0, 10)}.` })));
+        editable('p', report, 'author', 'Preparado por'),
+        el('p', { className: 'meta', textContent: `Preparado con Geolocator (Investigations Lab). Impreso el ${new Date().toISOString().slice(0, 10)}.` })));
   }
 
   // A first version of the methodology, from what the project holds. Only what can be read from
   // the figures and pins is stated; the rest is for the author to add.
   async function draftMethodology() {
-    if (report.methodology && !await confirmAction('Replace the methodology text with a new draft from this project?', 'Replace')) return;
+    if (report.methodology && !await confirmAction('¿Sustituir el texto de metodología por un borrador nuevo de este proyecto?', 'Sustituir')) return;
     const sources = report.exhibits.map((exhibit) => exhibit.source).join('\n');
     const has = (text) => sources.includes(text);
-    const list = (items) => (items.length > 1 ? `${items.slice(0, -1).join(', ')} and ${items.at(-1)}` : items[0] || '');
-    const photos = imageLayers.filter((layer) => !/protractor/i.test(layer.name)).map((layer) => layer.name);
-    const backgrounds = ['OpenStreetMap street map', 'Esri World Imagery', 'Google Maps road map', 'Google satellite imagery'].filter(has);
+    const list = (items) => (items.length > 1 ? `${items.slice(0, -1).join(', ')} y ${items.at(-1)}` : items[0] || '');
+    const photos = imageLayers.filter((layer) => !/protractor|transportador/i.test(layer.name)).map((layer) => layer.name);
+    const backgrounds = ['Mapa de calles de OpenStreetMap', 'Esri World Imagery', 'Mapa de carreteras de Google Maps', 'Imágenes satelitales de Google'].filter(has);
     const features = pins().filter((pin) => pin.label.toUpperCase() !== 'C');
     const both = features.filter((pin) => pin.photos.length && pin.latlng);
-    const dates = [...new Set(sources.match(/fetched \d{4}-\d\d-\d\d/g) || [])].map((text) => text.slice(8));
+    const dates = [...new Set(sources.match(/(?:consultad[oa]s? el|fetched) \d{4}-\d\d-\d\d/g) || [])].map((text) => text.slice(-10));
     const parts = [];
     if (photos.length || backgrounds.length) {
-      parts.push(`${photos.length ? `The ${photos.length > 1 ? 'photos' : 'photo'} ${list(photos)} ${photos.length > 1 ? 'were' : 'was'}` : 'The material was'} compared with ${backgrounds.length ? list(backgrounds) : 'map imagery'} in Geolocator.`);
+      parts.push(`${photos.length ? `${photos.length > 1 ? 'Las fotos' : 'La foto'} ${list(photos)} ${photos.length > 1 ? 'se compararon' : 'se comparó'}` : 'El material se comparó'} con ${backgrounds.length ? list(backgrounds) : 'imágenes de mapas'} en Geolocator.`);
     }
     if (features.length) {
-      parts.push(`${features.length} ${features.length > 1 ? 'features' : 'feature'} visible in the ${photos.length > 1 ? 'photos' : 'photo'} ${features.length > 1 ? 'were' : 'was'} identified${both.length ? `, ${both.length} of them also on the map` : ''}. Each is numbered alike in the figures and listed under Matched features with its position.`);
+      parts.push(`Se ${features.length > 1 ? 'identificaron' : 'identificó'} ${features.length} ${features.length > 1 ? 'elementos visibles' : 'elemento visible'} en ${photos.length > 1 ? 'las fotos' : 'la foto'}${both.length ? `, ${both.length} de ellos también en el mapa` : ''}. Cada uno lleva el mismo número en las figuras y aparece en Elementos coincidentes con su posición.`);
     }
-    if (has('Mapterhorn')) parts.push('Line of sight between the camera position and the target was checked against the Mapterhorn elevation model (about 20 m per pixel). It represents bare terrain, without buildings or trees, and allows for the curve of the Earth and normal refraction.');
-    if (has('SunCalc')) parts.push('The position of the sun and the direction of shadows were computed with SunCalc for the place and the date and time stated in the figure, to compare with the shadows in the material.');
-    if (has('Overpass')) parts.push('Features mapped in OpenStreetMap around the location were listed through the Overpass API. OpenStreetMap is only as complete as local mapping.');
-    if (has('Panoramax')) parts.push('Street-level photos published on Panoramax near the location were compared with the material; each is credited in its figure.');
-    if (dates.length) parts.push(`Map tiles and data were retrieved on ${list(dates)}. The capture date of satellite imagery varies by area and is not always known.`);
+    if (has('Mapterhorn')) parts.push('La línea de visión entre la posición de la cámara y el objetivo se comprobó con el modelo de elevación Mapterhorn (unos 20 m por píxel). Representa el terreno desnudo, sin edificios ni árboles, y tiene en cuenta la curvatura de la Tierra y la refracción normal.');
+    if (has('SunCalc')) parts.push('La posición del sol y la dirección de las sombras se calcularon con SunCalc para el lugar, la fecha y la hora indicados en la figura, para compararlas con las sombras del material.');
+    if (has('Overpass')) parts.push('Los elementos cartografiados en OpenStreetMap alrededor del lugar se listaron mediante la API Overpass. OpenStreetMap solo es tan completo como la cartografía local.');
+    if (has('Panoramax')) parts.push('Se compararon con el material fotos a pie de calle publicadas en Panoramax cerca del lugar; cada una se acredita en su figura.');
+    if (dates.length) parts.push(`Las teselas y los datos del mapa se obtuvieron el ${list(dates)}. La fecha de captura de las imágenes satelitales varía según la zona y no siempre se conoce.`);
     if (!parts.length) {
-      showToast('There is nothing to draft from yet. Add figures or Match pins first.', { type: 'error' });
+      showToast('Todavía no hay nada con qué redactar. Añade primero figuras o marcas de coincidencia.', { type: 'error' });
       return;
     }
     report.methodology = parts.join('\n\n');

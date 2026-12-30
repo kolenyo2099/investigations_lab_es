@@ -4,7 +4,7 @@
 const write = (o) => btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(o))));
 const read = async (code, type) => {
   const o = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(code.trim()), (c) => c.charCodeAt(0))));
-  if (o.type !== type || !o.practice) throw new Error('Not the right kind of code'); return o;
+  if (o.type !== type || !o.practice) throw new Error('No es el tipo de código correcto'); return o;
 };
 
 export default () => ({
@@ -17,7 +17,7 @@ export default () => ({
     return {
       async invite(info) { enter(me); return write({ type: 'offer', practice: me, net, ...info }); },
       async join(code) {
-        const o = await read(code, 'answer'); if (o.practice !== me) throw new Error('A reply to another invite'); pair = [me, o.by];
+        const o = await read(code, 'answer'); if (o.practice !== me) throw new Error('Es la respuesta a otra invitación'); pair = [me, o.by];
         setTimeout(() => { bus.postMessage({ hello: true }); ready(); }, 600); // two real browsers need a moment as well
       },
       async reply(invite) { pair = [invite.practice, me]; enter(invite.practice); return write({ type: 'answer', practice: invite.practice, by: me }); },

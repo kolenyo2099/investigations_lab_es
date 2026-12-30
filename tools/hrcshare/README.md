@@ -1,21 +1,21 @@
-# File transfer (HRC Share)
+# Transferencia de archivos (HRC Share)
 
-Sends one file directly from one browser to another over WebRTC. The two people swap an invite code and a reply code by hand, so there is no signaling server, no relay and no account. It opens with a password, so that strangers cannot use it under the Lab's name.
+Envía un archivo directamente de un navegador a otro mediante WebRTC. Las dos personas intercambian a mano un código de invitación y un código de respuesta, así que no hay servidor de señalización, ni repetidor, ni cuenta. Se abre con una contraseña, para que personas desconocidas no puedan usarlo en nombre del Lab.
 
-## The password
+## La contraseña
 
-- The part that connects two browsers is not in this repository in readable form. It is in `locked.json`, encrypted, and the password decrypts it in the visitor's browser (AES-GCM; the key comes from the password through PBKDF2 with 1,000,000 rounds of SHA-256). No server checks the password, and there is no check in the page that could be skipped. `lock.js` describes the file.
-- Everybody can download `locked.json` and try passwords on it, so they have to be long. `passwords.html` suggests six random words, about 61 bits.
-- Both people need a password. The invite and reply codes are sealed with a secret that is new in every `locked.json`. Pages that were opened with an older file, and older versions of this tool, cannot read them.
-- Nobody records who uses it, and a password can be passed on.
+- La parte que conecta dos navegadores no está en este repositorio en forma legible. Está cifrada en `locked.json`, y la contraseña la descifra en el navegador de quien visita la página (AES-GCM; la clave se deriva de la contraseña con PBKDF2 y 1 000 000 de rondas de SHA-256). Ningún servidor comprueba la contraseña, y la página no tiene ninguna comprobación que se pueda saltar. `lock.js` describe el archivo.
+- Cualquiera puede descargar `locked.json` y probar contraseñas, así que tienen que ser largas. `passwords.html` propone seis palabras al azar (en inglés), unos 61 bits.
+- Las dos personas necesitan una contraseña. Los códigos de invitación y de respuesta se sellan con un secreto que cambia en cada `locked.json`. Las páginas abiertas con un archivo anterior, y las versiones anteriores de esta herramienta, no pueden leerlos.
+- Nadie registra quién la usa, y una contraseña se puede pasar a otras personas.
 
-### Change the passwords
+### Cambiar las contraseñas
 
-Open `passwords.html` in this folder on the site, enter a password that works, add or remove passwords, save `locked.json` and upload it to this folder on GitHub. The page links to the right place. Removed passwords stop working once the file is online. Nobody has to know the ones that stay: each has a key pair of its own, and the new file is written for its public half.
+Abre `passwords.html` de esta carpeta en el sitio, escribe una contraseña que funcione, añade o elimina contraseñas, guarda `locked.json` y súbelo a esta carpeta en GitHub. La página enlaza al lugar correcto. Las contraseñas eliminadas dejan de funcionar cuando el archivo está publicado. No hace falta que nadie conozca las que se conservan: cada una tiene su propio par de claves, y el archivo nuevo se escribe para su mitad pública.
 
-### Change the locked part
+### Cambiar la parte cifrada
 
-HRC Share shows it, once it is open, under "How it works" at the end of the source code. Copy it to a file outside this repository, change it there, and write a new `locked.json` for the same passwords, which you need not know:
+Una vez abierto, HRC Share la muestra en «Cómo funciona», al final del código fuente. Cópiala a un archivo fuera de este repositorio, cámbiala allí y escribe un `locked.json` nuevo para las mismas contraseñas, que no necesitas conocer:
 
 ```
 node --input-type=module -e "
@@ -24,39 +24,39 @@ const old = JSON.parse(read('locked.json')), code = read('/path/to/connect.js', 
 write('locked.json', JSON.stringify(await make({ code, old, keep: old.keys }), null, 1) + '\n');"
 ```
 
-`practice.js` has the same functions.
+`practice.js` tiene las mismas funciones.
 
-## What it contacts
+## Con qué se comunica
 
-- **Same network only** (the default): nothing outside the page. The browsers offer only their local addresses, so both devices must share a network or a VPN.
-- **Across networks** (under More options): Google's public STUN server, `stun.l.google.com:19302`, which sees both IP addresses but never the file. The "Test this network" button contacts the same server.
+- **Solo la misma red** (opción predeterminada): con nada fuera de la página. Los navegadores solo ofrecen sus direcciones locales, así que los dos dispositivos deben compartir red o VPN.
+- **Entre redes distintas** (en Más opciones): con el servidor STUN público de Google, `stun.l.google.com:19302`, que ve ambas direcciones IP pero nunca el archivo. El botón «Probar esta red» contacta con el mismo servidor.
 
-The sender's choice of network mode and verification travels inside the invite code, so the receiver follows it automatically. The invite code also carries the file's name and size, so the receiver can check them before accepting.
+El modo de red y la verificación que elige quien envía viajan dentro del código de invitación, así que quien recibe los sigue automáticamente. El código de invitación también lleva el nombre y el tamaño del archivo, para que quien recibe los revise antes de aceptar.
 
-## Example
+## Ejemplo
 
-[Learn it step by step](../learn/README.md) is open to everyone. It sends the photo of the hospital in Chernihiv from [Standpoint](../standpoint/README.md) to a second copy of this page in the same browser window, which plays the colleague, and receives a finished Standpoint project back. The files, the digits and the fingerprint are real, the connection is not: `practice.js` takes the place of the locked part and passes everything on inside the browser. It cannot reach another device, so it is no way around the password.
+[Aprender paso a paso](../learn/README.md) está abierto a todo el mundo. Envía la foto del hospital de Chernihiv de [Standpoint](../standpoint/README.md) a una segunda copia de esta página en la misma ventana del navegador, que hace el papel de colega, y recibe de vuelta un proyecto terminado de Standpoint. Los archivos, los dígitos y la huella son reales; la conexión no: `practice.js` ocupa el lugar de la parte cifrada y pasa todo dentro del navegador. No puede llegar a otro dispositivo, así que no sirve para saltarse la contraseña.
 
-## Threat model in brief
+## Modelo de amenazas, en resumen
 
-- File contents are encrypted in transit by WebRTC (DTLS) and are never stored on a server.
-- The codes are the trust anchor. Someone who has a password and can alter both codes can sit in the middle. The "compare a verification code" option shows both people six digits once they are connected. Each side adds a random number, and the receiver has to settle on its own before it sees the sender's, so somebody in the middle has one guess in a million. It only helps if they compare the digits over a channel the attacker cannot edit. Nothing is sent or taken before both have confirmed them.
-- It is private, not anonymous: each side learns the other's IP address. Point people who must hide their location to OnionShare.
-- The received file is an ordinary, unencrypted file.
+- El contenido de los archivos va cifrado en tránsito con WebRTC (DTLS) y nunca se almacena en un servidor.
+- Los códigos son la base de la confianza. Alguien que tenga una contraseña y pueda alterar los dos códigos puede colocarse en medio. La opción de comparar un código de verificación muestra a las dos personas seis dígitos una vez conectadas. Cada lado añade un número aleatorio, y quien recibe tiene que comprometerse con el suyo antes de ver el de quien envía, así que alguien en medio tiene una posibilidad entre un millón. Solo sirve si comparan los dígitos por un canal que quien ataca no pueda modificar. No se envía ni se acepta nada antes de que ambas partes los confirmen.
+- Es privado, no anónimo: cada parte conoce la dirección IP de la otra. Recomienda OnionShare a quien necesite ocultar su ubicación.
+- El archivo recibido es un archivo normal, sin cifrar.
 
-## Limits
+## Límites
 
-- One file, one recipient, no resume, no TURN relay, so some strict networks cannot connect.
-- Chrome and Edge write the incoming file straight to disk (File System Access API). Firefox and Safari hold the whole file in memory, and files over about 500 MB can crash the tab there; the page warns before accepting.
+- Un archivo, un destinatario, sin reanudación y sin repetidor TURN, así que algunas redes estrictas no pueden conectarse.
+- Chrome y Edge escriben el archivo entrante directamente en el disco (File System Access API). Firefox y Safari mantienen todo el archivo en la memoria, y con archivos de más de unos 500 MB la pestaña puede bloquearse; la página avisa antes de aceptar.
 
-## Deploy
+## Publicación
 
-Any static host works. WebRTC, the lock and the save picker need HTTPS or `localhost`. No COOP/COEP headers are needed.
+Sirve cualquier alojamiento estático. WebRTC, el bloqueo y el selector para guardar necesitan HTTPS o `localhost`. No hacen falta cabeceras COOP/COEP.
 
-## With the rest of the kit
+## Con el resto del kit
 
-A sealed case can be sent from the [case file](../case/README.md) straight to this tool. It waits until the password has been entered. A transfer that breaks off starts again from the beginning; it does not resume.
+Un caso sellado se puede enviar desde el [expediente](../case/README.md) directamente a esta herramienta. Espera hasta que se escriba la contraseña. Una transferencia que se interrumpe empieza de nuevo desde el principio; no se reanuda.
 
-## Tests
+## Pruebas
 
-`node --test tests/lock.test.mjs` tests the lock, `node tests/share.e2e.cjs` the pages in Chrome, with passwords of its own. `CONNECT=<file>` tests the real part as well, between two browsers.
+`node --test tests/lock.test.mjs` prueba el bloqueo y `node tests/share.e2e.cjs` las páginas en Chrome, con contraseñas propias. `CONNECT=<file>` prueba además la parte real, entre dos navegadores.

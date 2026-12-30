@@ -22,6 +22,7 @@ const map = L.map('map', {
 });
 
 // Geoman drawing controls. CSS shows them only in the Draw and Road angles modes.
+map.pm.setLang('es');
 map.pm.addControls({
   position: 'topright',
   drawCircle: false,
@@ -44,11 +45,11 @@ L.Control.RotationControl = L.Control.extend({
         <path d="M25 6 L25 44 M25 6 L21 11 M25 6 L29 11" stroke="#c8102e" stroke-width="2.5" fill="none"/>
         <text x="25" y="20" text-anchor="middle" font-size="9" font-weight="700" fill="currentColor">N</text>
       </svg>
-      <label class="compass-val" title="The direction at the top of the map. For a photo that looks east, type 90: left and right are then as in the photo.">Top <input type="number" min="0" max="360" step="5" value="0" inputmode="numeric" aria-label="Direction at the top of the map, in degrees">°</label>
+      <label class="compass-val" title="La dirección que queda arriba en el mapa. Para una foto que mira al este, escribe 90: izquierda y derecha quedan como en la foto.">Arriba <input type="number" min="0" max="360" step="5" value="0" inputmode="numeric" aria-label="Dirección de la parte superior del mapa, en grados">°</label>
       <span class="compass-btns">
-        <button type="button" data-step="-5" title="Rotate the map 5 degrees anticlockwise" aria-label="Rotate the map 5 degrees anticlockwise">&#x21B6;</button>
-        <button type="button" data-step="0" title="Point the map north" aria-label="Point the map north">N</button>
-        <button type="button" data-step="5" title="Rotate the map 5 degrees clockwise" aria-label="Rotate the map 5 degrees clockwise">&#x21B7;</button>
+        <button type="button" data-step="-5" title="Girar el mapa 5 grados a la izquierda" aria-label="Girar el mapa 5 grados a la izquierda">&#x21B6;</button>
+        <button type="button" data-step="0" title="Orientar el mapa al norte" aria-label="Orientar el mapa al norte">N</button>
+        <button type="button" data-step="5" title="Girar el mapa 5 grados a la derecha" aria-label="Girar el mapa 5 grados a la derecha">&#x21B7;</button>
       </span>`;
     const svg = container.querySelector('svg');
     const top = container.querySelector('input');
@@ -78,7 +79,7 @@ new L.Control.RotationControl({ position: 'bottomleft' }).addTo(map);
 let currentLayer = 'street';
 const streetLayer = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
   crossOrigin: 'anonymous', // so report figures can reuse the cached tiles
-  attribution: '&copy; OpenStreetMap contributors',
+  attribution: '&copy; colaboradores de OpenStreetMap',
   // Scale the zoom 19 tiles up at zoom 20 instead of showing a blank map.
   maxNativeZoom: 19,
   maxZoom: 20
@@ -96,7 +97,7 @@ const satelliteLayer = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/
 // can stop working without notice, and Google sees the area being viewed.
 const googleSatelliteLayer = L.tileLayer('https://mt{s}.google.com/vt/lyrs=s&x={x}&y={y}&z={z}', {
   crossOrigin: 'anonymous', // so report figures can reuse the cached tiles
-  attribution: 'Imagery &copy; Google',
+  attribution: 'Imágenes &copy; Google',
   subdomains: '0123',
   maxZoom: 21
 });
@@ -105,14 +106,14 @@ const googleSatelliteLayer = L.tileLayer('https://mt{s}.google.com/vt/lyrs=s&x={
 // numbers often differ from OpenStreetMap's, which helps when matching signs in a photo.
 const googleMapLayer = L.tileLayer('https://mt{s}.google.com/vt/lyrs=m&x={x}&y={y}&z={z}', {
   crossOrigin: 'anonymous', // so report figures can reuse the cached tiles
-  attribution: 'Map data &copy; Google',
+  attribution: 'Datos del mapa &copy; Google',
   subdomains: '0123',
   maxZoom: 21
 });
 
 const labelsOverlay = L.tileLayer('https://{s}.basemaps.cartocdn.com/light_only_labels/{z}/{x}/{y}.png', {
   crossOrigin: 'anonymous', // so report figures can reuse the cached tiles
-  attribution: '&copy; OpenStreetMap contributors, &copy; CARTO',
+  attribution: '&copy; colaboradores de OpenStreetMap, &copy; CARTO',
   subdomains: 'abcd',
   maxZoom: 20,
   opacity: 0.9
@@ -125,17 +126,18 @@ async function findPlace(query, context) {
   try {
     return await Promise.race([nominatim.geocode(query, context), new Promise((_, reject) => setTimeout(reject, 15000))]);
   } catch {
-    geocoder._errorElement.textContent = 'The place search did not answer. Try again in a minute, or move the map there yourself.';
+    geocoder._errorElement.textContent = 'El buscador de lugares no respondió. Inténtalo en un minuto o mueve el mapa hasta allí.';
     return [];
   }
 }
-const NOT_FOUND = 'Nominatim found nothing with that name.';
+const NOT_FOUND = 'Nominatim no encontró nada con ese nombre.';
 const geocoder = L.Control.geocoder({
   geocoder: { geocode: findPlace },
   defaultMarkGeocode: false,
   position: 'topleft',
   collapsed: false,
-  placeholder: 'Search for a place',
+  placeholder: 'Buscar un lugar',
+  iconLabel: 'Iniciar una búsqueda nueva',
   errorMessage: NOT_FOUND
 }).on('markgeocode', function(e) {
   const latlng = e.geocode.center;
@@ -146,7 +148,7 @@ const geocoder = L.Control.geocoder({
   const remove = document.createElement('button');
   remove.type = 'button';
   remove.className = 'btn sm';
-  remove.textContent = 'Remove this pin';
+  remove.textContent = 'Quitar esta marca';
   const content = document.createElement('div');
   content.className = 'found-place';
   content.append(label, remove);
@@ -162,18 +164,18 @@ geocoder.getContainer().querySelector('.leaflet-control-geocoder-icon').addEvent
 // backgrounds are the four combinations. setMapLayer (below) switches it.
 const BACKGROUNDS = {
   street: { satellite: false, google: false, title: 'OpenStreetMap' },
-  satellite: { satellite: true, google: false, title: 'Esri World Imagery, with labels from CARTO. The capture date varies by area.' },
-  googlemap: { satellite: false, google: true, title: "Google's road map, with its own place names and businesses" },
-  google: { satellite: true, google: true, title: "Google's satellite imagery, often sharper or more recent" }
+  satellite: { satellite: true, google: false, title: 'Esri World Imagery, con etiquetas de CARTO. La fecha de captura varía según la zona.' },
+  googlemap: { satellite: false, google: true, title: 'Mapa de carreteras de Google, con sus propios nombres de lugares y comercios' },
+  google: { satellite: true, google: true, title: 'Imágenes satelitales de Google, a menudo más nítidas o recientes' }
 };
 const backgroundFor = (satellite, google) => Object.keys(BACKGROUNDS).find((key) => BACKGROUNDS[key].satellite === satellite && BACKGROUNDS[key].google === google);
 L.Control.Basemap = L.Control.extend({
   onAdd() {
     const container = L.DomUtil.create('div', 'leaflet-control basemap');
     container.setAttribute('role', 'group');
-    container.setAttribute('aria-label', 'Map background');
+    container.setAttribute('aria-label', 'Fondo del mapa');
     const kind = L.DomUtil.create('div', 'seg', container);
-    [['layerMap', false, 'Map'], ['layerSatellite', true, 'Satellite']].forEach(([id, satellite, label]) => {
+    [['layerMap', false, 'Mapa'], ['layerSatellite', true, 'Satélite']].forEach(([id, satellite, label]) => {
       const button = L.DomUtil.create('button', '', kind);
       button.type = 'button';
       button.id = id;
@@ -184,7 +186,7 @@ L.Control.Basemap = L.Control.extend({
     google.type = 'button';
     google.id = 'layerGoogle';
     google.textContent = 'Google';
-    google.title = 'Use Google tiles instead of OpenStreetMap and Esri. Google sees the area you view, and this unofficial source may stop working without notice.';
+    google.title = 'Usar teselas de Google en lugar de OpenStreetMap y Esri. Google ve la zona que miras, y esta fuente no oficial puede dejar de funcionar sin aviso.';
     L.DomEvent.on(google, 'click', (e) => { L.DomEvent.stop(e); setMapLayer(backgroundFor(BACKGROUNDS[currentLayer].satellite, !BACKGROUNDS[currentLayer].google)); });
     L.DomEvent.disableClickPropagation(container);
     return container;
@@ -237,9 +239,9 @@ function showHashLead() {
   if (Math.abs(lat) > 90 || Math.abs(lng) > 180) return;
   if (hashLeadMarker) map.removeLayer(hashLeadMarker);
   map.setView([lat, lng], 14);
-  hashLeadMarker = L.marker([lat, lng], { icon: LeafletIconAssets.createIcon('violet'), title: 'Lead from another tool' })
+  hashLeadMarker = L.marker([lat, lng], { icon: LeafletIconAssets.createIcon('violet'), title: 'Pista de otra herramienta' })
     .addTo(map)
-    .bindPopup('Lead from another tool')
+    .bindPopup('Pista de otra herramienta')
     .openPopup();
 }
 window.addEventListener('hashchange', showHashLead);
@@ -272,11 +274,11 @@ function drawCasePlaces() {
   }
   casePlaces.points = list.map((finding) => [finding.place.lat, finding.place.lng]);
   const button = casePlaces.control.getContainer();
-  button.textContent = casePlaces.on ? 'Hide the case’s places' : `Show the case’s places (${list.length})`;
+  button.textContent = casePlaces.on ? 'Ocultar lugares del caso' : `Ver lugares del caso (${list.length})`;
   button.setAttribute('aria-pressed', String(casePlaces.on));
   if (!casePlaces.on) return void casePlaces.layer.remove();
   const colours = { checked: '#0a7b5e', lead: '#d97a00', dismissed: '#98a2a9' };
-  const words = { checked: 'Checked', lead: 'Lead, not checked', dismissed: 'Ruled out' };
+  const words = { checked: 'Verificado', lead: 'Pista sin verificar', dismissed: 'Descartado' };
   list.forEach((finding) => {
     const popup = document.createElement('div');
     const title = document.createElement('b');

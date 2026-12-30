@@ -31,7 +31,7 @@ div{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}button{font:600 14px/1 s
     if (!box.matches(':popover-open')) box.showPopover(); box.querySelector('button')?.focus({ preventScroll: true }); if (!buttons.length) done();
   });
   // A step that can be cut short: stopping keeps what there is so far.
-  let stopped = false; const step = (title, text, label = 'Stop here') => { stopped = false; const p = el('p', { textContent: text }); box.setAttribute('aria-live', 'polite'); say(title, [p], [label, 0]).then(() => { stopped = true; }); onStop = () => { stopped = true; }; return (t) => { p.textContent = t; }; };
+  let stopped = false; const step = (title, text, label = 'Parar aquí') => { stopped = false; const p = el('p', { textContent: text }); box.setAttribute('aria-live', 'polite'); say(title, [p], [label, 0]).then(() => { stopped = true; }); onStop = () => { stopped = true; }; return (t) => { p.textContent = t; }; };
 
   // ---------------------------------------------------------------- how the page scrolls
   const page = document.scrollingElement || document.documentElement;
@@ -50,10 +50,10 @@ div{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}button{font:600 14px/1 s
   function roots(from = document, all = [from]) { for (const e of from.querySelectorAll('*')) if (e.shadowRoot && e !== host) { all.push(e.shadowRoot); roots(e.shadowRoot, all); } return all; }
   const secure = !!navigator.mediaDevices?.getDisplayMedia, allowed = document.featurePolicy?.allowsFeature?.('display-capture') !== false, tabs = !!window.CaptureController && !!window.MediaStreamTrackProcessor;
   const all = el('input', { type: 'radio', name: 'k', checked: true }), one = el('input', { type: 'radio', name: 'k' });
-  const go = await say('Keep this page as evidence', [
-    'First make the page look the way you want to keep it: close cookie notices, open the comments and unfold any text that has been cut off. You can do that while this box is open. If the page has a video that matters, please start it, so that Keepsake can keep it as well.',
-    ...(secure && tabs ? [allowed ? 'Your browser will then ask whether this tab may be seen. Please choose to allow it, because that is how the page is photographed. The pictures stay on your computer.' : 'This site does not allow its own tab to be photographed, so a small window will open and ask you to choose this tab from a list.'] : ['This browser cannot photograph the page from here, so you will be asked to add a picture of it afterwards.']),
-    el('label', {}, all, `The whole page, up to ${SCREENS} screens`), el('label', {}, one, 'Only what is on the screen now')], ['Keep this page', 1], ['Cancel', 0]);
+  const go = await say('Conservar esta página como evidencia', [
+    'Primero deja la página como quieres conservarla: cierra los avisos de cookies, abre los comentarios y despliega el texto cortado. Puedes hacerlo con este recuadro abierto. Si la página tiene un video importante, ponlo en marcha para que Keepsake también lo conserve.',
+    ...(secure && tabs ? [allowed ? 'Después tu navegador preguntará si se puede ver esta pestaña. Elige permitirlo, porque así se fotografía la página. Las imágenes se quedan en tu computadora.' : 'Este sitio no permite fotografiar su propia pestaña, así que se abrirá una ventana pequeña para que elijas esta pestaña en una lista.'] : ['Este navegador no puede fotografiar la página desde aquí, así que después se te pedirá que añadas una imagen.']),
+    el('label', {}, all, `La página entera, hasta ${SCREENS} pantallas`), el('label', {}, one, 'Solo lo que está ahora en pantalla')], ['Conservar esta página', 1], ['Cancelar', 0]);
   if (!go) return close();
   // Pages can change their address and title by themselves, while they scroll or when a video ends. These are the ones that count.
   const whole = all.checked, address = location.href, title = document.title, here = address.split('#')[0];
@@ -65,11 +65,11 @@ div{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}button{font:600 14px/1 s
     try {
       if (!allowed) {
         pop = own.open('', '_blank', 'popup,width=460,height=320'); if (!pop) throw 0;
-        pop.document.title = 'Keepsake'; const b = pop.document.createElement('button'); b.textContent = `Choose the tab called “${document.title.slice(0, 80)}”`; b.style.cssText = 'font:600 16px system-ui;padding:14px;margin:24px'; pop.document.body.append(b);
-        say('Please go to the small window', ['Press the button in it, and choose this tab from the list that your browser shows.']);
+        pop.document.title = 'Keepsake'; const b = pop.document.createElement('button'); b.textContent = `Elige la pestaña llamada «${document.title.slice(0, 80)}»`; b.style.cssText = 'font:600 16px system-ui;padding:14px;margin:24px'; pop.document.body.append(b);
+        say('Ve a la ventana pequeña', ['Pulsa el botón que hay en ella y elige esta pestaña en la lista que muestra tu navegador.']);
         await new Promise((ok, no) => { b.onclick = ok; const t = setInterval(() => { if (pop.closed) { clearInterval(t); no(0); } }, 300); leave.push(() => clearInterval(t)); });
         media = pop.navigator.mediaDevices;
-      } else say('Waiting for your browser', ['Please allow this tab to be seen in the question your browser is showing.']);
+      } else say('Esperando a tu navegador', ['Permite que se vea esta pestaña en la pregunta que muestra tu navegador.']);
       const px = Math.max(1, devicePixelRatio);
       stream = await media.getDisplayMedia({ video: { displaySurface: 'browser', width: { ideal: Math.ceil(innerWidth * px) }, height: { ideal: Math.ceil(innerHeight * px) }, frameRate: { ideal: 30 } }, audio: true, ...(allowed ? { preferCurrentTab: true, selfBrowserSurface: 'include', controller: ctl } : { selfBrowserSurface: 'exclude' }) });
       track = stream.getVideoTracks()[0]; leave.push(() => { stream.getTracks().forEach(t => t.stop()); last?.close(); last = null; pop?.close(); });
@@ -77,8 +77,8 @@ div{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}button{font:600 14px/1 s
       const reader = new MediaStreamTrackProcessor({ track, maxBufferSize: 1 }).readable.getReader();
       (async () => { for (;;) { const { value, done } = await reader.read(); if (done) break; last?.close(); last = value; lastAt = performance.now(); } })().catch(() => {});
       await sleep(700);
-    } catch (e) { stream?.getTracks().forEach(t => t.stop()); track = null; pop?.close(); notes.push(e?.name === 'NotAllowedError' ? 'The page was not photographed, because the browser was not allowed to see the tab.' : `The page could not be photographed from here${e?.message ? ` (${e.message})` : ''}.`); }
-  } else notes.push(secure ? 'This browser cannot photograph a page from inside it.' : 'The page could not be photographed from here, because the site has no secure (https) connection.');
+    } catch (e) { stream?.getTracks().forEach(t => t.stop()); track = null; pop?.close(); notes.push(e?.name === 'NotAllowedError' ? 'La página no se fotografió porque no se permitió al navegador ver la pestaña.' : `No se pudo fotografiar la página desde aquí${e?.message ? ` (${e.message})` : ''}.`); }
+  } else notes.push(secure ? 'Este navegador no puede fotografiar una página desde dentro de ella.' : 'No se pudo fotografiar la página desde aquí porque el sitio no tiene una conexión segura (https).');
 
   // ---------------------------------------------------------------- 2. let everything load
   // Many sites load pictures and text only when they come into view, so go through the page once before photographing it.
@@ -96,21 +96,21 @@ div{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}button{font:600 14px/1 s
   const watch = new own.MutationObserver(all => { for (const m of all) for (const n of m.removedNodes) { origin.set(n, m.target); if (height.has(n) && gone.size < 5000 && !n.matches('script,style,link,template') && (n.textContent.trim().length > 20 || n.querySelector('a img,video'))) gone.set(key(n), n); } });
   performance.setResourceTimingBufferSize(20000);
   if (whole && end() > 0) {
-    const tell = step('Loading the whole page', 'Keepsake is scrolling down so that everything on the page loads.');
+    const tell = step('Cargando la página entera', 'Keepsake baja por la página para que se cargue todo.');
     await top0(); watch.observe(document.body, { childList: true, subtree: true }); look(); const down = () => scroller.scrollTop - first, h = area().h;
     for (let n = 2; n <= SCREENS && !stopped; n++) {
-      to(scroller.scrollTop + h * .9); tell(`Screen ${n} of ${(end() - first) / h > SCREENS ? `at most ${SCREENS}` : `about ${Math.max(n, Math.ceil((end() - first) / h) + 1)}`}. On a page without an end, press the button when you have seen enough.`);
+      to(scroller.scrollTop + h * .9); tell(`Pantalla ${n} de ${(end() - first) / h > SCREENS ? `un máximo de ${SCREENS}` : `unas ${Math.max(n, Math.ceil((end() - first) / h) + 1)}`}. En una página sin final, pulsa el botón cuando hayas visto suficiente.`);
       await settle(); look(); if (scroller.scrollTop >= end() - 2) { await sleep(900); look(); if (scroller.scrollTop >= end() - 2) break; }
     }
-    if (stopped) notes.push('The person keeping the page stopped the scrolling before the end of the page.');
-    else if (scroller.scrollTop < end() - 2) notes.push(`The page is longer than ${SCREENS} screens. What lies below that was not kept.`);
+    if (stopped) notes.push('La persona que conservaba la página detuvo el desplazamiento antes del final.');
+    else if (scroller.scrollTop < end() - 2) notes.push(`La página tiene más de ${SCREENS} pantallas. Lo que hay más abajo no se conservó.`);
   }
   const deepest = whole ? Math.min(scroller.scrollTop, end()) : home;
   if (whole && deepest > 0) { look(); to(first); await settle(); }
   watch.disconnect();
 
   // ---------------------------------------------------------------- 3. what the page is made of
-  await say('Copying the page', ['This takes a few seconds.']);
+  await say('Copiando la página', ['Tarda unos segundos.']);
   const EXT = { 'image/jpeg': 'jpg', 'image/svg+xml': 'svg', 'image/x-icon': 'ico', 'image/vnd.microsoft.icon': 'ico', 'text/css': 'css', 'audio/mpeg': 'mp3', 'audio/mp4': 'm4a', 'video/quicktime': 'mov', 'video/mp2t': 'ts', 'text/vtt': 'vtt', 'application/font-woff2': 'woff2', 'application/font-woff': 'woff', 'application/pdf': 'pdf' };
   const ending = (type, url) => EXT[type] || /^(?:image|audio|video|font)\/([a-z0-9]{2,5})$/.exec(type)?.[1] || /\.([a-z0-9]{2,5})$/i.exec(new URL(url).pathname)?.[1]?.toLowerCase() || 'bin';
   const add = (name, blob, more = {}) => { files.push({ name, blob, ...more }); return name; };
@@ -140,7 +140,7 @@ div{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}button{font:600 14px/1 s
   // Their words, with a new line where one is likely: what is not on the screen has no lines of its own.
   const flows = (c) => c && (c.nodeType === 3 ? c.data.trim() : /^(span|a|b|i|em|strong|time|img|button)$/.test(c.localName));
   const words = (e) => { let s = ''; for (const c of e.childNodes) { if (c.nodeType === 3) s += c.data.replace(/\s+/g, ' '); if (c.nodeType !== 1 || /^(script|style|template|noscript|svg)$/.test(c.localName)) continue; const t = words(c); s += /^(p|li|h\d|article|section|header|footer|blockquote|tr|figure|br)$/.test(c.localName) || c.localName === 'div' && !flows(c.previousSibling) && !flows(c.nextSibling) ? `\n${t}\n` : (c.previousSibling?.nodeType === 1 && /\S$/.test(s) && /^\S/.test(t) ? ' ' : '') + t; } return s; };
-  add('text.txt', new own.Blob([document.body?.innerText || '', ...(parts.length ? ['\n\n\n---------- Further down. The page showed these parts while it was scrolled, and then took them out again. ----------\n'] : []), ...parts.map(p => `\n${words(p.n).replace(/\s*\n\s*/g, '\n').replace(/^(.+)(?:\n\1)+$/gm, '$1').trim()}\n`)], { type: 'text/plain' }));
+  add('text.txt', new own.Blob([document.body?.innerText || '', ...(parts.length ? ['\n\n\n---------- Más abajo. La página mostró estas partes al desplazarse y después volvió a quitarlas. ----------\n'] : []), ...parts.map(p => `\n${words(p.n).replace(/\s*\n\s*/g, '\n').replace(/^(.+)(?:\n\1)+$/gm, '$1').trim()}\n`)], { type: 'text/plain' }));
   const made = styles(document), nav = performance.getEntriesByType('navigation')[0], size = [scroller.scrollWidth, scroller.scrollHeight];
   // The page as the server sends it. A second request, answered from the browser's own store when it can be.
   const wait = (ms) => own.AbortSignal.timeout(ms); let sent = null;
@@ -149,12 +149,12 @@ div{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}button{font:600 14px/1 s
     // A tab can also show a PDF, a picture or a video by itself: then this is the file.
     sent = { file: add(/html|xml/.test(document.contentType) ? 'source.html' : `files/original.${ending(document.contentType, r.url)}`, b), url: r.url, status: r.status, headers: [...r.headers], at: new Date().toISOString() }; break;
   } catch {}
-  if (!sent) notes.push('The site did not let the page ask for its own HTML again, so there is no copy of it as the server sent it. The HTML as the browser had it is kept.');
+  if (!sent) notes.push('El sitio no dejó que la página volviera a pedir su propio HTML, así que no hay una copia tal como la envió el servidor. Se conserva el HTML tal como lo tenía el navegador.');
 
   // ---------------------------------------------------------------- 4. photograph it, screen by screen
   const shots = [];
   if (track?.readyState === 'live' && last) {
-    await say('Photographing the page', ['The page scrolls by itself. Please leave this tab in front, and press the Escape key to stop.']); await sleep(1200);
+    await say('Fotografiando la página', ['La página se desplaza sola. Deja esta pestaña en primer plano y pulsa la tecla Escape para parar.']); await sleep(1200);
     const hidden = [], bars = []; let esc = false; const key = (e) => { if (e.key === 'Escape') esc = true; };
     own.addEventListener.call(window, 'keydown', key, true); host.style.display = 'none';
     const calm = new CSSStyleSheet(); calm.replaceSync('*{scroll-behavior:auto!important;scroll-snap-type:none!important;caret-color:transparent!important}'); const had = [...document.adoptedStyleSheets]; document.adoptedStyleSheets = [...had, calm];
@@ -181,7 +181,7 @@ div{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}button{font:600 14px/1 s
       for (const on of [true, false]) {
         flag.style.setProperty('background-size', on ? '16px 16px' : '0 0', 'important');
         for (let t = performance.now(), n = 0; pink() !== on; await sleep(20)) {
-          const ms = performance.now() - t; if (track.readyState !== 'live' || ms > 10000) throw new Error('the browser stopped showing it');
+          const ms = performance.now() - t; if (track.readyState !== 'live' || ms > 10000) throw new Error('el navegador dejó de mostrarla');
           if (ms > 250 * (n + 1)) flag.style.setProperty('background-color', `color(srgb 1 0 1 / ${n++ % 2 ? 0 : .001})`, 'important');
         }
       }
@@ -193,11 +193,11 @@ div{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}button{font:600 14px/1 s
     const open = () => {
       c = canvas(W, (Math.min(most, total - top + A.h) + band) * k); x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height);
       x.fillStyle = '#0f1720'; x.font = `600 ${13 * k}px system-ui,sans-serif`; let u = address; while (u.length > 20 && x.measureText(u).width > W - 24 * k) u = `${u.slice(0, -9)}…`; x.fillText(u, 12 * k, 22 * k);
-      x.font = `${13 * k}px system-ui,sans-serif`; x.fillText(`Photographed ${from.toISOString().slice(0, 19).replace('T', ' ')} UTC by this computer's clock${total > most ? `, part ${shots.length + 1}` : ''}`, 12 * k, 43 * k, W - 24 * k); x.fillRect(0, (band - 1) * k, W, k);
+      x.font = `${13 * k}px system-ui,sans-serif`; x.fillText(`Fotografiada ${from.toISOString().slice(0, 19).replace('T', ' ')} UTC según el reloj de esta computadora${total > most ? `, parte ${shots.length + 1}` : ''}`, 12 * k, 43 * k, W - 24 * k); x.fillRect(0, (band - 1) * k, W, k);
     };
     const finish = async (h) => {
       let d = c; if (h < most) { d = canvas(W, Math.min(c.height, (h + band) * k)); d.getContext('2d').drawImage(c, 0, 0); }
-      const b = await new Promise(r => d.toBlob(r, 'image/png')); if (!b) throw new Error('the browser could not make the picture'); shots.push({ name: add(`screenshot-${shots.length + 1}.png`, b), width: d.width, height: d.height, from: top }); c.width = d.width = 0;
+      const b = await new Promise(r => d.toBlob(r, 'image/png')); if (!b) throw new Error('el navegador no pudo crear la imagen'); shots.push({ name: add(`screenshot-${shots.length + 1}.png`, b), width: d.width, height: d.height, from: top }); c.width = d.width = 0;
     };
     const put = (f, sx, sy, w, h, dy) => x.drawImage(f, sx * k, sy * k, w * k, h * k, Math.round(sx * k), Math.round((dy - top + band) * k), Math.round(w * k), Math.round(h * k));
     // Pages shift while they scroll. So each screen is lined up by things that were on the one before, not by how far it scrolled.
@@ -208,23 +208,23 @@ div{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}button{font:600 14px/1 s
       // A bar at the bottom, such as a cookie notice, covers a part of the page: the next screen starts above it.
       covered = Math.min(A.y + A.h, ...deep('*').filter(e => e !== flag && e !== host && /fixed|sticky/.test(getComputedStyle(e).position)).map(e => e.getBoundingClientRect()).filter(r => r.height && r.bottom > A.y + A.h - 62 && r.top > A.y + A.h * .4).map(r => r.top));
       for (let n = 1; whole && !esc && track.readyState === 'live' && n < SCREENS + 10 && scroller.scrollTop < Math.min(deepest, end()) - 1; n++) {
-        document.title = `${Math.min(99, Math.round(covered / total * 100))}% photographed`;
+        document.title = `${Math.min(99, Math.round(covered / total * 100))} % fotografiado`;
         const m = marks(), was = scroller.scrollTop, had = off; let aim = was + covered - A.y - off - 60, f = null;
         for (let tries = 0; tries < 4; tries++) {
           to(aim); bar(); await settle(600); bar(); f = await fresh();
           const by = m.filter(q => q.e.isConnected && q.e.getClientRects().length).map(q => q.at - q.e.getBoundingClientRect().top).sort((a, b) => a - b); off = had + (by[by.length >> 1] || scroller.scrollTop - was);
           if (A.y + off <= covered) break; aim = scroller.scrollTop - (A.y + off - covered) - 30;
         }
-        if (Math.abs(f.displayWidth / innerWidth - k) > .02) throw new Error('the window changed size'); if (off <= had) break;
+        if (Math.abs(f.displayWidth / innerWidth - k) > .02) throw new Error('la ventana cambió de tamaño'); if (off <= had) break;
         const draw = () => put(f, A.x, A.y, A.w, A.h, A.y + off); draw(); covered = A.y + off + A.h;
         while (covered > top + most) { await finish(most); top += most; open(); draw(); }
       }
     } catch (e) { broke = e.message; }
     try { if (covered) await finish(covered + foot - top); } catch (e) { broke ||= e.message; }
-    if (broke) notes.push(`The picture of the page is not complete, because ${broke}.`);
+    if (broke) notes.push(`La imagen de la página no está completa porque ${broke}.`);
     if (shots.length) {
-      if (esc) notes.push('The photographing was stopped with the Escape key, so the picture is not complete.');
-      if (bars.length) notes.push('Bars and boxes that stay in place while the page scrolls are shown once, at the top of the picture, or left out where they covered the page.');
+      if (esc) notes.push('La fotografía se detuvo con la tecla Escape, así que la imagen no está completa.');
+      if (bars.length) notes.push('Las barras y los recuadros que se quedan fijos al desplazarse aparecen una sola vez, arriba en la imagen, o se omiten donde tapaban la página.');
     }
     flag.remove(); shots.taken = { from: from.toISOString(), to: new Date().toISOString(), scale: k };
     hidden.reverse().forEach(f => f()); document.adoptedStyleSheets = had; document.title = title; window.removeEventListener('keydown', key, true); host.style.display = ''; to(home);
@@ -240,18 +240,18 @@ div{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}button{font:600 14px/1 s
   for (const e of deep('*')) for (const p of [null, '::before', '::after']) { const s = getComputedStyle(e, p); if (s.backgroundImage !== 'none' || s.maskImage && s.maskImage !== 'none') for (const m of `${s.backgroundImage} ${s.maskImage}`.matchAll(/url\("([^"]+)"\)/g)) used(m[1], 'image'); }
   const seen = performance.getEntriesByType('resource');
   for (const r of seen) if (/^(css|img|image|video|audio|track|input)$/.test(r.initiatorType) || r.initiatorType === 'link' && /\.(css|woff2?|png|jpe?g|webp|avif|gif|svg)(\?|$)/i.test(r.name)) used(r.name, r.initiatorType === 'css' ? 'style part' : 'image', true);
-  const list = [...want].map(([url, how]) => ({ url, ...how })), tell = step('Copying pictures and files', `0 of ${list.length}`, 'Skip the rest'); let done = 0;
-  const STREAMED = 'the site only streams it', get = async (item) => {
-    if (stopped) { item.why = 'skipped'; return; }
+  const list = [...want].map(([url, how]) => ({ url, ...how })), tell = step('Copiando imágenes y archivos', `0 de ${list.length}`, 'Omitir el resto'); let done = 0;
+  const STREAMED = 'el sitio solo lo transmite en streaming', get = async (item) => {
+    if (stopped) { item.why = 'omitido'; return; }
     for (const cache of ['force-cache', 'reload']) try {
-      const r = await own.fetch(item.url, { cache, signal: wait(/video|audio/.test(item.what) ? 600000 : 12000) }); if (!r.ok) { item.why = `the site answered ${r.status}`; continue; }
-      if (+r.headers.get('content-length') > BIGGEST) { item.why = 'larger than 1 GB'; return; }
-      const b = await r.blob(), type = (r.headers.get('content-type') || b.type).split(';')[0].trim().toLowerCase(); if (!b.size) { item.why = 'empty'; continue; } if (/mpegurl|dash\+xml/.test(type)) { item.why = STREAMED; return; } if (/^text\/html|javascript|json/.test(type)) { item.why = 'not a picture, sound, video or style sheet'; return; }
+      const r = await own.fetch(item.url, { cache, signal: wait(/video|audio/.test(item.what) ? 600000 : 12000) }); if (!r.ok) { item.why = `el sitio respondió con ${r.status}`; continue; }
+      if (+r.headers.get('content-length') > BIGGEST) { item.why = 'pesa más de 1 GB'; return; }
+      const b = await r.blob(), type = (r.headers.get('content-type') || b.type).split(';')[0].trim().toLowerCase(); if (!b.size) { item.why = 'vacío'; continue; } if (/mpegurl|dash\+xml/.test(type)) { item.why = STREAMED; return; } if (/^text\/html|javascript|json/.test(type)) { item.why = 'no es una imagen, sonido, video ni hoja de estilo'; return; }
       item.type = type; item.blob = b; delete item.why; return;
-    } catch (e) { if (e.name === 'TimeoutError') { item.why = 'the site did not answer in time'; return; } item.why ||= item.url.startsWith('blob:') ? STREAMED : 'the site does not let the page read it'; }
+    } catch (e) { if (e.name === 'TimeoutError') { item.why = 'el sitio no respondió a tiempo'; return; } item.why ||= item.url.startsWith('blob:') ? STREAMED : 'el sitio no permite que la página lo lea'; }
   };
   // Aside is what the site asked for without showing it, such as previews. It is kept if it can be, and not missed if not.
-  let next = 0; await Promise.all(Array.from({ length: 8 }, async () => { while (next < list.length) { await get(list[next++]); tell(`${++done} of ${list.length}`); } }));
+  let next = 0; await Promise.all(Array.from({ length: 8 }, async () => { while (next < list.length) { await get(list[next++]); tell(`${++done} de ${list.length}`); } }));
   list.forEach((i, n) => { if (!i.blob) return; i.file = add(`files/${String(n + 1).padStart(3, '0')}.${ending(i.type, i.url)}`, i.blob); i.size = i.blob.size; delete i.blob; });
 
   // ---------------------------------------------------------------- 6. video that the site only streams
@@ -292,7 +292,7 @@ div{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}button{font:600 14px/1 s
       fit.push(...films.filter(f => f.width && Math.abs(f.long - long) < 1)); fit.sort((a, b) => area(b) - area(a));
       const keep = async (f) => {
         f.tried = true; const r = await own.fetch(f.url, { credentials: f.credentials, cache: 'no-store', signal: wait(600000) }), size = +r.headers.get('content-length'), type = (r.headers.get('content-type') || '').split(';')[0], bits = []; let n = 0; if (!r.ok || size > BIGGEST) return;
-        for (const from = r.body.getReader(); ;) { const { value, done } = await from.read(); if (done) break; if (stopped) return void from.cancel(); bits.push(new own.Blob([value])); const was = n; n += value.length; if (n > BIGGEST) return void from.cancel(); if (n / 1e6 >> 0 > was / 1e6 >> 0) tell(`Keepsake found the whole file, and has copied ${n / 1e6 >> 0}${size ? ` of ${Math.ceil(size / 1e6)}` : ''} MB of it.`); }
+        for (const from = r.body.getReader(); ;) { const { value, done } = await from.read(); if (done) break; if (stopped) return void from.cancel(); bits.push(new own.Blob([value])); const was = n; n += value.length; if (n > BIGGEST) return void from.cancel(); if (n / 1e6 >> 0 > was / 1e6 >> 0) tell(`Keepsake encontró el archivo completo y ha copiado ${n / 1e6 >> 0}${size ? ` de ${Math.ceil(size / 1e6)}` : ''} MB.`); }
         const blob = new own.Blob(bits, { type: /^video\//.test(type) ? type : 'video/mp4' }), src = own.URL.createObjectURL(blob), w = await film(src), fits = w && await alike(v, w); own.URL.revokeObjectURL(src); if (fits) got.push({ ...f, blob }); return fits;
       };
       for (const f of fit) if ((f.sound || !sound) && !f.tried && !stopped && await keep(f).catch(() => {})) break;
@@ -308,29 +308,29 @@ div{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}button{font:600 14px/1 s
   const streams = () => deep('video').filter(v => v.getBoundingClientRect().width > 100 && (!/^https?:/.test(v.currentSrc) || list[slot(v)]?.why === STREAMED)).sort((a, b) => far(a) - far(b)), did = new Set(), going = () => streams().filter(v => v.played.length && v.readyState > 1 && !did.has(v));
   const mmss = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`, rest = [], recorded = [], idle = streams().length;
   if (idle && !going().length) {
-    step(idle > 1 ? `This page has ${idle} videos` : 'This page has a video', 'Keepsake can copy a video once it plays. If you would like to keep one, please press play on it now.', idle > 1 ? 'Leave them out' : 'Leave it out');
+    step(idle > 1 ? `Esta página tiene ${idle} videos` : 'Esta página tiene un video', 'Keepsake puede copiar un video cuando se reproduce. Si quieres conservar uno, dale a reproducir ahora.', idle > 1 ? 'Dejarlos fuera' : 'Dejarlo fuera');
     while (!stopped && !going().length) await sleep(200);
-    if (stopped) notes.push(idle > 1 ? `${idle} videos on the page were left out by the person who kept it.` : 'A video on the page was left out by the person who kept it.');
+    if (stopped) notes.push(idle > 1 ? `Quien conservó la página dejó fuera ${idle} videos.` : 'Quien conservó la página dejó fuera un video.');
   }
   for (let v; did.size < 5 && ([v] = going(), v);) {
-    did.add(v); const tell = step(did.size > 1 ? 'Copying the next video' : 'Copying the video', 'Keepsake is looking for the whole file of the video, because that is much quicker than recording it.', 'Leave it out'), at = v.currentTime; v.pause();
+    did.add(v); const tell = step(did.size > 1 ? 'Copiando el siguiente video' : 'Copiando el video', 'Keepsake busca el archivo completo del video, porque es mucho más rápido que grabarlo.', 'Dejarlo fuera'), at = v.currentTime; v.pause();
     const got = await entire(v, tell).catch(() => []); v.currentTime = at;
     got.forEach((f, k) => { let n = k ? -1 : slot(v); if (n < 0) n = list.length; list[n] = { url: f.url, what: k ? 'video without sound' : 'video', file: add(`files/${String(n + 1).padStart(3, '0')}.${ending(f.blob.type, f.url)}`, f.blob), size: f.blob.size, type: f.blob.type, width: f.width, height: f.height, sound: f.sound, ...(k ? {} : { src: v.currentSrc, at: clips.indexOf(v) }) }; });
-    if (!got.length) stopped ? notes.push('A video on the page was left out by the person who kept it.') : rest.push(v);
+    if (!got.length) stopped ? notes.push('Quien conservó la página dejó fuera un video.') : rest.push(v);
   }
   const others = streams().filter(v => !did.has(v) && slot(v) < 0).length; onStop = null;
-  if (did.size && others) notes.push(`${others === 1 ? 'One more video on the page is' : `${others} more videos on the page are`} not in this copy. Keepsake copies up to five videos that have been started.`);
+  if (did.size && others) notes.push(`${others === 1 ? 'Otro video de la página no está' : `Otros ${others} videos de la página no están`} en esta copia. Keepsake copia hasta cinco videos que se hayan puesto en marcha.`);
   // What cannot be copied is recorded while it plays. Safari and Firefox have no way to do that.
-  if (rest.length && !rest[0].captureStream) { notes.push(`${rest.length > 1 ? `${rest.length} videos` : 'A video'} on the page could not be copied, and this browser cannot record ${rest.length > 1 ? 'them' : 'it'}. Chrome, Edge and Brave can.`); rest.length = 0; }
+  if (rest.length && !rest[0].captureStream) { notes.push(`${rest.length > 1 ? `No se pudieron copiar ${rest.length} videos` : 'No se pudo copiar un video'} de la página, y este navegador no puede ${rest.length > 1 ? 'grabarlos' : 'grabarlo'}. Chrome, Edge y Brave sí pueden.`); rest.length = 0; }
   for (const [n, v] of rest.entries()) {
     const long = Number.isFinite(v.duration) ? v.duration : 0; v.scrollIntoView({ block: 'center', behavior: 'instant' });
-    const more = rest.length - n, want = await say(more > 1 ? `This page has ${more} ${n ? 'more ' : ''}videos` : `This page has ${n ? 'one more' : 'a'} video`, [`${more > 1 ? 'The site only streams them, so they cannot be copied as files. This question is about the one that you see now, and the others follow.' : 'The site only streams it, so it cannot be copied as a file.'} Keepsake can record it while it plays${long ? `, which takes ${mmss(long)} minutes` : ''}. The recording is a new file, and the report says so.`], [more > 1 ? 'Record this video' : 'Record the video', 1], ['Leave it out', 0], ...(more > 1 ? [['Leave them all out', 2]] : []));
-    if (want !== 1) { notes.push(want ? `${more} videos on the page were left out by the person who kept it.` : 'A video on the page was left out by the person who kept it.'); if (want) break; continue; }
+    const more = rest.length - n, want = await say(more > 1 ? `Esta página tiene ${n ? 'otros ' : ''}${more} videos` : `Esta página tiene ${n ? 'otro' : 'un'} video`, [`${more > 1 ? 'El sitio solo los transmite en streaming, así que no se pueden copiar como archivos. Esta pregunta es sobre el que ves ahora; los demás vienen después.' : 'El sitio solo lo transmite en streaming, así que no se puede copiar como archivo.'} Keepsake puede grabarlo mientras se reproduce${long ? `, lo que tarda ${mmss(long)} minutos` : ''}. La grabación es un archivo nuevo, y el informe lo indica.`], [more > 1 ? 'Grabar este video' : 'Grabar el video', 1], ['Dejarlo fuera', 0], ...(more > 1 ? [['Dejarlos todos fuera', 2]] : []));
+    if (want !== 1) { notes.push(want ? `Quien conservó la página dejó fuera ${more} videos.` : 'Quien conservó la página dejó fuera un video.'); if (want) break; continue; }
     const was = [v.loop, v.playbackRate]; let mixer = null;
     try {
-      const tell = step('Recording the video', 'Please leave this tab in front.', 'Stop the recording'), chunks = [], t0 = new Date();
+      const tell = step('Grabando el video', 'Deja esta pestaña en primer plano.', 'Detener la grabación'), chunks = [], t0 = new Date();
       v.loop = false; v.playbackRate = 1; if (long) v.currentTime = 0; await Promise.race([v.play(), sleep(4000)]).catch(() => {});
-      while ((v.paused || v.seeking || v.readyState < 3) && !stopped) { tell(v.paused ? 'Please press play on the video. The recording starts as soon as it plays.' : 'The video is loading.'); await sleep(100); }
+      while ((v.paused || v.seeking || v.readyState < 3) && !stopped) { tell(v.paused ? 'Dale a reproducir al video. La grabación empieza en cuanto se reproduzca.' : 'El video se está cargando.'); await sleep(100); }
       // When a video stalls, Chrome's recorder loses the step between picture and sound, unless the sound comes from its mixer.
       let live = v.captureStream(); const sound = live.getAudioTracks();
       if (sound.length) { mixer = new AudioContext(); await Promise.race([mixer.resume(), sleep(1000)]); if (mixer.state === 'running') { const to = mixer.createMediaStreamDestination(); mixer.createMediaStreamSource(new MediaStream(sound)).connect(to); live = new MediaStream([...live.getVideoTracks(), ...to.stream.getAudioTracks()]); } }
@@ -338,19 +338,19 @@ div{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}button{font:600 14px/1 s
       rec.ondataavailable = e => { if (e.data.size) chunks.push(e.data); }; const over = new Promise(r => { rec.onstop = r; }); rec.start(1000);
       // While the video waits for the internet or stands still, the recording does too.
       const still = () => { if (rec.state === 'recording') rec.pause(); }, plays = () => { if (rec.state === 'paused') rec.resume(); }; v.addEventListener('waiting', still); v.addEventListener('pause', still); v.addEventListener('playing', plays);
-      while (!stopped && !v.ended && rec.state !== 'inactive' && !(long && v.currentTime > long - .1)) { await sleep(200); tell(`${mmss(v.currentTime)}${long ? ` of ${mmss(long)}` : ''}. ${v.paused ? 'The video stands still. Please press play on it to go on.' : 'Please leave this tab in front.'}`); }
+      while (!stopped && !v.ended && rec.state !== 'inactive' && !(long && v.currentTime > long - .1)) { await sleep(200); tell(`${mmss(v.currentTime)}${long ? ` de ${mmss(long)}` : ''}. ${v.paused ? 'El video está detenido. Dale a reproducir para continuar.' : 'Deja esta pestaña en primer plano.'}`); }
       const complete = !stopped; v.removeEventListener('waiting', still); v.removeEventListener('pause', still); v.removeEventListener('playing', plays); if (rec.state !== 'inactive') rec.stop(); await Promise.race([over, sleep(5000)]); v.pause(); if (!chunks.length) throw 0;
       recorded.push({ file: add(`files/recording-${recorded.length + 1}.${type.startsWith('video/mp4') ? 'mp4' : 'webm'}`, new own.Blob(chunks, { type: type.split(';')[0] })), src: v.currentSrc, at: clips.indexOf(v), from: t0.toISOString(), to: new Date().toISOString(), width: v.videoWidth, height: v.videoHeight, duration: long, complete });
-    } catch { notes.push('A video on the page could not be recorded, because the site protects it.'); }
+    } catch { notes.push('No se pudo grabar un video de la página porque el sitio lo protege.'); }
     mixer?.close(); [v.loop, v.playbackRate] = was; onStop = null;
   }
   leave.splice(0).forEach(f => f());
 
   // ---------------------------------------------------------------- 7. pack it and hand it over
-  await say('Packing', ['Nearly there.']);
+  await say('Empaquetando', ['Ya casi está.']);
   const hex = (b) => [...new Uint8Array(b)].map(n => n.toString(16).padStart(2, '0')).join('');
   for (const f of files) if (digest && f.blob.size < 2e8) f.sha256 = hex(await digest.digest('SHA-256', await f.blob.arrayBuffer()));
-  if (location.href.split('#')[0] !== here) notes.push(`While it was being kept, the page changed its own address to ${location.href}.`);
+  if (location.href.split('#')[0] !== here) notes.push(`Mientras se conservaba, la página cambió su propia dirección a ${location.href}.`);
   const zone = Intl.DateTimeFormat().resolvedOptions().timeZone, ua = navigator.userAgentData;
   const info = {
     format: 'keepsake', version: VERSION, url: address, title, referrer: document.referrer, started: started.toISOString(), ended: new Date().toISOString(), zone, offset: -started.getTimezoneOffset(),
@@ -361,21 +361,21 @@ div{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}button{font:600 14px/1 s
     files: files.map(({ name, blob, sha256 }) => ({ name, size: blob.size, type: blob.type, sha256 }))
   };
   const head = new own.TextEncoder().encode(own.JSON.stringify(info)), pack = new own.Blob(['KEEPSAKE', new Uint32Array([head.length]), head, ...files.map(f => f.blob)], { type: 'application/x-keepsake' });
-  const its = list.filter(i => i.file || !i.aside), copied = `${its.filter(i => i.file).length} of its ${its.length} files are copied`, missing = its.filter(i => !i.file && /image|video|audio/.test(i.what)).length - recorded.length, summary = [shots.length ? `The page is photographed${missing > 0 ? `, and ${copied}` : ' and its pictures are copied'}.` : `${copied}, but there is no picture of the page yet.`, 'Next, Keepsake opens in a new tab, where you can look at everything, add your name and save the archive.'];
+  const its = list.filter(i => i.file || !i.aside), copied = `${its.filter(i => i.file).length} de sus ${its.length} archivos se han copiado`, missing = its.filter(i => !i.file && /image|video|audio/.test(i.what)).length - recorded.length, summary = [shots.length ? `La página está fotografiada${missing > 0 ? `, y ${copied}` : ' y sus imágenes están copiadas'}.` : `${copied}, pero todavía no hay una imagen de la página.`, 'Ahora Keepsake se abre en otra pestaña, donde puedes revisarlo todo, añadir tu nombre y guardar el archivo.'];
   const save = () => { const a = el('a', { href: own.URL.createObjectURL(pack), download: `${location.hostname} ${started.toISOString().slice(0, 16).replace(/[T:]/g, '-')}.keepsake` }); root.append(a); a.click(); };
   for (;;) {
-    const w = await say('The page is copied', summary, ['Open it in Keepsake', 1], ['Save it as a file instead', 2], ['Throw it away', 0]);
+    const w = await say('La página está copiada', summary, ['Abrir en Keepsake', 1], ['Guardar como archivo', 2], ['Descartar', 0]);
     if (!w) return close();
     if (w === 1) {
       // The tool answers to the empty frame that opened it, where the site's own scripts do not hear it.
       const tab = own.open(`${TOOL}#from-page`, '_blank'), ok = await new Promise(r => {
-        const hear = (e) => { if (e.origin !== new URL(TOOL).origin || e.source !== tab) return; if (e.data === 'keepsake-ready') tab.postMessage({ keepsake: pack }, e.origin); if (e.data === 'keepsake-got') { clearTimeout(t); say('Handing over the copy', ['Please leave this tab open for a moment.']); } if (e.data === 'keepsake-done') { stop(); r(true); } };
+        const hear = (e) => { if (e.origin !== new URL(TOOL).origin || e.source !== tab) return; if (e.data === 'keepsake-ready') tab.postMessage({ keepsake: pack }, e.origin); if (e.data === 'keepsake-got') { clearTimeout(t); say('Entregando la copia', ['Deja abierta esta pestaña un momento.']); } if (e.data === 'keepsake-done') { stop(); r(true); } };
         const stop = () => { own.removeEventListener('message', hear); clearTimeout(t); }, t = setTimeout(() => { stop(); r(false); }, 20000); own.addEventListener('message', hear);
         if (!tab || tab.closed) { stop(); r(false); }
       });
-      if (ok) { await say('Handed over', ['Keepsake has the page now, in its own tab. You can close this one.'], ['Close this message', 1]); return close(); }
-      summary.splice(0, 9, 'This site does not let its pages talk to another tab. Please save the copy as a file, and drop that file in Keepsake.');
-      if (await say('One more step', summary, ['Save the file', 1], ['Back', 0])) { save(); summary.splice(0, 9, 'The file is in your downloads folder. Drop it in Keepsake to finish the archive.'); }
-    } else { save(); summary.splice(0, 9, 'The file is in your downloads folder. Drop it in Keepsake to finish the archive.'); }
+      if (ok) { await say('Entregada', ['Keepsake ya tiene la página, en su propia pestaña. Puedes cerrar esta.'], ['Cerrar este mensaje', 1]); return close(); }
+      summary.splice(0, 9, 'Este sitio no deja que sus páginas se comuniquen con otra pestaña. Guarda la copia como archivo y arrástralo a Keepsake.');
+      if (await say('Un paso más', summary, ['Guardar el archivo', 1], ['Volver', 0])) { save(); summary.splice(0, 9, 'El archivo está en tu carpeta de descargas. Arrástralo a Keepsake para terminar el archivo.'); }
+    } else { save(); summary.splice(0, 9, 'El archivo está en tu carpeta de descargas. Arrástralo a Keepsake para terminar el archivo.'); }
   }
 })();

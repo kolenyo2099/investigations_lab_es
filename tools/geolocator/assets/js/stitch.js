@@ -83,7 +83,7 @@
 
   function openStitch() {
     if (stitchable().length < 2) {
-      showToast('Add at least two overlapping photos before stitching.', { type: 'error' });
+      showToast('Añade al menos dos fotos superpuestas antes de unirlas.', { type: 'error' });
       return;
     }
     reset();
@@ -112,10 +112,10 @@
     if (chosen.length < 2) return;
     reset();
     layers = chosen;
-    setStatus('Starting…');
+    setStatus('Empezando…');
     const images = layers.map(pixelsOf);
     worker = new Worker(`assets/js/stitch-worker.js?${VERSION}`);
-    worker.onerror = (event) => { setStatus(`The stitcher stopped: ${event.message || 'unknown error'}.`, true); reset(); renderList(); };
+    worker.onerror = (event) => { setStatus(`La unión de fotos se detuvo: ${event.message || 'error desconocido'}.`, true); reset(); renderList(); };
     worker.onmessage = ({ data }) => {
       if (data.type === 'progress') setStatus(data.text);
       else if (data.type === 'error') { setStatus(data.message, true); if (result && result.pending) { result = null; renderPairs(); } }
@@ -132,7 +132,7 @@
     renderPairs();
     const weak = pairs.map((p, i) => (pairReady(p) ? null : i)).filter((i) => i !== null);
     if (!weak.length) { build(); return; }
-    setStatus(`${weak.map((i) => `Photos ${i + 1} and ${i + 2}`).join(', ')} share too little detail to line up automatically. Use Edit points to mark at least ${MIN_BY_HAND} features you can see in both, such as peaks, roof corners, poles or window edges, spread across the overlap. Then build the panorama.`);
+    setStatus(`Hay muy poco detalle en común para alinear automáticamente: ${weak.map((i) => `fotos ${i + 1} y ${i + 2}`).join(', ')}. Usa Editar puntos para marcar al menos ${MIN_BY_HAND} elementos visibles en ambas, como cimas, esquinas de tejados, postes o bordes de ventanas, repartidos por la zona común. Después crea el panorama.`);
   }
 
   /* ---------- step 2: review and edit pairs ---------- */
@@ -144,9 +144,9 @@
   }
 
   function verdict(p, fit) {
-    if (!pairReady(p)) return 'Needs points';
+    if (!pairReady(p)) return 'Faltan puntos';
     if (!fit) return '';
-    return fit.rmse < 1.5 ? 'Good' : fit.rmse < 3 ? 'Check the seam' : 'Poor';
+    return fit.rmse < 1.5 ? 'Bueno' : fit.rmse < 3 ? 'Revisar la unión' : 'Malo';
   }
 
   function renderPairs() {
@@ -155,18 +155,18 @@
     pairs.forEach((p, i) => {
       const fit = sol && sol.fits[i];
       const auto = count(p.auto), hand = count(p.hand);
-      const edit = el('button', { className: 'btn sm', type: 'button', textContent: editing === i ? 'Editing' : 'Edit points', disabled: editing === i });
+      const edit = el('button', { className: 'btn sm', type: 'button', textContent: editing === i ? 'Editando' : 'Editar puntos', disabled: editing === i });
       edit.onclick = () => openEditor(i);
       body.appendChild(el('tr', {}, [
-        el('td', { textContent: `${i + 1} and ${i + 2}` }),
-        el('td', { textContent: `${auto} found${hand ? `, ${hand} by hand` : ''}` }),
+        el('td', { textContent: `${i + 1} y ${i + 2}` }),
+        el('td', { textContent: `${auto} ${auto === 1 ? 'hallado' : 'hallados'}${hand ? `, ${hand} a mano` : ''}` }),
         el('td', { textContent: fit ? `${fit.rmse.toFixed(2)} px (${fit.rmseDeg.toFixed(3)}°)` : '–' }),
         el('td', { textContent: verdict(p, fit) }),
         el('td', {}, [edit])
       ]));
     });
     const table = el('table', { className: 'stitch-table' });
-    table.innerHTML = '<thead><tr><th>Photos</th><th>Matching points</th><th>Fit</th><th>Verdict</th><th></th></tr></thead>';
+    table.innerHTML = '<thead><tr><th>Fotos</th><th>Puntos coincidentes</th><th>Ajuste</th><th>Veredicto</th><th></th></tr></thead>';
     table.appendChild(body);
     $('stitchPairs').replaceChildren(table);
     $('stitchPairs').hidden = false;
@@ -179,15 +179,15 @@
   function openEditor(i) {
     editing = i; pending = null;
     const box = $('stitchEditor');
-    const intro = el('p', { textContent: `Photos ${i + 1} and ${i + 2}: click a feature in the left photo, then the same feature in the right photo. Pick sharp, distant features spread across the overlap; nearby objects shift as the camera turns. Click a numbered point to remove it. Dots are the points found automatically. Colours show how far each point is from where the fit puts it: green under 2 px, amber under 5 px, red beyond.` });
+    const intro = el('p', { textContent: `Fotos ${i + 1} y ${i + 2}: haz clic en un elemento de la foto izquierda y luego en el mismo elemento de la derecha. Elige elementos nítidos y lejanos repartidos por la zona común; los objetos cercanos se desplazan al girar la cámara. Haz clic en un punto numerado para quitarlo. Los puntos pequeños son los hallados automáticamente. Los colores muestran a qué distancia está cada punto de donde lo sitúa el ajuste: verde por debajo de 2 px, ámbar por debajo de 5 px y rojo a partir de ahí.` });
     const canvases = [0, 1].map((side) => el('canvas', { className: 'stitch-edit-canvas' }));
     canvases.forEach((c, side) => { c.onclick = (event) => clickPhoto(side, event, c); });
     const readout = el('p', { className: 'hint', id: 'stitchEditReadout' });
-    const removeAuto = el('button', { className: 'btn sm', type: 'button', textContent: 'Remove the automatic points' });
+    const removeAuto = el('button', { className: 'btn sm', type: 'button', textContent: 'Quitar los puntos automáticos' });
     removeAuto.onclick = () => { pairs[i].auto = { pa: [], pb: [] }; edited(); };
-    const undo = el('button', { className: 'btn sm', type: 'button', textContent: 'Undo last point' });
+    const undo = el('button', { className: 'btn sm', type: 'button', textContent: 'Deshacer último punto' });
     undo.onclick = () => { const h = pairs[i].hand; if (pending) pending = null; else { h.pa.splice(-2); h.pb.splice(-2); } edited(); };
-    const done = el('button', { className: 'btn sm pri', type: 'button', textContent: 'Done' });
+    const done = el('button', { className: 'btn sm pri', type: 'button', textContent: 'Listo' });
     done.onclick = () => { editing = -1; pending = null; box.hidden = true; renderPairs(); };
     box.replaceChildren(intro, el('div', { className: 'stitch-edit-pair' }, canvases), readout, el('div', { className: 'row' }, [removeAuto, undo, done]));
     box.hidden = false;
@@ -238,10 +238,10 @@
         ctx.beginPath(); ctx.arc(pending[0] * k, pending[1] * k, 9 * dpr, 0, 7); ctx.stroke();
       }
     });
-    const hand = count(p.hand), fitText = errors ? ` The fit for this pair is ${Math.sqrt(errors.reduce((s, e) => s + e * e, 0) / errors.length).toFixed(2)} px.` : '';
+    const hand = count(p.hand), fitText = errors ? ` El ajuste de este par es de ${Math.sqrt(errors.reduce((s, e) => s + e * e, 0) / errors.length).toFixed(2)} px.` : '';
     $('stitchEditReadout').textContent = pending
-      ? 'Now click the same feature in the right photo.'
-      : `${hand} point${hand === 1 ? '' : 's'} placed by hand${nAuto ? ` and ${nAuto} found automatically` : ''}.${hand < MIN_BY_HAND && !pairReady(p) ? ` Place at least ${MIN_BY_HAND}.` : ''}${fitText}`;
+      ? 'Ahora haz clic en el mismo elemento en la foto derecha.'
+      : `${hand} ${hand === 1 ? 'punto puesto' : 'puntos puestos'} a mano${nAuto ? ` y ${nAuto} ${nAuto === 1 ? 'hallado' : 'hallados'} automáticamente` : ''}.${hand < MIN_BY_HAND && !pairReady(p) ? ` Pon al menos ${MIN_BY_HAND}.` : ''}${fitText}`;
   }
 
   function clickPhoto(side, event, canvas) {
@@ -258,7 +258,7 @@
       }
     }
     if (!side) { pending = [x, y]; drawEditor(); return; }
-    if (!pending) { $('stitchEditReadout').textContent = 'Click the feature in the left photo first.'; return; }
+    if (!pending) { $('stitchEditReadout').textContent = 'Primero haz clic en el elemento en la foto izquierda.'; return; }
     p.hand.pa.push(pending[0], pending[1]); p.hand.pb.push(x, y); pending = null;
     edited();
   }
@@ -269,13 +269,13 @@
     const sol = trySolve();
     if (!sol || !pairs.every(pairReady)) return;
     if (imageLayers.length >= MAX_IMAGE_LAYER_COUNT) {
-      setStatus(`The project already has ${MAX_IMAGE_LAYER_COUNT} image layers, the most it can hold. Remove one first.`, true);
+      setStatus(`El proyecto ya tiene ${MAX_IMAGE_LAYER_COUNT} capas de imagen, el máximo posible. Quita una primero.`, true);
       return;
     }
     // Room left under the per-image and per-project pixel limits.
     const maxPixels = Math.min(MAX_OUTPUT_PIXELS, MAX_IMAGE_PIXELS, MAX_TOTAL_IMAGE_PIXELS - loadedImagePixels());
     if (maxPixels < 1000000) {
-      setStatus('The photos already use almost all of the 60 megapixels a project can hold, so there is no room for a panorama. Remove a photo you are not stitching, then try again.', true);
+      setStatus('Las fotos ya ocupan casi los 60 megapíxeles que admite un proyecto, así que no cabe un panorama. Quita una foto que no vayas a unir e inténtalo de nuevo.', true);
       return;
     }
     editing = -1; pending = null; $('stitchEditor').hidden = true;
@@ -288,10 +288,10 @@
   function warningsFor(sol) {
     const out = [];
     const fov = StitchCore.hfovDeg(sol.s);
-    if (fov < 15 || fov > 120) out.push(`The estimated field of view (${fov.toFixed(1)}°) is unusual, so the photos may not be from the same spot or may be cropped differently.`);
-    if (sol.fovFromFewPoints) out.push('Every pair relies on a few points placed by hand, so the field of view, and with it the degrees per pixel, is only roughly known. Check a known bearing before measuring angles.');
-    if (pairs.length > 1) sol.fits.forEach((f, i) => { if (f.rmse > 1.5 && f.rmse > 1.3 * sol.free[i].rmse && count(pointsOf(pairs[i])) >= StitchCore.MANY) out.push(`Photos ${i + 1} and ${i + 2} would line up better with a field of view of their own (${StitchCore.hfovDeg(sol.free[i].s).toFixed(0)}° instead of ${fov.toFixed(0)}°), which usually means a zoom change or cropping. Expect misalignment at the seams.`); });
-    sol.fits.forEach((f, i) => { if (f.rmse > 3) out.push(`Photos ${i + 1} and ${i + 2} line up only to ${f.rmse.toFixed(1)} px. The camera probably moved between them (parallax), something in the overlap moved, or a point was misplaced.`); });
+    if (fov < 15 || fov > 120) out.push(`El campo de visión estimado (${fov.toFixed(1)}°) es inusual: puede que las fotos no sean del mismo punto o estén recortadas de forma distinta.`);
+    if (sol.fovFromFewPoints) out.push('Todos los pares dependen de unos pocos puntos puestos a mano, así que el campo de visión, y con él los grados por píxel, solo se conoce aproximadamente. Comprueba un rumbo conocido antes de medir ángulos.');
+    if (pairs.length > 1) sol.fits.forEach((f, i) => { if (f.rmse > 1.5 && f.rmse > 1.3 * sol.free[i].rmse && count(pointsOf(pairs[i])) >= StitchCore.MANY) out.push(`Las fotos ${i + 1} y ${i + 2} encajarían mejor con un campo de visión propio (${StitchCore.hfovDeg(sol.free[i].s).toFixed(0)}° en lugar de ${fov.toFixed(0)}°), lo que suele indicar un cambio de zoom o un recorte. Habrá desajustes en las uniones.`); });
+    sol.fits.forEach((f, i) => { if (f.rmse > 3) out.push(`Las fotos ${i + 1} y ${i + 2} solo encajan con un error de ${f.rmse.toFixed(1)} px. Probablemente la cámara se movió entre ambas (paralaje), algo de la zona común se movió o hay un punto mal puesto.`); });
     return out;
   }
 
@@ -299,7 +299,7 @@
     return new Promise((resolve, reject) => {
       const reader = new FileReader();
       reader.onload = () => resolve(reader.result);
-      reader.onerror = () => reject(new Error('Could not read the stitched image.'));
+      reader.onerror = () => reject(new Error('No se pudo leer la imagen unida.'));
       reader.readAsDataURL(blob);
     });
   }
@@ -315,35 +315,35 @@
     ctx.fillStyle = '#2b2b2b';
     ctx.fillRect(0, 0, canvas.width, canvas.height);
     const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/jpeg', 0.92));
-    if (!blob) throw new Error('The browser could not encode the panorama.');
+    if (!blob) throw new Error('El navegador no pudo codificar el panorama.');
     const fov = StitchCore.hfovDeg(sol.s), spanDeg = (layout.tMax - layout.tMin) * 180 / Math.PI, off = 200 * sol.share, [low, high] = fovRange(sol).map((v) => v.toFixed(1));
     result = { sol, layout, blob, dataUrl: await blobToDataUrl(blob), fov, spanDeg, warnings: warningsFor(sol), added: null };
 
     const box = $('stitchResult');
     box.replaceChildren(canvas,
-      el('p', { textContent: `The panorama spans ${spanDeg.toFixed(1)}° of bearing at ${layout.degPerPx.toFixed(4)}° per pixel (${layout.W} × ${layout.H} px), centred on photo ${sol.ref + 1}. The camera's horizontal field of view came out at ${fov.toFixed(1)}°${off < 50 ? `${low === high ? '' : `, probably between ${low}° and ${high}°`}. Angles across the panorama are uncertain by the same share, ${off < 1 ? 'here less than 1%' : `here about ${Math.round(off)}%`}.` : ', but these photos hardly fix it. Do not measure angles in this panorama.'}` }),
+      el('p', { textContent: `El panorama abarca ${spanDeg.toFixed(1)}° de rumbo, a ${layout.degPerPx.toFixed(4)}° por píxel (${layout.W} × ${layout.H} px), centrado en la foto ${sol.ref + 1}. El campo de visión horizontal de la cámara resultó de ${fov.toFixed(1)}°${off < 50 ? `${low === high ? '' : `, probablemente entre ${low}° y ${high}°`}. Los ángulos del panorama tienen la misma incertidumbre relativa, ${off < 1 ? 'aquí menos del 1 %' : `aquí en torno al ${Math.round(off)} %`}.` : ', pero estas fotos apenas permiten fijarlo. No midas ángulos en este panorama.'}` }),
       ...result.warnings.map((text) => el('p', { className: 'stitch-warning', textContent: text })),
-      el('p', { className: 'hint', textContent: 'This is a derived image, not a photograph. Each part comes from the photo whose centre is nearest, with hard seams and nothing blended. Across the panorama, horizontal distance is bearing, so horizontal angles can be read directly, as exactly as said above; vertical distance is not proportional to angle. Keep the original photos, and download the record, which lists every point used, whether it was found or placed by hand, and a fingerprint of each source.' }));
+      el('p', { className: 'hint', textContent: 'Esta es una imagen derivada, no una fotografía. Cada parte proviene de la foto cuyo centro está más cerca, con uniones duras y sin mezclas. A lo ancho del panorama, la distancia horizontal es el rumbo, así que los ángulos horizontales se leen directamente, con la exactitud indicada arriba; la distancia vertical no es proporcional al ángulo. Conserva las fotos originales y descarga el registro, que enumera cada punto usado, si se halló o se puso a mano, y una huella de cada fuente.' }));
     box.hidden = false;
     renderPairs();
     $('stitchAdd').hidden = false;
     $('stitchRecord').hidden = false;
-    setStatus('Check the seams in the preview before adding it. Editing points makes a new preview necessary.');
+    setStatus('Revisa las uniones en la vista previa antes de añadirlo. Si editas puntos, habrá que generar otra vista previa.');
   }
 
   function add() {
     if (!result || !result.blob || result.added) return;
     if (result.blob.size > MAX_IMAGE_FILE_BYTES || loadedImageBytes() + result.blob.size > MAX_TOTAL_IMAGE_FILE_BYTES) {
-      setStatus('The panorama would push the project past its 45 MB limit. Remove a photo you no longer need, then build again.', true);
+      setStatus('El panorama haría que el proyecto superara su límite de 45 MB. Quita una foto que ya no necesites y vuelve a crearlo.', true);
       return;
     }
     const image = new Image();
     image.onload = () => {
-      result.added = addFittedLayer(`Stitched panorama of ${layers.length} photos (derived, ${result.layout.degPerPx.toFixed(4)}° per px)`, image);
+      result.added = addFittedLayer(`Panorama de ${layers.length} fotos (derivado, ${result.layout.degPerPx.toFixed(4)}° por px)`, image);
       $('stitchAdd').hidden = true;
-      setStatus('Added to the layers. Download the record too if this may become evidence.');
+      setStatus('Añadido a las capas. Si puede llegar a ser evidencia, descarga también el registro.');
     };
-    image.onerror = () => setStatus('The stitched image could not be loaded.', true);
+    image.onerror = () => setStatus('No se pudo cargar la imagen unida.', true);
     image.src = result.dataUrl;
   }
 
@@ -363,15 +363,15 @@
       format: 'geolocator-stitch-record',
       version: 1,
       created: new Date().toISOString(),
-      note: 'Derived image. Hashes are SHA-256 of the image bytes held in the Geolocator project (null when the page was not served over https or localhost). Points are full-resolution pixel coordinates, x then y.',
+      note: 'Imagen derivada. Los hashes son SHA-256 de los bytes de imagen guardados en el proyecto de Geolocator (null si la página no se sirvió por https o localhost). Los puntos son coordenadas de píxel a resolución completa, primero x y luego y.',
       method: {
         library: OPENCV,
-        detector: 'AKAZE (OpenCV defaults), found on a copy of at most 1600 px on the long edge. If a photo gives fewer than 800 points, photos under 1600 px are enlarged at most three times, with the detection threshold divided by the same factor. The scale used for each photo is given with it',
-        matching: 'brute-force Hamming, nearest-neighbour ratio 0.75, RANSAC homography at 3 px (work scale) to drop outliers; pairs with fewer than 8 survivors keep no automatic points',
-        byHand: 'points placed by the investigator in the pair editor, clicked on the photos as shown',
-        model: 'camera turned about a fixed point; one shared field of view, the one with the smallest error over all points together (of the pairs with at least 12 points when there are any); rotation fitted per neighbouring pair by least squares on all points, chained from the reference photo',
-        projection: 'cylindrical around the reference photo; columns are bearing, rows are height on a unit cylinder',
-        seams: 'hard; each output pixel comes from the photo whose centre is nearest in angle',
+        detector: 'AKAZE (valores predeterminados de OpenCV), sobre una copia de como máximo 1600 px en el lado largo. Si una foto da menos de 800 puntos, las fotos de menos de 1600 px se amplían como máximo tres veces, con el umbral de detección dividido por el mismo factor. La escala usada para cada foto figura junto a ella',
+        matching: 'Hamming por fuerza bruta, razón del vecino más próximo 0,75, homografía RANSAC a 3 px (escala de trabajo) para descartar atípicos; los pares con menos de 8 supervivientes no conservan puntos automáticos',
+        byHand: 'puntos puestos por quien investiga en el editor de pares, haciendo clic en las fotos tal como se muestran',
+        model: 'cámara girada en torno a un punto fijo; un campo de visión común, el de menor error sobre todos los puntos juntos (de los pares con al menos 12 puntos, si los hay); rotación ajustada por cada par vecino por mínimos cuadrados sobre todos los puntos, encadenada desde la foto de referencia',
+        projection: 'cilíndrica en torno a la foto de referencia; las columnas son rumbo y las filas, altura en un cilindro unitario',
+        seams: 'duras; cada píxel de salida viene de la foto cuyo centro está más cerca en ángulo',
         blending: 'none'
       },
       sources: await Promise.all(layers.map(async (layer, i) => ({
@@ -381,7 +381,7 @@
         layerName: result.added ? result.added.name : null,
         width: layout.W,
         height: layout.H,
-        format: 'image/jpeg, quality 0.92',
+        format: 'image/jpeg, calidad 0,92',
         sha256: await sha256(new Uint8Array(await result.blob.arrayBuffer())),
         referencePhoto: sol.ref + 1,
         fieldOfViewDeg: result.fov,

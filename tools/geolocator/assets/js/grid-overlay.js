@@ -78,10 +78,10 @@
     const hint = document.getElementById('mapGridHint');
     const lineCount = (endX - startX) / cellSizeMeters + (endY - startY) / cellSizeMeters;
     if (lineCount > 400) {
-      if (hint) hint.textContent = 'At this zoom the grid would need more than 400 lines, so it is hidden. Zoom in or choose larger cells.';
+      if (hint) hint.textContent = 'Con este zoom la cuadrícula necesitaría más de 400 líneas, así que está oculta. Acércate o elige celdas más grandes.';
       return;
     }
-    if (hint) hint.textContent = `Cells are ${gridSizeKm} km on the ground at the centre of the map (latitude ${centerLat.toFixed(1)}°) and drift slightly toward the top and bottom edges.`;
+    if (hint) hint.textContent = `Las celdas miden ${gridSizeKm} km sobre el terreno en el centro del mapa (latitud ${centerLat.toFixed(1)}°) y varían un poco hacia los bordes superior e inferior.`;
 
     for (let x = startX; x <= endX; x += cellSizeMeters) {
       const startPoint = L.point(x, minY);
@@ -160,7 +160,7 @@
 
   function syncUI() {
     if (toggleBtn) {
-      toggleBtn.textContent = gridEnabled ? 'Hide the grid' : 'Show the grid';
+      toggleBtn.textContent = gridEnabled ? 'Ocultar cuadrícula' : 'Mostrar cuadrícula';
       toggleBtn.classList.toggle('active', gridEnabled);
       toggleBtn.setAttribute('aria-pressed', gridEnabled ? 'true' : 'false');
     }
@@ -275,8 +275,8 @@
       const container = L.DomUtil.create('div', 'leaflet-bar leaflet-control map-grid-launcher');
       const button = L.DomUtil.create('button', 'map-grid-launch', container);
       button.type = 'button';
-      button.title = 'Grid overlay controls';
-      button.setAttribute('aria-label', 'Grid overlay controls');
+      button.title = 'Controles de la cuadrícula';
+      button.setAttribute('aria-label', 'Controles de la cuadrícula');
       button.setAttribute('aria-haspopup', 'true');
       button.innerHTML = '&#x2317;';
 

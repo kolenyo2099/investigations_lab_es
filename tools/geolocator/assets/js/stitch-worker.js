@@ -70,18 +70,18 @@ function match(fa, fb) {
 
 function findPoints() {
   const feats = [];
-  const look = (most) => images.forEach((im, i) => { progress(`Finding detail in photo ${i + 1} of ${images.length}…`); feats.push(features(im, most)); });
+  const look = (most) => images.forEach((im, i) => { progress(`Buscando detalles en la foto ${i + 1} de ${images.length}…`); feats.push(features(im, most)); });
   try {
     look(1);
     if (feats.some((f) => f.pts.length < 2 * FEW) && images.some((im) => Math.max(im.w, im.h) < WORK_EDGE)) { feats.splice(0).forEach((f) => f.desc.delete()); look(ENLARGE); }
     const pairs = [];
-    for (let i = 0; i + 1 < images.length; i++) { progress(`Matching photos ${i + 1} and ${i + 2}…`); pairs.push(match(feats[i], feats[i + 1])); }
+    for (let i = 0; i + 1 < images.length; i++) { progress(`Comparando las fotos ${i + 1} y ${i + 2}…`); pairs.push(match(feats[i], feats[i + 1])); }
     postMessage({ type: 'matched', pairs, scales: feats.map((f) => f.scale) });
   } finally { feats.forEach((f) => f.desc.delete()); }
 }
 
 function build({ R, s, ref, maxPixels }) {
-  progress('Projecting onto the panorama…');
+  progress('Proyectando sobre el panorama…');
   const ims = images.map((im, i) => ({ ...im, R: R[i] }));
   const L = StitchCore.layout(ims, s, ref, maxPixels);
   const image = new ImageData(StitchCore.render(ims, s, L, new Uint8ClampedArray(L.W * L.H * 4)), L.W, L.H);
@@ -92,13 +92,13 @@ onmessage = async ({ data }) => {
   try {
     if (data.type === 'match') {
       images = data.images;
-      progress('Loading the image library…');
+      progress('Cargando la biblioteca de imágenes…');
       await ready;
       findPoints();
     } else if (data.type === 'render') {
       build(data);
     }
   } catch (error) {
-    postMessage({ type: 'error', message: typeof error === 'number' ? `The image library failed (code ${error}).` : String(error && error.message || error) });
+    postMessage({ type: 'error', message: typeof error === 'number' ? `La biblioteca de imágenes falló (código ${error}).` : String(error && error.message || error) });
   }
 };

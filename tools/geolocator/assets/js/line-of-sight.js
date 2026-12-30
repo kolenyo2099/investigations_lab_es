@@ -61,19 +61,19 @@ function toggleElevationOverlay() {
     const opacity = opacitySlider ? (parseInt(opacitySlider.value, 10) / 100) : 0.6;
     elevationOverlay = L.tileLayer(
       'https://server.arcgisonline.com/ArcGIS/rest/services/Elevation/World_Hillshade/MapServer/tile/{z}/{y}/{x}',
-      { maxNativeZoom: 16, maxZoom: 22, opacity, attribution: 'Hillshade &copy; Esri' }
+      { maxNativeZoom: 16, maxZoom: 22, opacity, attribution: 'Relieve &copy; Esri' }
     );
     elevationOverlay.addTo(map);
     setTimeout(() => applyElevationOverlayStyles(), 0);
     const ctl = document.getElementById('elevationOpacityControl');
     if (ctl) ctl.hidden = false;
-    document.getElementById('elevationToggle').textContent = 'Hide the shaded relief';
+    document.getElementById('elevationToggle').textContent = 'Ocultar el relieve sombreado';
   } else {
     map.removeLayer(elevationOverlay);
     elevationOverlay = null;
     const ctl = document.getElementById('elevationOpacityControl');
     if (ctl) ctl.hidden = true;
-    document.getElementById('elevationToggle').textContent = 'Show shaded relief on the 2D map';
+    document.getElementById('elevationToggle').textContent = 'Mostrar relieve sombreado en el mapa 2D';
   }
 }
 
@@ -139,18 +139,18 @@ function setElevationBlend(mode) {
 function updateLOSStatus() {
   const statusEl = document.getElementById('losStatus');
   if (!losPointA) {
-    statusEl.textContent = 'Click the observer\'s position.';
+    statusEl.textContent = 'Haz clic en la posición del observador.';
   } else if (!losPointB) {
-    statusEl.textContent = 'Now click the target.';
+    statusEl.textContent = 'Ahora haz clic en el objetivo.';
   } else {
     const distance = L.latLng(losPointA).distanceTo(losPointB);
     const bearing = calculateBearing(losPointA, losPointB);
     const km = distance >= 1000 ? `${(distance / 1000).toFixed(2)} km` : `${Math.round(distance)} m`;
     statusEl.innerHTML = '';
-    statusEl.append('The target is ');
+    statusEl.append('El objetivo está a ');
     const b1 = document.createElement('b'); b1.textContent = km;
     const b2 = document.createElement('b'); b2.textContent = `${Math.round(bearing)}°`;
-    statusEl.append(b1, ' away on a bearing of ', b2, '.');
+    statusEl.append(b1, ', con un rumbo de ', b2, '.');
   }
 }
 
@@ -159,13 +159,13 @@ function handleLOSClick(latlng) {
     losPointA = latlng;
     losMarkerA = L.marker(latlng, {
       icon: LeafletIconAssets.createIcon('green')
-    }).addTo(map).bindPopup('Observer');
+    }).addTo(map).bindPopup('Observador');
     updateLOSStatus();
   } else if (!losPointB) {
     losPointB = latlng;
     losMarkerB = L.marker(latlng, {
       icon: LeafletIconAssets.createIcon('blue')
-    }).addTo(map).bindPopup('Target');
+    }).addTo(map).bindPopup('Objetivo');
     if (typeof markProjectDirty === 'function') markProjectDirty();
 
     losLine = L.polyline([losPointA, losPointB], {
@@ -260,14 +260,14 @@ function build3DStyle() {
     base: google
       ? { type: 'raster', tileSize: 256, maxzoom: 21, tiles: ['0', '1', '2', '3'].map(s => `https://mt${s}.google.com/vt/lyrs=${currentLayer === 'googlemap' ? 'm' : 's'}&x={x}&y={y}&z={z}`), attribution: '&copy; Google' }
       : satellite
-      ? { type: 'raster', tileSize: 256, maxzoom: 19, tiles: ['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'], attribution: 'Imagery &copy; Esri' }
-      : { type: 'raster', tileSize: 256, maxzoom: 19, tiles: ['https://tile.openstreetmap.org/{z}/{x}/{y}.png'], attribution: '&copy; OpenStreetMap contributors' },
+      ? { type: 'raster', tileSize: 256, maxzoom: 19, tiles: ['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'], attribution: 'Imágenes &copy; Esri' }
+      : { type: 'raster', tileSize: 256, maxzoom: 19, tiles: ['https://tile.openstreetmap.org/{z}/{x}/{y}.png'], attribution: '&copy; colaboradores de OpenStreetMap' },
     dem: { type: 'raster-dem', tiles: [DEM_TILES], encoding: 'terrarium', tileSize: 512, maxzoom: DEM_MAX_ZOOM, attribution: DEM_ATTRIBUTION },
     openfreemap: { type: 'vector', url: 'https://tiles.openfreemap.org/planet', attribution: '<a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a>' }
   };
   const layers = [{ id: 'base', type: 'raster', source: 'base' }];
   if (satellite) {
-    sources.labels = { type: 'raster', tileSize: 256, tiles: ['a', 'b', 'c', 'd'].map(s => `https://${s}.basemaps.cartocdn.com/light_only_labels/{z}/{x}/{y}.png`), attribution: 'Labels &copy; CARTO' };
+    sources.labels = { type: 'raster', tileSize: 256, tiles: ['a', 'b', 'c', 'd'].map(s => `https://${s}.basemaps.cartocdn.com/light_only_labels/{z}/{x}/{y}.png`), attribution: 'Etiquetas &copy; CARTO' };
     layers.push({ id: 'labels', type: 'raster', source: 'labels' });
   }
   layers.push({
@@ -301,7 +301,7 @@ async function initialize3DView() {
   try {
     maplibregl = await loadMapLibre();
   } catch (error) {
-    showToast(`The 3D view could not be loaded: ${error.message}`, { type: 'error' });
+    showToast(`No se pudo cargar la vista 3D: ${error.message}`, { type: 'error' });
     return;
   }
 
@@ -322,6 +322,7 @@ async function initialize3DView() {
   const a = [losPointA.lng, losPointA.lat];
   const b = [losPointB.lng, losPointB.lat];
   window.map3D = new maplibregl.Map({
+      locale: { 'NavigationControl.ZoomIn': 'Acercar', 'NavigationControl.ZoomOut': 'Alejar', 'NavigationControl.ResetBearing': 'Orientar al norte', 'AttributionControl.ToggleAttribution': 'Mostrar u ocultar atribución', 'Popup.Close': 'Cerrar', 'Map.Title': 'Mapa', 'Marker.Title': 'Marcador' },
     container: 'map3DContainer',
     style: build3DStyle(),
     bounds: [[Math.min(a[0], b[0]), Math.min(a[1], b[1])], [Math.max(a[0], b[0]), Math.max(a[1], b[1])]],
@@ -351,11 +352,11 @@ async function initialize3DView() {
 
     new maplibregl.Marker({ color: '#2ecc71' })
       .setLngLat(a)
-      .setPopup(new maplibregl.Popup().setText('Observer'))
+      .setPopup(new maplibregl.Popup().setText('Observador'))
       .addTo(window.map3D);
     new maplibregl.Marker({ color: '#e74c3c' })
       .setLngLat(b)
-      .setPopup(new maplibregl.Popup().setText('Target'))
+      .setPopup(new maplibregl.Popup().setText('Objetivo'))
       .addTo(window.map3D);
 
     setup3DViewCanvas();
@@ -367,7 +368,7 @@ async function initialize3DView() {
 // What the observer sees: the camera of the 3D view goes to eye height and looks at the target, so that a ridge can be compared with the photo.
 function showObserverButton(there) {
   const button = document.getElementById('viewEyeBtn');
-  button.textContent = there ? 'See both points' : 'See it from the observer';
+  button.textContent = there ? 'Ver ambos puntos' : 'Ver desde el observador';
   button.setAttribute('aria-pressed', there);
 }
 async function toggleObserverView() {
@@ -385,7 +386,7 @@ async function toggleObserverView() {
     lookFrom(view, a, eye, view.calculateCameraOptionsFromTo([a.lng, a.lat], eye, [b.lng, b.lat], top), Math.hypot(distance, top - eye));
     showObserverButton(true);
   } catch (error) {
-    showToast('The view from the observer needs the elevation server, which did not answer. Try again in a moment.', { type: 'error' });
+    showToast('La vista desde el observador necesita el servidor de elevación, que no respondió. Inténtalo de nuevo en un momento.', { type: 'error' });
   }
 }
 
@@ -439,7 +440,7 @@ function demTile(z, x, y) {
     const url = DEM_TILES.replace('{z}', z).replace('{x}', x).replace('{y}', y);
     demTileCache.set(key, fetch(url)
       .then((response) => {
-        if (!response.ok) throw new Error(`elevation tile ${key} returned HTTP ${response.status}`);
+        if (!response.ok) throw new Error(`la tesela de elevación ${key} devolvió HTTP ${response.status}`);
         return response.blob();
       })
       .then((blob) => createImageBitmap(blob, { colorSpaceConversion: 'none', premultiplyAlpha: 'none' }))
@@ -501,7 +502,7 @@ async function updateTerrainProfile() {
   const request = ++profileRequest;
   const verdictEl = document.getElementById('losVerdict');
   box.hidden = false;
-  verdictEl.textContent = 'Reading the terrain between the two points.';
+  verdictEl.textContent = 'Leyendo el terreno entre los dos puntos.';
   document.getElementById('losProfileChart').innerHTML = '';
 
   const total = L.latLng(losPointA).distanceTo(losPointB);
@@ -518,7 +519,7 @@ async function updateTerrainProfile() {
       return demElevation(lat, lng, zoom).then((h) => ({ d: total * t, h }));
     }));
   } catch (error) {
-    if (request === profileRequest) verdictEl.textContent = `The terrain could not be read: ${error.message}.`;
+    if (request === profileRequest) verdictEl.textContent = `No se pudo leer el terreno: ${error.message}.`;
     return;
   }
   if (request !== profileRequest) return;
@@ -526,12 +527,12 @@ async function updateTerrainProfile() {
   const result = sightlineVerdict(profile, readHeight('losObserverHeight'), readHeight('losTargetHeight'));
   drawTerrainProfile(result, total);
   const km = (m) => (m >= 1000 ? `${(m / 1000).toFixed(2)} km` : `${Math.round(m)} m`);
-  const where = result.worst ? ` at ${km(result.worst.d)} from the observer` : '';
+  const where = result.worst ? ` a ${km(result.worst.d)} del observador` : '';
   verdictEl.textContent = result.visible
-    ? `Visible over the terrain. The sightline passes at least ${Math.round(result.worst ? result.worst.clearance : 0)} m above the ground${where}.`
-    : `Blocked by the terrain. The ground rises ${Math.round(-result.worst.clearance)} m above the sightline${where}.`;
+    ? `Visible por encima del terreno. La línea de visión pasa al menos ${Math.round(result.worst ? result.worst.clearance : 0)} m por encima del suelo${where}.`
+    : `Tapado por el terreno. El suelo sube ${Math.round(-result.worst.clearance)} m por encima de la línea de visión${where}.`;
   document.getElementById('losGround').textContent =
-    `The ground is about ${Math.round(profile[0].h)} m above sea level at the observer and ${Math.round(profile[profile.length - 1].h)} m at the target. The vertical line marks the closest point${result.visible ? '' : ', where the view is blocked'}.`;
+    `El suelo está a unos ${Math.round(profile[0].h)} m sobre el nivel del mar en el observador y a ${Math.round(profile[profile.length - 1].h)} m en el objetivo. La línea vertical marca el punto más cercano${result.visible ? '' : ', donde se tapa la vista'}.`;
 }
 
 function drawTerrainProfile(result, total) {

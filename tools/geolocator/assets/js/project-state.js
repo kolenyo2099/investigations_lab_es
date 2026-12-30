@@ -160,7 +160,7 @@
     link.click();
     link.remove();
     URL.revokeObjectURL(url);
-    showToast(backup ? 'A backup of the current project was downloaded before opening the other one.' : 'The project file was downloaded. It contains your photos, so store it as carefully as the photos themselves.', { type: 'success' });
+    showToast(backup ? 'Antes de abrir el otro proyecto se descargó una copia de seguridad del actual.' : 'Se descargó el archivo del proyecto. Contiene tus fotos, así que guárdalo con el mismo cuidado que las fotos.', { type: 'success' });
   }
 
   function decodeImageLayer(data) {
@@ -169,7 +169,7 @@
       image.onload = () => {
         const id = Number(data.id);
         if (image.naturalWidth * image.naturalHeight > MAX_PROJECT_SINGLE_IMAGE_PIXELS) {
-          reject(new Error(`Image "${data.name || 'Image'}" exceeds the 40 megapixel limit.`));
+          reject(new Error(`La imagen «${data.name || 'Imagen'}» supera el límite de 40 megapíxeles.`));
           return;
         }
         resolve({
@@ -185,7 +185,7 @@
           rotation: Number(data.rotation) || 0
         });
       };
-      image.onerror = () => reject(new Error(`Could not restore image "${data.name || 'Image'}".`));
+      image.onerror = () => reject(new Error(`No se pudo restaurar la imagen «${data.name || 'Imagen'}».`));
       image.src = data.src;
     });
   }
@@ -255,124 +255,124 @@
 
   function validateProject(project) {
     if (!project || project.format !== 'geolocator-project' || project.version !== PROJECT_VERSION) {
-      throw new Error('This is not a supported Geolocator project file.');
+      throw new Error('No es un archivo de proyecto de Geolocator compatible.');
     }
     if (!Array.isArray(project.images) || !Array.isArray(project.drawings) || !Array.isArray(project.mapDrawings) || !Array.isArray(project.notes)) {
-      throw new Error('The project file is incomplete.');
+      throw new Error('El archivo del proyecto está incompleto.');
     }
     if (project.images.length > 100 || project.drawings.length > 5000 || project.mapDrawings.length > 1000 || project.notes.length > 1000) {
-      throw new Error('The project contains too many layers or annotations.');
+      throw new Error('El proyecto contiene demasiadas capas o anotaciones.');
     }
     const ids = new Set();
     const finite = (value, limit = 10000000) => typeof value === 'number' && Number.isFinite(value) && Math.abs(value) <= limit;
     let imageBytes = 0;
     project.images.forEach((item) => {
       const id = Number(item.id);
-      if (!Number.isSafeInteger(id) || id < 1 || ids.has(id)) throw new Error('The project has invalid or duplicate image IDs.');
+      if (!Number.isSafeInteger(id) || id < 1 || ids.has(id)) throw new Error('El proyecto tiene identificadores de imagen no válidos o duplicados.');
       ids.add(id);
       if (typeof item.src !== 'string' || !(/^data:image\/(?:png|jpeg|webp|gif|bmp|avif|heic|heif);base64,[A-Za-z0-9+/=]+$/i.test(item.src) || item.src === 'protractor.png')) {
-        throw new Error('The project contains an unsupported image source.');
+        throw new Error('El proyecto contiene una fuente de imagen no admitida.');
       }
-      if (item.src.length > MAX_PROJECT_SINGLE_IMAGE_BYTES * 4 / 3 + 1024) throw new Error('An image exceeds the project import limit.');
+      if (item.src.length > MAX_PROJECT_SINGLE_IMAGE_BYTES * 4 / 3 + 1024) throw new Error('Una imagen supera el límite de importación del proyecto.');
       if (item.src.startsWith('data:')) imageBytes += Math.floor(item.src.length * 0.75);
-      if (item.order != null && (!Number.isSafeInteger(item.order) || item.order < 0 || item.order > 99)) throw new Error('The project has an invalid image order.');
-      if (typeof item.name !== 'string' || item.name.length > 300 || !finite(item.x) || !finite(item.y) || !finite(item.opacity, 1) || item.opacity < 0 || !finite(item.scale, 3) || item.scale < MIN_PHOTO_SCALE || typeof item.visible !== 'boolean' || (item.rotation != null && !finite(item.rotation, 360))) throw new Error('The project has invalid image settings.');
+      if (item.order != null && (!Number.isSafeInteger(item.order) || item.order < 0 || item.order > 99)) throw new Error('El proyecto tiene un orden de imágenes no válido.');
+      if (typeof item.name !== 'string' || item.name.length > 300 || !finite(item.x) || !finite(item.y) || !finite(item.opacity, 1) || item.opacity < 0 || !finite(item.scale, 3) || item.scale < MIN_PHOTO_SCALE || typeof item.visible !== 'boolean' || (item.rotation != null && !finite(item.rotation, 360))) throw new Error('El proyecto tiene ajustes de imagen no válidos.');
     });
-    if (imageBytes > MAX_PROJECT_IMAGE_BYTES) throw new Error('Project images exceed the 45 MB total limit.');
+    if (imageBytes > MAX_PROJECT_IMAGE_BYTES) throw new Error('Las imágenes del proyecto superan el límite total de 45 MB.');
     ['drawings', 'mapDrawings', 'notes'].forEach((key) => {
       const seen = new Set();
       project[key].forEach((item) => {
         if (item.id != null) {
-          if (typeof item.id !== 'string' || item.id.length > 100 || seen.has(item.id)) throw new Error(`The project has invalid ${key} IDs.`);
+          if (typeof item.id !== 'string' || item.id.length > 100 || seen.has(item.id)) throw new Error(`El proyecto tiene identificadores no válidos (${key}).`);
           seen.add(item.id);
         }
       });
     });
     ['drawings', 'mapDrawings'].forEach((key) => project[key].forEach((item) => {
-      if (item.label != null && (typeof item.label !== 'string' || item.label.length > 300)) throw new Error(`The project has an invalid ${key} label.`);
-      if (item.createdAt != null && (!Number.isSafeInteger(item.createdAt) || item.createdAt < 0)) throw new Error(`The project has an invalid ${key} timestamp.`);
+      if (item.label != null && (typeof item.label !== 'string' || item.label.length > 300)) throw new Error(`El proyecto tiene una etiqueta no válida (${key}).`);
+      if (item.createdAt != null && (!Number.isSafeInteger(item.createdAt) || item.createdAt < 0)) throw new Error(`El proyecto tiene una marca de tiempo no válida (${key}).`);
     }));
     project.drawings.forEach((item) => {
       if (!['image', 'map-overlay'].includes(item.panelKey) || !item.state || !['rect', 'ellipse', 'circle', 'arrow', 'line', 'polygon', 'freehand', 'text'].includes(item.state.type)) {
-        throw new Error('The project contains an unsupported drawing.');
+        throw new Error('El proyecto contiene un dibujo no admitido.');
       }
       const state = item.state;
       ['x', 'y', 'width', 'height', 'radius', 'radiusX', 'radiusY', 'strokeWidth', 'rotation', 'scaleX', 'scaleY', 'skewX', 'skewY', 'offsetX', 'offsetY', 'fontSize'].forEach((field) => {
-        if (state[field] != null && !finite(state[field])) throw new Error('The project has invalid drawing coordinates.');
+        if (state[field] != null && !finite(state[field])) throw new Error('El proyecto tiene coordenadas de dibujo no válidas.');
       });
-      if (state.points != null && (!Array.isArray(state.points) || state.points.length > 20000 || state.points.some((value) => !finite(value)))) throw new Error('The project has invalid drawing points.');
-      if (state.strokeWidth != null && (state.strokeWidth < 0 || state.strokeWidth > 100)) throw new Error('The project has invalid drawing width.');
-      if (state.fontSize != null && (state.fontSize < 1 || state.fontSize > 500)) throw new Error('The project has invalid drawing font size.');
-      if (state.anchorLayerId != null && (!Number.isSafeInteger(state.anchorLayerId) || state.anchorLayerId < 1)) throw new Error('The project has an invalid drawing anchor.');
-      if (state.text != null && (typeof state.text !== 'string' || state.text.length > 10000)) throw new Error('The project has invalid drawing text.');
-      if (state.stroke != null && (typeof state.stroke !== 'string' || state.stroke.length > 100)) throw new Error('The project has invalid drawing color.');
-      if (state.fill != null && (typeof state.fill !== 'string' || state.fill.length > 100)) throw new Error('The project has invalid drawing fill.');
+      if (state.points != null && (!Array.isArray(state.points) || state.points.length > 20000 || state.points.some((value) => !finite(value)))) throw new Error('El proyecto tiene puntos de dibujo no válidos.');
+      if (state.strokeWidth != null && (state.strokeWidth < 0 || state.strokeWidth > 100)) throw new Error('El proyecto tiene un grosor de dibujo no válido.');
+      if (state.fontSize != null && (state.fontSize < 1 || state.fontSize > 500)) throw new Error('El proyecto tiene un tamaño de letra de dibujo no válido.');
+      if (state.anchorLayerId != null && (!Number.isSafeInteger(state.anchorLayerId) || state.anchorLayerId < 1)) throw new Error('El proyecto tiene un anclaje de dibujo no válido.');
+      if (state.text != null && (typeof state.text !== 'string' || state.text.length > 10000)) throw new Error('El proyecto tiene un texto de dibujo no válido.');
+      if (state.stroke != null && (typeof state.stroke !== 'string' || state.stroke.length > 100)) throw new Error('El proyecto tiene un color de dibujo no válido.');
+      if (state.fill != null && (typeof state.fill !== 'string' || state.fill.length > 100)) throw new Error('El proyecto tiene un relleno de dibujo no válido.');
     });
     project.mapDrawings.forEach((item) => {
       const feature = item.geojson;
       const geometry = feature?.geometry;
-      if (feature?.type !== 'Feature' || !geometry || !['Point', 'LineString', 'Polygon', 'MultiPolygon'].includes(geometry.type) || !item.style || typeof item.style !== 'object') throw new Error('The project has invalid map geometry.');
+      if (feature?.type !== 'Feature' || !geometry || !['Point', 'LineString', 'Polygon', 'MultiPolygon'].includes(geometry.type) || !item.style || typeof item.style !== 'object') throw new Error('El proyecto tiene una geometría de mapa no válida.');
       let count = 0;
       function checkCoordinates(coords, depth = 0) {
-        if (!Array.isArray(coords) || depth > 5 || coords.length > 10000) throw new Error('The project has invalid map coordinates.');
+        if (!Array.isArray(coords) || depth > 5 || coords.length > 10000) throw new Error('El proyecto tiene coordenadas de mapa no válidas.');
         if (coords.length >= 2 && typeof coords[0] === 'number') {
           count++;
-          if (count > 10000 || !finite(coords[0], 540) || !finite(coords[1], 90)) throw new Error('The project has invalid map coordinates.');
+          if (count > 10000 || !finite(coords[0], 540) || !finite(coords[1], 90)) throw new Error('El proyecto tiene coordenadas de mapa no válidas.');
           return;
         }
         coords.forEach((child) => checkCoordinates(child, depth + 1));
       }
       checkCoordinates(geometry.coordinates);
-      if (item.circleRadius != null && (!finite(item.circleRadius, 20000000) || item.circleRadius <= 0 || geometry.type !== 'Point')) throw new Error('The project has an invalid circle.');
-      if (item.shapeType != null && !['Rectangle', 'Circle'].includes(item.shapeType)) throw new Error('The project has an invalid map shape.');
-      if (item.shapeType === 'Rectangle' && geometry.type !== 'Polygon') throw new Error('The project has an invalid rectangle.');
+      if (item.circleRadius != null && (!finite(item.circleRadius, 20000000) || item.circleRadius <= 0 || geometry.type !== 'Point')) throw new Error('El proyecto tiene un círculo no válido.');
+      if (item.shapeType != null && !['Rectangle', 'Circle'].includes(item.shapeType)) throw new Error('El proyecto tiene una forma de mapa no válida.');
+      if (item.shapeType === 'Rectangle' && geometry.type !== 'Polygon') throw new Error('El proyecto tiene un rectángulo no válido.');
       ['color', 'fillColor'].forEach((field) => {
-        if (item.style[field] != null && (typeof item.style[field] !== 'string' || item.style[field].length > 100)) throw new Error('The project has invalid map styling.');
+        if (item.style[field] != null && (typeof item.style[field] !== 'string' || item.style[field].length > 100)) throw new Error('El proyecto tiene estilos de mapa no válidos.');
       });
       const dash = item.style.dashArray;
-      if (dash != null && !(typeof dash === 'string' && dash.length <= 100) && !(Array.isArray(dash) && dash.length <= 20 && dash.every((value) => finite(value, 1000) && value >= 0))) throw new Error('The project has invalid map line dashes.');
+      if (dash != null && !(typeof dash === 'string' && dash.length <= 100) && !(Array.isArray(dash) && dash.length <= 20 && dash.every((value) => finite(value, 1000) && value >= 0))) throw new Error('El proyecto tiene líneas discontinuas de mapa no válidas.');
       ['weight', 'opacity', 'fillOpacity'].forEach((field) => {
-        if (item.style[field] != null && !finite(item.style[field], 100)) throw new Error('The project has invalid map styling.');
+        if (item.style[field] != null && !finite(item.style[field], 100)) throw new Error('El proyecto tiene estilos de mapa no válidos.');
       });
-      if (item.style.weight != null && (item.style.weight < 0 || item.style.weight > 100)) throw new Error('The project has invalid map width.');
-      if (item.style.opacity != null && (item.style.opacity < 0 || item.style.opacity > 1)) throw new Error('The project has invalid map opacity.');
-      if (item.style.fillOpacity != null && (item.style.fillOpacity < 0 || item.style.fillOpacity > 1)) throw new Error('The project has invalid map fill opacity.');
-      if (item.style.fill != null && typeof item.style.fill !== 'boolean') throw new Error('The project has invalid map fill.');
+      if (item.style.weight != null && (item.style.weight < 0 || item.style.weight > 100)) throw new Error('El proyecto tiene un grosor de mapa no válido.');
+      if (item.style.opacity != null && (item.style.opacity < 0 || item.style.opacity > 1)) throw new Error('El proyecto tiene una opacidad de mapa no válida.');
+      if (item.style.fillOpacity != null && (item.style.fillOpacity < 0 || item.style.fillOpacity > 1)) throw new Error('El proyecto tiene una opacidad de relleno de mapa no válida.');
+      if (item.style.fill != null && typeof item.style.fill !== 'boolean') throw new Error('El proyecto tiene un relleno de mapa no válido.');
     });
     project.notes.forEach((item) => {
       if (!['image', 'map-overlay'].includes(item.panelKey) || typeof item.text !== 'string' || item.text.length > 10000) {
-        throw new Error('The project contains an unsupported note.');
+        throw new Error('El proyecto contiene una nota no admitida.');
       }
-      if (!item.worldPoint || !finite(item.worldPoint.x) || !finite(item.worldPoint.y)) throw new Error('The project has invalid note coordinates.');
-      if (item.mapLatLng != null && (!Array.isArray(item.mapLatLng) || item.mapLatLng.length !== 2 || !finite(item.mapLatLng[0], 90) || !finite(item.mapLatLng[1], 540))) throw new Error('The project has invalid note map position.');
-      if (item.anchorLayerId != null && (!Number.isSafeInteger(item.anchorLayerId) || item.anchorLayerId < 1)) throw new Error('The project has an invalid note anchor.');
-      if (item.anchorLocalPoint != null && (!finite(item.anchorLocalPoint.x) || !finite(item.anchorLocalPoint.y))) throw new Error('The project has an invalid note anchor position.');
+      if (!item.worldPoint || !finite(item.worldPoint.x) || !finite(item.worldPoint.y)) throw new Error('El proyecto tiene coordenadas de nota no válidas.');
+      if (item.mapLatLng != null && (!Array.isArray(item.mapLatLng) || item.mapLatLng.length !== 2 || !finite(item.mapLatLng[0], 90) || !finite(item.mapLatLng[1], 540))) throw new Error('El proyecto tiene una posición de nota en el mapa no válida.');
+      if (item.anchorLayerId != null && (!Number.isSafeInteger(item.anchorLayerId) || item.anchorLayerId < 1)) throw new Error('El proyecto tiene un anclaje de nota no válido.');
+      if (item.anchorLocalPoint != null && (!finite(item.anchorLocalPoint.x) || !finite(item.anchorLocalPoint.y))) throw new Error('El proyecto tiene una posición de anclaje de nota no válida.');
     });
     const point = (value) => Array.isArray(value) && value.length === 2 && finite(value[0], 90) && finite(value[1], 540);
     const los = project.tools?.los;
-    if (los != null && !(point(los.a) && point(los.b) && finite(los.eye, 100000) && los.eye >= 0 && finite(los.target, 100000) && los.target >= 0)) throw new Error('The project has an invalid line of sight.');
+    if (los != null && !(point(los.a) && point(los.b) && finite(los.eye, 100000) && los.eye >= 0 && finite(los.target, 100000) && los.target >= 0)) throw new Error('El proyecto tiene una línea de visión no válida.');
     const sun = project.tools?.sun;
-    if (sun != null && !(point(sun.point) && /^\d{4}-\d\d-\d\d$/.test(sun.date) && /^\d\d:\d\d$/.test(sun.time) && finite(sun.offset, 14) && typeof sun.bearing === 'string' && /^[\d.]{0,10}$/.test(sun.bearing))) throw new Error('The project has an invalid sun check.');
+    if (sun != null && !(point(sun.point) && /^\d{4}-\d\d-\d\d$/.test(sun.date) && /^\d\d:\d\d$/.test(sun.time) && finite(sun.offset, 14) && typeof sun.bearing === 'string' && /^[\d.]{0,10}$/.test(sun.bearing))) throw new Error('El proyecto tiene una comprobación del sol no válida.');
     if (project.report != null) {
       const report = project.report;
       const text = (value, max) => value == null || (typeof value === 'string' && value.length <= max);
-      if (typeof report !== 'object' || !['title', 'claim', 'conclusion', 'confidence', 'methodology', 'limits', 'author'].every((key) => text(report[key], 20000))) throw new Error('The project has an invalid report.');
-      if (report.exhibits != null && (!Array.isArray(report.exhibits) || report.exhibits.length > 40)) throw new Error('The project has too many report figures.');
+      if (typeof report !== 'object' || !['title', 'claim', 'conclusion', 'confidence', 'methodology', 'limits', 'author'].every((key) => text(report[key], 20000))) throw new Error('El proyecto tiene un informe no válido.');
+      if (report.exhibits != null && (!Array.isArray(report.exhibits) || report.exhibits.length > 40)) throw new Error('El proyecto tiene demasiadas figuras en el informe.');
       let figureBytes = 0;
       (report.exhibits || []).forEach((item) => {
-        if (!item || typeof item.src !== 'string' || !/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(item.src) || !text(item.caption, 5000) || !text(item.detail, 5000) || !text(item.source, 5000)) throw new Error('The project has an invalid report figure.');
+        if (!item || typeof item.src !== 'string' || !/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(item.src) || !text(item.caption, 5000) || !text(item.detail, 5000) || !text(item.source, 5000)) throw new Error('El proyecto tiene una figura de informe no válida.');
         figureBytes += item.src.length * 0.75;
       });
-      if (figureBytes > MAX_PROJECT_IMAGE_BYTES) throw new Error('Report figures exceed the 45 MB limit.');
+      if (figureBytes > MAX_PROJECT_IMAGE_BYTES) throw new Error('Las figuras del informe superan el límite de 45 MB.');
       if (report.features != null) {
         const entries = typeof report.features === 'object' ? Object.entries(report.features) : null;
-        if (!entries || entries.length > 500 || entries.some(([key, item]) => key.length > 100 || !item || !text(item.name, 300) || !text(item.text, 5000))) throw new Error('The project has an invalid report key.');
+        if (!entries || entries.length > 500 || entries.some(([key, item]) => key.length > 100 || !item || !text(item.name, 300) || !text(item.text, 5000))) throw new Error('El proyecto tiene una leyenda de informe no válida.');
       }
     }
-    if (project.map?.center != null && (!Array.isArray(project.map.center) || project.map.center.length !== 2 || !finite(project.map.center[0], 90) || !finite(project.map.center[1], 540))) throw new Error('The project has an invalid map center.');
-    if (project.map?.zoom != null && (!finite(project.map.zoom, 30) || project.map.zoom < 0)) throw new Error('The project has an invalid map zoom.');
-    if (project.map?.mode != null && !['map', 'places', 'ground', 'draw', 'sun', 'los', 'angles'].includes(project.map.mode)) throw new Error('The project has an invalid map mode.');
-    if (project.imageViewport != null && (!finite(project.imageViewport.zoom, 10) || project.imageViewport.zoom <= 0 || !finite(project.imageViewport.panX) || !finite(project.imageViewport.panY))) throw new Error('The project has an invalid image viewport.');
+    if (project.map?.center != null && (!Array.isArray(project.map.center) || project.map.center.length !== 2 || !finite(project.map.center[0], 90) || !finite(project.map.center[1], 540))) throw new Error('El proyecto tiene un centro de mapa no válido.');
+    if (project.map?.zoom != null && (!finite(project.map.zoom, 30) || project.map.zoom < 0)) throw new Error('El proyecto tiene un zoom de mapa no válido.');
+    if (project.map?.mode != null && !['map', 'places', 'ground', 'draw', 'sun', 'los', 'angles'].includes(project.map.mode)) throw new Error('El proyecto tiene un modo de mapa no válido.');
+    if (project.imageViewport != null && (!finite(project.imageViewport.zoom, 10) || project.imageViewport.zoom <= 0 || !finite(project.imageViewport.panX) || !finite(project.imageViewport.panY))) throw new Error('El proyecto tiene una vista de imagen no válida.');
     return project;
   }
 
@@ -383,7 +383,7 @@
     for (const item of project.images) {
       const layer = await decodeImageLayer(item);
       imagePixels += layer.image.naturalWidth * layer.image.naturalHeight;
-      if (imagePixels > MAX_PROJECT_IMAGE_PIXELS) throw new Error('Project images exceed the 60 megapixel total limit.');
+      if (imagePixels > MAX_PROJECT_IMAGE_PIXELS) throw new Error('Las imágenes del proyecto superan el límite total de 60 megapíxeles.');
       decoded.push(layer);
     }
     const previous = rollback ? buildProject() : null;
@@ -426,7 +426,7 @@
 
       drawingRouter.undoStack = [];
       drawingRouter.redoStack = [];
-      if (rollback) showToast(`The project was opened with ${project.images.length} photos and ${project.drawings.length + project.mapDrawings.length} drawings.`, { type: 'success' });
+      if (rollback) showToast(`Proyecto abierto. Fotos: ${project.images.length}; dibujos: ${project.drawings.length + project.mapDrawings.length}.`, { type: 'success' });
     } catch (error) {
       if (previous) {
         try {
@@ -447,7 +447,7 @@
     input.value = '';
     if (!file) return;
     if (file.size > 100 * 1024 * 1024) {
-      showToast('Project files must be under 100 MB.', { type: 'error' });
+      showToast('Los archivos de proyecto deben pesar menos de 100 MB.', { type: 'error' });
       return;
     }
     try {
@@ -458,7 +458,7 @@
       await applyProject(project);
     } catch (error) {
       console.error('Project load failed:', error);
-      showToast(`The project could not be opened. ${error.message}`, { type: 'error', duration: 8000 });
+      showToast(`No se pudo abrir el proyecto. ${error.message}`, { type: 'error', duration: 8000 });
     }
   }
 
@@ -486,7 +486,7 @@
       await autosaveStore('readwrite', (store) => store.put(buildProject(), 'current'));
       if (count === changeCount) unsaved = false;
     } catch (error) {
-      console.warn('Autosave failed; save the project to a file to keep your work.', error);
+      console.warn('Falló el guardado automático; guarda el proyecto en un archivo para conservar tu trabajo.', error);
     }
   }
 
@@ -508,13 +508,13 @@
       const saved = await autosaveStore('readonly', (store) => store.get('current'));
       if (saved) await applyProject(saved, false);
     } catch (error) {
-      console.warn('The work kept in this browser could not be restored.', error);
+      console.warn('No se pudo restaurar el trabajo guardado en este navegador.', error);
     }
     restoring = false;
   }
 
   async function newProject() {
-    const ok = await confirmAction('Start a new project? The photos, drawings and notes kept in this browser are removed. Save the project first if you want to keep them.', 'Start new');
+    const ok = await confirmAction('¿Empezar un proyecto nuevo? Se borran las fotos, dibujos y notas guardados en este navegador. Guarda antes el proyecto si quieres conservarlos.', 'Empezar de nuevo');
     if (!ok) return;
     const center = map.getCenter();
     await applyProject({ format: 'geolocator-project', version: PROJECT_VERSION, images: [], drawings: [], mapDrawings: [], notes: [], map: { center: [center.lat, wrapLng(center.lng)], zoom: map.getZoom() } }, false);
