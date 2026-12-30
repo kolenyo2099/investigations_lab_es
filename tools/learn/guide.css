@@ -8,8 +8,8 @@ h1,h2{margin:0}
 @media (min-width:900px) and (min-aspect-ratio:6/5){
   #stage.two{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
   #stage.two iframe+iframe{position:static;width:100%;height:100%;opacity:1;border-left:2px solid var(--ink)}
-  #stage.two::before,#stage.two::after{content:"You";position:absolute;top:13px;left:25%;translate:-50%;padding:3px 9px;border-radius:4px;background:var(--marker);color:var(--ink);font-size:13px;font-weight:700;pointer-events:none}
-  #stage.two::after{content:"Your colleague";left:75%}
+  #stage.two::before,#stage.two::after{content:"Tú";position:absolute;top:13px;left:25%;translate:-50%;padding:3px 9px;border-radius:4px;background:var(--marker);color:var(--ink);font-size:13px;font-weight:700;pointer-events:none}
+  #stage.two::after{content:"La otra persona";left:75%}
 }
 
 /* Beside the tool, or below it where the window is upright */
@@ -56,8 +56,8 @@ h1,h2{margin:0}
   #guide header{display:flex;align-items:center;gap:8px;padding:0 12px;border-bottom:1px solid var(--line)}
   #guide header .eyebrow,#name{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   #open{flex:1;min-width:0;display:flex;align-items:center;justify-content:space-between;height:36px;padding:0;border:0;background:none;font-size:13.5px;font-weight:700;text-align:left;cursor:pointer}
-  #open::after{content:"All parts";flex:none;font-weight:400;color:var(--record);text-decoration:underline;text-underline-offset:2px}
-  .open #open::after{content:"Close"}
+  #open::after{content:"Todas las partes";flex:none;font-weight:400;color:var(--record);text-decoration:underline;text-underline-offset:2px}
+  .open #open::after{content:"Cerrar"}
   #parts,#guide footer{display:none}
   .open #parts{display:block;padding:6px 12px;overflow:auto}.open #parts button{min-height:40px}
   .open #say,.open #acts{display:none}.open footer{display:flex!important;padding:8px 12px 14px;border-top:1px solid var(--line)}.open footer>*{min-height:36px!important}

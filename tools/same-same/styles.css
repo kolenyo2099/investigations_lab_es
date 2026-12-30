@@ -9,7 +9,7 @@
 .stage{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,var(--tile,300px)),1fr));gap:6px;padding:0 14px}
 .tile{position:relative;margin:0;background:#0f1720;color:#fff;border-radius:3px;overflow:hidden;min-height:120px}.tile video{display:block;width:100%;height:auto;max-height:46vh;object-fit:contain}
 .tile figcaption{display:flex;gap:8px;align-items:center;padding:4px 8px;font-size:13px}.tile figcaption .n{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tile figcaption .t{font-family:var(--mono)}
-.tile.off video{opacity:.15}.tile.off::before{content:"Not recording at this moment";position:absolute;inset:0 0 28px;display:grid;place-items:center;font-size:13.5px}.tile.ear::before{content:"Sound only";position:absolute;inset:0 0 28px;display:grid;place-items:center;font-size:13.5px}
+.tile.off video{opacity:.15}.tile.off::before{content:"No grababa en este momento";position:absolute;inset:0 0 28px;display:grid;place-items:center;font-size:13.5px}.tile.ear::before{content:"Solo sonido";position:absolute;inset:0 0 28px;display:grid;place-items:center;font-size:13.5px}
 .play{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 14px}.play .now{font:500 20px var(--mono);min-width:9ch}.play .real{font-family:var(--mono);color:var(--ink-2)}
 .lanes{padding:0 14px 12px}.lane{display:grid;grid-template-columns:minmax(120px,250px) minmax(0,1fr);gap:10px;align-items:center;min-height:32px}
 .lane .l{display:flex;gap:6px;align-items:center;min-width:0}.lane .l .n{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13.5px}

@@ -169,7 +169,7 @@
   async function checkFacts(day) {
     const said = (id) => $(id).textContent.trim();
     if (mapMode === 'los' && losPointA && losPointB) {
-      if (!said('losVerdict') || /^Reading/.test(said('losVerdict'))) throw new Error('El terreno aún se está leyendo. Inténtalo en un momento.');
+      if (!said('losVerdict') || /^Leyendo/.test(said('losVerdict'))) throw new Error('El terreno aún se está leyendo. Inténtalo en un momento.');
       const svg = $('losProfileChart').cloneNode(true);
       svg.setAttribute('width', 960);
       svg.setAttribute('height', 300);

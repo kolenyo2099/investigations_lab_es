@@ -14,13 +14,13 @@ export const named = (text, s = 'button,a,summary,label') => () => all(s).find(b
 // Saving what the tool found to a case. The practice case is kept apart from people's own (shared/case-core.js)
 export const strip = () => $('.kit-context'); export const box = () => all('body>div').map(d => d.shadowRoot?.querySelector('dialog')).find(Boolean); // its dialog
 export async function practice() { // opens the practice case
-  await until(() => win.KitBar, 10000); const K = win.KitCase, word = 'this is only for practice'; await K.ready; if (!K.current) { const l = (await K.list()).find(c => c.label === 'Practice case'); await (l ? K.unlock(l.id, word) : K.create('Practice case', word)); }
+  await until(() => win.KitBar, 10000); const K = win.KitCase, word = 'esto es solo para practicar'; await K.ready; if (!K.current) { const l = (await K.list()).find(c => c.label === 'Caso de práctica'); await (l ? K.unlock(l.id, word) : K.create('Caso de práctica', word)); }
   strip().dataset.shown = 1; strip().style.display = 'flex';
 }
 export const toCase = (h = '', more = {}) => [ // the steps for it, for the end of an example. h: what is offered there
-  { t: 'Click <b>Save to case</b>.', h: 'A case keeps what every tool found in one place, encrypted, in this browser. A practice case is open here. Your own cases are not touched.', at: () => all('.kit-context button').find(b => b.textContent === 'Save to case'), before: practice, done: () => box()?.open, ...more },
-  { t: 'Choose what to keep, then click <b>Save</b>.', h: `${h} Below you can add who or what it concerns, and a note.`.trim(), at: () => box()?.querySelector('footer .pri'), also: [() => box()?.querySelector('.b')], slow: 'Working out the fingerprint of the file.', done: () => !box()?.open },
-  { t: 'It is in the case now, as a <b>lead</b>.', h: 'In the Case file you mark a lead as checked once you have checked it, and say how. The Case file has an example of its own.', at: strip, look: true }
+  { t: 'Haz clic en <b>Guardar en el caso</b>.', h: 'Un caso reúne en un solo lugar, cifrado y en este navegador, lo que encontró cada herramienta. Aquí hay abierto un caso de práctica. Tus propios casos no se tocan.', at: () => all('.kit-context button').find(b => b.textContent === 'Guardar en el caso'), before: practice, done: () => box()?.open, ...more },
+  { t: 'Elige qué conservar y haz clic en <b>Guardar</b>.', h: `${h} Más abajo puedes agregar a quién o a qué se refiere, y una nota.`.trim(), at: () => box()?.querySelector('footer .pri'), also: [() => box()?.querySelector('.b')], slow: 'Calculando la huella digital del archivo.', done: () => !box()?.open },
+  { t: 'Ya está en el caso, como <b>pista</b>.', h: 'En el Expediente marcas una pista como verificada cuando la hayas comprobado, y dices cómo. El Expediente tiene su propio ejemplo.', at: strip, look: true }
 ];
 
 // Using it. What the page hears is what it would hear from a person.
@@ -32,7 +32,7 @@ export async function type(e, text) { // letter by letter, so that everyone can 
   e = find(e); e.focus({ preventScroll: true }); const t = performance.now(), ms = Math.min(40, 1300 / text.length);
   if (way.quick || way.still) put(e, text); else for (let i = 0; i < text.length; await sleep(ms)) { i = Math.min(text.length, Math.max(i + 1, Math.floor((performance.now() - t) / ms))); put(e, text.slice(0, i)); } e.dispatchEvent(new win.Event('change', { bubbles: true }));
 }
-export async function file(url, name, kind) { const r = await fetch(new URL(url, win.location.href)); if (!r.ok) throw new Error(`${url} could not be loaded`); const b = await r.blob(); return new win.File([b], name || url.split('/').pop(), { type: kind || b.type }); }
+export async function file(url, name, kind) { const r = await fetch(new URL(url, win.location.href)); if (!r.ok) throw new Error(`No se pudo cargar ${url}`); const b = await r.blob(); return new win.File([b], name || url.split('/').pop(), { type: kind || b.type }); }
 export function give(input, files) { const d = new win.DataTransfer(), e = find(input) || $(input); for (const f of [files].flat()) d.items.add(f); e.files = d.files; e.dispatchEvent(new win.Event('input', { bubbles: true })); e.dispatchEvent(new win.Event('change', { bubbles: true })); } // files, as if a person had chosen them
 export function drop(e, files) { const d = new win.DataTransfer(); for (const f of [files].flat()) d.items.add(f); for (const k of ['dragenter', 'dragover', 'drop']) find(e).dispatchEvent(new win.DragEvent(k, { bubbles: true, cancelable: true, dataTransfer: d })); }
 export function mouse(e, kind, x, y, more) { e.dispatchEvent(new win[/^pointer/.test(kind) ? 'PointerEvent' : 'MouseEvent'](kind, { bubbles: true, cancelable: true, composed: true, view: win, clientX: x, clientY: y, button: 0, buttons: /down$|move$/.test(kind) ? 1 : 0, detail: 1, pointerId: 1, pointerType: 'mouse', isPrimary: true, ...more })); }

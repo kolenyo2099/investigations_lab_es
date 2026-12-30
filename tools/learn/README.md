@@ -1,34 +1,34 @@
-# Learn it step by step
+# Aprender paso a paso
 
-`learn/?standpoint` opens the real tool in a frame, with a guide beside it that leads through one example from beginning to end. A yellow ring shows what to press, and a short text says why. People do each step themselves, have it done for them, or press “Play” and watch. While the guide runs, only what the step is about reacts, so nobody gets lost. Each part can be opened on its own: `learn/?standpoint#5` starts with the fifth. `learn/` without a tool lists all examples.
+`learn/?standpoint` abre la herramienta real dentro de un marco, con una guía al lado que lleva por un ejemplo de principio a fin. Un anillo amarillo muestra qué pulsar y un texto corto dice por qué. Cada persona hace los pasos por sí misma, pide que se los hagan o pulsa «Reproducir» y mira. Mientras la guía avanza, solo reacciona aquello de lo que trata el paso, así que nadie se pierde. Cada parte se puede abrir por separado: `learn/?standpoint#5` empieza por la quinta. `learn/` sin herramienta lista todos los ejemplos.
 
-Nothing is filmed: the steps use the tool as a person would, so what they show is what the tool does today. Where a model would be a large download, the example brings along what that model made of its material, unchanged, and the step says so.
+No hay nada filmado: los pasos usan la herramienta como lo haría una persona, así que lo que muestran es lo que la herramienta hace hoy. Cuando un modelo supondría una descarga grande, el ejemplo trae lo que ese modelo sacó de su material, sin cambios, y el paso lo dice. El material de ejemplo (documentos, grabaciones, datos) y algunas búsquedas siguen en inglés, porque los resultados grabados dependen del texto exacto.
 
-| File | What it is |
+| Archivo | Qué es |
 | --- | --- |
-| `examples.js` | The tools that have an example. The Lab page, the kit's home page and the strip above each tool take their links from it. |
-| `steps/<tool>.js` | The steps of one example. The file is loaded only when that example is opened. |
-| `guide.js` | Shows the steps, notices when one is done, and keeps everything else still. The comment at its top describes what a step can hold. |
-| `tool.js` | Helpers for the steps: find a button by its text, fill in a field, give the tool a file, click and drag. |
-| `tests/learn.e2e.cjs` | Goes through an example in Chrome, on a computer and on a phone, with real clicks, taps and typing. |
+| `examples.js` | Las herramientas que tienen un ejemplo. La página del laboratorio, la página de inicio del kit y la franja sobre cada herramienta toman de aquí sus enlaces. |
+| `steps/<tool>.js` | Los pasos de un ejemplo. El archivo solo se carga cuando se abre ese ejemplo. |
+| `guide.js` | Muestra los pasos, detecta cuándo uno está hecho y mantiene quieto todo lo demás. El comentario del principio describe qué puede contener un paso. |
+| `tool.js` | Funciones de ayuda para los pasos: encontrar un botón por su texto, rellenar un campo, dar un archivo a la herramienta, hacer clic y arrastrar. |
+| `tests/learn.e2e.cjs` | Recorre un ejemplo en Chrome, en computadora y en teléfono, con clics, toques y escritura reales. |
 
-An example that leads through several tools changes the page in the frame with `page` in a step, as `steps/case.js` does. The example of HRC Share needs two people, so it puts a second frame beside the first and uses that one in the colleague's place.
+Un ejemplo que pasa por varias herramientas cambia la página del marco con `page` en un paso, como hace `steps/case.js`. El ejemplo de HRC Share necesita dos personas, así que pone un segundo marco junto al primero y lo usa en lugar de la otra persona.
 
-What the examples save goes to a practice case. `?learn` gives the tools a case storage of its own, apart from people's own cases, and `?learn=2` one more. `toCase()` in `tool.js` returns the steps with which most examples end.
+Lo que guardan los ejemplos va a un caso de práctica. `?learn` da a las herramientas un almacenamiento de casos propio, aparte de los casos de cada persona, y `?learn=2` uno más. `toCase()` en `tool.js` devuelve los pasos con los que termina la mayoría de los ejemplos.
 
-## Adding an example
+## Añadir un ejemplo
 
-1. Write `steps/<tool>.js` and add a line to `examples.js`. `<tool>` is the folder of the tool.
-2. If the tool keeps something in the browser, it has to keep that of the example apart. `?learn` in its address tells it that it runs in here.
-3. If clicks on a map or a picture have to be exact, let the tool hand out what the steps need when it sees `?learn`, as the last lines of `standpoint/app.js` do.
-4. Run the test on both devices, for every part and once from the first to the last step. A step can depend on how the part before left the tool, and only the whole run shows that:
+1. Escribe `steps/<tool>.js` y añade una línea a `examples.js`. `<tool>` es la carpeta de la herramienta.
+2. Si la herramienta guarda algo en el navegador, tiene que mantener aparte lo del ejemplo. `?learn` en su dirección le indica que se ejecuta aquí.
+3. Si los clics sobre un mapa o una imagen tienen que ser exactos, haz que la herramienta entregue lo que los pasos necesitan cuando vea `?learn`, como hacen las últimas líneas de `standpoint/app.js`.
+4. Ejecuta la prueba en los dos dispositivos, para cada parte y una vez desde el primer paso hasta el último. Un paso puede depender de cómo dejó la herramienta la parte anterior, y solo la ejecución completa lo muestra:
 
 ```sh
 cd tools && python3 -m http.server 8790 &
-BASE=http://localhost:8790 node learn/tests/learn.e2e.cjs standpoint 1 c        # the whole example on a computer, with real clicks
-BASE=http://localhost:8790 ONE=1 node learn/tests/learn.e2e.cjs standpoint 5 p  # only part 5, on a phone, with real taps
-BASE=http://localhost:8790 node learn/tests/learn.e2e.cjs standpoint 1 c own    # with “Do it for me”
-BASE=http://localhost:8790 node learn/tests/learn.e2e.cjs standpoint 1 c odd    # wrong presses, back, play, pause, jumping, looking around
+BASE=http://localhost:8790 node learn/tests/learn.e2e.cjs standpoint 1 c        # el ejemplo completo en una computadora, con clics reales
+BASE=http://localhost:8790 ONE=1 node learn/tests/learn.e2e.cjs standpoint 5 p  # solo la parte 5, en un teléfono, con toques reales
+BASE=http://localhost:8790 node learn/tests/learn.e2e.cjs standpoint 1 c own    # con «Hazlo por mí»
+BASE=http://localhost:8790 node learn/tests/learn.e2e.cjs standpoint 1 c odd    # pulsaciones erróneas, volver atrás, reproducir, pausar, saltar, mirar alrededor
 ```
 
-What makes a good example: real material that can be shown openly, with its source; everything the tool can do, from the first file to the saved result; one action per step, in one plain sentence; and the reason for it rather than praise for the tool.
+Lo que hace bueno un ejemplo: material real que se pueda mostrar abiertamente, con su fuente; todo lo que la herramienta puede hacer, desde el primer archivo hasta el resultado guardado; una acción por paso, en una frase sencilla; y la razón de hacerlo en vez de elogios a la herramienta.
